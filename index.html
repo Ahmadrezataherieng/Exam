@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azubi Pro Studio V4 | BBS GuT Trier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#090e1a; --bg-elev:#111827; --card:#151e32; --card-2:#1c2740; --border:#263554;
+      --text:#f1f5f9; --muted:#94a3b8; --primary:#3b82f6; --primary-2:#2563eb; --accent:#8b5cf6;
+      --ok:#10b981; --ok-bg:rgba(16,185,129,0.14); --bad:#ef4444; --bad-bg:rgba(239,68,68,0.14);
+      --warn:#f59e0b; --warn-bg:rgba(245,158,11,0.14); --de-bg:#0d1526; --fa-bg:#18233d;
+      --radius:16px; --shadow:0 12px 32px rgba(0,0,0,0.35);
+    }
+    body.light {
+      --bg:#f1f5f9; --bg-elev:#e2e8f0; --card:#ffffff; --card-2:#f8fafc; --border:#cbd5e1;
+      --text:#0f172a; --muted:#475569; --de-bg:#f8fafc; --fa-bg:#eff6ff;
+      --shadow:0 10px 26px rgba(15,23,42,0.08);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Vazirmatn',system-ui,-apple-system,Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;min-height:100vh;}
+    .ltr{direction:ltr;text-align:left!important;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;unicode-bidi:isolate;}
+    .rtl{direction:rtl;text-align:right!important;font-family:'Vazirmatn',system-ui,Tahoma,sans-serif;unicode-bidi:isolate;}
+    body.de-only .fa-hideable{display:none!important;}
+
+    .app-shell{display:grid;grid-template-columns:272px 1fr;min-height:100vh;}
+    .sidebar{background:var(--card);border-left:1px solid var(--border);padding:16px 13px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;}
+    .brand{display:flex;align-items:center;gap:10px;padding:4px 6px 12px;border-bottom:1px solid var(--border);cursor:pointer;}
+    .brand-icon{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--primary),var(--accent));display:grid;place-items:center;font-size:1.3rem;flex-shrink:0;}
+    .brand-title{font-weight:800;font-size:0.95rem;line-height:1.3;}
+    .brand-sub{font-size:0.72rem;color:var(--muted);}
+
+    .active-course-box{background:var(--bg-elev);border:1px solid var(--primary);border-radius:12px;padding:9px 11px;font-size:0.8rem;}
+    .active-course-box small{display:block;color:var(--muted);font-size:0.71rem;}
+    .active-course-box strong{color:var(--text);display:block;margin-top:2px;}
+
+    .nav-list{display:flex;flex-direction:column;gap:4px;}
+    .nav-item{width:100%;background:transparent;border:1px solid transparent;color:var(--muted);padding:9px 11px;border-radius:11px;font-family:inherit;font-size:0.85rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:space-between;text-align:right;transition:0.15s;}
+    .nav-item:hover{background:var(--card-2);color:var(--text);}
+    .nav-item.active{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;box-shadow:0 6px 18px rgba(59,130,246,0.28);}
+    .nav-badge{background:var(--bg-elev);color:var(--text);padding:1px 8px;border-radius:999px;font-size:0.71rem;font-weight:800;}
+    .nav-item.active .nav-badge{background:rgba(255,255,255,0.22);color:#fff;}
+    .nav-badge.danger{background:var(--bad);color:#fff;}
+    .nav-badge.inf{background:var(--accent);color:#fff;}
+    .sidebar-footer{margin-top:auto;padding-top:10px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:7px;}
+
+    .main-area{min-width:0;display:flex;flex-direction:column;}
+    .topbar{position:sticky;top:0;z-index:40;background:rgba(9,14,26,0.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+    body.light .topbar{background:rgba(255,255,255,0.95);}
+    .topbar-controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+    .mobile-nav{display:none;gap:6px;overflow-x:auto;padding:9px 12px;background:var(--card);border-bottom:1px solid var(--border);}
+    .mobile-nav .nav-item{width:auto;white-space:nowrap;padding:7px 11px;font-size:0.8rem;border:1px solid var(--border);}
+    @media(max-width:920px){.app-shell{grid-template-columns:1fr;}.sidebar{display:none;}.mobile-nav{display:flex;}.topbar{padding:9px 12px;}}
+
+    .container{max-width:1020px;width:100%;margin:16px auto 75px;padding:0 14px;}
+    .view{display:none;animation:fadeUp 0.2s ease;}
+    .view.active{display:block;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:16px;}
+    .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px;}
+    .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;}
+    .stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:15px;display:flex;flex-direction:column;gap:5px;}
+    .stat-label{font-size:0.78rem;color:var(--muted);font-weight:700;}
+    .stat-val{font-size:1.6rem;font-weight:800;}
+    .stat-sub{font-size:0.74rem;color:var(--muted);}
+    .progress-outer{width:100%;height:10px;background:var(--bg-elev);border-radius:999px;overflow:hidden;border:1px solid var(--border);}
+    .progress-inner{height:100%;background:linear-gradient(90deg,var(--primary),var(--ok));border-radius:999px;transition:width 0.35s ease;}
+
+    /* Course Cards on Home */
+    .course-card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:20px;cursor:pointer;transition:0.2s;display:flex;flex-direction:column;gap:10px;position:relative;}
+    .course-card:hover{border-color:var(--primary);transform:translateY(-2px);}
+    .course-card.selected{border-color:var(--ok);box-shadow:0 0 0 3px rgba(16,185,129,0.2);}
+    .course-card.priority{border-color:var(--bad);background:linear-gradient(155deg,var(--card),rgba(239,68,68,0.08));}
+
+    .pill{background:var(--card-2);border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:999px;font-family:inherit;font-size:0.78rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:0.15s;}
+    .pill:hover{border-color:var(--primary);}
+    .pill.active{background:var(--primary);border-color:var(--primary);color:#fff;}
+    .btn{background:var(--primary);color:#fff;border:none;padding:10px 15px;border-radius:11px;font-family:inherit;font-size:0.86rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:0.15s;}
+    .btn:hover:not(:disabled){background:var(--primary-2);transform:translateY(-1px);}
+    .btn:disabled{opacity:0.4;cursor:not-allowed;}
+    .btn-outline{background:transparent;border:1px solid var(--border);color:var(--text);}
+    .btn-outline:hover:not(:disabled){background:var(--card-2);border-color:var(--primary);}
+    .btn-ok{background:var(--ok);} .btn-ok:hover:not(:disabled){background:#059669;}
+    .btn-bad{background:var(--bad);} .btn-bad:hover:not(:disabled){background:#dc2626;}
+    .btn-warn{background:var(--warn);color:#111;}
+    .btn-accent{background:var(--accent);} .btn-accent:hover:not(:disabled){background:#7c3aed;}
+
+    .tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:0.73rem;font-weight:700;}
+    .tag-t1{background:var(--bad-bg);color:#f87171;border:1px solid rgba(239,68,68,0.4);}
+    .tag-t2{background:var(--warn-bg);color:#fbbf24;border:1px solid rgba(245,158,11,0.4);}
+    .tag-t3{background:rgba(59,130,246,0.16);color:#60a5fa;border:1px solid rgba(59,130,246,0.4);}
+    .tag-inf{background:rgba(139,92,246,0.18);color:#c4b5fd;border:1px solid rgba(139,92,246,0.45);}
+    body.light .tag-t1{color:#b91c1c;} body.light .tag-t2{color:#b45309;} body.light .tag-t3{color:#1d4ed8;} body.light .tag-inf{color:#6d28d9;}
+
+    .de-box{background:var(--de-bg);border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:12px;padding:14px 16px;margin:10px 0;font-size:0.96rem;font-weight:600;line-height:1.65;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+    .fa-box{background:var(--fa-bg);border:1px solid var(--border);border-right:4px solid var(--accent);border-radius:12px;padding:12px 15px;margin:8px 0 12px;font-size:0.93rem;}
+    .speak-btn{background:var(--card-2);border:1px solid var(--border);color:var(--text);width:34px;height:34px;border-radius:9px;cursor:pointer;flex-shrink:0;display:grid;place-items:center;font-size:0.95rem;}
+    .speak-btn:hover{border-color:var(--primary);background:var(--primary);color:#fff;}
+
+    .options-list{display:flex;flex-direction:column;gap:9px;margin-top:12px;}
+    .opt-btn{width:100%;background:var(--bg-elev);border:2px solid var(--border);border-radius:13px;padding:12px 15px;cursor:pointer;color:var(--text);display:flex;flex-direction:column;align-items:stretch;gap:6px;transition:0.15s;}
+    .opt-btn:hover:not(:disabled){border-color:var(--primary);background:var(--card-2);}
+    .opt-btn.correct{border-color:var(--ok)!important;background:var(--ok-bg)!important;}
+    .opt-btn.wrong{border-color:var(--bad)!important;background:var(--bad-bg)!important;}
+    .opt-de{display:flex;align-items:flex-start;gap:9px;font-weight:700;font-size:0.93rem;line-height:1.5;}
+    .opt-letter{min-width:26px;height:26px;border-radius:7px;background:var(--card);border:1px solid var(--border);display:inline-grid;place-items:center;font-size:0.79rem;font-weight:800;flex-shrink:0;}
+    .opt-fa{font-size:0.85rem;color:var(--muted);}
+
+    .palette{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:14px;padding:9px;background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;max-height:135px;overflow-y:auto;}
+    .pal-dot{width:28px;height:28px;border-radius:7px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-family:'Inter',sans-serif;font-size:0.74rem;font-weight:700;cursor:pointer;display:grid;place-items:center;}
+    .pal-dot.current{border:2px solid var(--primary);color:var(--text);transform:scale(1.06);}
+    .pal-dot.ok{background:var(--ok);color:#fff;border-color:var(--ok);}
+    .pal-dot.bad{background:var(--bad);color:#fff;border-color:var(--bad);}
+
+    /* Deep Mistake Coach Box */
+    .explain-box{margin-top:14px;padding:16px;border-radius:14px;border:1px solid var(--border);display:none;}
+    .explain-box.show{display:block;animation:fadeUp 0.2s;}
+    .explain-box.is-ok{background:var(--ok-bg);border-color:var(--ok);}
+    .explain-box.is-bad{background:var(--bad-bg);border-color:var(--bad);}
+    .explain-box.is-neutral{background:var(--bg-elev);border-color:var(--primary);}
+    .coach-step{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:11px 14px;margin-top:9px;font-size:0.91rem;}
+    .coach-step.trap{border-right:4px solid var(--bad);}
+    .coach-step.right{border-right:4px solid var(--ok);}
+    .coach-step.hook{border-right:4px solid var(--warn);}
+
+    /* 3-Level Learn Cards */
+    .learn-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:13px;overflow:hidden;}
+    .learn-head{width:100%;background:var(--card);border:none;color:var(--text);padding:15px 18px;font-family:inherit;font-size:0.96rem;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:right;}
+    .learn-head:hover{background:var(--card-2);}
+    .learn-body{display:none;padding:0 18px 18px;border-top:1px solid var(--border);}
+    .learn-item.open .learn-body{display:block;}
+    .block-box{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:13px 15px;margin-top:10px;}
+    .block-box h4{color:var(--primary);margin-bottom:5px;font-size:0.94rem;}
+    .alt-explain{display:none;margin-top:12px;padding:14px 16px;border-radius:12px;border:1px dashed var(--warn);background:var(--warn-bg);}
+    .alt-explain.show{display:block;animation:fadeUp 0.2s;}
+    .story-explain{display:none;margin-top:10px;padding:14px 16px;border-radius:12px;border:1px dashed var(--accent);background:rgba(139,92,246,0.12);}
+    .story-explain.show{display:block;animation:fadeUp 0.2s;}
+    .chip{display:inline-block;background:rgba(59,130,246,0.16);border:1px solid rgba(59,130,246,0.35);color:#93c5fd;padding:1px 7px;border-radius:7px;font-family:'Inter',sans-serif;font-size:0.82rem;font-weight:700;direction:ltr;margin:0 2px;}
+    body.light .chip{color:#1d4ed8;}
+
+    /* Tables in Cheat Sheet */
+    .cheat-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:0.85rem;}
+    .cheat-table th,.cheat-table td{border:1px solid var(--border);padding:8px 10px;text-align:right;vertical-align:top;}
+    .cheat-table th{background:var(--bg-elev);color:var(--primary);font-weight:800;}
+
+    /* Matching */
+    .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;}
+    .match-col{display:flex;flex-direction:column;gap:8px;}
+    .match-btn{width:100%;min-height:56px;background:var(--bg-elev);border:2px solid var(--border);border-radius:12px;padding:10px 12px;color:var(--text);font-size:0.85rem;font-weight:600;cursor:pointer;display:flex;align-items:center;transition:0.15s;}
+    @media(max-width:560px){.match-btn{font-size:0.77rem;padding:8px;min-height:50px;}}
+    .match-btn:hover:not(.matched){border-color:var(--primary);}
+    .match-btn.selected{border-color:var(--accent);background:rgba(139,92,246,0.22);}
+    .match-btn.matched{border-color:var(--ok);background:var(--ok-bg);opacity:0.55;cursor:default;}
+    .match-btn.shake{border-color:var(--bad);background:var(--bad-bg);animation:shake 0.35s;}
+    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+    .text-input{width:100%;max-width:380px;padding:10px 14px;border-radius:10px;border:2px solid var(--border);background:var(--bg-elev);color:var(--text);font-family:'Inter',sans-serif;font-size:0.96rem;font-weight:700;direction:ltr;outline:none;}
+    .text-input:focus{border-color:var(--primary);}
+    .word-bank{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;direction:ltr;}
+    .word-chip{background:var(--card-2);border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:9px;font-family:'Inter',sans-serif;font-size:0.83rem;font-weight:700;cursor:pointer;}
+    .word-chip:hover{background:var(--primary);border-color:var(--primary);color:#fff;}
+    .open-area{width:100%;min-height:110px;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--bg-elev);color:var(--text);font-family:inherit;font-size:0.91rem;margin-top:10px;resize:vertical;}
+
+    .flash-scene{perspective:1100px;max-width:660px;margin:16px auto;height:310px;cursor:pointer;}
+    .flash-card{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 0.5s cubic-bezier(.2,.8,.2,1);}
+    .flash-card.flipped{transform:rotateY(180deg);}
+    .flash-face{position:absolute;inset:0;backface-visibility:hidden;background:var(--card-2);border:2px solid var(--border);border-radius:20px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:var(--shadow);overflow-y:auto;}
+    .flash-back{transform:rotateY(180deg);border-color:var(--accent);background:linear-gradient(155deg,var(--card),var(--fa-bg));}
+
+    .topic-row{margin-bottom:10px;}
+    .topic-top{display:flex;justify-content:space-between;font-size:0.83rem;font-weight:700;margin-bottom:4px;}
+    .sync-textarea{width:100%;height:92px;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--bg-elev);color:var(--text);font-family:monospace;font-size:0.77rem;direction:ltr;}
+    .q-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);}
+    .timer-badge{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn);padding:5px 12px;border-radius:999px;font-family:'Inter',sans-serif;font-weight:800;font-size:0.86rem;}
+    .toast{position:fixed;bottom:18px;left:18px;background:var(--card);border:1px solid var(--primary);color:var(--text);padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);font-size:0.85rem;font-weight:700;z-index:999;opacity:0;pointer-events:none;transform:translateY(10px);transition:0.22s;}
+    .toast.show{opacity:1;transform:translateY(0);}
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand" onclick="switchTab('courses')">
+      <div class="brand-icon">🎓</div>
+      <div>
+        <div class="brand-title">Azubi Studio V4</div>
+        <div class="brand-sub">BBS GuT Trier • Multi-Kurs</div>
+      </div>
+    </div>
+
+    <div class="active-course-box">
+      <small>درس فعال الان:</small>
+      <strong id="sidebarCourseName">در حال بارگذاری...</strong>
+      <button class="pill" style="margin-top:6px;width:100%;justify-content:center;" onclick="switchTab('courses')">🗂️ تغییر درس / باکس امتحان</button>
+    </div>
+
+    <div class="nav-list" id="desktopNav"></div>
+
+    <div class="sidebar-footer">
+      <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--muted);padding:0 4px;">
+        <span>🔥 کمبو: <strong id="comboTxt" style="color:var(--warn);">0</strong></span>
+        <span>⭐ XP: <strong id="xpTxt" style="color:var(--ok);">0</strong></span>
+      </div>
+      <button class="pill" style="justify-content:center" onclick="switchTab('sync')">☁️ همگام‌سازی لپ‌تاپ ⇄ گوشی</button>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <div class="topbar">
+      <div style="font-weight:800;font-size:0.93rem;" id="topbarTitle">🗂️ انتخاب درس و داشبورد</div>
+      <div class="topbar-controls">
+        <button class="pill" id="btnPomo" onclick="togglePomodoro()">🍅 25:00</button>
+        <button class="pill active" id="btnLang" onclick="toggleLang()">🇮🇷+🇩🇪 دوزبانه</button>
+        <button class="pill" onclick="toggleTheme()">🌗 تم</button>
+        <button class="pill" onclick="switchTab('courses')">🗂️ درس‌ها</button>
+        <button class="pill" onclick="switchTab('sync')">☁️ سینک</button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobileNav"></div>
+
+    <div class="container">
+      <div id="missingDataBanner" class="card" style="display:none;border-color:var(--bad);background:var(--bad-bg);">
+        <h3>⚠️ فایل‌های درس پیدا نشدند!</h3>
+        <p style="margin-top:6px;">مطمئن شو فایل‌های <code>course_lf1_exam.js</code> و <code>course_lf1_full.js</code> دقیقاً کنار <code>index.html</code> توی پوشه <code>LF1_Exam</code> ذخیره شده باشن، بعد صفحه رو Refresh کن.</p>
+      </div>
+
+      <!-- 0. COURSE SELECTOR HOME -->
+      <section id="view-courses" class="view active">
+        <div class="card">
+          <h2>🗂️ انتخاب درس و باکس امتحان (Multi-Course Hub)</h2>
+          <p style="font-size:0.88rem;color:var(--muted);margin-top:6px;">
+            هر درس توی باکس مخصوص خودش قرار داره! برای <strong>امتحان فردا</strong> روی باکس قرمز (۶ موضوع دقیق Herr Gent) بزن؛ و برای دیدن پیشرفت قبلیت (۴۴ سوال و ۱۴ اشتباه) یا مرور کل مباحث، روی باکس آبی بزن. هر وقت امتحان جدیدی داشتی فقط فایل درس جدید رو اضافه می‌کنیم و یه باکس تازه همین‌جا ظاهر میشه!
+          </p>
+        </div>
+        <div class="grid-2" id="coursesGrid"></div>
+
+        <div class="card" style="margin-top:16px;">
+          <h3 style="margin-bottom:8px;">⌨️ میانبرهای سریع لپ‌تاپ (مثل Duolingo &amp; Anki)</h3>
+          <p style="font-size:0.84rem;color:var(--muted);">
+            توی تست‌ها: کلیدهای <span class="chip">1</span> <span class="chip">2</span> <span class="chip">3</span> <span class="chip">4</span> برای انتخاب گزینه‌ها • <span class="chip">Enter</span> سوال بعدی • <span class="chip">S</span> تلفظ صوتی آلمانی 🔊 • توی فلش‌کارت: <span class="chip">Space</span> برگرداندن کارت!
+          </p>
+        </div>
+      </section>
+
+      <!-- 1. DASHBOARD -->
+      <section id="view-dashboard" class="view">
+        <div class="grid-4">
+          <div class="stat-card">
+            <span class="stat-label">📈 آمادگی این درس</span>
+            <span class="stat-val" id="stPct">0%</span>
+            <div class="progress-outer"><div class="progress-inner" id="stBar" style="width:0%"></div></div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">✅ پاسخ‌های صحیح</span>
+            <span class="stat-val" style="color:var(--ok)" id="stOk">0</span>
+            <span class="stat-sub" id="stTotalSub">از سوالات این درس</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">🚨 اشتباهات این درس</span>
+            <span class="stat-val" style="color:var(--bad)" id="stBad">0</span>
+            <span class="stat-sub">آماده تمرین در بانک خطاها</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">🃏 فلش‌کارت مسلط</span>
+            <span class="stat-val" style="color:var(--accent)" id="stFlash">0</span>
+            <span class="stat-sub">مولد نامحدود: <span id="stInf">0</span> حل‌شده</span>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-bottom:8px;" id="dashCourseTitle">🚀 مسیر مطالعه</h3>
+            <p style="font-size:0.86rem;color:var(--muted);margin-bottom:13px;" id="dashCourseDesc"></p>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <button class="btn" onclick="switchTab('learn')">۱. آموزش خودمونی (با دکمه «هنوز نفهمیدم 😕») 📚</button>
+              <button class="btn btn-ok" onclick="switchTab('mc')">۲. تست‌های استاندارد امتحان 🎯</button>
+              <button class="btn btn-accent" onclick="switchTab('infinite')">۳. مولد نامحدود سوالات همین درس ♾️</button>
+              <button class="btn btn-warn" onclick="switchTab('sim')">۴. شبیه‌ساز امتحان با تایمر و نمره ۱–۶ ⏱️</button>
+              <button class="btn btn-outline" onclick="switchTab('cheat')">۵. خلاصه تک‌صفحه‌ای شب امتحان 📋</button>
+              <button class="btn btn-bad" onclick="switchTab('mistakes')">۶. فقط اشتباهات من 🚨</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:12px;">🎯 درصد تسلط به تفکیک موضوعات این درس</h3>
+            <div id="topicBreakdown"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. LEARN (3-LEVEL EXPLANATION ENGINE) -->
+      <section id="view-learn" class="view">
+        <div class="card">
+          <h2>📚 آموزش خیلی خودمونی (۳ سطح توضیح!)</h2>
+          <p style="font-size:0.86rem;color:var(--muted);margin-top:4px;">
+            اگه توضیح اول برات گنگ بود، اصلاً نگران نشو! زیر هر درسنامه دکمه <strong>«😕 هنوز نفهمیدم، ساده‌تر بگو!»</strong> هست که با مثال روزمره و داستان واقعی دوباره برات توضیح میده!
+          </p>
+        </div>
+        <div id="learnContainer"></div>
+      </section>
+
+      <!-- 3. CHEAT SHEET -->
+      <section id="view-cheat" class="view">
+        <div class="card" id="cheatContainer"></div>
+      </section>
+
+      <!-- 4. MULTIPLE CHOICE -->
+      <section id="view-mc" class="view">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;" id="mcFilterBar">
+              <button class="pill active" data-f="all" onclick="setMcFilter('all')">همه</button>
+              <button class="pill" data-f="1" onclick="setMcFilter('1')">🔴 سطح ۱: حیاتی</button>
+              <button class="pill" data-f="2" onclick="setMcFilter('2')">🟡 سطح ۲: پرتکرار</button>
+              <button class="pill" data-f="3" onclick="setMcFilter('3')">🔵 سطح ۳: تکمیلی</button>
+              <button class="pill" data-f="unanswered" onclick="setMcFilter('unanswered')">🆕 فقط جواب‌نداده‌ها</button>
+            </div>
+            <span id="mcCounter" style="font-weight:800;font-size:0.85rem;color:var(--muted);"></span>
+          </div>
+          <div class="palette" id="mcPalette"></div>
+          <div id="mcArea"></div>
+        </div>
+      </section>
+
+      <!-- 5. INFINITE GENERATOR -->
+      <section id="view-infinite" class="view">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div>
+              <h2>♾️ مولد نامحدود سوالات دقیق همین درس</h2>
+              <p style="font-size:0.85rem;color:var(--muted);" id="infSubtitle">سوال‌های محاسباتی و موردی جدید، دقیقاً مطابق سرفصل درس فعال!</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-accent" onclick="generateInfiniteBatch(20,'course')">🎲 ساخت ۲۰ سوال جدید (دقیقاً از این درس)</button>
+              <button class="btn btn-outline" onclick="generateInfiniteBatch(20,'calc')">🧮 فقط محاسباتی و پرونده‌ای</button>
+            </div>
+          </div>
+          <div id="infPalette" class="palette"></div>
+          <div id="infArea"></div>
+        </div>
+      </section>
+
+      <!-- 6. TIMED EXAM SIMULATOR -->
+      <section id="view-sim" class="view">
+        <div class="card" id="simIntro">
+          <h2>⏱️ شبیه‌ساز امتحان واقعی (Klassenarbeit / IHK-Modus)</h2>
+          <p style="color:var(--muted);margin:10px 0 14px;">
+            ۲۰ سوال جدی دقیقاً از <strong>درس فعال الان</strong> (۱۵ سوال منتخب + ۵ پرونده جدید از مولد!) در ۲۰ دقیقه، با گزینه‌های کاملاً تصادفی و نمره ۱ تا ۶ آلمان طبق کلید <strong>BBS GuT Trier</strong>.
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-ok" onclick="startSim(false)">شروع امتحان واقعی (دوزبانه) ▶️</button>
+            <button class="btn btn-warn" onclick="startSim(true)">شروع امتحان سخت (فقط آلمانی 🇩🇪) ▶️</button>
+          </div>
+        </div>
+        <div class="card" id="simRunning" style="display:none;"></div>
+        <div class="card" id="simResult" style="display:none;"></div>
+      </section>
+
+      <!-- 7. MATCHING -->
+      <section id="view-match" class="view">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <div>
+              <h2>🧩 جفت‌کردن کارت‌ها (سبک Quizlet)</h2>
+              <p style="font-size:0.84rem;color:var(--muted);">اول کارت آلمانی رو بزن و بعد معادل درستش رو انتخاب کن.</p>
+            </div>
+            <button class="btn btn-outline" onclick="renderMatch()">🔄 چیدمان جدید</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;" id="matchDeckTabs"></div>
+          <div style="display:flex;justify-content:space-between;font-size:0.85rem;font-weight:700;">
+            <span id="matchProg" style="color:var(--ok);"></span>
+            <span id="matchErr" style="color:var(--bad);"></span>
+          </div>
+          <div class="match-grid" id="matchGrid"></div>
+        </div>
+      </section>
+
+      <!-- 8. CLOZE -->
+      <section id="view-cloze" class="view">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <h2>✍️ جای خالی امتحانی (Lückentext)</h2>
+            <span id="clozeCounter" style="font-weight:800;color:var(--muted);font-size:0.85rem;"></span>
+          </div>
+          <div class="palette" id="clozePalette"></div>
+          <div id="clozeArea"></div>
+        </div>
+      </section>
+
+      <!-- 9. OPEN EXAM -->
+      <section id="view-open" class="view">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <h2>📝 تشریحی Klassenarbeit (با بارم و پاسخ نمونه)</h2>
+            <span id="openCounter" style="font-weight:800;color:var(--muted);font-size:0.85rem;"></span>
+          </div>
+          <div class="palette" id="openPalette"></div>
+          <div id="openArea"></div>
+        </div>
+      </section>
+
+      <!-- 10. FLASHCARDS (LEITNER BOXES) -->
+      <section id="view-flash" class="view">
+        <div class="card" style="text-align:center;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <h2>🃏 فلش‌کارت هوشمند (جعبه لایتنر / Anki)</h2>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button class="pill" id="btnFlashOnlyHard" onclick="toggleFlashHardOnly()">فقط بلدنشده‌ها 🔁</button>
+              <span id="flashCounter" style="font-weight:800;color:var(--muted);font-size:0.85rem;"></span>
+            </div>
+          </div>
+          <div class="flash-scene" onclick="flipFlash()">
+            <div class="flash-card" id="flashCard">
+              <div class="flash-face" id="flashFront"></div>
+              <div class="flash-face flash-back" id="flashBack"></div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;">
+            <button class="btn btn-outline" onclick="stepFlash(-1)">➡️ قبلی</button>
+            <button class="btn btn-bad" onclick="rateFlash(false)">🔁 سخت بود (بیار جلو)</button>
+            <button class="btn btn-ok" onclick="rateFlash(true)">✅ کامل بلدم</button>
+            <button class="btn btn-outline" onclick="stepFlash(1)">بعدی ⬅️</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. MISTAKES BANK -->
+      <section id="view-mistakes" class="view">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div>
+              <h2>🚨 بانک هوشمند اشتباهات من</h2>
+              <p style="font-size:0.85rem;color:var(--muted);">تمام اشتباهات این درس (شامل اشتباهات قبلیت + مولد نامحدود) اینجا جمع شده. با اولین جواب درست خودکار پاک میشه!</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="pill" id="btnMistScope" onclick="toggleMistScope()">فقط این درس / همه درس‌ها</button>
+              <button class="btn btn-bad" id="btnRunMistakes" onclick="startMistakesSession()">🔥 شروع آزمون فقط از اشتباهات</button>
+            </div>
+          </div>
+          <div id="mistakesSessionBox" style="display:none;margin-bottom:16px;padding:16px;border:2px solid var(--bad);border-radius:14px;background:var(--bg-elev);"></div>
+          <div id="mistakesList"></div>
+        </div>
+      </section>
+
+      <!-- 12. SYNC -->
+      <section id="view-sync" class="view">
+        <div class="card">
+          <h2>☁️ همگام‌سازی پیشرفت بین لپ‌تاپ و گوشی</h2>
+          <p style="font-size:0.88rem;color:var(--muted);margin:8px 0 14px;">فایل <code>LF1_SkWil_Backup.json</code> و کد Base64 قبلیت ۱۰۰٪ با نسخه V4 سازگاره و هیچی از پیشرفتت پاک نمیشه!</p>
+          <div class="block-box">
+            <h4>۱. انتقال ۱-کلیکی با کد همگام‌سازی</h4>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;">
+              <button class="btn btn-ok" onclick="generateSyncCode()">📋 ساخت و کپی کد پیشرفت من</button>
+            </div>
+            <textarea class="sync-textarea" id="syncCodeBox" placeholder="کد پیشرفت رو اینجا پیست کن..."></textarea>
+            <div style="margin-top:8px;">
+              <button class="btn" onclick="applySyncCode()">📥 بازیابی پیشرفت از این کد</button>
+            </div>
+          </div>
+          <div class="block-box">
+            <h4>۲. ذخیره / بازیابی فایل بکاپ (.json)</h4>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+              <button class="btn btn-outline" onclick="exportJson()">⬇️ دانلود بکاپ جدید</button>
+              <button class="btn btn-outline" onclick="document.getElementById('fileImp').click()">⬆️ بارگذاری LF1_SkWil_Backup.json</button>
+              <input type="file" id="fileImp" accept=".json" style="display:none" onchange="importJson(event)" />
+              <button class="btn btn-bad" onclick="wipeAll()">🗑️ پاک کردن کل پیشرفت</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- Course Registry (Add future exam files right here!) -->
+<script>window.COURSES = [];</script>
+<script src="course_lf1_exam.js"></script>
+<script src="course_lf1_full.js"></script>
+
+<script>
+// ===================== CORE HELPERS =====================
+function esc(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function speakDE(text){try{if(!("speechSynthesis" in window)){showToast("پخش صوت فعال نیست");return;}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="de-DE";u.rate=0.92;window.speechSynthesis.speak(u);}catch(e){}}
+function showToast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(window._tt);window._tt=setTimeout(()=>el.classList.remove("show"),2600);}
+function shuffle(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+function randInt(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function fmtEur(n){return n.toLocaleString("de-DE")+" €";}
+
+function getOptionOrder(qid, len) {
+  let seed = 0;
+  for (let i = 0; i < qid.length; i++) seed = (seed * 31 + qid.charCodeAt(i) * (i + 7)) % 1000003;
+  const arr = Array.from({length: len}, (_, i) => i);
+  for (let i = arr.length - 1; i > 0; i--) {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    const j = seed % (i + 1);
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+function germanGrade(pct) {
+  if (pct >= 90) return { n:"1 (Sehr gut)", c:"var(--ok)" };
+  if (pct >= 75) return { n:"2 (Gut)", c:"var(--ok)" };
+  if (pct >= 60) return { n:"3 (Befriedigend)", c:"var(--warn)" };
+  if (pct >= 45) return { n:"4 (Ausreichend)", c:"var(--warn)" };
+  if (pct >= 20) return { n:"5 (Mangelhaft)", c:"var(--bad)" };
+  return { n:"6 (Ungenügend)", c:"var(--bad)" };
+}
+
+// ===================== POMODORO TIMER =====================
+let pomoSec = 25 * 60, pomoInt = null;
+function togglePomodoro() {
+  if (pomoInt) {
+    clearInterval(pomoInt); pomoInt = null;
+    showToast("تایمر تمرکز متوقف شد ⏸️");
+  } else {
+    pomoInt = setInterval(() => {
+      pomoSec--;
+      if (pomoSec <= 0) { clearInterval(pomoInt); pomoInt = null; pomoSec = 25*60; showToast("🎉 ۲۵ دقیقه تمرکز تموم شد! ۵ دقیقه استراحت کن!"); }
+      const m = String(Math.floor(pomoSec/60)).padStart(2,"0"), s = String(pomoSec%60).padStart(2,"0");
+      document.getElementById("btnPomo").textContent = `🍅 ${m}:${s}`;
+    }, 1000);
+    showToast("تایمر ۲۵ دقیقه‌ای تمرکز شروع شد 🍅");
+  }
+}
+
+// ===================== INFINITE PROCEDURAL GENERATORS (TOMORROW'S 6 TOPICS + FULL) =====================
+function genGeschaeftsfaehigkeit() {
+  const cases = [
+    { txt:"Der 6-jährige Lukas kauft beim Bäcker allein ein Brötchen für 1,20 €.", st:"Geschäftsunfähig (§ 104 BGB) → Willenserklärung ist nichtig (§ 105 BGB).", fa:"لوکاس ۶ سالشه و تنهایی نون خریده.", why:"زیر ۷ سال = کاملاً فاقد اهلیت معامله (geschäftsunfähig)؛ حتی خرید ۱ یورویی هم از نظر قانونی باطله (nichtig)!", k:"nichtig" },
+    { txt:"Die 15-jährige Mia kauft sich ohne Wissen ihrer Eltern von ihrem angesparten Taschengeld (80 €) Kopfhörer und bezahlt sofort bar.", st:"Beschränkt geschäftsfähig (§ 106), aber WIRKSAM nach dem Taschengeldparagraphen (§ 110 BGB).", fa:"میا ۱۵ سالشه و با پول توجیبی خودش نقدی هدفون ۸۰ یورویی خریده.", why:"چون از پول توجیبی خودش و نقدی (بدون قسط!) کامل پرداخت کرده، طبق ماده ۱۱۰ (Taschengeldparagraph) کاملاً معتبره!", k:"wirksam" },
+    { txt:"Der 16-jährige Tom schließt ohne Zustimmung seiner Eltern einen 24-monatigen Handy-Ratenvertrag (35 €/Monat) ab.", st:"Beschränkt geschäftsfähig (§ 106) → schwebend unwirksam, da Ratenverträge NICHT unter § 110 BGB fallen!", fa:"تام ۱۶ سالشه و بی‌اجازه والدین قرارداد قسطی ۲۴ ماهه موبایل بسته.", why:"تله بزرگ امتحان! خرید قسطی و قرارداد طولانی هرگز زیر چتر Taschengeldparagraph نمیره؛ تا وقتی والدین تایید نکنن، قرارداد «معلق و بی‌اعتباره» (schwebend unwirksam)!", k:"schwebend" },
+    { txt:"Die 14-jährige Lena erhält von ihrer Großmutter 200 € in bar geschenkt (ohne Auflagen).", st:"Beschränkt geschäftsfähig (§ 106), aber WIRKSAM, da das Geschäft lediglich rechtlich vorteilhaft ist (§ 107 BGB).", fa:"لنا ۱۴ سالشه و مادربزرگش بی‌قیدوشرط ۲۰۰ یورو نقدی بهش هدیه داده.", why:"هدیه نقدی بدون شرط فقط نفع قانونی داره (lediglich rechtlich vorteilhaft, § 107 BGB) و بدون اجازه والدین هم معتبره!", k:"wirksam" },
+    { txt:"Ein 17-jähriger Schüler unterschreibt allein ohne seine Eltern seinen Berufsausbildungsvertrag.", st:"Schwebend unwirksam – für einen Ausbildungsvertrag ist die Zustimmung der gesetzlichen Vertreter erforderlich (§ 113 BGB gilt hier NICHT!).", fa:"یک دانش‌آموز ۱۷ ساله تنهایی بدون امضای پدر و مادر قرارداد آوسبیلدونگ امضا کرده.", why:"تله کلاسیک IHK! ماده ۱۱۳ فقط برای کار عادیه؛ برای قرارداد <strong>Ausbildung</strong> حتماً امضای والدین لازمه، وگرنه schwebend unwirksam هست!", k:"schwebend" },
+    { txt:"Die 19-jährige Sara kauft sich einen gebrauchten Laptop für 650 € auf Rechnung.", st:"Voll geschäftsfähig (ab Vollendung des 18. Lebensjahres, § 2 BGB) → Kaufvertrag ist sofort voll wirksam.", fa:"سارا ۱۹ سالشه و لپ‌تاپ ۶۵۰ یورویی خریده.", why:"از ۱۸ سال تمام (§ 2 BGB) فرد اهلیت کامل معامله (voll geschäftsfähig) داره و قراردادش بلافاصله معتبره!", k:"voll" }
+  ];
+  const c = pick(cases);
+  const pool = [
+    {k:"nichtig", de:"Geschäftsunfähig (§ 104 BGB) → Willenserklärung ist von Anfang an nichtig (§ 105 BGB).", fa:"فاقد اهلیت معامله (زیر ۷ سال) ← قرارداد از اساس باطل (nichtig) است."},
+    {k:"schwebend", de:"Beschränkt geschäftsfähig (§ 106 BGB) → ohne Zustimmung der Eltern schwebend unwirksam.", fa:"اهلیت محدود (۷ تا ۱۷ سال) ← بدون رضایت والدین معلق و بی‌اعتبار (schwebend unwirksam) است."},
+    {k:"wirksam", de:"Beschränkt geschäftsfähig (§ 106 BGB), aber hier ausnahmsweise sofort WIRKSAM (§ 107 oder § 110 BGB).", fa:"اهلیت محدود، اما اینجا به‌طور استثنایی بدون والدین هم معتبر است (هدیه خالص یا پول توجیبی نقدی)."},
+    {k:"voll", de:"Voll geschäftsfähig (ab 18 Jahren, § 2 BGB) → Vertrag ist sofort uneingeschränkt wirksam.", fa:"اهلیت کامل (از ۱۸ سالگی) ← قرارداد فوراً کاملاً معتبر است."}
+  ];
+  const sh = shuffle(pool);
+  return {
+    id:"inf_"+Math.random().toString(36).slice(2,9), topic:"Rechts- & Geschäftsfähigkeit", examFocus:true,
+    deQ:`[Prüfungsfall BGB] Beurteilen Sie die Rechtslage: „${c.txt}“`,
+    faQ:`[پرونده واقعی امتحان فردا] وضعیت قانونی این مورد چیه؟ «${c.fa}»`,
+    options:sh.map(x=>({de:x.de,fa:x.fa})), ans:sh.findIndex(x=>x.k===c.k),
+    deExp:c.st, faExp:c.why, hook:"زیر ۷ = nichtig | ۷ تا ۱۷ = schwebend unwirksam (جز هدیه خالص §107 و پول توجیبی نقدی §110) | ۱۸+ = voll wirksam!"
+  };
+}
+
+function genSektorenCase() {
+  const items = [
+    {b:"Ein Milchbauernhof in der Eifel", s:"Primärer Sektor", fa:"دامداری و مزرعه شیر در منطقه آیفل", why:"تولید مستقیم از طبیعت (Urproduktion) = بخش اول!"},
+    {b:"Ein Forstbetrieb, der Baumstämme schlägt", s:"Primärer Sektor", fa:"شرکت جنگلداری و برداشت چوب", why:"برداشت ماده خام از طبیعت = بخش اول!"},
+    {b:"Ein Hochsee-Fischereibetrieb", s:"Primärer Sektor", fa:"شرکت ماهیگیری", why:"استخراج مستقیم از طبیعت = بخش اول!"},
+    {b:"Ein Automobilwerk (z. B. Fahrzeugmontage)", s:"Sekundärer Sektor", fa:"کارخانه خودروسازی", why:"تبدیل مواد خام به کالا (Industrie) = بخش دوم!"},
+    {b:"Eine Möbelschreinerei (Handwerksbetrieb)", s:"Sekundärer Sektor", fa:"کارگاه نجاری و مبل‌سازی", why:"فرآوری چوب و ساخت مبل (Handwerk) = بخش دوم!"},
+    {b:"Ein Hoch- und Tiefbauunternehmen (Baugewerbe)", s:"Sekundärer Sektor", fa:"شرکت ساختمانی و عمرانی", why:"ساخت‌وساز جزو Produzierendes Gewerbe = بخش دوم!"},
+    {b:"Die Stadtverwaltung Trier (öffentliche Verwaltung)", s:"Tertiärer Sektor", fa:"شهرداری تریر (اداره عمومی)", why:"ارائه خدمات اداری به شهروندان = بخش سوم!"},
+    {b:"Ein IT-Systemhaus für Netzwerk-Support & Cloud-Hosting", s:"Tertiärer Sektor", fa:"شرکت خدمات IT، پشتیبانی شبکه و کلود", why:"خدمات تخصصی IT = بخش سوم (Dienstleistungssektor)!"},
+    {b:"Ein Supermarkt / Einzelhandelsgeschäft", s:"Tertiärer Sektor", fa:"سوپرمارکت و خرده‌فروشی", why:"فروش و توزیع کالا (Handel) = بخش سوم!"},
+    {b:"Eine Bank (z. B. Sparkasse) oder Versicherung", s:"Tertiärer Sektor", fa:"بانک یا شرکت بیمه", why:"خدمات مالی و بیمه‌ای = بخش سوم!"}
+  ];
+  const it = pick(items);
+  const optsRaw = [
+    {k:"Primärer Sektor", de:"Primärer Sektor (Urproduktion: Rohstoffgewinnung aus der Natur)", fa:"بخش اول / اولیه (استخراج مواد خام از طبیعت: کشاورزی، جنگلداری، ماهیگیری)"},
+    {k:"Sekundärer Sektor", de:"Sekundärer Sektor (Produzierendes Gewerbe: Industrie, Handwerk, Bau)", fa:"بخش دوم / ثانویه (صنعت، صنایع دستی، ساخت‌وساز و تولید کالا)"},
+    {k:"Tertiärer Sektor", de:"Tertiärer Sektor (Dienstleistungssektor: Handel, IT, Banken, Verwaltung)", fa:"بخش سوم / خدماتی (تجارت، بانک، خدمات IT و ادارات عمومی)"},
+    {k:"Kein Wirtschaftssektor", de:"Gehört zu keinem der drei Sektoren, da keine Gewinnabsicht besteht.", fa:"جزو هیچ‌کدام از سه بخش نیست."}
+  ];
+  const sh = shuffle(optsRaw);
+  return {
+    id:"inf_"+Math.random().toString(36).slice(2,9), topic:"3 Wirtschaftssektoren", examFocus:true,
+    deQ:`[IHK Wirtschaftssektoren] Welchem Sektor des Drei-Sektoren-Modells wird folgender Betrieb zugeordnet: „${it.b}“?`,
+    faQ:`[سوال قطعی فردا — سه بخش اقتصاد] این مجموعه جزو کدام بخش اقتصادیه؟ «${it.fa}»`,
+    options:sh.map(x=>({de:x.de,fa:x.fa})), ans:sh.findIndex(x=>x.k===it.s),
+    deExp:`„${it.b}“ gehört zum ${it.s}.`, faExp:it.why, hook:"۱ = طبیعت (Urproduktion) | ۲ = ساختن کالا (Industrie/Handwerk) | ۳ = خدمات، فروش، IT و شهرداری!"
+  };
+}
+
+function genKoerperschaftCase() {
+  const items = [
+    {n:"Die Stadtverwaltung Trier (Gemeinde)", k:"öR_Gebiet", fa:"شهرداری تریر", why:"شهرداری‌ها، ایالت‌ها و دولت فدرال میشن Gebietskörperschaft des öffentlichen Rechts."},
+    {n:"Die Industrie- und Handelskammer (IHK Trier)", k:"öR_Personal", fa:"اتاق بازرگانی و صنایع (IHK تریر)", why:"IHK و نظام پزشکی بر پایه اعضا (نه قلمرو) شکل می‌گیرن = Personalkörperschaft des öffentlichen Rechts!"},
+    {n:"Eine GmbH, AG oder eingetragene Genossenschaft (eG)", k:"priv_Koerp", fa:"شرکت GmbH، AG یا تعاونی eG", why:"این شرکت‌ها شخصیت حقوقی مستقل در حقوق خصوصی دارن = Körperschaft des Privatrechts!"},
+    {n:"Ein eingetragener Sportverein (e.V.)", k:"priv_Koerp", fa:"انجمن ورزشی ثبت‌شده (e.V.)", why:"انجمن‌های ثبت‌شده (e.V.) جزو Körperschaften des Privatrechts هستن."},
+    {n:"Ein öffentliches Krankenhaus oder öffentlich-rechtlicher Rundfunk (ARD/ZDF)", k:"öR_Anstalt", fa:"بیمارستان دولتی یا شبکه ARD/ZDF", why:"تله مهم نمودار صفحه ۱ جزوه 8.2! این‌ها Körperschaft نیستن بلکه <strong>Anstalt des öffentlichen Rechts</strong> هستن!"}
+  ];
+  const it = pick(items);
+  const pool = [
+    {k:"öR_Gebiet", de:"Gebietskörperschaft des öffentlichen Rechts", fa:"نهاد منطقه‌ای حقوق عمومی (مثل دولت، ایالت، شهرداری)"},
+    {k:"öR_Personal", de:"Personalkörperschaft des öffentlichen Rechts", fa:"نهاد عضویتی/صنفی حقوق عمومی (مثل IHK، نظام پزشکی)"},
+    {k:"öR_Anstalt", de:"Anstalt des öffentlichen Rechts", fa:"موسسه حقوق عمومی (مثل بیمارستان دولتی، Sparkasse، ARD/ZDF)"},
+    {k:"priv_Koerp", de:"Körperschaft des Privatrechts (juristische Person des Zivilrechts)", fa:"نهاد/شرکت حقوق خصوصی (مثل e.V., GmbH, AG, eG)"}
+  ];
+  const sh = shuffle(pool);
+  return {
+    id:"inf_"+Math.random().toString(36).slice(2,9), topic:"Körperschaften öR vs. Privatrecht", examFocus:true,
+    deQ:`[Juristische Personen] Wie wird „${it.n}“ rechtlich korrekt eingeordnet?`,
+    faQ:`[اشخاص حقوقی — سرفصل فردا] «${it.fa}» از نظر حقوقی دقیقاً چیه؟`,
+    options:sh.map(x=>({de:x.de,fa:x.fa})), ans:sh.findIndex(x=>x.k===it.k),
+    deExp:`Korrekte Einordnung für „${it.n}“: ${pool.find(p=>p.k===it.k).de}.`, faExp:it.why, hook:"شهرداری=Gebietskörperschaft | IHK=Personalkörperschaft | بیمارستان دولتی=Anstalt | GmbH/AG/e.V.=Körperschaft des Privatrechts."
+  };
+}
+
+function genKgLiability() {
+  const ver = randInt(3, 10)*10000, gez = randInt(1, Math.floor(ver/10000)-1)*10000, off = ver - gez, sch = ver + randInt(5, 25)*10000;
+  const raw = [
+    {de:`Mit ${fmtEur(off)} privat (der noch nicht eingezahlten Differenz seiner Hafteinlage).`, fa:`به اندازه ${fmtEur(off)} با مال شخصی (مابه‌التفاوت واریزنشده سرمایه).`, ok:true},
+    {de:`Gar nicht (0 €), da ein Kommanditist niemals privat in Anspruch genommen werden darf.`, fa:`اصلاً (۰ یورو)، چون Kommanditist هرگز با مال شخصی مسئول نیست.`, ok:false},
+    {de:`Mit der gesamten Schuldensumme von ${fmtEur(sch)} unbeschränkt und solidarisch.`, fa:`با کل مبلغ بدهی (${fmtEur(sch)}) به‌طور نامحدود.`, ok:false},
+    {de:`Mit weiteren ${fmtEur(ver)} zusätzlich zu den bereits gezahlten ${fmtEur(gez)}.`, fa:`با ${fmtEur(ver)} اضافه علاوه بر ${fmtEur(gez)} قبلی.`, ok:false}
+  ];
+  const sh = shuffle(raw);
+  return {
+    id:"inf_"+Math.random().toString(36).slice(2,9), topic:"Rechtsformen (KG-Haftung)", examFocus:true,
+    deQ:`[IHK-Fall KG] Kommanditist Herr Weber hat ${fmtEur(ver)} Einlage vereinbart, aber erst ${fmtEur(gez)} eingezahlt. Die KG hat ${fmtEur(sch)} Schulden und wird insolvent. Wie hoch haftet er noch privat?`,
+    faQ:`[کیس KG] شریک Kommanditist مبلغ ${fmtEur(ver)} تعهد کرده ولی هنوز ${fmtEur(gez)} ریخته. شرکت با ${fmtEur(sch)} بدهی ورشکست میشه. او چقدر دیگه با مال شخصی مسئوله؟`,
+    options:sh.map(x=>({de:x.de,fa:x.fa})), ans:sh.findIndex(x=>x.ok),
+    deExp:`§ 171 HGB: Offene Einlage = ${fmtEur(ver)} − ${fmtEur(gez)} = ${fmtEur(off)} unmittelbare Privathaftung.`,
+    faExp:`تا وقتی کل سرمایه تعهدشده رو واریز نکرده، دقیقاً به اندازه اختلاف (${fmtEur(ver)} − ${fmtEur(gez)} = <strong>${fmtEur(off)}</strong>) از مال شخصی مسئوله!`,
+    hook:"بدهی شخصی Kommanditist = سرمایه تعهدشده منهای پول واریزشده!"
+  };
+}
+
+function genUgReserve() {
+  const gew = randInt(4, 24)*4000, r = gew*0.25, maxA = gew - r, askR = Math.random() < 0.5, corr = askR ? r : maxA;
+  const vals = [...new Set([corr, askR?maxA:r, gew*0.5, gew*0.1])];
+  const opts = shuffle(vals).map(v => ({de:fmtEur(v), fa:fmtEur(v)}));
+  return {
+    id:"inf_"+Math.random().toString(36).slice(2,9), topic:"Rechtsformen (UG)", examFocus:true,
+    deQ:`[IHK-Rechnen UG] Eine UG (haftungsbeschränkt) mit 1.000 € Stammkapital erzielt ${fmtEur(gew)} Jahresüberschuss. ${askR?"Welchen Mindestbetrag muss sie in die Rücklage einstellen?":"Welchen Betrag darf sie maximal ausschütten?"}`,
+    faQ:`[محاسبه UG] شرکت UG با ۱.۰۰۰ € سرمایه، ${fmtEur(gew)} سود خالص داشته. ${askR?"حداقل چقدر باید ذخیره قانونی کنه؟":"حداکثر چقدر می‌تونه بین شرکا تقسیم کنه؟"}`,
+    options:opts, ans:opts.findIndex(o=>o.de===fmtEur(corr)),
+    deExp:`§ 5a Abs. 3 GmbHG: 25 % (${fmtEur(r)}) in die Rücklage; max. 75 % (${fmtEur(maxA)}) ausschüttbar.`,
+    faExp:`در UG همیشه <strong>۲۵٪ سود (${fmtEur(r)})</strong> ذخیره میشه و حداکثر <strong>۷۵٪ (${fmtEur(maxA)})</strong> قابل تقسمه!`,
+    hook:"UG = یک‌چهارم (۲۵٪) پس‌انداز اجباری تا رسیدن به ۲۵.۰۰۰ €!"
+  };
+}
+
+function genAgVoting() {
+  const scs = [
+    {act:"Satzungsänderung (§ 179 AktG)", need:75, lbl:"qualifizierte Mehrheit (> 75 %)"},
+    {act:"Auflösung der AG (§ 262 AktG)", need:75, lbl:"qualifizierte Mehrheit (> 75 %)"},
+    {act:"Kapitalherabsetzung (§ 222 AktG)", need:75, lbl:"qualifizierte Mehrheit (> 75 %)"},
+    {act:"Ordentlicher Beschluss zur Gewinnverwendung (§ 133 AktG)", need:50, lbl:"einfache Mehrheit (> 50 %)"}
+  ];
+  const sc = pick(scs), yes = sc.need===75 ? pick([61,69,74,78,86]) : pick([45,53,62]), passed = yes > sc.need;
+  const raw = [
+    {de:`Der Beschluss ist ANGENOMMEN, da die erforderliche ${sc.lbl} erreicht wurde.`, fa:`مصوبه تصویب شد (حد نصاب ${sc.lbl} رد شد).`, ok:passed},
+    {de:`Der Beschluss ist ABGELEHNT, da die erforderliche ${sc.lbl} verfehlt wurde.`, fa:`مصوبه رد شد (حد نصاب ${sc.lbl} به دست نیامد).`, ok:!passed},
+    {de:`Der Beschluss ist ungültig, weil im Aktienrecht immer 100 % Einstimmigkeit nötig sind.`, fa:`نامعتبر است چون همیشه ۱۰۰٪ لازم است.`, ok:false},
+    {de:`Über diesen Punkt entscheidet der Vorstand allein ohne Hauptversammlung.`, fa:`فقط هیئت مدیره بدون مجمع تصمیم می‌گیرد.`, ok:false}
+  ];
+  const sh = shuffle(raw);
+  return {
+    id:"inf_"+Math.random().toString(36).slice(2,9), topic:"Rechtsformen (AG)", examFocus:true,
+    deQ:`[IHK-Fall AG] In der Hauptversammlung wird über „${sc.act}“ abgestimmt. Genau ${yes} % stimmen mit JA. Wie ist das Ergebnis?`,
+    faQ:`[رای‌گیری AG] برای «${sc.act}» دقیقاً ${yes}٪ رای موافق دادن. نتیجه چیه؟`,
+    options:sh.map(x=>({de:x.de,fa:x.fa})), ans:sh.findIndex(x=>x.ok),
+    deExp:`Erforderlich: ${sc.lbl}. Bei ${yes} % Ja-Stimmen → ${passed?"ANGENOMMEN":"ABGELEHNT"}.`,
+    faExp:`این تصمیم بالای <strong>${sc.need}٪</strong> رای می‌خواد؛ با ${yes}٪ پس <strong>${passed?"تصویب شد ✅":"رد شد ❌"}</strong>.`,
+    hook:"تصمیم عادی >50% | تصمیم حساس >75% | قفل کردن (Sperrminorität) >25%!"
+  };
+}
+
+function genOhgProfitOld() {
+  const k1=randInt(2,8)*100000, k2=randInt(1,5)*100000, k3=randInt(1,4)*100000;
+  const z1=k1*0.04, z2=k2*0.04, z3=k3*0.04, restHead=randInt(5,25)*3000, total=z1+z2+z3+restHead*3, g1=z1+restHead;
+  const vals=[...new Set([g1, Math.round(total/3), Math.round(total*(k1/(k1+k2+k3))), z1+restHead*3])];
+  while(vals.length<4) vals.push(g1+randInt(2,9)*1000);
+  const opts=shuffle(vals.slice(0,4)).map(v=>({de:fmtEur(v), fa:`سهم شریک A: ${fmtEur(v)}`}));
+  return {
+    id:"inf_"+Math.random().toString(36).slice(2,9), topic:"Rechtsformen (OHG-Rechnen)", examFocus:true,
+    deQ:`[OHG-Rechnen – alte 4-%-Regel aus Padlet 8.2] Kapitalanteile: A=${fmtEur(k1)}, B=${fmtEur(k2)}, C=${fmtEur(k3)}. Jahresgewinn: ${fmtEur(total)}. Wie hoch ist der Gewinnanteil von A (4 % vorab, Rest nach Köpfen)?`,
+    faQ:`[محاسبه سود OHG] سرمایه‌ها A=${fmtEur(k1)}، B=${fmtEur(k2)}، C=${fmtEur(k3)} و سود کل ${fmtEur(total)}. سهم A با قانون ۴٪ چقدره؟`,
+    options:opts, ans:opts.findIndex(o=>o.de===fmtEur(g1)),
+    deExp:`4 %: A=${fmtEur(z1)}, B=${fmtEur(z2)}, C=${fmtEur(z3)}. Rest ${fmtEur(restHead*3)} ÷ 3 = ${fmtEur(restHead)}. A = ${fmtEur(g1)}. (MoPeG seit 2024 ohne 4-%-Regel!)`,
+    faExp:`۴٪ A میشه ${fmtEur(z1)} + سهم مساوی از باقی‌مانده (${fmtEur(restHead)}) = <strong>${fmtEur(g1)}</strong>.`,
+    hook:"اول ۴٪ هر نفر رو کم کن، باقی‌مانده رو تقسیم بر ۳ کن و به ۴٪ خودش اضافه کن!"
+  };
+}
+
+function genHandelsregisterCase() {
+  const forms=[
+    {f:"GmbH", reg:"HRB", isB:true},{f:"AG", reg:"HRB", isB:true},{f:"UG (haftungsbeschränkt)", reg:"HRB", isB:true},
+    {f:"OHG", reg:"HRA", isB:false},{f:"KG", reg:"HRA", isB:false},{f:"GmbH & Co. KG", reg:"HRA", isB:false}
+  ];
+  const x = pick(forms);
+  const raw = [
+    {de:"Abteilung B des Handelsregisters (HRB)", fa:"بخش B دفتر ثبت تجاری (HRB)", ok:x.isB},
+    {de:"Abteilung A des Handelsregisters (HRA)", fa:"بخش A دفتر ثبت تجاری (HRA)", ok:!x.isB},
+    {de:"Genossenschaftsregister (GnR)", fa:"دفتر ثبت تعاونی‌ها", ok:false},
+    {de:"Keine Eintragung – nur formlose Anzeige beim Finanzamt", fa:"بدون ثبت تجاری", ok:false}
+  ];
+  const sh = shuffle(raw);
+  return {
+    id:"inf_"+Math.random().toString(36).slice(2,9), topic:"Rechtsformen (HRA/HRB)", examFocus:true,
+    deQ:`[Handelsregister] In welcher Abteilung wird eine „${x.f}“ eingetragen?`,
+    faQ:`[ثبت تجاری] شرکت «${x.f}» در کدام بخش ثبت میشه؟`,
+    options:sh.map(o=>({de:o.de,fa:o.fa})), ans:sh.findIndex(o=>o.ok),
+    deExp:`${x.f} → ${x.reg}.`, faExp:`شرکت <strong>${x.f}</strong> در <strong>${x.reg}</strong> ثبت میشه!`,
+    hook:"HRA = شخصی‌ها (e.K., OHG, KG, GmbH & Co. KG) | HRB = سرمایه‌ای‌ها (GmbH, UG, AG)!"
+  };
+}
+
+function buildInfiniteQuestion(mode) {
+  const examAll = [genGeschaeftsfaehigkeit, genSektorenCase, genKoerperschaftCase, genKgLiability, genUgReserve, genAgVoting, genOhgProfitOld, genHandelsregisterCase];
+  const calc = [genOhgProfitOld, genKgLiability, genUgReserve, genAgVoting, genGeschaeftsfaehigkeit];
+  return pick(mode === "calc" ? calc : examAll)();
+}
+
+// ===================== STATE (100% COMPATIBLE WITH LF1_SkWil_Backup.json!) =====================
+const STORE_KEY = "bbs_gut_lf1_skwil_pro_v2";
+let state = {
+  theme:"dark", lang:"bilingual", activeCourseId:"exam_tomorrow",
+  learnDone:{}, mcAns:{}, clozeAns:{}, openAns:{}, flashDone:{},
+  mistakes:[], infDoneCount:0, infMistakes:[], xp:0, combo:0,
+  mcIdx:0, clozeIdx:0, openIdx:0, flashIdx:0
+};
+
+let currentTab = "courses", mcFilter = "all", mistAllCourses = false;
+let matchDeckIdx = 0, matchSelLeft = null, matchMatched = [], matchErrors = 0;
+let flashHardOnly = false, simState = null, simTimerId = null, mistSession = null;
+let infBatch = [], infIdx = 0, infAns = {};
+
+function getCourse() {
+  if (!window.COURSES || !window.COURSES.length) return null;
+  return window.COURSES.find(c => c.id === state.activeCourseId) || window.COURSES[0];
+}
+function allCoursesItems() {
+  const allMC=[], allCL=[], allOP=[];
+  (window.COURSES||[]).forEach(c => {
+    allMC.push(...(c.MC_QUESTIONS||[]));
+    allCL.push(...(c.CLOZE_QUESTIONS||[]));
+    allOP.push(...(c.OPEN_QUESTIONS||[]));
+  });
+  return { allMC, allCL, allOP };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      state = { ...state, ...JSON.parse(raw) };
+      if (!Array.isArray(state.mistakes)) state.mistakes = [];
+      if (!Array.isArray(state.infMistakes)) state.infMistakes = [];
+      if (typeof state.xp !== "number") state.xp = Object.values(state.mcAns||{}).filter(x=>x.ok).length * 10;
+      if (typeof state.combo !== "number") state.combo = 0;
+    }
+  } catch (e) { console.error(e); }
+  applyTheme(); applyLang();
+}
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  updateSidebarStats();
+  renderNavs();
+  if (currentTab === "dashboard") renderDashboard();
+}
+function addMistake(id) { if (!state.mistakes.includes(id)) state.mistakes.push(id); }
+function clearMistake(id) { const i = state.mistakes.indexOf(id); if (i !== -1) { state.mistakes.splice(i, 1); return true; } return false; }
+
+function updateSidebarStats() {
+  const c = getCourse();
+  document.getElementById("sidebarCourseName").textContent = c ? `${c.icon} ${c.shortTitle}` : "—";
+  document.getElementById("xpTxt").textContent = state.xp || 0;
+  document.getElementById("comboTxt").textContent = state.combo || 0;
+}
+
+function getCourseMistakeIds() {
+  const c = getCourse();
+  if (!c) return [];
+  if (mistAllCourses) return [...state.mistakes, ...state.infMistakes.map(x=>x.id)];
+  const cIds = new Set([...(c.MC_QUESTIONS||[]).map(x=>x.id), ...(c.CLOZE_QUESTIONS||[]).map(x=>x.id), ...(c.OPEN_QUESTIONS||[]).map(x=>x.id)]);
+  return [...state.mistakes.filter(id => cIds.has(id)), ...state.infMistakes.map(x=>x.id)];
+}
+
+function renderNavs() {
+  const c = getCourse();
+  const mcN = c ? c.MC_QUESTIONS.length : 0;
+  const clN = c ? c.CLOZE_QUESTIONS.length : 0;
+  const opN = c ? c.OPEN_QUESTIONS.length : 0;
+  const fcN = c ? c.FLASHCARDS.length : 0;
+  const mN = getCourseMistakeIds().length;
+  const items = [
+    {id:"courses", label:"🗂️ همه درس‌ها"},
+    {id:"dashboard", label:"📊 داشبورد درس"},
+    {id:"learn", label:"📚 آموزش خودمونی"},
+    {id:"cheat", label:"📋 خلاصه شب امتحان"},
+    {id:"mc", label:"🎯 تست هوشمند", badge:String(mcN)},
+    {id:"infinite", label:"♾️ مولد نامحدود", isInf:true},
+    {id:"sim", label:"⏱️ شبیه‌ساز امتحان"},
+    {id:"match", label:"🧩 جفت‌کردن کارت"},
+    {id:"cloze", label:"✍️ جای خالی", badge:String(clN)},
+    {id:"open", label:"📝 تشریحی امتحان", badge:String(opN)},
+    {id:"flash", label:"🃏 فلش‌کارت", badge:String(fcN)},
+    {id:"mistakes", label:"🚨 بانک اشتباهات", isMistake:true, badge:String(mN)}
+  ];
+  const build = () => items.map(it => {
+    const active = it.id === currentTab ? "active" : "";
+    let b = "";
+    if (it.isMistake) b = `<span class="nav-badge danger">${it.badge}</span>`;
+    else if (it.isInf) b = `<span class="nav-badge inf">∞</span>`;
+    else if (it.badge) b = `<span class="nav-badge">${it.badge}</span>`;
+    return `<button class="nav-item ${active}" onclick="switchTab('${it.id}')"><span>${it.label}</span>${b}</button>`;
+  }).join("");
+  document.getElementById("desktopNav").innerHTML = build();
+  document.getElementById("mobileNav").innerHTML = build();
+}
+
+function switchTab(id) {
+  currentTab = id;
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  const t = document.getElementById("view-" + id);
+  if (t) t.classList.add("active");
+  const c = getCourse();
+  const titles = {courses:"🗂️ انتخاب درس و باکس امتحان",dashboard:"📊 داشبورد: "+(c?.shortTitle||""),learn:"📚 آموزش خودمونی (۳ سطحی)",cheat:"📋 خلاصه تک‌صفحه‌ای شب امتحان",mc:"🎯 تست هوشمند استاندارد",infinite:"♾️ مولد نامحدود سوالات",sim:"⏱️ شبیه‌ساز امتحان واقعی",match:"🧩 جفت‌کردن کارت‌ها",cloze:"✍️ جای خالی امتحانی",open:"📝 سوالات تشریحی Klassenarbeit",flash:"🃏 فلش‌کارت هوشمند",mistakes:"🚨 بانک هوشمند اشتباهات",sync:"☁️ همگام‌سازی لپ‌تاپ و گوشی"};
+  document.getElementById("topbarTitle").textContent = titles[id] || "Azubi Studio V4";
+  renderNavs();
+  if (id === "courses") renderCoursesHome();
+  if (id === "dashboard") renderDashboard();
+  if (id === "learn") renderLearn();
+  if (id === "cheat") renderCheatSheet();
+  if (id === "mc") renderMc();
+  if (id === "infinite") { if (!infBatch.length) generateInfiniteBatch(20, "course"); else renderInfinite(); }
+  if (id === "match") renderMatch();
+  if (id === "cloze") renderCloze();
+  if (id === "open") renderOpen();
+  if (id === "flash") renderFlash();
+  if (id === "mistakes") renderMistakes();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function selectCourse(courseId) {
+  state.activeCourseId = courseId;
+  state.mcIdx = 0; state.clozeIdx = 0; state.openIdx = 0; state.flashIdx = 0;
+  mcFilter = "all"; matchDeckIdx = 0; infBatch = [];
+  saveState();
+  showToast(`درس فعال شد: ${getCourse().shortTitle} ✅`);
+  switchTab("dashboard");
+}
+
+function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); saveState(); }
+function applyTheme() { document.body.classList.toggle("light", state.theme === "light"); }
+function toggleLang() {
+  state.lang = state.lang === "bilingual" ? "de-only" : "bilingual";
+  applyLang(); saveState();
+  showToast(state.lang === "bilingual" ? "حالت دوزبانه 🇮🇷🇩🇪" : "حالت شبیه‌ساز امتحان (فقط آلمانی) 🇩🇪");
+}
+function applyLang() {
+  document.body.classList.toggle("de-only", state.lang === "de-only");
+  const b = document.getElementById("btnLang");
+  if (state.lang === "bilingual") { b.textContent = "🇮🇷+🇩🇪 دوزبانه"; b.classList.add("active"); }
+  else { b.textContent = "🇩🇪 فقط آلمانی"; b.classList.remove("active"); }
+}
+function tierTag(t) {
+  if (t === 1) return `<span class="tag tag-t1">🔴 سطح ۱ • حیاتی</span>`;
+  if (t === 2) return `<span class="tag tag-t2">🟡 سطح ۲ • پرتکرار</span>`;
+  return `<span class="tag tag-t3">🔵 سطح ۳ • تکمیلی</span>`;
+}
+function revealFaLocal(btn) {
+  const p = btn.closest(".card") || document;
+  p.querySelectorAll(".fa-hideable").forEach(el => el.style.setProperty("display", "block", "important"));
+  btn.remove();
+}
+
+// ===================== 0. COURSES HOME =====================
+function renderCoursesHome() {
+  const grid = document.getElementById("coursesGrid");
+  if (!window.COURSES.length) { grid.innerHTML = ""; return; }
+  grid.innerHTML = window.COURSES.map(c => {
+    const total = c.MC_QUESTIONS.length + c.CLOZE_QUESTIONS.length + c.OPEN_QUESTIONS.length;
+    let ok = 0;
+    c.MC_QUESTIONS.forEach(q => { if (state.mcAns[q.id]?.ok) ok++; });
+    c.CLOZE_QUESTIONS.forEach(q => { if (state.clozeAns[q.id]?.ok) ok++; });
+    c.OPEN_QUESTIONS.forEach(q => { if (state.openAns[q.id]?.ok) ok++; });
+    const pct = total ? Math.round((ok/total)*100) : 0;
+    const isSel = c.id === state.activeCourseId;
+    return `
+      <div class="course-card ${isSel?'selected':''} ${c.isPriority?'priority':''}" onclick="selectCourse('${c.id}')">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span style="font-size:1.7rem;">${c.icon}</span>
+          <span class="tag ${c.isPriority?'tag-t1':'tag-t3'}">${esc(c.badge)}</span>
+        </div>
+        <h3>${esc(c.title)}</h3>
+        <p style="font-size:0.86rem;color:var(--muted);">${esc(c.desc)}</p>
+        <div style="font-size:0.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;">
+          <span>🎯 ${c.MC_QUESTIONS.length} تست</span>
+          <span>✍️ ${c.CLOZE_QUESTIONS.length} جای خالی</span>
+          <span>📝 ${c.OPEN_QUESTIONS.length} تشریحی</span>
+          <span>🃏 ${c.FLASHCARDS.length} فلش‌کارت</span>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;margin-bottom:4px;">
+            <span>پیشرفت این درس</span><span>${ok}/${total} (${pct}%)</span>
+          </div>
+          <div class="progress-outer"><div class="progress-inner" style="width:${pct}%"></div></div>
+        </div>
+        <button class="btn ${c.isPriority?'btn-bad':'btn-ok'}" style="margin-top:4px;">${isSel?'✅ درس فعال الان — ورود به داشبورد':'ورود به این درس ⬅️'}</button>
+      </div>`;
+  }).join("");
+}
+
+// ===================== 1. DASHBOARD =====================
+function renderDashboard() {
+  const c = getCourse(); if (!c) return;
+  const total = c.MC_QUESTIONS.length + c.CLOZE_QUESTIONS.length + c.OPEN_QUESTIONS.length;
+  let ok = 0;
+  c.MC_QUESTIONS.forEach(q => { if (state.mcAns[q.id]?.ok) ok++; });
+  c.CLOZE_QUESTIONS.forEach(q => { if (state.clozeAns[q.id]?.ok) ok++; });
+  c.OPEN_QUESTIONS.forEach(q => { if (state.openAns[q.id]?.ok) ok++; });
+  const pct = total ? Math.round((ok/total)*100) : 0;
+  document.getElementById("stPct").textContent = pct + "%";
+  document.getElementById("stBar").style.width = pct + "%";
+  document.getElementById("stOk").textContent = ok;
+  document.getElementById("stTotalSub").textContent = `از ${total} سوال این درس`;
+  document.getElementById("stBad").textContent = getCourseMistakeIds().length;
+  document.getElementById("stInf").textContent = state.infDoneCount || 0;
+  const fcOk = c.FLASHCARDS.filter(f => state.flashDone[f.id]).length;
+  document.getElementById("stFlash").textContent = `${fcOk}/${c.FLASHCARDS.length}`;
+  document.getElementById("dashCourseTitle").textContent = `${c.icon} ${c.title}`;
+  document.getElementById("dashCourseDesc").textContent = c.desc;
+
+  const topics = [...new Set([...c.MC_QUESTIONS.map(x=>x.topic), ...c.CLOZE_QUESTIONS.map(x=>x.topic)])];
+  document.getElementById("topicBreakdown").innerHTML = topics.map(tp => {
+    const qs = [
+      ...c.MC_QUESTIONS.filter(x=>x.topic===tp).map(x=>({ok:state.mcAns[x.id]?.ok})),
+      ...c.CLOZE_QUESTIONS.filter(x=>x.topic===tp).map(x=>({ok:state.clozeAns[x.id]?.ok})),
+      ...c.OPEN_QUESTIONS.filter(x=>x.topic===tp).map(x=>({ok:state.openAns[x.id]?.ok}))
+    ];
+    if (!qs.length) return "";
+    const done = qs.filter(x=>x.ok).length, p = Math.round((done/qs.length)*100);
+    return `<div class="topic-row"><div class="topic-top"><span class="ltr">${esc(tp)}</span><span>${done}/${qs.length} (${p}%)</span></div><div class="progress-outer"><div class="progress-inner" style="width:${p}%"></div></div></div>`;
+  }).join("");
+}
+
+// ===================== 2. LEARN (3-LEVEL "STILL CONFUSED" ENGINE!) =====================
+function renderLearn() {
+  const c = getCourse(); if (!c) return;
+  document.getElementById("learnContainer").innerHTML = c.LEARN_MODULES.map((m, idx) => {
+    const done = !!state.learnDone[m.id];
+    return `
+      <div class="learn-item ${idx===0?'open':''}" id="litem-${m.id}">
+        <button class="learn-head" onclick="document.getElementById('litem-${m.id}').classList.toggle('open')">
+          <span>${done?'✅ ':''}${m.title}</span><span>▼</span>
+        </button>
+        <div class="learn-body">
+          ${m.blocks.map(b => `<div class="block-box"><h4>💡 ${b.h}</h4><p>${b.p}</p></div>`).join("")}
+
+          <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <button class="btn ${done?'btn-outline':'btn-ok'}" onclick="state.learnDone['${m.id}']=!state.learnDone['${m.id}'];saveState();renderLearn()">
+              ${done ? '✅ فهمیدم (لغو تیک)' : '✅ کاملاً فهمیدم!'}
+            </button>
+            <button class="btn btn-warn" onclick="document.getElementById('alt-${m.id}').classList.toggle('show')">
+              😕 هنوز نفهمیدم! ساده‌تر و خودمونی‌تر بگو
+            </button>
+          </div>
+
+          <div class="alt-explain" id="alt-${m.id}">
+            <h4 style="margin-bottom:6px;">🗣️ توضیح خیلی خودمونی با مثال روزمره:</h4>
+            <p>${m.simpleAlt || "بیایید این بخش را با یک مثال خیلی ساده مرور کنیم..."}</p>
+            ${m.storyAlt ? `
+              <button class="pill" style="margin-top:10px;" onclick="document.getElementById('story-${m.id}').classList.toggle('show')">
+                🧩 بازم شک دارم! داستان واقعی + تله امتحان رو نشون بده
+              </button>
+              <div class="story-explain" id="story-${m.id}">
+                <h4 style="margin-bottom:6px;">🎬 داستان واقعی + نکته طلایی سر جلسه:</h4>
+                <p>${m.storyAlt}</p>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+// ===================== 3. CHEAT SHEET =====================
+function renderCheatSheet() {
+  const c = getCourse(); if (!c) return;
+  document.getElementById("cheatContainer").innerHTML = c.CHEAT_SHEET_HTML || `<h2>📋 خلاصه سریع</h2><p>برای این درس جدول خلاصه آماده است.</p>`;
+}
+
+// ===================== 4. MULTIPLE CHOICE (WITH DEEP MISTAKE COACH + HINT!) =====================
+function getMcList() {
+  const c = getCourse(); if (!c) return [];
+  const all = c.MC_QUESTIONS;
+  if (mcFilter === "all") return all;
+  if (mcFilter === "unanswered") { const u = all.filter(q => !state.mcAns[q.id]); return u.length ? u : all; }
+  return all.filter(q => String(q.tier) === mcFilter);
+}
+function setMcFilter(f) { mcFilter = f; state.mcIdx = 0; saveState(); renderMc(); }
+
+function buildCoachHtml(q, pickedOrigIdx, isOk) {
+  const pickedOpt = q.options[pickedOrigIdx];
+  const rightOpt = q.options[q.ans];
+  if (isOk) {
+    return `
+      <div style="font-weight:800;font-size:1rem;margin-bottom:6px;">✅ ایول! دقیقاً درست زدی! (+10 XP)</div>
+      <div class="de-box ltr" lang="de" style="font-size:0.88rem;margin:6px 0;"><span>🇩🇪 ${esc(q.deExp)}</span></div>
+      <div class="coach-step right">💬 <strong>توضیح:</strong> ${q.faExp}</div>
+      ${q.hook ? `<div class="coach-step hook">🧠 <strong>رمز حفظ کردن سر جلسه:</strong> ${q.hook}</div>` : ""}
+    `;
+  }
+  return `
+    <div style="font-weight:800;font-size:1rem;margin-bottom:6px;">❌ اشتباه شد! بیا دقیق بفهمیم چرا (خودکار رفت تو بانک اشتباهات 🚨)</div>
+    <div class="coach-step trap">
+      <strong>⚠️ چرا گزینه‌ای که تو زدی اشتباه بود؟</strong><br>
+      تو زدی: <span class="ltr" style="font-weight:700;">„${esc(pickedOpt?.de || '')}“</span><br>
+      ${q.trapNote ? q.trapNote : "این گزینه یکی از تله‌های رایج امتحانه — دقیقاً با جواب درست پایین مقایسه‌ش کن تا فرق ریزش تو ذهنت بمونه!"}
+    </div>
+    <div class="coach-step right">
+      <strong>✅ جواب درست دقیقاً چیه و چرا؟</strong><br>
+      <div class="ltr" style="font-weight:700;color:var(--ok);margin:4px 0;">${esc(rightOpt.de)}</div>
+      <div class="ltr" style="font-size:0.85rem;color:var(--muted);margin-bottom:5px;">🇩🇪 ${esc(q.deExp)}</div>
+      💬 ${q.faExp}
+    </div>
+    ${q.hook ? `<div class="coach-step hook">🧠 <strong>رمز طلایی حفظ کردن (Eselsbrücke):</strong> ${q.hook}</div>` : ""}
+  `;
+}
+
+function renderMc() {
+  document.querySelectorAll("#mcFilterBar .pill").forEach(b => b.classList.toggle("active", b.dataset.f === mcFilter));
+  const list = getMcList(); if (!list.length) return;
+  if (state.mcIdx >= list.length) state.mcIdx = 0;
+  const q = list[state.mcIdx], saved = state.mcAns[q.id], letters = ["A","B","C","D"];
+  const order = getOptionOrder(q.id, q.options.length);
+
+  document.getElementById("mcCounter").textContent = `سوال ${state.mcIdx+1} از ${list.length}`;
+  document.getElementById("mcPalette").innerHTML = list.map((it, i) => {
+    const a = state.mcAns[it.id];
+    return `<button class="pal-dot ${(i===state.mcIdx?'current ':'')+(a?(a.ok?'ok':'bad'):'')}" onclick="jumpMc(${i})">${i+1}</button>`;
+  }).join("");
+
+  document.getElementById("mcArea").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+      <div>${tierTag(q.tier)} <span class="tag" style="background:var(--bg-elev);border:1px solid var(--border);color:var(--muted);">${esc(q.topic)}</span></div>
+      <div style="display:flex;gap:6px;">
+        ${!saved && q.hook ? `<button class="pill" onclick="document.getElementById('mcHintBox').style.display='block';this.remove()">💡 سرنخ قبل از جواب</button>` : ""}
+        ${state.lang==="de-only"?`<button class="pill" onclick="revealFaLocal(this)">👁️ ترجمه فارسی</button>`:""}
+      </div>
+    </div>
+    <div id="mcHintBox" class="coach-step hook" style="display:none;margin-bottom:8px;">💡 <strong>سرنخ:</strong> ${q.hook||""}</div>
+    <div class="de-box ltr" lang="de">
+      <span>${esc(q.deQ)}</span>
+      <button class="speak-btn" title="تلفظ آلمانی (S)" onclick="speakDE(getMcList()[state.mcIdx].deQ)">🔊</button>
+    </div>
+    <div class="fa-box rtl fa-hideable" lang="fa">🇮🇷 ${esc(q.faQ)}</div>
+    <div class="options-list">
+      ${order.map((origIdx, dispIdx) => {
+        const o = q.options[origIdx];
+        let cls = "";
+        if (saved) {
+          if (origIdx === q.ans) cls = "correct";
+          else if (origIdx === saved.sel && !saved.ok) cls = "wrong";
+        }
+        return `
+          <button class="opt-btn ${cls}" data-disp="${dispIdx}" ${saved?"disabled":""} onclick="pickMc('${q.id}',${origIdx})">
+            <div class="opt-de ltr" lang="de"><span class="opt-letter">${letters[dispIdx]}</span><span>${esc(o.de)}</span></div>
+            <div class="opt-fa rtl fa-hideable" lang="fa">${esc(o.fa)}</div>
+          </button>`;
+      }).join("")}
+    </div>
+    <div class="explain-box ${saved?'show '+(saved.ok?'is-ok':'is-bad'):''}">
+      ${saved ? buildCoachHtml(q, saved.sel, saved.ok) : ""}
+    </div>
+    <div class="q-footer">
+      <button class="btn btn-outline" onclick="jumpMc(${state.mcIdx-1})" ${state.mcIdx===0?"disabled":""}>➡️ قبلی</button>
+      <div style="display:flex;gap:8px;">
+        ${saved ? `<button class="btn btn-outline" onclick="delete state.mcAns['${q.id}'];saveState();renderMc()">🔄 پاسخ مجدد</button>` : ""}
+        <button class="btn" onclick="jumpMc(${state.mcIdx+1})" ${state.mcIdx===list.length-1?"disabled":""}>بعدی ⬅️</button>
+      </div>
+    </div>`;
+}
+
+function jumpMc(i) { const l=getMcList(); state.mcIdx=Math.max(0,Math.min(l.length-1,i)); saveState(); renderMc(); }
+function pickMc(id, origIdx) {
+  const c = getCourse(), q = c.MC_QUESTIONS.find(x=>x.id===id);
+  const ok = origIdx === q.ans;
+  state.mcAns[id] = { sel: origIdx, ok };
+  if (ok) {
+    state.xp = (state.xp||0) + 10; state.combo = (state.combo||0) + 1;
+    if (clearMistake(id)) showToast("عالی! این اشتباه برطرف شد و پاک شد 🎉");
+    else if (state.combo >= 3) showToast(`🔥 ${state.combo} جواب درست پشت سر هم!`);
+  } else {
+    state.combo = 0; addMistake(id); showToast("رفت تو بانک اشتباهات 🚨 توضیح دقیق پایین رو بخون!");
+  }
+  saveState(); renderMc();
+}
+
+// ===================== 5. INFINITE GENERATOR =====================
+function generateInfiniteBatch(count, mode) {
+  infBatch = []; infAns = {}; infIdx = 0;
+  for (let i = 0; i < count; i++) infBatch.push(buildInfiniteQuestion(mode));
+  showToast(`🎲 ${count} سوال تازه ساخته شد!`);
+  renderInfinite();
+}
+function renderInfinite() {
+  if (!infBatch.length) return;
+  const q = infBatch[infIdx], saved = infAns[q.id], letters = ["A","B","C","D"];
+  document.getElementById("infPalette").innerHTML = infBatch.map((it, i) => {
+    const a = infAns[it.id];
+    return `<button class="pal-dot ${(i===infIdx?'current ':'')+(a?(a.ok?'ok':'bad'):'')}" onclick="infIdx=${i};renderInfinite()">${i+1}</button>`;
+  }).join("");
+  document.getElementById("infArea").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+      <div><span class="tag tag-inf">♾️ سوال تولیدی #${infIdx+1}</span> <span class="tag" style="background:var(--bg-elev);border:1px solid var(--border);color:var(--muted);">${esc(q.topic)}</span></div>
+      ${state.lang==="de-only"?`<button class="pill" onclick="revealFaLocal(this)">👁️ ترجمه فارسی</button>`:""}
+    </div>
+    <div class="de-box ltr" lang="de"><span>${esc(q.deQ)}</span><button class="speak-btn" onclick="speakDE(infBatch[infIdx].deQ)">🔊</button></div>
+    <div class="fa-box rtl fa-hideable" lang="fa">🇮🇷 ${esc(q.faQ)}</div>
+    <div class="options-list">
+      ${q.options.map((o, idx) => {
+        let cls = "";
+        if (saved) { if (idx===q.ans) cls="correct"; else if (idx===saved.sel&&!saved.ok) cls="wrong"; }
+        return `<button class="opt-btn ${cls}" ${saved?"disabled":""} onclick="pickInf(${idx})"><div class="opt-de ltr" lang="de"><span class="opt-letter">${letters[idx]}</span><span>${esc(o.de)}</span></div><div class="opt-fa rtl fa-hideable" lang="fa">${esc(o.fa)}</div></button>`;
+      }).join("")}
+    </div>
+    <div class="explain-box ${saved?'show '+(saved.ok?'is-ok':'is-bad'):''}">
+      ${saved ? buildCoachHtml(q, saved.sel, saved.ok) : ""}
+    </div>
+    <div class="q-footer">
+      <button class="btn btn-outline" onclick="infIdx--;renderInfinite()" ${infIdx===0?"disabled":""}>➡️ قبلی</button>
+      ${infIdx===infBatch.length-1 ? `<button class="btn btn-accent" onclick="generateInfiniteBatch(20,'course')">🎲 ساخت ۲۰ سوال جدیدتر!</button>` : `<button class="btn" onclick="infIdx++;renderInfinite()">بعدی ⬅️</button>`}
+    </div>`;
+}
+function pickInf(idx) {
+  const q = infBatch[infIdx], ok = idx === q.ans;
+  infAns[q.id] = { sel: idx, ok }; state.infDoneCount = (state.infDoneCount||0) + 1;
+  if (ok) { state.xp = (state.xp||0)+10; state.combo=(state.combo||0)+1; }
+  else { state.combo=0; state.infMistakes.push(q); if (state.infMistakes.length>40) state.infMistakes.shift(); }
+  saveState(); renderInfinite();
+}
+
+// ===================== 6. TIMED EXAM SIMULATOR =====================
+function startSim(deOnly) {
+  const c = getCourse(); if (!c) return;
+  const pickStat = shuffle(c.MC_QUESTIONS).slice(0, Math.min(15, c.MC_QUESTIONS.length));
+  const inf5 = [genGeschaeftsfaehigkeit(), genSektorenCase(), genKoerperschaftCase(), genKgLiability(), genUgReserve()];
+  simState = { qs: shuffle([...pickStat, ...inf5]), idx: 0, answers: {}, deOnly, secLeft: 20*60 };
+  document.getElementById("simIntro").style.display = "none";
+  document.getElementById("simResult").style.display = "none";
+  document.getElementById("simRunning").style.display = "block";
+  clearInterval(simTimerId);
+  simTimerId = setInterval(() => {
+    if (!simState) return; simState.secLeft--;
+    const t = document.getElementById("simTimer");
+    if (t) t.textContent = `⏱️ ${String(Math.floor(simState.secLeft/60)).padStart(2,"0")}:${String(simState.secLeft%60).padStart(2,"0")}`;
+    if (simState.secLeft <= 0) finishSim();
+  }, 1000);
+  renderSim();
+}
+function renderSim() {
+  const q = simState.qs[simState.idx], sel = simState.answers[q.id], letters = ["A","B","C","D"], order = getOptionOrder(q.id, q.options.length);
+  const m=String(Math.floor(simState.secLeft/60)).padStart(2,"0"), s=String(simState.secLeft%60).padStart(2,"0");
+  document.getElementById("simRunning").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+      <span style="font-weight:800;">سوال ${simState.idx+1} از ${simState.qs.length}</span>
+      <span class="timer-badge" id="simTimer">⏱️ ${m}:${s}</span>
+      <button class="btn btn-bad" onclick="if(confirm('امتحان تموم بشه و نمره محاسبه بشه؟')) finishSim()">پایان و تصحیح 🏁</button>
+    </div>
+    <div class="palette">${simState.qs.map((it,i)=>`<button class="pal-dot ${(i===simState.idx?'current ':'')+(simState.answers[it.id]!==undefined?'ok':'')}" onclick="simState.idx=${i};renderSim()">${i+1}</button>`).join("")}</div>
+    <div class="de-box ltr" lang="de"><span>${esc(q.deQ)}</span><button class="speak-btn" onclick="speakDE(simState.qs[simState.idx].deQ)">🔊</button></div>
+    ${!simState.deOnly?`<div class="fa-box rtl" lang="fa">🇮🇷 ${esc(q.faQ)}</div>`:""}
+    <div class="options-list">
+      ${order.map((origIdx, dispIdx) => `<button class="opt-btn" style="${sel===origIdx?'border-color:var(--primary);background:rgba(59,130,246,0.18);':''}" onclick="simState.answers['${q.id}']=${origIdx};renderSim()"><div class="opt-de ltr" lang="de"><span class="opt-letter">${letters[dispIdx]}</span><span>${esc(q.options[origIdx].de)}</span></div>${!simState.deOnly?`<div class="opt-fa rtl" lang="fa">${esc(q.options[origIdx].fa)}</div>`:""}</button>`).join("")}
+    </div>
+    <div class="q-footer">
+      <button class="btn btn-outline" onclick="simState.idx--;renderSim()" ${simState.idx===0?'disabled':''}>➡️ قبلی</button>
+      ${simState.idx<simState.qs.length-1?`<button class="btn" onclick="simState.idx++;renderSim()">بعدی ⬅️</button>`:`<button class="btn btn-ok" onclick="finishSim()">تحویل برگه و کارنامه 🏁</button>`}
+    </div>`;
+}
+function finishSim() {
+  clearInterval(simTimerId);
+  let correct = 0; const wrongs = [];
+  simState.qs.forEach(q => {
+    const sel = simState.answers[q.id], ok = sel === q.ans, isInf = q.id.startsWith("inf_");
+    if (ok) { correct++; if (!isInf){state.mcAns[q.id]={sel,ok:true};clearMistake(q.id);} else state.infDoneCount++; }
+    else { if (!isInf){if(sel!==undefined)state.mcAns[q.id]={sel,ok:false};addMistake(q.id);} else state.infMistakes.push(q); wrongs.push(q); }
+  });
+  saveState();
+  const pct = Math.round((correct/simState.qs.length)*100), g = germanGrade(pct);
+  document.getElementById("simRunning").style.display = "none";
+  document.getElementById("simResult").style.display = "block";
+  document.getElementById("simResult").innerHTML = `
+    <div style="text-align:center;padding:12px 0;">
+      <h2>🏁 کارنامه امتحان شبیه‌سازی‌شده</h2>
+      <div style="font-size:2.3rem;font-weight:800;color:${g.c};margin:8px 0;">Note: ${g.n}</div>
+      <div style="font-size:1.05rem;font-weight:700;">امتیاز: ${correct} از ${simState.qs.length} (${pct} از ۱۰۰)</div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px;">
+        <button class="btn" onclick="document.getElementById('simResult').style.display='none';document.getElementById('simIntro').style.display='block';">🔄 امتحان جدید</button>
+        <button class="btn btn-bad" onclick="switchTab('mistakes')">🚨 مرور اشتباهات</button>
+      </div>
+    </div>
+    ${wrongs.length?`<hr style="border-color:var(--border);margin:14px 0;"/><h3 style="margin-bottom:8px;">❌ بررسی اشتباهات این امتحان:</h3>${wrongs.map(q=>`<div class="block-box"><div class="ltr" style="font-weight:700;">${esc(q.deQ)}</div><div class="ltr" style="color:var(--ok);font-size:0.87rem;margin:4px 0;">✅ ${esc(q.options[q.ans].de)}</div><div style="font-size:0.88rem;">💬 ${q.faExp}</div></div>`).join("")}`:`<div style="text-align:center;color:var(--ok);font-weight:800;margin-top:10px;">🎉 نمره کامل بدون هیچ اشتباهی!</div>`}`;
+  simState = null;
+}
+
+// ===================== 7. MATCHING =====================
+function renderMatch() {
+  const c = getCourse(); if (!c || !c.MATCH_DECKS.length) return;
+  if (matchDeckIdx >= c.MATCH_DECKS.length) matchDeckIdx = 0;
+  matchSelLeft = null; matchMatched = []; matchErrors = 0;
+  document.getElementById("matchDeckTabs").innerHTML = c.MATCH_DECKS.map((d,i)=>`<button class="pill ${i===matchDeckIdx?'active':''}" onclick="matchDeckIdx=${i};renderMatch()">${d.name}</button>`).join("");
+  const deck = c.MATCH_DECKS[matchDeckIdx], left = shuffle(deck.pairs), right = shuffle(deck.pairs);
+  document.getElementById("matchProg").textContent = `جفت‌شده: 0 از ${deck.pairs.length}`;
+  document.getElementById("matchErr").textContent = `خطا: 0`;
+  document.getElementById("matchGrid").innerHTML = `
+    <div class="match-col">${left.map(p=>`<button class="match-btn ltr" data-side="l" data-id="${p.id}" onclick="tapMatch('l','${p.id}',this)">${esc(p.de)}</button>`).join("")}</div>
+    <div class="match-col">${right.map(p=>`<button class="match-btn rtl" data-side="r" data-id="${p.id}" onclick="tapMatch('r','${p.id}',this)">${esc(p.fa)}</button>`).join("")}</div>`;
+}
+function tapMatch(side, id, el) {
+  if (matchMatched.includes(id)) return;
+  if (side === "l") { document.querySelectorAll('.match-btn[data-side="l"]').forEach(b=>b.classList.remove("selected")); el.classList.add("selected"); matchSelLeft={id,el}; }
+  else {
+    if (!matchSelLeft) { showToast("اول یک کارت آلمانی انتخاب کن 🇩🇪"); return; }
+    if (matchSelLeft.id === id) {
+      matchMatched.push(id); matchSelLeft.el.classList.remove("selected"); matchSelLeft.el.classList.add("matched"); el.classList.add("matched"); matchSelLeft=null;
+      const tot = getCourse().MATCH_DECKS[matchDeckIdx].pairs.length;
+      document.getElementById("matchProg").textContent = `جفت‌شده: ${matchMatched.length} از ${tot}`+(matchMatched.length===tot?" 🎉 تموم شد!":"");
+    } else {
+      matchErrors++; document.getElementById("matchErr").textContent=`خطا: ${matchErrors}`;
+      const prev=matchSelLeft.el; el.classList.add("shake"); prev.classList.add("shake");
+      setTimeout(()=>{el.classList.remove("shake");prev.classList.remove("shake","selected");},380);
+      matchSelLeft=null; showToast("جفتش این نبود! دوباره دقت کن 👀");
+    }
+  }
+}
+
+// ===================== 8. CLOZE =====================
+function renderCloze() {
+  const c = getCourse(); if (!c || !c.CLOZE_QUESTIONS.length) return;
+  if (state.clozeIdx >= c.CLOZE_QUESTIONS.length) state.clozeIdx = 0;
+  const q = c.CLOZE_QUESTIONS[state.clozeIdx], saved = state.clozeAns[q.id];
+  document.getElementById("clozeCounter").textContent = `سوال ${state.clozeIdx+1} از ${c.CLOZE_QUESTIONS.length}`;
+  document.getElementById("clozePalette").innerHTML = c.CLOZE_QUESTIONS.map((it,i)=>{
+    const a = state.clozeAns[it.id];
+    return `<button class="pal-dot ${(i===state.clozeIdx?'current ':'')+(a?(a.ok?'ok':'bad'):'')}" onclick="state.clozeIdx=${i};saveState();renderCloze()">${i+1}</button>`;
+  }).join("");
+  const bankOrd = getOptionOrder(q.id, q.bank.length).map(i=>q.bank[i]);
+  document.getElementById("clozeArea").innerHTML = `
+    <div style="margin-bottom:8px;">${tierTag(q.tier)}</div>
+    <div class="de-box ltr" lang="de">
+      <span>${esc(q.deBefore)}<span style="color:var(--warn);border-bottom:2px dashed var(--warn);padding:0 8px;">${saved?esc(saved.val):'________'}</span>${esc(q.deAfter)}</span>
+      <button class="speak-btn" onclick="speakDE(getCourse().CLOZE_QUESTIONS[state.clozeIdx].deBefore+' '+getCourse().CLOZE_QUESTIONS[state.clozeIdx].answer+' '+getCourse().CLOZE_QUESTIONS[state.clozeIdx].deAfter)">🔊</button>
+    </div>
+    <div class="fa-box rtl fa-hideable" lang="fa">💡 راهنما: ${esc(q.faHint)}</div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <input type="text" class="text-input" id="clozeInp" placeholder="کلمه آلمانی یا کلیک از زیر..." value="${saved?esc(saved.val):''}" ${saved?'disabled':''} />
+      ${!saved?`<button class="btn btn-ok" onclick="submitCloze('${q.id}')">بررسی ✔️</button>`:`<button class="btn btn-outline" onclick="delete state.clozeAns['${q.id}'];saveState();renderCloze()">🔄 تلاش مجدد</button>`}
+    </div>
+    ${!saved?`<div style="margin-top:8px;font-size:0.8rem;color:var(--muted);">بانک کلمات (کلیک کن):</div><div class="word-bank">${bankOrd.map(w=>`<button class="word-chip" data-w="${esc(w)}" onclick="document.getElementById('clozeInp').value=this.dataset.w">${esc(w)}</button>`).join("")}</div>`:""}
+    <div class="explain-box ${saved?'show '+(saved.ok?'is-ok':'is-bad'):''}">
+      ${saved?`<div style="font-weight:800;margin-bottom:6px;">${saved.ok?"✅ آفرین! کاملاً درسته!":`❌ اشتباه شد! جواب درست: <span class="chip">${esc(q.answer)}</span>`}</div><div class="coach-step right">💬 ${q.faExp}</div>`:""}
+    </div>
+    <div class="q-footer">
+      <button class="btn btn-outline" onclick="state.clozeIdx--;saveState();renderCloze()" ${state.clozeIdx===0?'disabled':''}>➡️ قبلی</button>
+      <button class="btn" onclick="state.clozeIdx++;saveState();renderCloze()" ${state.clozeIdx===c.CLOZE_QUESTIONS.length-1?'disabled':''}>بعدی ⬅️</button>
+    </div>`;
+}
+function submitCloze(id) {
+  const q = getCourse().CLOZE_QUESTIONS.find(x=>x.id===id), val = (document.getElementById("clozeInp").value||"").trim();
+  if (!val) { showToast("اول کلمه رو بنویس یا انتخاب کن!"); return; }
+  const ok = q.accept.includes(val.toLowerCase());
+  state.clozeAns[id] = { val, ok };
+  if (ok) { state.xp=(state.xp||0)+10; clearMistake(id); showToast("درست بود ✅"); }
+  else { addMistake(id); showToast("رفت تو بانک اشتباهات 🚨"); }
+  saveState(); renderCloze();
+}
+
+// ===================== 9. OPEN EXAM =====================
+function renderOpen() {
+  const c = getCourse(); if (!c || !c.OPEN_QUESTIONS.length) return;
+  if (state.openIdx >= c.OPEN_QUESTIONS.length) state.openIdx = 0;
+  const q = c.OPEN_QUESTIONS[state.openIdx], saved = state.openAns[q.id];
+  document.getElementById("openCounter").textContent = `سوال ${state.openIdx+1} از ${c.OPEN_QUESTIONS.length}`;
+  document.getElementById("openPalette").innerHTML = c.OPEN_QUESTIONS.map((it,i)=>{
+    const a = state.openAns[it.id];
+    return `<button class="pal-dot ${(i===state.openIdx?'current ':'')+(a?(a.ok?'ok':'bad'):'')}" onclick="state.openIdx=${i};saveState();renderOpen()">${i+1}</button>`;
+  }).join("");
+  const boxCls = saved ? (saved.ok ? "show is-ok" : "show is-bad") : "is-neutral";
+  document.getElementById("openArea").innerHTML = `
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">${tierTag(q.tier)}<span class="tag" style="background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok);">بارم: ${q.pts} Punkte</span></div>
+    <div class="de-box ltr" lang="de"><span>${esc(q.deQ)}</span><button class="speak-btn" onclick="speakDE(getCourse().OPEN_QUESTIONS[state.openIdx].deQ)">🔊</button></div>
+    <div class="fa-box rtl fa-hideable" lang="fa">🇮🇷 ${esc(q.faQ)}</div>
+    <textarea class="open-area" id="openTxt" placeholder="جواب خودت رو اینجا بنویس (آلمانی یا فارسی)...">${saved?esc(saved.txt):''}</textarea>
+    <div style="margin-top:10px;"><button class="btn" onclick="document.getElementById('openMod').classList.add('show')">👁️ نمایش پاسخ نمونه و بارم معلم</button></div>
+    <div class="explain-box ${boxCls}" id="openMod">
+      <div style="font-weight:800;margin-bottom:6px;">📌 پاسخ نمونه آلمانی (Musterlösung):</div>
+      <div class="de-box ltr" lang="de" style="white-space:pre-line;font-size:0.9rem;"><span>${esc(q.deModel)}</span></div>
+      <div class="fa-box rtl" lang="fa" style="white-space:pre-line;">💬 <strong>توضیح خیلی ساده:</strong><br>${esc(q.faModel)}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+        <button class="btn btn-ok" onclick="saveOpen('${q.id}',true)">✅ بلد بودم</button>
+        <button class="btn btn-bad" onclick="saveOpen('${q.id}',false)">🚨 ناقص بود / بفرست بانک اشتباهات</button>
+      </div>
+    </div>
+    <div class="q-footer">
+      <button class="btn btn-outline" onclick="state.openIdx--;saveState();renderOpen()" ${state.openIdx===0?'disabled':''}>➡️ قبلی</button>
+      <button class="btn" onclick="state.openIdx++;saveState();renderOpen()" ${state.openIdx===c.OPEN_QUESTIONS.length-1?'disabled':''}>بعدی ⬅️</button>
+    </div>`;
+}
+function saveOpen(id, ok) {
+  state.openAns[id] = { txt: document.getElementById("openTxt").value||"", ok };
+  if (ok) { state.xp=(state.xp||0)+15; clearMistake(id); showToast("ثبت شد ✅"); }
+  else { addMistake(id); showToast("رفت تو بانک اشتباهات 🚨"); }
+  saveState(); renderOpen();
+}
+
+// ===================== 10. FLASHCARDS =====================
+function getFlashList() {
+  const c = getCourse(); if (!c) return [];
+  if (!flashHardOnly) return c.FLASHCARDS;
+  const h = c.FLASHCARDS.filter(f => !state.flashDone[f.id]);
+  return h.length ? h : c.FLASHCARDS;
+}
+function toggleFlashHardOnly() { flashHardOnly=!flashHardOnly; state.flashIdx=0; document.getElementById("btnFlashOnlyHard").classList.toggle("active",flashHardOnly); renderFlash(); }
+function renderFlash() {
+  const list = getFlashList(); if (!list.length) return;
+  if (state.flashIdx >= list.length) state.flashIdx = 0;
+  const f = list[state.flashIdx], known = !!state.flashDone[f.id];
+  document.getElementById("flashCounter").textContent = `کارت ${state.flashIdx+1} از ${list.length}`+(known?" ✅":"");
+  document.getElementById("flashCard").classList.remove("flipped");
+  document.getElementById("flashFront").innerHTML = `<div style="margin-bottom:12px;">${tierTag(f.tier)}</div><div class="ltr" lang="de" style="font-size:1.3rem;font-weight:800;text-align:center!important;">${esc(f.de)}</div><button class="speak-btn" style="margin-top:14px;" onclick="event.stopPropagation();speakDE(getFlashList()[state.flashIdx].de)">🔊</button><div style="margin-top:12px;font-size:0.8rem;color:var(--muted);">👆 کلیک یا دکمه Space برای برگرداندن</div>`;
+  document.getElementById("flashBack").innerHTML = `<div style="font-size:1.18rem;font-weight:800;color:var(--primary);margin-bottom:10px;">🇮🇷 ${esc(f.fa)}</div><div class="block-box" style="max-width:95%;">💡 <strong>نکته طلایی امتحان:</strong><br>${esc(f.tip)}</div>`;
+}
+function flipFlash() { document.getElementById("flashCard").classList.toggle("flipped"); }
+function rateFlash(known) { const f=getFlashList()[state.flashIdx]; state.flashDone[f.id]=known; if(known)state.xp=(state.xp||0)+5; saveState(); showToast(known?"بلدم ✅":"میمونه تو سخت‌ها 🔁"); stepFlash(1); }
+function stepFlash(d) { const l=getFlashList(); state.flashIdx=(state.flashIdx+d+l.length)%l.length; saveState(); renderFlash(); }
+
+// ===================== 11. MISTAKES BANK (ACROSS COURSES + INFINITE) =====================
+function lookupAny(id) {
+  const { allMC, allCL, allOP } = allCoursesItems();
+  let x = allMC.find(q=>q.id===id); if (x) return {type:"mc",q:x};
+  x = allCL.find(q=>q.id===id); if (x) return {type:"cl",q:x};
+  x = allOP.find(q=>q.id===id); if (x) return {type:"op",q:x};
+  x = state.infMistakes.find(q=>q.id===id); if (x) return {type:"inf",q:x};
+  return null;
+}
+function toggleMistScope() {
+  mistAllCourses = !mistAllCourses;
+  renderMistakes();
+}
+function renderMistakes() {
+  const scopeBtn = document.getElementById("btnMistScope");
+  scopeBtn.textContent = mistAllCourses ? "🌐 نمایش: همه درس‌ها" : "🎯 نمایش: فقط این درس";
+  const ids = getCourseMistakeIds(), listEl = document.getElementById("mistakesList"), btn = document.getElementById("btnRunMistakes");
+  if (!ids.length) {
+    btn.disabled = true; document.getElementById("mistakesSessionBox").style.display = "none";
+    listEl.innerHTML = `<div style="text-align:center;padding:30px;color:var(--muted);"><div style="font-size:2.4rem;">🎉</div><h3 style="color:var(--ok);margin:6px 0;">در این بخش هیچ اشتباهی نداری!</h3><p>اگه دنبال اشتباهات درس‌های دیگه هستی، دکمه «نمایش: همه درس‌ها» بالا رو بزن.</p></div>`;
+    return;
+  }
+  btn.disabled = false;
+  listEl.innerHTML = ids.map((id, i) => {
+    const it = lookupAny(id); if (!it) return "";
+    const kind = it.type==="mc"?"چهارگزینه‌ای":(it.type==="cl"?"جای خالی":(it.type==="op"?"تشریحی":"♾️ مولد"));
+    const txt = it.type==="cl" ? `${it.q.deBefore} _____ ${it.q.deAfter}` : it.q.deQ;
+    return `<div class="block-box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:220px;"><div style="margin-bottom:5px;"><span class="tag tag-t1">خطا #${i+1}</span> <span class="tag" style="background:var(--card);border:1px solid var(--border);color:var(--muted);">${kind}</span></div><div class="ltr" style="font-size:0.9rem;font-weight:700;">${esc(txt)}</div></div>
+      <button class="btn btn-outline" onclick="startMistakesSession(['${id}'])">تمرین این سوال 🎯</button>
+    </div>`;
+  }).join("");
+}
+
+function startMistakesSession(custom) {
+  const arr = custom || getCourseMistakeIds(); if (!arr.length) return;
+  mistSession = { list: arr, idx: 0 };
+  const box = document.getElementById("mistakesSessionBox");
+  box.style.display = "block"; renderMistakeStep(); box.scrollIntoView({behavior:"smooth"});
+}
+function renderMistakeStep() {
+  const box = document.getElementById("mistakesSessionBox");
+  if (!mistSession || mistSession.idx >= mistSession.list.length) {
+    box.innerHTML = `<div style="text-align:center;padding:12px;"><h3>🎉 تمرین اشتباهات تموم شد!</h3><button class="btn" style="margin-top:8px;" onclick="document.getElementById('mistakesSessionBox').style.display='none';renderMistakes()">بستن</button></div>`;
+    return;
+  }
+  const id = mistSession.list[mistSession.idx], it = lookupAny(id);
+  if (!it) { mistSession.idx++; renderMistakeStep(); return; }
+  const head = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong>🔥 تمرین اشتباه ${mistSession.idx+1} از ${mistSession.list.length}</strong><button class="pill" onclick="document.getElementById('mistakesSessionBox').style.display='none';renderMistakes()">بستن ✕</button></div>`;
+  if (it.type === "mc" || it.type === "inf") {
+    const q = it.q, letters = ["A","B","C","D"], order = getOptionOrder(q.id, q.options.length);
+    box.innerHTML = head + `<div class="de-box ltr" lang="de"><span>${esc(q.deQ)}</span><button class="speak-btn" onclick="speakDE(lookupAny('${q.id}').q.deQ)">🔊</button></div><div class="fa-box rtl fa-hideable">🇮🇷 ${esc(q.faQ)}</div><div class="options-list">${order.map((origIdx,dispIdx)=>`<button class="opt-btn" data-orig="${origIdx}" onclick="checkMistMc('${q.id}',${origIdx},'${it.type}')"><div class="opt-de ltr"><span class="opt-letter">${letters[dispIdx]}</span><span>${esc(q.options[origIdx].de)}</span></div><div class="opt-fa rtl fa-hideable">${esc(q.options[origIdx].fa)}</div></button>`).join("")}</div><div class="explain-box" id="mistExp"></div>`;
+  } else if (it.type === "cl") {
+    const q = it.q;
+    box.innerHTML = head + `<div class="de-box ltr"><span>${esc(q.deBefore)} _____ ${esc(q.deAfter)}</span></div><div class="fa-box rtl fa-hideable">💡 ${esc(q.faHint)}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;"><input type="text" class="text-input" id="mistClInp" placeholder="جواب آلمانی..." /><button class="btn btn-ok" onclick="checkMistCl('${q.id}')">بررسی ✔️</button></div><div class="word-bank">${q.bank.map(w=>`<button class="word-chip" data-w="${esc(w)}" onclick="document.getElementById('mistClInp').value=this.dataset.w">${esc(w)}</button>`).join("")}</div><div class="explain-box" id="mistExp"></div>`;
+  } else {
+    const q = it.q;
+    box.innerHTML = head + `<div class="de-box ltr"><span>${esc(q.deQ)}</span></div><div class="fa-box rtl fa-hideable">🇮🇷 ${esc(q.faQ)}</div><div class="de-box ltr" style="white-space:pre-line;font-size:0.88rem;"><span>${esc(q.deModel)}</span></div><div class="fa-box rtl" style="white-space:pre-line;">${esc(q.faModel)}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;"><button class="btn btn-ok" onclick="resolveMistOp('${q.id}',true)">✅ الان بلدم (پاکش کن)</button><button class="btn btn-outline" onclick="resolveMistOp('${q.id}',false)">🔁 بمونه تو خطاها</button></div>`;
+  }
+}
+function checkMistMc(id, origIdx, type) {
+  const it = lookupAny(id), q = it.q, ok = origIdx === q.ans;
+  document.querySelectorAll("#mistakesSessionBox .opt-btn").forEach(b => {
+    const oIdx = Number(b.dataset.orig); b.disabled = true;
+    if (oIdx === q.ans) b.classList.add("correct"); else if (oIdx === origIdx && !ok) b.classList.add("wrong");
+  });
+  const exp = document.getElementById("mistExp");
+  exp.className = "explain-box show " + (ok ? "is-ok" : "is-bad");
+  if (ok) { if (type==="mc"){state.mcAns[id]={sel:origIdx,ok:true};clearMistake(id);} else {state.infMistakes=state.infMistakes.filter(x=>x.id!==id);} state.xp=(state.xp||0)+15; }
+  saveState();
+  exp.innerHTML = buildCoachHtml(q, origIdx, ok) + `<button class="btn" style="margin-top:10px;" onclick="mistSession.idx++;renderMistakeStep()">بعدی ⬅️</button>`;
+}
+function checkMistCl(id) {
+  const it = lookupAny(id), q = it.q, val = (document.getElementById("mistClInp").value||"").trim(), ok = q.accept.includes(val.toLowerCase());
+  const exp = document.getElementById("mistExp");
+  exp.className = "explain-box show " + (ok ? "is-ok" : "is-bad");
+  if (ok) { state.clozeAns[id]={val,ok:true}; clearMistake(id); }
+  saveState();
+  exp.innerHTML = `<strong>${ok?"🎉 درست بود و از بانک اشتباهات پاک شد!":`❌ جواب درست: <span class="chip">${esc(q.answer)}</span>`}</strong><div style="margin-top:6px;">💬 ${q.faExp}</div><button class="btn" style="margin-top:10px;" onclick="mistSession.idx++;renderMistakeStep()">بعدی ⬅️</button>`;
+}
+function resolveMistOp(id, ok) {
+  if (ok) { state.openAns[id]={txt:state.openAns[id]?.txt||"",ok:true}; clearMistake(id); showToast("پاک شد 🎉"); }
+  saveState(); mistSession.idx++; renderMistakeStep();
+}
+
+// ===================== 12. SYNC & KEYBOARD SHORTCUTS =====================
+function encodeSync(obj){const b=new TextEncoder().encode(JSON.stringify(obj));let s="";b.forEach(x=>s+=String.fromCharCode(x));return btoa(s);}
+function decodeSync(str){const bin=atob(str.trim()),b=Uint8Array.from(bin,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(b));}
+function generateSyncCode() {
+  try {
+    const code = encodeSync(state), box = document.getElementById("syncCodeBox");
+    box.value = code; box.select();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(()=>showToast("کد پیشرفت کپی شد! بفرستش رو گوشی 📋")).catch(()=>showToast("کد ساخته شد، با Ctrl+C کپی کن 📋"));
+    else showToast("کد ساخته شد، از کادر زیر کپی کن 📋");
+  } catch (e) { showToast("خطا در ساخت کد ❌"); }
+}
+function applySyncCode() {
+  const raw = document.getElementById("syncCodeBox").value; if (!raw.trim()) { showToast("اول کد رو پیست کن!"); return; }
+  try { state = { ...state, ...decodeSync(raw) }; saveState(); applyTheme(); applyLang(); showToast("کل پیشرفت با موفقیت بازیابی و همگام شد 🎉"); }
+  catch (e) { showToast("کد ناقص یا نامعتبره ❌"); }
+}
+function exportJson() {
+  const blob = new Blob([JSON.stringify(state,null,2)],{type:"application/json"}), a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "LF1_SkWil_Backup.json"; a.click(); showToast("بکاپ دانلود شد 💾");
+}
+function importJson(ev) {
+  const f = ev.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { try { state = { ...state, ...JSON.parse(r.result) }; saveState(); applyTheme(); applyLang(); showToast("بکاپ بارگذاری شد ✅ کل پیشرفت قبلیت اینجاست!"); } catch { showToast("فایل نامعتبره ❌"); } };
+  r.readAsText(f);
+}
+function wipeAll() { if (!confirm("کل پیشرفت، نمره‌ها و اشتباهاتت پاک بشه؟")) return; localStorage.removeItem(STORE_KEY); location.reload(); }
+
+// Keyboard shortcuts (Laptop Pro UX)
+document.addEventListener("keydown", e => {
+  if (["INPUT","TEXTAREA"].includes(document.activeElement.tagName)) return;
+  if (currentTab === "mc") {
+    if (["1","2","3","4"].includes(e.key)) {
+      const btn = document.querySelector(`#mcArea .opt-btn[data-disp="${Number(e.key)-1}"]:not(:disabled)`);
+      if (btn) btn.click();
+    } else if (e.key === "Enter") { jumpMc(state.mcIdx + 1); }
+    else if (e.key.toLowerCase() === "s") { const l=getMcList(); if(l[state.mcIdx]) speakDE(l[state.mcIdx].deQ); }
+  } else if (currentTab === "flash" && e.code === "Space") {
+    e.preventDefault(); flipFlash();
+  }
+});
+
+// ===================== BOOT =====================
+loadState();
+if (!window.COURSES || !window.COURSES.length) {
+  document.getElementById("missingDataBanner").style.display = "block";
+} else {
+  if (!window.COURSES.some(c => c.id === state.activeCourseId)) state.activeCourseId = window.COURSES[0].id;
+}
+updateSidebarStats();
+renderNavs();
+renderCoursesHome();
+</script>
+</body>
+</html>
+<!-- END OF index.html V4 (100% COMPLETE) -->
