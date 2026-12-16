@@ -11,70 +11,87 @@ window.COURSES.push({
   desc: "تمام مباحث تکمیلی و امتحانی SK WiL در ۵–۶ ماه اول: قانون حمایت از جوانان (JArbSchG)، حمایت در برابر اخراج (KSchG)، شورای کارمندان (Betriebsrat در برابر Personalrat شهرداری تریر و JAV به‌روز ۲۰۲۶)، تعرفه/TVöD/اعتصاب، ۵ بیمه اجتماعی و فیش حقوقی، و رموز Arbeitszeugnis!",
 
   CHEAT_SHEET_HTML: `
-    <h2>📋 خلاصه تک‌صفحه‌ای SK WiL جامع (Lernbaustein 1 RLP + IHK WiSo)</h2>
+    <h2>📋 <span class="ltr" lang="de">Kompakt-Übersicht: SK WiL Lernbaustein 1 RLP &amp; IHK WiSo (2026)</span></h2>
+    <p class="fa-hideable" style="font-size:0.9rem;color:var(--muted);margin:6px 0 14px;">خلاصه استاندارد ۵–۶ ماه اول SK WiL و IHK WiSo با تفکیک دقیق متن آلمانی و توضیح فارسی.</p>
+
+    <div class="callout callout-tip">
+      <div class="callout-head">💡 Merksatz / تفکیک بخش دولتی و خصوصی (Stadtverwaltung Trier)</div>
+      <div class="de-line"><strong>Öffentlicher Dienst (Stadtverwaltung Trier):</strong> Personalrat (LPersVG RLP) &amp; TVöD / TVAöD | <strong>Privatwirtschaft:</strong> Betriebsrat (BetrVG) &amp; Branchentarife | <strong>JAV (§ 60 BetrVG):</strong> für alle Azubis ohne 25-Jahre-Altersgrenze!</div>
+      <div class="fa-line fa-hideable">در شهرداری تریر شورا اسمش <strong>Personalrat</strong> است نه Betriebsrat؛ و سقف سنی ۲۵ سال برای کارآموزان در <strong>JAV</strong> کاملاً برداشته شده است!</div>
+    </div>
+
     <div class="table-wrap">
       <table class="cheat-table">
-        <tr><th style="width:24%;">مبحث</th><th>اعداد و قوانین قطعی سر جلسه امتحان (به‌روز ۲۰۲۶)</th></tr>
-        <tr>
-          <td><strong>حمایت از جوانان (JArbSchG)</strong></td>
-          <td>
-            <ul class="clean-list">
-              <li>سن: <strong>15 تا زیر 18 سال</strong> | ساعت کار: حداکثر <strong>8 Std./Tag</strong>، <strong>40 Std./Woche</strong>، هفته ۵ روزه.</li>
-              <li>استراحت (Pause): بالای 4,5 تا 6 ساعت ➔ <strong>30 Min.</strong> | بالای 6 ساعت ➔ <strong>60 Min.</strong></li>
-              <li>ممنوعیت شب: <strong>20:00 تا 06:00</strong> | مرخصی سالانه: زیر 16 سال <strong>30</strong>، زیر 17 سال <strong>27</strong>، زیر 18 سال <strong>25 Werktag</strong>.</li>
-              <li>روز مدرسه حرفه‌ای بالای ۵ زنگ (۴۵ دقیقه‌ای): هفته‌ای ۱ بار به عنوان یک روز کاری کامل حساب می‌شود (<strong>Freistellung</strong> — شامل بالای ۱۸ سال نیز می‌شود).</li>
-            </ul>
-          </td>
-        </tr>
-        <tr>
-          <td><strong>فسخ قرارداد کار (BGB &amp; KSchG)</strong></td>
-          <td>
-            <ul class="clean-list">
-              <li>در Probezeit کار عادی (حداکثر ۶ ماه): مهلت <strong>2 Wochen</strong> | مهلت پایه عادی (§ 622 BGB): <strong>4 Wochen zum 15. oder Monatsende</strong> | فرم: فقط کاغذی با امضای دستی (§ 623 BGB).</li>
-              <li>حمایت عمومی <strong>KSchG</strong>: شرکت بالای <strong>10 نفر تمام‌وقت</strong> + سابقه بالای <strong>6 ماه</strong> ➔ اخراج فقط با ۳ دلیل موجه (<strong>personen-, verhaltens-, betriebsbedingt</strong>).</li>
-              <li>مهلت شکایت به دادگاه کار (Arbeitsgericht): فقط <strong>3 Wochen</strong>.</li>
-              <li>حمایت ویژه (Besonderer Kündigungsschutz): بارداران (MuSchG)، معلولان شدید (Integrationsamt)، اعضای <strong>Betriebsrat / Personalrat / JAV</strong>.</li>
-            </ul>
-          </td>
-        </tr>
-        <tr>
-          <td><strong>مشارکت کارمندان (Mitbestimmung)</strong></td>
-          <td>
-            <ul class="clean-list">
-              <li>بخش خصوصی: <strong>Betriebsrat</strong> (قانون BetrVG، از ۵ کارمند واجد شرایط، انتخاب هر ۴ سال).</li>
-              <li>بخش دولتی (<strong>Stadtverwaltung Trier</strong>): <strong>Personalrat</strong> (قانون LPersVG RLP).</li>
-              <li>شورای جوانان و کارآموزان (<strong>JAV</strong>، § 60 BetrVG): از <strong>5</strong> نوجوان (<18) یا <strong>کارآموز در هر سنی</strong> (سقف ۲۵ سال برای کارآموزان حذف شده است)، انتخاب هر ۲ سال.</li>
-            </ul>
-          </td>
-        </tr>
-        <tr>
-          <td><strong>تعرفه و اعتصاب (Tarifautonomie)</strong></td>
-          <td>
-            <ul class="clean-list">
-              <li>طرفین: اتحادیه (مثلاً <strong>ver.di</strong>) + کارفرمایان (مثلاً <strong>VKA</strong> ➔ قرارداد <strong>TVöD / TVAöD</strong> در شهرداری تریر؛ بسیار بالاتر از کف ۲۰۲۶ <strong>§ 17 BBiG</strong>: 724 / 854 / 977 / 1.014 €).</li>
-              <li>در طول مدت قرارداد: <strong>Friedenspflicht</strong> (ممنوعیت اعتصاب). برای اعتصاب نامحدود: <strong>Urabstimmung با 75 %</strong> رأی اعضا.</li>
-              <li>ابزار کارفرما: <strong>Aussperrung</strong> (تعطیل کردن محل کار).</li>
-            </ul>
-          </td>
-        </tr>
-        <tr>
-          <td><strong>۵ ستون بیمه اجتماعی (Sozialversicherung)</strong></td>
-          <td>
-            <ul class="clean-list">
-              <li><strong>KV</strong> (درمان)، <strong>RV</strong> (بازنشستگی)، <strong>AV</strong> (بیکاری)، <strong>PV</strong> (مراقبت) ➔ پرداخت مشترک کارمند و کارفرما.</li>
-              <li><strong>UV</strong> (بیمه حوادث شغلی — Berufsgenossenschaft / Unfallkasse): <strong>۱۰۰٪ فقط توسط کارفرما</strong>.</li>
-            </ul>
-          </td>
-        </tr>
-        <tr>
-          <td><strong>کدهای گواهی کار (Arbeitszeugnis)</strong></td>
-          <td>
-            <ul class="clean-list">
-              <li>نمره ۱: <em>„stets zur vollsten Zufriedenheit“</em> | نمره ۲: <em>„stets zur vollen Zufriedenheit“</em></li>
-              <li>نمره ۳: <em>„zur vollen Zufriedenheit“</em> | نمره ۴: <em>„zur Zufriedenheit“</em> | نمره ۵: <em>„hat sich bemüht“</em></li>
-            </ul>
-          </td>
-        </tr>
+        <thead>
+          <tr><th style="width:24%;">Thema / مبحث</th><th>Prüfungsfakten 2026 (DE + <span class="fa-hideable">FA</span>)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="ltr"><strong>JArbSchG</strong></div><div class="fa-hideable" style="font-size:0.8rem;color:var(--muted);">حمایت از جوانان</div></td>
+            <td>
+              <ul class="clean-list ltr" lang="de">
+                <li><strong>Alter &amp; Zeit:</strong> 15 bis &lt; 18 J. | max. <strong>8 Std./Tag</strong>, <strong>40 Std./Woche</strong>, 5-Tage-Woche.</li>
+                <li><strong>Pause (§ 11):</strong> &gt; 4,5–6 Std. = <strong>30 Min.</strong> | &gt; 6 Std. = <strong>60 Min.</strong></li>
+                <li><strong>Nachtruhe &amp; Urlaub:</strong> 20:00–06:00 Uhr | Urlaub: &lt; 16 J. = <strong>30</strong>, &lt; 17 J. = <strong>27</strong>, &lt; 18 J. = <strong>25 Werktage</strong>.</li>
+                <li><strong>Freistellung (§ 15 BBiG):</strong> 1 Berufsschultag/Wo. mit &gt; 5 UStd. (à 45 Min.) = voller Arbeitstag (auch 18+!).</li>
+              </ul>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:8px;">نوجوانان حداکثر ۴۰ ساعت/هفته، بالای ۶ ساعت = ۶۰ دقیقه استراحت، مرخصی ۳۰/۲۷/۲۵ Werktag؛ روز مدرسه بالای ۵ زنگ (هفته‌ای یک‌بار) برای بالای ۱۸ سال هم معافیت کامل دارد.</div>
+            </td>
+          </tr>
+          <tr>
+            <td><div class="ltr"><strong>Kündigung &amp; KSchG</strong></div><div class="fa-hideable" style="font-size:0.8rem;color:var(--muted);">فسخ و حمایت اخراج</div></td>
+            <td>
+              <ul class="clean-list ltr" lang="de">
+                <li><strong>Fristen &amp; Form:</strong> Probezeit max. 6 Mon. = <strong>2 Wochen</strong> | Grundfrist (§ 622 BGB) = <strong>4 Wochen zum 15. oder Monatsende</strong> | zwingend <strong>Schriftform (§ 623 BGB)</strong>.</li>
+                <li><strong>KSchG:</strong> Betrieb &gt; <strong>10 Vollzeit-MA</strong> &amp; &gt; <strong>6 Monate</strong> → nur <em>personen-, verhaltens- oder betriebsbedingt</em>.</li>
+                <li><strong>Klagefrist (§ 4 KSchG):</strong> <strong>3 Wochen</strong> beim Arbeitsgericht.</li>
+                <li><strong>Besonderer Schutz:</strong> Schwangere (MuSchG), Schwerbehinderte, Betriebsrat / Personalrat / JAV.</li>
+              </ul>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:8px;">فسخ فقط روی کاغذ با امضای دستی معتبر است؛ حمایت KSchG بالای ۱۰ نفر و ۶ ماه با ۳ دلیل موجه؛ مهلت شکایت به دادگاه کار فقط ۳ هفته!</div>
+            </td>
+          </tr>
+          <tr>
+            <td><div class="ltr"><strong>Mitbestimmung</strong></div><div class="fa-hideable" style="font-size:0.8rem;color:var(--muted);">مشارکت کارمندان</div></td>
+            <td>
+              <ul class="clean-list ltr" lang="de">
+                <li><strong>Betriebsrat (BetrVG):</strong> Privatwirtschaft, ab 5 wahlberechtigten AN, Wahl alle 4 Jahre.</li>
+                <li><strong>Personalrat (LPersVG RLP):</strong> Öffentlicher Dienst (<strong>Stadtverwaltung Trier</strong>).</li>
+                <li><strong>JAV (§ 60 BetrVG):</strong> ab <strong>5</strong> Jugendlichen (&lt; 18) oder <strong>Auszubildenden jeden Alters</strong> (25-Jahre-Grenze für Azubis gestrichen), Wahl alle 2 Jahre.</li>
+              </ul>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:8px;">بخش خصوصی = Betriebsrat (هر ۴ سال) | شهرداری تریر = Personalrat | شورای کارآموزان JAV هر ۲ سال و بدون سقف سنی ۲۵ سال برای Azubiها.</div>
+            </td>
+          </tr>
+          <tr>
+            <td><div class="ltr"><strong>Tarif &amp; Streik</strong></div><div class="fa-hideable" style="font-size:0.8rem;color:var(--muted);">تعرفه و اعتصاب</div></td>
+            <td>
+              <ul class="clean-list ltr" lang="de">
+                <li><strong>Tarifautonomie:</strong> Gewerkschaft (z. B. <strong>ver.di</strong>) + Arbeitgeberverband (<strong>VKA</strong> → <strong>TVöD / TVAöD</strong>; deutlich über § 17 BBiG 2026: 724 / 854 / 977 / 1.014 €).</li>
+                <li><strong>Arbeitskampf:</strong> während Laufzeit = <strong>Friedenspflicht</strong>; für unbefristeten Streik = <strong>Urabstimmung mit 75 %</strong>; Arbeitgeber-Mittel = <strong>Aussperrung</strong>.</li>
+              </ul>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:8px;">تا پایان قرارداد اعتصاب ممنوع (Friedenspflicht)؛ برای اعتصاب نامحدود ۷۵٪ رأی اعضا لازم است؛ ابزار کارفرما Aussperrung است.</div>
+            </td>
+          </tr>
+          <tr>
+            <td><div class="ltr"><strong>Sozialversicherung</strong></div><div class="fa-hideable" style="font-size:0.8rem;color:var(--muted);">۵ بیمه اجتماعی</div></td>
+            <td>
+              <ul class="clean-list ltr" lang="de">
+                <li><strong>KV, RV, AV, PV:</strong> grundsätzlich paritätisch (Arbeitnehmer + Arbeitgeber; Kinderlose &gt; 23 J. zahlen PV-Zuschlag).</li>
+                <li><strong>UV (Unfallversicherung):</strong> <strong>100 % allein vom Arbeitgeber</strong> (Berufsgenossenschaft / Unfallkasse).</li>
+              </ul>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:8px;">چهار بیمه KV/RV/AV/PV مشترک کارمند و کارفرما؛ فقط بیمه حوادث شغلی (UV) صددرصد پای کارفرماست!</div>
+            </td>
+          </tr>
+          <tr>
+            <td><div class="ltr"><strong>Arbeitszeugnis</strong></div><div class="fa-hideable" style="font-size:0.8rem;color:var(--muted);">کدهای گواهی کار</div></td>
+            <td>
+              <ul class="clean-list ltr" lang="de">
+                <li><strong>Note 1:</strong> „stets zur vollsten Zufriedenheit“ | <strong>Note 2:</strong> „stets zur vollen Zufriedenheit“</li>
+                <li><strong>Note 3:</strong> „zur vollen Zufriedenheit“ | <strong>Note 4:</strong> „zur Zufriedenheit“ | <strong>Note 5:</strong> „hat sich bemüht …“</li>
+              </ul>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:8px;">کلید تشخیص: <code>stets + vollsten</code> = ۱ | <code>stets + vollen</code> = ۲ | بدون stets = ۳ | <code>hat sich bemüht</code> = ۵ (ضعیف!).</div>
+            </td>
+          </tr>
+        </tbody>
       </table>
     </div>
   `,
@@ -84,7 +101,19 @@ window.COURSES.push({
       id: "ske_l1",
       title: "۱. قانون حمایت از کار جوانان (JArbSchG) در برابر کارمندان بالغ 🔴",
       blocks: [
-        { h: "فرق قوانین کار زیر ۱۸ سال با بالای ۱۸ سال", p: `برای کارآموزان ۱۵ تا زیر ۱۸ سال قانون <span class="chip">JArbSchG</span> خیلی سخت‌گیرانه‌تر از ArbZG بزرگسالان است:<ul class="clean-list"><li><strong>ساعت کار:</strong> حداکثر <strong>8 ساعت در روز</strong> و <strong>40 ساعت در هفته</strong> (هفته ۵ روزه).</li><li><strong>استراحت (Pause):</strong> بالای ۴.۵ تا ۶ ساعت کار ➔ <strong>30 دقیقه</strong>؛ بالای ۶ ساعت کار ➔ <strong>60 دقیقه</strong> (در بزرگسالان ۳۰ دقیقه بود!).</li><li><strong>مرخصی (§ 19):</strong> شروع سال زیر ۱۶ سال = ۳۰ Werktag | زیر ۱۷ = ۲۷ | زیر ۱۸ = ۲۵.</li><li><strong>مدرسه حرفه‌ای (§ 15 BBiG / § 9 JArbSchG):</strong> روز مدرسه با بیش از ۵ زنگ ۴۵ دقیقه‌ای (هفته‌ای یک‌بار) کامل به عنوان ساعت کاری حساب می‌شود و دیگر لازم نیست بعد مدرسه به محل کار برگردی!</li></ul>` }
+        {
+          h: "فرق قوانین کار زیر ۱۸ سال با بالای ۱۸ سال",
+          de: `<ul class="clean-list ltr">
+            <li><strong>Arbeitszeit (§ 8 JArbSchG):</strong> Jugendliche (15 bis &lt; 18 J.) max. <strong>8 Std./Tag</strong> und <strong>40 Std./Woche</strong> (5-Tage-Woche; Erwachsene: bis 48 Std./Woche).</li>
+            <li><strong>Ruhepausen (§ 11 JArbSchG):</strong> &gt; 4,5 bis 6 Std. = <strong>30 Min.</strong> | &gt; 6 Std. = <strong>60 Min.</strong> (Erwachsene: 30 Min.).</li>
+            <li><strong>Mindesturlaub (§ 19 JArbSchG):</strong> zu Jahresbeginn &lt; 16 J. = <strong>30</strong>, &lt; 17 J. = <strong>27</strong>, &lt; 18 J. = <strong>25 Werktage</strong>.</li>
+            <li><strong>Berufsschul-Freistellung (§ 15 BBiG):</strong> 1 Tag/Woche mit &gt; 5 UStd. (à 45 Min.) wird voll angerechnet – seit 2020 auch für volljährige Azubis!</li>
+          </ul>`,
+          p: `<ul class="clean-list">
+            <li>قانون <span class="chip">JArbSchG</span> برای ۱۵ تا زیر ۱۸ سال بسیار سخت‌گیرانه‌تر از ArbZG بزرگسالان است: سقف ۴۰ ساعت و استراحت ۶۰ دقیقه‌ای برای کار بالای ۶ ساعت.</li>
+            <li>مرخصی زیر ۱۸ سال به ترتیب سن: <strong>30 – 27 – 25</strong> Werktag.</li>
+          </ul>`
+        }
       ],
       simpleAlt: `دو عدد کلیدی را سریع با بزرگسال مقایسه کن تا هیچ‌وقت اشتباه نزنی:<ul class="clean-list"><li>بزرگسال بالای ۶ ساعت ➔ ۳۰ دقیقه استراحت | نوجوان بالای ۶ ساعت ➔ <strong>۶۰ دقیقه</strong> استراحت!</li><li>بزرگسال حداکثر ۴۸ ساعت/هفته | نوجوان حداکثر <strong>۴۰ ساعت/هفته</strong>!</li></ul>`,
       storyAlt: "تله IHK: قانون <strong>Freistellung</strong> برای روز مدرسه حرفه‌ایِ بالای ۵ زنگ (که بعدش دیگه لازم نیست برگردی محل کار) از اصلاحیه سال ۲۰۲۰ دیگه فقط مال زیر ۱۸ سال نیست و شامل <strong>کارآموزان بالغ (بالای ۱۸ سال)</strong> هم میشه!"
@@ -93,7 +122,19 @@ window.COURSES.push({
       id: "ske_l2",
       title: "۲. حمایت در برابر اخراج (KSchG و § 622 BGB) 🔴",
       blocks: [
-        { h: "اخراج عادی، فوری و حمایت عمومی/ویژه", p: `<ul class="clean-list"><li><strong>مهلت پایه (§ 622 BGB):</strong> در Probezeit قرارداد کار (حداکثر ۶ ماه) مهلت <strong>2 Wochen</strong>؛ بعدش مهلت پایه <strong>4 Wochen zum 15. oder Monatsende</strong> (با سابقه بیشتر برای اخراج توسط کارفرما طولانی‌تر می‌شود).</li><li><strong>حمایت عمومی (<span class="chip">KSchG</span>):</strong> در شرکت‌های بالای <strong>10 نفر تمام‌وقت</strong> و بعد از <strong>6 ماه</strong> سابقه، کارفرما فقط به یکی از ۳ دلیل می‌تواند اخراج عادی کند: ۱) <strong>personenbedingt</strong> (مثلاً بیماری طولانی) ۲) <strong>verhaltensbedingt</strong> (تخلف بعد از تذکر کتبی <em>Abmahnung</em>) ۳) <strong>betriebsbedingt</strong> (ورشکستگی/حذف پست با <em>Sozialauswahl</em>).</li><li><strong>مهلت شکایت:</strong> فقط <strong>3 Wochen</strong> پس از دریافت نامه کتبی فسخ!</li><li><strong>حمایت ویژه:</strong> مادران باردار (MuSchG)، معلولان شدید، اعضای <strong>Betriebsrat / Personalrat / JAV</strong>.</li></ul>` }
+        {
+          h: "اخراج عادی، فوری و حمایت عمومی/ویژه",
+          de: `<ul class="clean-list ltr">
+            <li><strong>Kündigungsfristen (§ 622 BGB):</strong> Probezeit (max. 6 Mon.) = <strong>2 Wochen</strong>; danach Grundfrist <strong>4 Wochen zum 15. oder Monatsende</strong> (für AG länger bei langer Zugehörigkeit).</li>
+            <li><strong>Allgemeiner Kündigungsschutz (KSchG):</strong> Betrieb &gt; <strong>10 Vollzeit-MA</strong> &amp; &gt; <strong>6 Monate</strong> Zugehörigkeit → Kündigung nur aus 3 Gründen: 1) <strong>personenbedingt</strong>, 2) <strong>verhaltensbedingt</strong> (i. d. R. nach Abmahnung), 3) <strong>betriebsbedingt</strong> (mit Sozialauswahl).</li>
+            <li><strong>Klagefrist (§ 4 KSchG):</strong> zwingend innerhalb von <strong>3 Wochen</strong> nach Zugang der schriftlichen Kündigung (§ 623 BGB).</li>
+            <li><strong>Besonderer Kündigungsschutz:</strong> Schwangere (MuSchG), Schwerbehinderte (Integrationsamt), Betriebsrat / Personalrat / JAV.</li>
+          </ul>`,
+          p: `<ul class="clean-list">
+            <li>اعداد قطعی KSchG: شرکت بالای <strong>۱۰ نفر تمام‌وقت</strong> + بالای <strong>۶ ماه سابقه</strong> + مهلت شکایت فقط <strong>۳ هفته</strong>.</li>
+            <li>سه دلیل مجاز اخراج عادی: شخصی (<em>personenbedingt</em>)، رفتاری با تذکر قبلی (<em>verhaltensbedingt</em>) و اقتصادی/سازمانی (<em>betriebsbedingt</em>).</li>
+          </ul>`
+        }
       ],
       simpleAlt: `فرق ۳ دلیل اخراج را با مثال حفظ کن:<ul class="clean-list"><li><strong>personenbedingt</strong> = نمی‌تواند کار کند (مثلاً راننده‌ای که گواهینامه‌اش را برای همیشه از دست داده یا بیماری طولانی).</li><li><strong>verhaltensbedingt</strong> = نمی‌خواهد درست کار کند (مثلاً مدام دیر می‌آید با وجود Abmahnung).</li><li><strong>betriebsbedingt</strong> = شرکت دیگر آن شغل را ندارد (مثلاً بخش بسته شده).</li></ul>`,
       storyAlt: "تله بزرگ امتحان: فسخ قرارداد کار طبق § 623 BGB باید حتماً <strong>کتبی روی کاغذ با امضای دستی (Schriftform)</strong> باشه — ایمیل، فکس و واتساپ کاملاً باطلن! و برای شکایت هم فقط <strong>۳ هفته</strong> وقت داری."
@@ -102,7 +143,19 @@ window.COURSES.push({
       id: "ske_l3",
       title: "۳. مشارکت کارمندان: Betriebsrat در برابر Personalrat (شهرداری تریر) و JAV 🔴",
       blocks: [
-        { h: "کی از حق کارمندان و کارآموزها دفاع می‌کنه؟ (آپدیت قانون ۲۰۲۶!)", p: `<ul class="clean-list"><li><strong>بخش خصوصی (<span class="chip">BetrVG</span>):</strong> <strong>Betriebsrat</strong> (از ۵ کارمند واجد شرایط، انتخاب هر ۴ سال).</li><li><strong>بخش دولتی — دقیقاً Stadtverwaltung Trier (<span class="chip">LPersVG RLP</span>):</strong> اسمش <strong>Personalrat</strong> است نه Betriebsrat!</li><li><strong><span class="chip">JAV</span> (شورای جوانان و کارآموزان، § 60 BetrVG):</strong> در شرکت یا اداره با حداقل <strong>5 نفر</strong> کارمند جوان زیر ۱۸ سال <u>یا کارآموز در هر سنی</u> (سقف سنی ۲۵ سال برای کارآموزان از سال ۲۰۲۱ حذف شده است!) تشکیل می‌شود و هر ۲ سال انتخاب می‌شود.</li><li><strong>قبل از هر اخراجی</strong>، کارفرما باید شورای کارمندان را مطلع کند و نظرش را بشنود (<span class="chip">Anhörungspflicht</span>)، وگرنه اخراج از اساس باطل است!</li></ul>` }
+        {
+          h: "کی از حق کارمندان و کارآموزها دفاع می‌کنه؟ (آپدیت قانون ۲۰۲۶!)",
+          de: `<ul class="clean-list ltr">
+            <li><strong>Privatwirtschaft (BetrVG):</strong> <strong>Betriebsrat</strong> ab 5 ständig wahlberechtigten AN (Wahl alle 4 Jahre).</li>
+            <li><strong>Öffentlicher Dienst – Stadtverwaltung Trier (LPersVG RLP):</strong> <strong>Personalrat</strong> (nicht Betriebsrat!).</li>
+            <li><strong>JAV (§ 60 BetrVG):</strong> Jugend- und Auszubildendenvertretung ab <strong>5</strong> Jugendlichen (&lt; 18) oder <strong>Auszubildenden jeden Alters</strong> (25-Jahre-Altersgrenze für Azubis seit 2021 abgeschafft!), Wahl alle 2 Jahre.</li>
+            <li><strong>Anhörungspflicht (§ 102 BetrVG):</strong> Jede Kündigung ohne vorherige Anhörung des Betriebsrats/Personalrats ist unwirksam!</li>
+          </ul>`,
+          p: `<ul class="clean-list">
+            <li>در بخش خصوصی <strong>Betriebsrat</strong> و در ادارات دولتی مثل <strong>Stadtverwaltung Trier</strong> اسمش <strong>Personalrat</strong> است!</li>
+            <li>سقف سنی ۲۵ سال برای کارآموزان در <strong>JAV</strong> حذف شده؛ و قبل از هر اخراجی حتماً باید نظر شورا شنیده شود (<span class="chip">Anhörungspflicht</span>).</li>
+          </ul>`
+        }
       ],
       simpleAlt: "اگه سر جلسه پرسیدن تو <strong>Stadtverwaltung Trier</strong> کی نماینده کارمندهاست، حواست باشه نگی Betriebsrat — تو ادارات دولتی آلمان اسمش <strong>Personalrat</strong> هست! توی شرکت‌های خصوصی (مثل Siemens یا Bosch) میشه Betriebsrat.",
       storyAlt: "کارفرما برای تغییر ساعات کاری روزانه یا نصب دوربین/نرم‌افزار نظارتی روی کامپیوتر کارمندان حق تصمیم یک‌طرفه نداره و باید موافقت شورا رو بگیره (<strong>echtes Mitbestimmungsrecht</strong>)!"
@@ -111,7 +164,17 @@ window.COURSES.push({
       id: "ske_l4",
       title: "۴. قرارداد تعرفه‌ای (Tarifvertrag / TVöD) و مراحل اعتصاب (Arbeitskampf) 🟡",
       blocks: [
-        { h: "Tarifautonomie یعنی دولت دخالت نمی‌کنه!", p: `<ul class="clean-list"><li>اتحادیه‌ها (مثل <strong>ver.di</strong> در بخش خدمات/دولتی یا IG Metall) و کارفرمایان (مثل <strong>VKA</strong> برای شهرداری‌ها) مستقل از دولت حقوق و شرایط را تعیین می‌کنند (<span class="chip">Tarifautonomie</span>). در شهرداری تریر قرارداد <strong>TVöD</strong> (و برای کارآموزها <strong>TVAöD</strong>) حاکم است.</li><li><strong>روند قانونی اعتصاب:</strong> ۱) پایان قرارداد و اتمام <strong>Friedenspflicht</strong> ۲) مذاکره (و در صورت شکست: Warnstreik کوتاه) ۳) <strong>Schlichtung</strong> (میانجیگری) ۴) رأی‌گیری اعضا (<strong>Urabstimmung با حداقل 75 %</strong> رأی موافق!) ۵) اعتصاب رسمی (<strong>Streik</strong> — فقط برای اعضای اتحادیه Streikgeld پرداخت می‌شود) ۶) پاسخ ممکن کارفرما: <strong>Aussperrung</strong>.</li></ul>` }
+        {
+          h: "Tarifautonomie یعنی دولت دخالت نمی‌کنه!",
+          de: `<ul class="clean-list ltr">
+            <li><strong>Tarifautonomie (Art. 9 Abs. 3 GG):</strong> Gewerkschaften (z. B. <strong>ver.di</strong>) und Arbeitgeberverbände (z. B. <strong>VKA</strong>) verhandeln eigenständig ohne Staat – bei der Stadtverwaltung Trier gelten <strong>TVöD</strong> &amp; <strong>TVAöD</strong>.</li>
+            <li><strong>Ablauf eines Arbeitskampfs:</strong> 1) Ablauf Tarifvertrag &amp; Ende der <strong>Friedenspflicht</strong> → 2) Verhandlungen (ggf. Warnstreik) → 3) <strong>Schlichtung</strong> → 4) <strong>Urabstimmung (mind. 75 % Zustimmung)</strong> → 5) <strong>Streik</strong> (Streikgeld nur für Mitglieder) → 6) mögliche Gegenmaßnahme: <strong>Aussperrung</strong>.</li>
+          </ul>`,
+          p: `<ul class="clean-list">
+            <li>دولت در تعیین حقوق تعرفه‌ای دخالت نمی‌کند؛ در شهرداری تریر <strong>ver.di</strong> و <strong>VKA</strong> قرارداد <strong>TVöD / TVAöD</strong> را می‌بندند.</li>
+            <li>۶ مرحله قانونی اعتصاب را به ترتیب بلد باش؛ به‌ویژه <strong>Friedenspflicht</strong> و شرط <strong>۷۵٪ رأی</strong> در Urabstimmung!</li>
+          </ul>`
+        }
       ],
       simpleAlt: "تا وقتی تاریخ قرارداد تعرفه‌ای تموم نشده، هر دو طرف باید صلح رو نگه دارن (<strong>Friedenspflicht</strong>) و حق اعتصاب ندارن. وقتی مذاکره به بن‌بست خورد، ۷۵٪ اعضای اتحادیه باید رأی بدن تا اعتصاب نامحدود قانونی بشه!",
       storyAlt: "تله امتحان: حقوق کارمندان در روزهای اعتصاب توسط کارفرما پرداخت <u>نمیشه</u>! فقط اعضای رسمی اتحادیه از صندوق اتحادیه پول اعتصاب (<strong>Streikgeld</strong>) می‌گیرن."
@@ -120,8 +183,28 @@ window.COURSES.push({
       id: "ske_l5",
       title: "۵. فیش حقوقی (Brutto → Netto)، ۵ بیمه اجتماعی و رموز Arbeitszeugnis 🟡",
       blocks: [
-        { h: "چیا از Brutto کم میشن تا بشه Netto؟", p: `<ul class="clean-list"><li><strong>۱) مالیات‌ها (Steuern):</strong> Lohnsteuer (بر اساس Steuerklasse I تا VI)، Kirchensteuer (در صورت عضویت در کلیسا)، Solidaritätszuschlag (فقط برای درآمدهای بسیار بالا).</li><li><strong>۲) ۵ بیمه اجتماعی (<span class="chip">Sozialversicherung</span>):</strong> <strong>KV</strong> (درمان)، <strong>RV</strong> (بازنشستگی)، <strong>AV</strong> (بیکاری) و <strong>PV</strong> (مراقبت) ➔ مشترک کارمند و کارفرما (نکته: افراد بالای ۲۳ سالِ بدون فرزند در PV سهم اضافه‌تری می‌دهند).</li><li><strong>UV (بیمه حوادث شغلی — Berufsgenossenschaft / Unfallkasse):</strong> <strong>۱۰۰٪ فقط کارفرما می‌پردازد!</strong></li></ul>` },
-        { h: "کدهای مخفی Arbeitszeugnis (گواهی کار آلمانی)", p: `در آلمان گواهی کار باید <strong>خیرخواهانه (wohlwollend)</strong> و در عین حال <strong>صادقانه (wahr)</strong> باشد؛ پس نمره واقعی را در عبارت استاندارد قرار می‌دهند:<ul class="clean-list"><li>نمره ۱: <em>stets zur vollsten Zufriedenheit</em></li><li>نمره ۲: <em>stets zur vollen Zufriedenheit</em></li><li>نمره ۳: <em>zur vollen Zufriedenheit</em> (بدون stets!)</li><li>نمره ۴: <em>zur Zufriedenheit</em></li><li>نمره ۵: <em>hat sich bemüht, den Anforderungen gerecht zu werden</em>!</li></ul>` }
+        {
+          h: "چیا از Brutto کم میشن تا بشه Netto؟",
+          de: `<ul class="clean-list ltr">
+            <li><strong>Steuern:</strong> Lohnsteuer (Steuerklassen I–VI), ggf. Kirchensteuer &amp; Solidaritätszuschlag.</li>
+            <li><strong>5 Säulen der Sozialversicherung:</strong> <strong>KV</strong> (Kranken-), <strong>RV</strong> (Renten-), <strong>AV</strong> (Arbeitslosen-), <strong>PV</strong> (Pflegeversicherung – Kinderlose &gt; 23 J. Zuschlag) → gemeinsam von AN &amp; AG.</li>
+            <li><strong>UV (Unfallversicherung):</strong> Berufsgenossenschaft / Unfallkasse – <strong>100 % allein vom Arbeitgeber finanziert!</strong></li>
+          </ul>`,
+          p: `<ul class="clean-list">
+            <li>از حقوق ناخالص (Brutto) مالیات و ۴ بیمه مشترک کم می‌شود؛ اما بیمه حوادث شغلی (<span class="chip">UV</span>) اصلاً از فیش کارمند کم نمی‌شود و ۱۰۰٪ پای کارفرماست!</li>
+          </ul>`
+        },
+        {
+          h: "کدهای مخفی Arbeitszeugnis (گواهی کار آلمانی)",
+          de: `<ul class="clean-list ltr">
+            <li>Grundsätze: <strong>wahr</strong> und <strong>wohlwollend</strong> (keine offensichtlich negativen Formulierungen).</li>
+            <li><strong>Note 1:</strong> „stets zur vollsten Zufriedenheit“ | <strong>Note 2:</strong> „stets zur vollen Zufriedenheit“</li>
+            <li><strong>Note 3:</strong> „zur vollen Zufriedenheit“ | <strong>Note 4:</strong> „zur Zufriedenheit“ | <strong>Note 5:</strong> „hat sich bemüht, den Anforderungen gerecht zu werden“</li>
+          </ul>`,
+          p: `<ul class="clean-list">
+            <li>چون گواهی کار باید هم صادقانه و هم خیرخواهانه باشد، نمره واقعی در کلماتی مثل <code>stets</code> و <code>vollsten</code> پنهان می‌شود!</li>
+          </ul>`
+        }
       ],
       simpleAlt: "تو فیش حقوقیت (مثل حقوق آوسبیلدونگ TVAöD در شهرداری تریر)، یه تله همیشگی IHK اینه که می‌پرسن «کدوم بیمه از حقوق کارمند کم <u>نمیشه</u> و ۱۰۰٪ پای کارفرماست؟» جواب فقط یکی هست: <strong>Unfallversicherung (بیمه حوادث شغلی)</strong>!",
       storyAlt: "تفاوت <strong>einfaches</strong> و <strong>qualifiziertes Arbeitszeugnis</strong>: نوع ساده فقط میگه «کی بودی و چیکار کردی»؛ نوع <strong>qualifiziert</strong> عملکرد (Leistung) و رفتارت (Verhalten) رو هم ارزیابی می‌کنه — همیشه نوع qualifiziert رو بخواه!"

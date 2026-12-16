@@ -12,74 +12,199 @@ window.COURSES.push({
   desc: "نسخه V3 Pro دقیقاً مطابق پیام Herr Gent و جزوه‌های 1.1 تا 1.3 + قانون به‌روز ۲۰۲۶: الزامات کارآموز (Anforderungen)، حقوق و وظایف هر دو قرارداد، § 11 BBiG (۹ بند جزوه در برابر ۱۲ بند و Textform قانون ۲۰۲۴/۲۰۲۶)، حداقل حقوق ۲۰۲۶ (§ 17 BBiG)، جدول کامل تطبیق قوانین، ۵۱ تست استاندارد و ۱۸ سوال تشریحی.",
 
   CHEAT_SHEET_HTML: `
-    <h2>📋 خلاصه منظم و تک‌صفحه‌ای شب امتحان — SK WiL (Herr Gent)</h2>
-    <p style="font-size:0.89rem;color:var(--muted);margin:6px 0 16px;">تمام محورهای پیام Herr Gent در ۵ جدول شفاف و بدون شلوغی.</p>
+    <h2>📋 <span class="ltr" lang="de">Kompakt-Übersicht: SK WiL (Ausbildung, Arbeitsvertrag &amp; Gesetze)</span></h2>
+    <p class="fa-hideable" style="font-size:0.9rem;color:var(--muted);margin:6px 0 16px;">خلاصه کاملاً ساختاری، تمیز و بدون شلوغی مطابق محورهای Herr Gent و قوانین به‌روز ۲۰۲۶ آلمان.</p>
 
-    <h3 style="margin-top:16px;color:var(--primary);">۱. چرا آوسبیلدونگ + الزامات کارآموز (1.1 &amp; Anforderungen an Azubis)</h3>
+    <div class="callout callout-trap">
+      <div class="callout-head">⚠️ Prüfungsfalle / تله دوگانه فرم قرارداد و فسخ (۲۰۲۶)</div>
+      <div class="de-line"><strong>Vertrag:</strong> § 11 BBiG (BVaDiG 2024) &amp; § 2 NachwG (BEG IV 2025) erlauben <strong>Textform</strong> (PDF + Empfangsnachweis, Ausnahme § 2a SchwarzArbG). <strong>Kündigung:</strong> § 22 BBiG &amp; § 623 BGB fordern zwingend <strong>Schriftform auf Papier mit eigenhändiger Unterschrift</strong>!</div>
+      <div class="fa-line fa-hideable">بستن قرارداد آوسبیلدونگ (از ۰۱.۰۸.۲۰۲۴) و ابلاغ شروط قرارداد کار (از ۲۰۲۵) در قالب <strong>Textform</strong> (مثل PDF دیجیتال) مجاز است؛ <u>اما هرگونه فسخ (Kündigung)</u> همچنان اکیداً روی کاغذ با امضای دستی (<strong>Schriftform</strong>) لازم است و ایمیل/واتساپ باطل است!</div>
+    </div>
+
+    <h3 style="margin-top:20px;color:var(--primary);">۱. <span class="ltr" lang="de">Berufsausbildung &amp; Anforderungen an Azubis (1.1)</span></h3>
     <div class="table-wrap">
       <table class="cheat-table">
-        <tr><th style="width:26%;">موضوع</th><th>نکات و عددهای قطعی سر جلسه امتحان</th></tr>
-        <tr>
-          <td><strong>۵ مزیت آوسبیلدونگ</strong></td>
-          <td>
-            <ul class="clean-list">
-              <li>پایه مطمئن و <strong>Schlüsselqualifikationen</strong> (فرصت پیشرفت شغلی / Aufstieg)</li>
-              <li>تحرک شغلی بالاتر (<strong>berufliche Mobilität</strong> — راحت‌تر کار عوض می‌کنی)</li>
-              <li>ریسک کمتر بیکاری | ریسک کمتر بیکاری طولانی‌مدت | ریسک بسیار کمتر فقر (<strong>Armutsrisiko</strong>)</li>
-            </ul>
-          </td>
-        </tr>
-        <tr>
-          <td><strong>الزامات کارآموز (Anforderungen)</strong></td>
-          <td>
-            <ul class="clean-list">
-              <li><strong>از نمودار DIHK (ضعف دانش‌آموزان، ۱۲.۴۶۷ شرکت):</strong> ۱) <strong>انگیزه و تلاش (63 %)</strong> ۲) تاب‌آوری / Belastbarkeit (58 %) ۳) بیان گفتاری/نوشتاری (57 %) ۴) انضباط / Disziplin (52 %) ۵) حساب پایه (46 %) ۶) آداب معاشرت (38 %) ۷) علاقه (32 %) — کمترین مشکل: <strong>کار تیمی / Teamfähigkeit (10 %)</strong>.</li>
-              <li><strong>۴ ستون Schlüsselqualifikationen:</strong> تخصصی (<em>Fach-</em>)، روشی (<em>Methoden-</em>)، اجتماعی (<em>Sozial-</em> مثل کار تیمی و ارتباط تلفنی در Helpdesk) و فردی (<em>Selbstkompetenz</em> مثل وقت‌شناسی، قابلیت اعتماد و یادگیری‌پذیری).</li>
-            </ul>
-          </td>
-        </tr>
-        <tr>
-          <td><strong>آمارهای کلیدی 1.1</strong></td>
-          <td>
-            <ul class="clean-list">
-              <li><strong>بیکاری (IAB 2018):</strong> بی‌مدرک <strong>17,4 %</strong> | کل جامعه <strong>5,3 %</strong> | با آوسبیلدونگ فقط <strong>3,0 %</strong> (تقریباً ۶ برابر کمتر).</li>
-              <li><strong>درآمد ناخالص (2019):</strong> دانشگاهی 5.235 € &gt; با آوسبیلدونگ 3.280 € &gt; بی‌مدرک 2.513 €.</li>
-              <li><strong>فقر نسبی (iwd 2023):</strong> درآمد کمتر از <strong>60 % Median</strong>؛ بیشترین ریسک: بیکاران <strong>50,7 %</strong>، تک‌والدها <strong>41,0 %</strong>، غیراتباع آلمان <strong>35,5 %</strong>.</li>
-            </ul>
-          </td>
-        </tr>
+        <thead>
+          <tr><th style="width:24%;">Thema / موضوع</th><th>Prüfungsrelevante Fakten (DE + <span class="fa-hideable">FA</span>)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="ltr"><strong>5 Vorteile der Ausbildung</strong></div><div class="fa-hideable" style="font-size:0.82rem;color:var(--muted);">۵ مزیت آوسبیلدونگ</div></td>
+            <td>
+              <ul class="clean-list ltr" lang="de">
+                <li>Fundierte Basis &amp; <strong>Schlüsselqualifikationen</strong> (Aufstiegschancen)</li>
+                <li>Höhere <strong>berufliche Mobilität</strong> (leichterer Arbeitsplatzwechsel)</li>
+                <li>Deutlich geringeres Risiko für Arbeitslosigkeit, Langzeitarbeitslosigkeit &amp; Armut (<strong>Armutsrisiko</strong>)</li>
+              </ul>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:8px;">پایه شغلی مطمئن، تحرک شغلی بالاتر و ریسک به‌شدت کمتر بیکاری، بیکاری طولانی‌مدت و فقر.</div>
+            </td>
+          </tr>
+          <tr>
+            <td><div class="ltr"><strong>Anforderungen (DIHK)</strong></div><div class="fa-hideable" style="font-size:0.82rem;color:var(--muted);">الزامات کارآموز</div></td>
+            <td>
+              <ul class="clean-list ltr" lang="de">
+                <li><strong>DIHK-Umfrage (12.467 Betriebe – häufigste Defizite):</strong> 1) Leistungsbereitschaft/Motivation (<strong>63 %</strong>), 2) Belastbarkeit (58 %), 3) Ausdrucksvermögen (57 %), 4) Disziplin (52 %), 5) Grundrechenarten (46 %) — geringstes Defizit: <strong>Teamfähigkeit (10 %)</strong>.</li>
+                <li><strong>4 Säulen der Schlüsselqualifikationen:</strong> Fach-, Methoden-, Sozial- &amp; Selbstkompetenz.</li>
+              </ul>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:8px;">بیشترین ضعف دانش‌آموزان: انگیزه و تلاش (۶۳٪)؛ کمترین ضعف: کار تیمی (۱۰٪). چهار ستون شایستگی: تخصصی، روشی، اجتماعی (مثل Helpdesk) و فردی (وقت‌شناسی و انضباط).</div>
+            </td>
+          </tr>
+          <tr>
+            <td><div class="ltr"><strong>Kennzahlen (1.1)</strong></div><div class="fa-hideable" style="font-size:0.82rem;color:var(--muted);">آمارهای کلیدی</div></td>
+            <td>
+              <ul class="clean-list ltr" lang="de">
+                <li><strong>Arbeitslosenquote (IAB 2018):</strong> Ohne Abschluss <strong>17,4 %</strong> | Gesamt <strong>5,3 %</strong> | Mit Ausbildung <strong>3,0 %</strong>.</li>
+                <li><strong>Bruttoverdienst (2019):</strong> Studium 5.235 € &gt; Ausbildung 3.280 € &gt; Ungelernt 2.513 €.</li>
+                <li><strong>Relative Armut (iwd 2023):</strong> &lt; <strong>60 % Median</strong>; Spitzenrisiko: Arbeitslose 50,7 %, Alleinerziehende 41,0 %, Ausländer 35,5 %.</li>
+              </ul>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:8px;">بیکاری با آوسبیلدونگ تقریباً ۶ برابر کمتر از بی‌مدرک است (۳٪ در برابر ۱۷.۴٪)؛ خط فقر نسبی = زیر ۶۰٪ درآمد میانه.</div>
+            </td>
+          </tr>
+        </tbody>
       </table>
     </div>
 
-    <h3 style="margin-top:20px;color:var(--primary);">۲. کدام قانون دقیقاً چه چیزی را تنظیم می‌کند؟ (سوال حتمی KA!)</h3>
+    <h3 style="margin-top:22px;color:var(--primary);">۲. <span class="ltr" lang="de">Gesetzeszuordnung (Wer regelt was? — KA-Pflichtwissen!)</span></h3>
     <div class="table-wrap">
       <table class="cheat-table">
-        <tr><th style="width:24%;">قانون (Gesetz)</th><th>دقیقاً چه چیزی را تنظیم می‌کند؟</th></tr>
-        <tr><td class="ltr"><strong>BBiG</strong><br><small>Berufsbildungsgesetz</small></td><td>قانون مادر آوسبیلدونگ: قرارداد (§ 11 — <strong>۹ بند جزوه ۲۰۲۱ / ۱۲ بند و Textform از ۰۱.۰۸.۲۰۲۴ با BVaDiG</strong>)، حقوق و وظایف (§§ 13–14)، Freistellung (§ 15)، گواهی (§ 16)، <strong>حداقل حقوق ۲۰۲۶ (§ 17): 724 € / 854 € / 977 € / 1.014 €</strong> (TVAöD بالاتر است)، دوره آزمایشی ۱–۴ ماه (§ 20)، پایان و تمدید تا حداکثر ۱ سال و ۲ تکرار (§§ 21, 37)، فسخ کتبی کاغذی (§ 22).</td></tr>
-        <tr><td class="ltr"><strong>HwO</strong><br><small>Handwerksordnung</small></td><td>مقررات تکمیلی آموزش در صنایع دستی (Handwerk)، ثبت در <strong>Lehrlingsrolle</strong> و شرط Meisterprüfung در حرفه‌های دارای مجوز.</td></tr>
-        <tr><td class="ltr"><strong>JArbSchG</strong><br><small>Jugendarbeitsschutzgesetz</small></td><td>حمایت از نوجوانان ۱۵ تا زیر ۱۸ سال: حداکثر ۸ ساعت/روز و ۴۰ ساعت/هفته، استراحت بالای ۶ ساعت = ۶۰ دقیقه، ممنوعیت شب (۲۰ تا ۶)، مرخصی ۳۰/۲۷/۲۵ Werktag، گواهی پزشکی <strong>Erstuntersuchung</strong>.</td></tr>
-        <tr><td class="ltr"><strong>BGB</strong><br><small>§§ 611a, 613, 622, 623</small></td><td>تعریف قرارداد کار و وظایف اصلی (§ 611a)، انجام شخصی کار (§ 613)، مهلت‌های پایه فسخ قرارداد کار (۲ هفته در Probezeit؛ ۴ هفته به ۱۵ام یا آخر ماه در § 622) و الزام <strong>Schriftform کاغذی</strong> برای هر فسخ (§ 623).</td></tr>
-        <tr><td class="ltr"><strong>NachwG</strong><br><small>Nachweisgesetz (§ 2)</small></td><td>الزام کارفرما به مستندسازی و تحویل کتبی/متنی شروط اصلی قرارداد کار (مخصوصاً وقتی قرارداد شفاهی بسته شده؛ از ۲۰۲۵ Textform هم مجاز است، مگر کارمند Schriftform بخواهد).</td></tr>
-        <tr><td class="ltr"><strong>ArbZG</strong><br><small>Arbeitszeitgesetz</small></td><td>ساعت کار بزرگسالان: حداکثر <strong>48 Std./Woche</strong>، روزانه <strong>8 Std.</strong> (تا <strong>10 Std.</strong> فقط با جبران به میانگین ۸ ساعت ظرف <strong>6 Monate / 24 Wochen</strong>)؛ استراحت بالای ۶ ساعت = <strong>30 Min.</strong>، بالای ۹ ساعت = <strong>45 Min.</strong>؛ <strong>استراحت بین دو شیفت (Ruhezeit، § 5): حداقل 11 Stunden</strong>.</td></tr>
-        <tr><td class="ltr"><strong>BUrlG</strong><br><small>Bundesurlaubsgesetz</small></td><td>حداقل مرخصی سالانه بزرگسالان: <strong>24 Werktage</strong> (هفته ۶ روزه = <strong>20 Arbeitstage</strong> در هفته ۵ روزه).</td></tr>
-        <tr><td class="ltr"><strong>EFZG</strong><br><small>Entgeltfortzahlungsgesetz</small></td><td>پرداخت کامل حقوق هنگام بیماری (<strong>Lohnfortzahlung</strong>) توسط کارفرما تا <strong>6 Wochen</strong> (پس از ۴ هفته سابقه کار).</td></tr>
-        <tr><td class="ltr"><strong>KSchG</strong><br><small>Kündigungsschutzgesetz</small></td><td>حمایت عمومی در برابر اخراج عادی (شرکت بالای ۱۰ کارمند تمام‌وقت + بیش از ۶ ماه سابقه)؛ اخراج فقط با دلیل موجه (<em>personen-, verhaltens-, betriebsbedingt</em>)؛ مهلت شکایت فقط <strong>3 Wochen</strong>.</td></tr>
-        <tr><td class="ltr"><strong>TVG / BetrVG / LPersVG</strong></td><td><strong>TVG:</strong> قرارداد تعرفه‌ای (اتحادیه + کارفرما، مثل TVöD) | <strong>BetrVG:</strong> Betriebsrat بخش خصوصی | <strong>LPersVG RLP:</strong> Personalrat بخش دولتی (مثل <strong>Stadtverwaltung Trier</strong>).</td></tr>
-        <tr><td class="ltr"><strong>§ 109 GewO</strong></td><td>حق قانونی کارمند برای دریافت <strong>Arbeitszeugnis</strong> مکتوب (ساده یا qualifiziert) در پایان قرارداد کار (برای کارآموز: § 16 BBiG).</td></tr>
+        <thead>
+          <tr><th style="width:24%;">Gesetz / قانون</th><th>Regelungsinhalt (DE) &amp; <span class="fa-hideable">نکته فارسی</span></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="ltr"><strong>BBiG</strong><div style="font-size:0.78rem;color:var(--muted);">Berufsbildungsgesetz</div></td>
+            <td>
+              <div class="ltr">Grundgesetz der Berufsausbildung: Vertrag (§ 11: 9 Punkte Skript / <strong>12 Angaben &amp; Textform seit 01.08.2024</strong>), Pflichten (§§ 13–14), Freistellung (§ 15), Zeugnis (§ 16), <strong>Mindestvergütung 2026 (§ 17): 724 / 854 / 977 / 1.014 €</strong>, Probezeit 1–4 Mon. (§ 20), Verlängerung max. 1 Jahr / 2× Wiederholung (§§ 21, 37), Schriftform-Kündigung (§ 22).</div>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:8px;">قانون مادر آوسبیلدونگ (قرارداد، حقوق و وظایف، دوره آزمایشی ۱–۴ ماه، کف حقوق ۲۰۲۶ و فسخ کتبی). در بخش دولتی (<strong>TVAöD</strong>) حقوق بالاتر از کف قانونی است.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="ltr"><strong>HwO</strong><div style="font-size:0.78rem;color:var(--muted);">Handwerksordnung</div></td>
+            <td>
+              <div class="ltr">Ausbildung im Handwerk, Eintragung in die <strong>Lehrlingsrolle</strong> (HWK), Meisterpflicht in zulassungspflichtigen Handwerken.</div>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:8px;">مقررات آموزش در صنایع دستی، ثبت در Lehrlingsrolle و شرط Meisterprüfung.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="ltr"><strong>JArbSchG</strong><div style="font-size:0.78rem;color:var(--muted);">Jugendarbeitsschutz</div></td>
+            <td>
+              <div class="ltr">Jugendliche (15 bis &lt; 18 J.): max. <strong>8 Std./Tag</strong>, <strong>40 Std./Woche</strong>; Pause &gt; 6 Std. = <strong>60 Min.</strong>; Nachtruhe 20–06 Uhr; Urlaub 30 / 27 / 25 Werktage; <strong>Erstuntersuchung</strong>.</div>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:8px;">حمایت از نوجوانان ۱۵ تا زیر ۱۸ سال (حداکثر ۴۰ ساعت، استراحت ۶۰ دقیقه بالای ۶ ساعت، ممنوعیت شب و معاینه پزشکی اولیه).</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="ltr"><strong>BGB</strong><div style="font-size:0.78rem;color:var(--muted);">§§ 611a, 613, 622, 623</div></td>
+            <td>
+              <div class="ltr">Arbeitsvertrag &amp; Hauptpflichten (§ 611a), höchstpersönliche Leistung (§ 613), Kündigungsfristen (§ 622: 2 Wo. Probezeit / 4 Wo. zum 15. oder Monatsende), zwingende <strong>Schriftform</strong> (§ 623).</div>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:8px;">پایه حقوقی قرارداد کار، انجام شخصی کار، مهلت‌های فسخ و الزام فرم کاغذی با امضای دستی برای هر فسخ.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="ltr"><strong>NachwG</strong><div style="font-size:0.78rem;color:var(--muted);">§ 2 Nachweisgesetz</div></td>
+            <td>
+              <div class="ltr">Dokumentationspflicht wesentlicher Vertragsbedingungen (seit BEG IV 2025 auch in <strong>Textform</strong>, Ausnahme § 2a SchwarzArbG; Schriftform auf Verlangen).</div>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:8px;">الزام کارفرما به ارائه مستند شروط اصلی قرارداد کار (از ۲۰۲۵ در Textform نیز مجاز است، مگر کارمند فرم کاغذی بخواهد).</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="ltr"><strong>ArbZG</strong><div style="font-size:0.78rem;color:var(--muted);">Arbeitszeitgesetz</div></td>
+            <td>
+              <div class="ltr">Erwachsene: max. <strong>48 Std./Woche</strong>, <strong>8 Std./Tag</strong> (bis 10 Std. bei Ausgleich in 6 Mon./24 Wo.); Pause &gt; 6 Std. = <strong>30 Min.</strong>, &gt; 9 Std. = <strong>45 Min.</strong>; <strong>Ruhezeit (§ 5): mind. 11 Std.</strong></div>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:8px;">ساعت کار بزرگسالان، استراحت روزانه ۳۰/۴۵ دقیقه و حداقل ۱۱ ساعت استراحت پیوسته بین دو روز کاری.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="ltr"><strong>BUrlG &amp; EFZG</strong><div style="font-size:0.78rem;color:var(--muted);">Urlaub &amp; Krankheit</div></td>
+            <td>
+              <div class="ltr"><strong>BUrlG:</strong> mind. <strong>24 Werktage</strong> (6-Tage-Woche = 20 Arbeitstage bei 5-Tage-Woche). | <strong>EFZG:</strong> volle Entgeltfortzahlung bei Krankheit bis <strong>6 Wochen</strong> (nach 4 Wo. Wartezeit).</div>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:8px;">حداقل مرخصی سالانه بزرگسالان (۲۴ Werktag = ۲۰ روز در هفته ۵ روزه) و پرداخت کامل حقوق بیماری تا ۶ هفته.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="ltr"><strong>KSchG &amp; § 109 GewO</strong><div style="font-size:0.78rem;color:var(--muted);">Schutz &amp; Zeugnis</div></td>
+            <td>
+              <div class="ltr"><strong>KSchG:</strong> Betrieb &gt; 10 Vollzeit-MA &amp; &gt; 6 Mon. Zugehörigkeit → nur personen-, verhaltens- oder betriebsbedingt; Klagefrist <strong>3 Wochen</strong>. | <strong>§ 109 GewO:</strong> Arbeitszeugnis für Arbeitnehmer (Azubi: § 16 BBiG).</div>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:8px;">حمایت عمومی در برابر اخراج عادی (شرکت بالای ۱۰ نفر + بالای ۶ ماه سابقه؛ مهلت شکایت فقط ۳ هفته) و حق دریافت گواهی کار.</div>
+            </td>
+          </tr>
+          <tr>
+            <td class="ltr"><strong>TVG / BetrVG / LPersVG</strong><div style="font-size:0.78rem;color:var(--muted);">Tarif &amp; Mitbestimmung</div></td>
+            <td>
+              <div class="ltr"><strong>TVG:</strong> Tarifverträge (z. B. TVöD / TVAöD) | <strong>BetrVG:</strong> Betriebsrat (Privatwirtschaft) | <strong>LPersVG RLP:</strong> <strong>Personalrat</strong> im öffentlichen Dienst (<strong>Stadtverwaltung Trier</strong>).</div>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:8px;">تفکیک حیاتی: بخش خصوصی = Betriebsrat (BetrVG) | بخش دولتی مثل شهرداری تریر = <strong>Personalrat</strong> (LPersVG RLP) و تعرفه <strong>TVöD / TVAöD</strong>.</div>
+            </td>
+          </tr>
+        </tbody>
       </table>
     </div>
 
-    <h3 style="margin-top:20px;color:var(--primary);">۳. مقایسه مستقیم دو قرارداد (محتوا، شکل، Probezeit و فسخ)</h3>
+    <h3 style="margin-top:22px;color:var(--primary);">۳. <span class="ltr" lang="de">Direktvergleich: Ausbildungsvertrag vs. Arbeitsvertrag</span></h3>
     <div class="table-wrap">
       <table class="cheat-table">
-        <tr><th style="width:22%;">معیار</th><th style="width:39%;">Berufsausbildungsvertrag (BBiG)</th><th style="width:39%;">Arbeitsvertrag (BGB / NachwG)</th></tr>
-        <tr><td><strong>آزادی و شکل</strong></td><td>آزادی به‌شدت محدود. <strong>تله دوگانه § 11 BBiG:</strong> جزوه ۲۰۲۱ معلم: <em>Schriftform zwingend</em> و ۹ بند | قانون فعلی از ۰۱.۰۸.۲۰۲۴ (<strong>BVaDiG</strong>، معتبر در ۲۰۲۶): <strong>Textform</strong> (مثل PDF دیجیتال + <em>Empfangsnachweis</em> + <strong>3 Jahre Aufbewahrung</strong>) و <strong>12 Mindestangaben</strong>. <u>مهم:</u> <strong>فسخ (§ 22 BBiG &amp; § 623 BGB)</strong> همچنان اکیداً <strong>Schriftform کاغذی با امضای دستی</strong> است!</td><td>آزادی بسیار زیاد (در چارچوب قانون و تعرفه). حتی <strong>شفاهی (mündlich)</strong> هم معتبر است (توصیه: کتبی + الزام مستندسازی کارفرما طبق § 2 NachwG، از ۲۰۲۵ در Textform هم مجاز به جز § 2a SchwarzArbG).</td></tr>
-        <tr><td><strong>موارد اجباری &amp; حقوق پایه</strong></td><td><strong>۹ بند اصلی در جزوه (۱۲ بند در § 11 BBiG ۲۰۲۴/۲۰۲۶):</strong> نوع/هدف/برنامه زمانی، شروع و مدت، آموزش بیرون از شرکت، ساعت روزانه، Probezeit، Vergütung، مرخصی، شرایط فسخ، اشاره به Tarif-/Betriebs-/Dienstvereinbarung (+ در قانون جدید: محل آموزش، جزئیات پرداخت و اضافه‌کاری، نام طرفین).<br><strong>حداقل حقوق کارآموزی ۲۰۲۶ (§ 17 BBiG):</strong> سال ۱: <strong>724 €</strong> | سال ۲: <strong>854 €</strong> | سال ۳: <strong>977 €</strong> | سال ۴: <strong>1.014 €</strong> (در بخش دولتی <strong>TVAöD / TVöD</strong> بالاتر می‌پردازد!).</td><td><strong>۸ بند اصلی (جزوه 1.3 &amp; NachwG):</strong> نوع فعالیت، تاریخ شروع، Probezeit، نوع و مبلغ حقوق (Lohn/Gehalt)، ساعت کاری، مرخصی، مهلت‌های فسخ، مزایای جانبی (و محل کار/تعرفه).</td></tr>
-        <tr><td><strong>Probezeit</strong></td><td><strong>اجباری:</strong> حداقل <strong>1 Monat</strong>، حداکثر <strong>4 Monate</strong> (§ 20 BBiG).</td><td><strong>اختیاری:</strong> حداکثر <strong>6 Monate</strong> (§ 622 Abs. 3 BGB).</td></tr>
-        <tr><td><strong>فسخ در Probezeit</strong></td><td>هر دو طرف، <strong>کتبی، بدون دلیل و فوری (fristlos)</strong>.</td><td>هر دو طرف، کتبی، بدون دلیل اما با مهلت <strong>2 Wochen</strong>.</td></tr>
-        <tr><td><strong>فسخ بعد از Probezeit</strong></td><td>• شرکت: <strong>فقط فوری با دلیل سنگین</strong> (wichtiger Grund).<br>• کارآموز: فوری با دلیل سنگین، یا <strong>4 Wochen</strong> فقط برای <strong>ترک آموزش یا تغییر رشته</strong> (نه عوض کردن شرکت در همون رشته!).<br>• همیشه <strong>کتبی و با ذکر دلیل</strong>.</td><td>• هر دو طرف: عادی با مهلت پایه <strong>4 Wochen zum 15. oder Monatsende</strong> (§ 622 BGB؛ با سابقه بیشتر برای کارفرما طولانی‌تر) یا فوری با دلیل سنگین (§ 626 BGB).<br>• در شرکت‌های بزرگ محدود به <strong>KSchG</strong>.</td></tr>
-        <tr><td><strong>هرم قوانین کار</strong></td><td colspan="2"><strong>۱. Gesetze</strong> (دولت) ➔ <strong>۲. Tarifverträge</strong> (اتحادیه و کارفرما مثل TVöD) ➔ <strong>۳. Betriebs-/Dienstvereinbarung</strong> ➔ <strong>۴. Einzelarbeitsvertrag</strong>.<br>اصل طلایی (<strong>Günstigkeitsprinzip</strong>): <u>فقط بهتر شدن به نفع کارمند مجاز است، نه بدتر شدن!</u></td></tr>
+        <thead>
+          <tr><th style="width:20%;">Kriterium</th><th style="width:40%;">Berufsausbildungsvertrag (BBiG)</th><th style="width:40%;">Arbeitsvertrag (BGB / NachwG)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="ltr"><strong>Form &amp; Freiheit</strong></div><div class="fa-hideable" style="font-size:0.8rem;color:var(--muted);">شکل و آزادی</div></td>
+            <td>
+              <div class="ltr">Stark eingeschränkt. Skript 2021: Schriftform (9 Angaben) | <strong>Gesetz 2024/2026 (BVaDiG): Textform</strong> (PDF + Empfangsnachweis, 3 J. Aufbewahrung, <strong>12 Mindestangaben</strong>).</div>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:6px;">آزادی محدود؛ قانون جدید Textform و ۱۲ بند اجباری دارد.</div>
+            </td>
+            <td>
+              <div class="ltr">Hohe Vertragsfreiheit (im Rahmen von Gesetz &amp; Tarif). Auch <strong>mündlich</strong> wirksam; Nachweispflicht nach <strong>§ 2 NachwG</strong> (Textform seit 2025).</div>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:6px;">آزادی بالا؛ حتی شفاهی هم معتبر است ولی کارفرما باید مستندش کند.</div>
+            </td>
+          </tr>
+          <tr>
+            <td><div class="ltr"><strong>Probezeit</strong></div><div class="fa-hideable" style="font-size:0.8rem;color:var(--muted);">دوره آزمایشی</div></td>
+            <td>
+              <div class="ltr"><strong>Pflicht:</strong> mind. <strong>1 Monat</strong>, max. <strong>4 Monate</strong> (§ 20 BBiG).</div>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:6px;">اجباری: ۱ تا ۴ ماه.</div>
+            </td>
+            <td>
+              <div class="ltr"><strong>Freiwillig:</strong> max. <strong>6 Monate</strong> (§ 622 Abs. 3 BGB).</div>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:6px;">اختیاری: حداکثر ۶ ماه.</div>
+            </td>
+          </tr>
+          <tr>
+            <td><div class="ltr"><strong>Kündigung in Probezeit</strong></div><div class="fa-hideable" style="font-size:0.8rem;color:var(--muted);">فسخ در آزمایشی</div></td>
+            <td>
+              <div class="ltr">Beidseitig <strong>fristlos, ohne Grund</strong>, zwingend schriftlich (§ 22 BBiG).</div>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:6px;">دوطرفه، فوری، بدون دلیل و کتبی کاغذی.</div>
+            </td>
+            <td>
+              <div class="ltr">Beidseitig mit <strong>2 Wochen Frist</strong>, ohne Grund, zwingend schriftlich (§ 623 BGB).</div>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:6px;">دوطرفه با مهلت ۲ هفته، بدون دلیل و کتبی کاغذی.</div>
+            </td>
+          </tr>
+          <tr>
+            <td><div class="ltr"><strong>Kündigung nach Probezeit</strong></div><div class="fa-hideable" style="font-size:0.8rem;color:var(--muted);">فسخ بعد از آزمایشی</div></td>
+            <td>
+              <ul class="clean-list ltr" lang="de">
+                <li><strong>Betrieb:</strong> nur fristlos aus <em>wichtigem Grund</em>.</li>
+                <li><strong>Azubi:</strong> fristlos aus wichtigem Grund ODER <strong>4 Wochen</strong> nur bei Aufgabe / Berufswechsel (nicht bloßer Betriebswechsel!).</li>
+                <li>Immer <strong>schriftlich &amp; begründet</strong>.</li>
+              </ul>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:6px;">شرکت حق اخراج عادی ندارد؛ کارآموز فقط برای ترک آموزش یا تغییر رشته مهلت ۴ هفته دارد (نه عوض کردن شرکت در همان رشته!).</div>
+            </td>
+            <td>
+              <ul class="clean-list ltr" lang="de">
+                <li><strong>Ordentlich:</strong> 4 Wochen zum 15. oder Monatsende (§ 622 BGB; länger bei langer Betriebszugehörigkeit).</li>
+                <li><strong>Fristlos:</strong> aus wichtigem Grund (§ 626 BGB).</li>
+                <li>Ggf. Schutz durch <strong>KSchG</strong>.</li>
+              </ul>
+              <div class="fa-panel rtl fa-hideable" style="margin-top:6px;">فسخ عادی با مهلت ۴ هفته به ۱۵ام یا آخر ماه (محدود به KSchG) یا فوری با دلیل سنگین.</div>
+            </td>
+          </tr>
+        </tbody>
       </table>
+    </div>
+
+    <div class="callout callout-law">
+      <div class="callout-head">📌 Normenpyramide &amp; Günstigkeitsprinzip / هرم قوانین کار</div>
+      <div class="de-line"><strong>1. Gesetze</strong> → <strong>2. Tarifverträge (TVöD / TVAöD)</strong> → <strong>3. Betriebs-/Dienstvereinbarung</strong> → <strong>4. Einzelarbeitsvertrag</strong>. Abweichungen nach unten sind nur <strong>zugunsten des Arbeitnehmers</strong> zulässig (Günstigkeitsprinzip)!</div>
+      <div class="fa-line fa-hideable">در هرم حقوق کار، هر لایه پایین‌تر فقط می‌تواند شرایط را به نفع کارمند <strong>بهتر</strong> کند و هرگز حق بدتر کردن حداقل‌های لایه‌های بالاتر را ندارد!</div>
     </div>
   `,
 
@@ -90,20 +215,28 @@ window.COURSES.push({
       blocks: [
         {
           h: "۵ دلیل طلایی برای «Ausbildung lohnt sich!»",
+          de: `<ul class="clean-list ltr">
+            <li>Sichere berufliche Basis &amp; Erwerb von <strong>Schlüsselqualifikationen</strong> (Aufstiegschancen).</li>
+            <li>Höhere <strong>berufliche Mobilität</strong> (leichterer Wechsel zwischen Betrieben und Branchen).</li>
+            <li>Deutlich geringeres Risiko für Arbeitslosigkeit, Langzeitarbeitslosigkeit und Armut (<strong>Armutsrisiko</strong>).</li>
+            <li><strong>IAB-Arbeitslosenquote (2018):</strong> ohne Berufsabschluss <strong>17,4 %</strong> | Durchschnitt <strong>5,3 %</strong> | mit Ausbildung nur <strong>3,0 %</strong>.</li>
+            <li><strong>Bruttoverdienst (2019):</strong> Studium 5.235 € &gt; Ausbildung 3.280 € &gt; ohne Abschluss 2.513 €.</li>
+          </ul>`,
           p: `<ul class="clean-list">
-            <li>ساختن پایه مطمئن و یادگیری <span class="chip">Schlüsselqualifikationen</span> (مهارت‌های کلیدی برای پیشرفت و ارتقای شغلی).</li>
-            <li>تحرک شغلی بالاتر (<span class="chip">berufliche Mobilität</span>): راحت‌تر می‌توانی محل کار عوض کنی.</li>
-            <li>ریسک بسیار کمتر بیکاری، بیکاری طولانی‌مدت و فقر (<span class="chip">Armutsrisiko</span>).</li>
-            <li><strong>آمار بیکاری IAB (۲۰۱۸):</strong> بدون آوسبیلدونگ <strong>17,4 %</strong>، کل جامعه <strong>5,3 %</strong>، با آوسبیلدونگ فقط <strong>3,0 %</strong> (تقریباً ۶ برابر کمتر!).</li>
-            <li><strong>درآمد ناخالص (۲۰۱۹):</strong> دانشگاهی 5.235 € &gt; با آوسبیلدونگ 3.280 € &gt; بدون آوسبیلدونگ 2.513 €.</li>
+            <li>با آوسبیلدونگ هم پایه شغلی محکم و مهارت‌های کلیدی (<span class="chip">Schlüsselqualifikationen</span>) به دست می‌آوری و هم راحت‌تر شغل عوض می‌کنی (<span class="chip">berufliche Mobilität</span>).</li>
+            <li>نرخ بیکاری افراد با آوسبیلدونگ فقط <strong>۳٪</strong> است (تقریباً ۶ برابر کمتر از افراد بی‌مدرک با ۱۷.۴٪!).</li>
           </ul>`
         },
         {
           h: "فقر نسبی (iwd 2023) و نمودار OECD",
+          de: `<ul class="clean-list ltr">
+            <li><strong>Relative Einkommensarmut:</strong> Einkommen unter <strong>60 % des Medians</strong> der Gesellschaft.</li>
+            <li><strong>Höchste Risikogruppen (iwd 2023):</strong> Arbeitslose <strong>50,7 %</strong>, Alleinerziehende <strong>41,0 %</strong>, Ausländer <strong>35,5 %</strong>.</li>
+            <li><strong>OECD-Vergleich (Skript 1.1):</strong> Deutschland zählt bei Steuern &amp; Sozialabgaben zu den <strong>Hochsteuerländern</strong> (geringerer Nettoanteil als z. B. Schweiz oder Niederlande).</li>
+          </ul>`,
           p: `<ul class="clean-list">
-            <li><strong>فقر نسبی (<span class="chip">relative Einkommensarmut</span>):</strong> زمانی است که درآمد فرد کمتر از <strong>60 % درآمد میانه (Median)</strong> جامعه باشد.</li>
-            <li><strong>گروه‌های پرریسک (iwd 2023):</strong> بیکاران <strong>50,7 %</strong>، تک‌والدها <strong>41,0 %</strong>، افراد بدون تابعیت آلمان <strong>35,5 %</strong>.</li>
-            <li><strong>نمودار OECD (صفحه ۴ جزوه 1.1):</strong> آلمان در بار مالیات و بیمه‌ها روی کار کارمندی یک <span class="chip">Hochsteuerland</span> است و سهم خالص (Netto) آن در مقایسه با سوئیس و هلند پایین‌تر است.</li>
+            <li>تعریف قطعی فقر نسبی در امتحان: درآمد کمتر از <strong>۶۰٪ درآمد میانه (Median)</strong>.</li>
+            <li>در نمودار OECD آلمان یک <span class="chip">Hochsteuerland</span> است و سهم خالص (Netto) حقوق نسبت به سوئیس و هلند پایین‌تر است.</li>
           </ul>`
         }
       ],
@@ -122,18 +255,25 @@ window.COURSES.push({
       blocks: [
         {
           h: "دو مکان یادگیری + نقش نظارتی اتاق‌ها",
+          de: `<ul class="clean-list ltr">
+            <li><strong>Ausbildungsbetrieb</strong> (z. B. Stadtverwaltung Trier): fachpraktische Ausbildung im realen Arbeitsalltag.</li>
+            <li><strong>Berufsschule</strong> (z. B. BBS GuT Trier): Fachtheorie &amp; Allgemeinbildung.</li>
+            <li><strong>Zuständige Stellen (IHK / HWK):</strong> 1) Überwachung der Ausbildung &amp; Verzeichnis der Ausbildungsverträge (Handwerk: <strong>Lehrlingsrolle</strong>), 2) Organisation überbetrieblicher Lehrgänge, 3) Durchführung von Zwischen-/AP1- und Abschlussprüfungen.</li>
+          </ul>`,
           p: `<ul class="clean-list">
-            <li><span class="chip">Ausbildungsbetrieb</span> (مثلاً <strong>Stadtverwaltung Trier</strong>): آموزش عملی تخصصی در محیط کار واقعی (<span class="chip">fachpraktische Ausbildung</span>).</li>
-            <li><span class="chip">Berufsschule</span> (مثلاً <strong>BBS GuT Trier</strong>): تئوری تخصصی و آموزش عمومی (<span class="chip">Fachtheorie &amp; Allgemeinbildung</span>).</li>
-            <li><span class="chip">Kammern (IHK / HWK)</span>: ۱) نظارت بر آموزش و ثبت قراردادها (در صنایع دستی: <span class="chip">Lehrlingsrolle</span>)، ۲) سازماندهی آموزش فراشرکتی، ۳) برگزاری امتحانات میان‌دوره و پایانی.</li>
+            <li>آموزش دوگانه روی دو ستون می‌چرخد: <strong>محل کار</strong> (کار عملی در شهرداری تریر) + <strong>مدرسه حرفه‌ای</strong> (تئوری تخصصی در BBS GuT Trier).</li>
+            <li>اتاق‌ها (<strong>IHK / HWK</strong>) ناظر، ثبت‌کننده قرارداد و برگزارکننده امتحانات رسمی هستند.</li>
           </ul>`
         },
         {
           h: "تفکیک ۳ اسم شبیه هم (تله پرتکرار!)",
+          de: `<ul class="clean-list ltr">
+            <li><strong>Ausbildender:</strong> Vertragspartner (Betrieb bzw. Behörde, z. B. Stadtverwaltung Trier).</li>
+            <li><strong>Ausbilder:</strong> Fachlich &amp; persönlich geeignete Person mit <strong>AEVO</strong>-Nachweis (im Handwerk meist Meisterprüfung), die praktisch ausbildet.</li>
+            <li><strong>Auszubildender (Azubi):</strong> Lernender (bei Minderjährigen unter 18 J. Zustimmung der gesetzlichen Vertreter zwingend).</li>
+          </ul>`,
           p: `<ul class="clean-list">
-            <li><span class="chip">Ausbildender</span>: خود شرکت یا شهرداری که طرف قرارداد است (مثلاً Stadtverwaltung Trier).</li>
-            <li><span class="chip">Ausbilder</span>: شخص واجد صلاحیت فنی و فردی که مدرک <span class="chip">AEVO</span> (در صنایع دستی غالباً Meisterprüfung) دارد و عملاً آموزش می‌دهد.</li>
-            <li><span class="chip">Auszubildender</span>: خود کارآموز (برای زیر ۱۸ سال حتماً امضای والدین لازم است).</li>
+            <li><span class="chip">Ausbildender</span> = خود شرکت/شهرداری طرف قرارداد | <span class="chip">Ausbilder</span> = مربی دارای مدرک AEVO | <span class="chip">Auszubildender</span> = خود کارآموز.</li>
           </ul>`
         }
       ],
@@ -146,18 +286,26 @@ window.COURSES.push({
       blocks: [
         {
           h: "بندهای اجباری قرارداد (§ 11 BBiG)، تله Textform و حداقل حقوق ۲۰۲۶ (§ 17 BBiG)",
+          de: `<ul class="clean-list ltr">
+            <li><strong>§ 11 BBiG (Skript 2021 vs. BVaDiG ab 01.08.2024 / 2026):</strong> 9 Kernangaben im Skript (Art/Ziel/Gliederung, Beginn/Dauer, Maßnahmen außerhalb, tägliche Arbeitszeit, Probezeit, Vergütung, Urlaub, Kündigung, Tarif-/Betriebs-/Dienstvereinbarung) — aktuell <strong>12 Mindestangaben</strong> auch in <strong>Textform</strong> (PDF + Empfangsnachweis + 3 Jahre Aufbewahrung).</li>
+            <li><strong>Wichtige Ausnahme:</strong> Kündigung (<strong>§ 22 BBiG</strong>) bleibt zwingend <strong>Schriftform auf Papier</strong>!</li>
+            <li><strong>Mindestausbildungsvergütung 2026 (§ 17 BBiG):</strong> 1. Jahr <strong>724 €</strong> | 2. Jahr <strong>854 €</strong> | 3. Jahr <strong>977 €</strong> | 4. Jahr <strong>1.014 €</strong> (TVAöD im öffentlichen Dienst liegt deutlich darüber).</li>
+            <li><strong>3 Bestandteile der Ausbildungsordnung:</strong> Berufsbild, Ausbildungsrahmenplan, Prüfungsanforderungen.</li>
+          </ul>`,
           p: `<ul class="clean-list">
-            <li><strong>۹ مورد اجباری (جزوه 1.2 / سال ۲۰۲۱):</strong> ۱) نوع، تقسیم‌بندی موضوعی/زمانی و هدف ۲) شروع و مدت ۳) آموزش خارج از محل کار ۴) ساعت کار روزانه ۵) مدت Probezeit ۶) مبلغ و زمان Vergütung ۷) مدت مرخصی ۸) شرایط فسخ ۹) اشاره به Tarifvertrag / Betriebs- یا Dienstvereinbarung.</li>
-            <li><strong>تله دوگانه § 11 BBiG (جزوه ۲۰۲۱ در برابر قانون ۲۰۲۴/۲۰۲۶ — BVaDiG):</strong> در جزوه قدیمی معلم آمده <span class="chip">Schriftform zwingend</span> و ۹ بند؛ اما از <strong>۰۱.۰۸.۲۰۲۴</strong> قانون فعلی (<strong>BVaDiG</strong>) برای تنظیم قرارداد، قالب <span class="chip">Textform</span> (مثلاً PDF دیجیتال با <span class="chip">Empfangsnachweis</span> و <strong>نگهداری ۳ ساله / 3 Jahre Aufbewahrung</strong>) را مجاز کرده و فهرست را به <strong>12 Mindestangaben</strong> گسترش داده است. <u>هشدار حیاتی:</u> <strong>فسخ (Kündigung طبق § 22 BBiG و § 623 BGB)</strong> همچنان اکیداً <span class="chip">Schriftform</span> کاغذی با امضای دستی می‌خواهد!</li>
-            <li><strong>حداقل حقوق کارآموزی ۲۰۲۶ (<span class="chip">§ 17 BBiG Mindestausbildungsvergütung</span>):</strong> برای شروع آموزش در سال ۲۰۲۶: سال اول <strong>724 €</strong> | سال دوم <strong>854 €</strong> | سال سوم <strong>977 €</strong> | سال چهارم <strong>1.014 €</strong> (نکته: در بخش دولتی مثل <strong>Stadtverwaltung Trier</strong> قرارداد تعرفه‌ای <strong>TVAöD / TVöD</strong> حقوق بالاتری می‌پردازد).</li>
-            <li><strong>۳ بخش <span class="chip">Ausbildungsordnung</span>:</strong> ۱) Berufsbild (دانش و مهارت‌ها) ۲) Ausbildungsrahmenplan (روند محتوایی و زمانی) ۳) شرایط امتحانات.</li>
+            <li>تله دوگانه را بلد باش: در جزوه ۲۰۲۱ آمده Schriftform و ۹ بند؛ ولی از ۲۰۲۴ با قانون <strong>BVaDiG</strong> قرارداد می‌تواند در <strong>Textform</strong> (با رسید دریافت و نگهداری ۳ ساله) و ۱۲ بند باشد. <u>اما فسخ هنوز فقط کاغذی است!</u></li>
+            <li>کف حقوق کارآموزی ۲۰۲۶: <strong>724 / 854 / 977 / 1.014 €</strong> (در شهرداری تریر <strong>TVAöD</strong> خیلی بالاتر می‌پردازد).</li>
           </ul>`
         },
         {
           h: "قاعده آینه‌ای: حقوق کارآموز = وظایف شرکت!",
+          de: `<ul class="clean-list ltr">
+            <li><strong>Pflichten des Azubis (§ 13 BBiG):</strong> Lernpflicht, Besuch der Berufsschule, Weisungsgebundenheit, Betriebsordnung, pfleglicher Umgang mit Arbeitsmitteln, <strong>Schweigepflicht</strong>, Führen des <strong>Berichtshefts</strong>.</li>
+            <li><strong>Pflichten des Ausbildenden (§ 14 BBiG):</strong> Ausbildungspflicht, Bestellung geeigneter Ausbilder, <strong>kostenlose Ausbildungsmittel</strong>, <strong>Freistellung</strong> für Berufsschule &amp; Prüfungen, nur Aufgaben gemäß <strong>Ausbildungszweck</strong>, Vergütung &amp; <strong>Zeugnis (§ 16 BBiG)</strong>.</li>
+          </ul>`,
           p: `<ul class="clean-list">
-            <li><strong>وظایف کارآموز (§ 13 BBiG):</strong> انجام دقیق وظایف (Lernpflicht)، شرکت در مدرسه و دوره‌ها، پیروی از دستورات، رعایت نظم محیط کار، مراقبت از ابزار و سیستم‌ها، <strong>رازداری (<span class="chip">Schweigepflicht</span>)</strong>، نوشتن دفترچه گزارش (<span class="chip">Berichtsheft</span>).</li>
-            <li><strong>وظایف شرکت (§ 14 BBiG):</strong> انتقال مهارت‌ها، تعیین Ausbilder واجد شرایط، <strong>تامین رایگان وسایل آموزشی (<span class="chip">Ausbildungsmittel kostenlos</span>)</strong>، آزاد کردن برای مدرسه و امتحان (<span class="chip">Freistellung</span>)، سپردن فقط کارهای مرتبط با <span class="chip">Ausbildungszweck</span>، پرداخت Vergütung و صدور گواهی پایان دوره (<span class="chip">Zeugnis</span>).</li>
+            <li>هر وظیفه‌ای که شرکت دارد (§ 14)، دقیقاً حق توست: وسایل آموزشی رایگان، آزاد کردن برای مدرسه/امتحان، پرهیز از کارهای بی‌ربط، پرداخت حقوق و صدور گواهی پایان دوره.</li>
+            <li>وظایف کلیدی تو (§ 13): یادگیری، حضور در مدرسه، رازداری (<span class="chip">Schweigepflicht</span>) و نوشتن <span class="chip">Berichtsheft</span>.</li>
           </ul>`
         }
       ],
@@ -170,20 +318,28 @@ window.COURSES.push({
       blocks: [
         {
           h: "قواعد دقیق §§ 20–22 BBiG (صددرصد سوال امتحان!)",
+          de: `<ul class="clean-list ltr">
+            <li><strong>Probezeit (§ 20 BBiG):</strong> zwingend mind. <strong>1 Monat</strong>, max. <strong>4 Monate</strong> → Kündigung beidseitig <strong>fristlos, ohne Grund, schriftlich</strong>.</li>
+            <li><strong>Nach der Probezeit – Betrieb:</strong> KEINE ordentliche Kündigung! Nur <strong>fristlos aus wichtigem Grund</strong> (z. B. Diebstahl, Gewalt).</li>
+            <li><strong>Nach der Probezeit – Azubi:</strong> fristlos aus wichtigem Grund ODER mit <strong>4 Wochen Frist</strong> ausschließlich bei <strong>Aufgabe der Berufsausbildung</strong> oder <strong>Berufswechsel</strong> (nicht bloßer Betriebswechsel!).</li>
+            <li><strong>Formpflicht (§ 22 Abs. 3 BBiG):</strong> nach der Probezeit stets <strong>schriftlich (Papier + Unterschrift) und unter Angabe der Gründe</strong>.</li>
+          </ul>`,
           p: `<ul class="clean-list">
-            <li><strong>دوره آزمایشی (<span class="chip">Probezeit</span>):</strong> اجباری، حداقل <strong>1 Monat</strong> و حداکثر <strong>4 Monate</strong>. در این مدت هر دو طرف می‌توانند <strong>کتبی، فوری (fristlos) و بدون ذکر دلیل</strong> فسخ کنند.</li>
-            <li><strong>بعد از Probezeit — شرکت (Ausbildender):</strong> <u>حق اخراج عادی ندارد!</u> فقط و فقط فوری با دلیل موجه سنگین (<span class="chip">wichtiger Grund</span> مثل سرقت یا خشونت).</li>
-            <li><strong>بعد از Probezeit — کارآموز (Azubi):</strong> یا فوری با دلیل سنگین، یا با مهلت <strong>4 Wochen</strong> <u>فقط</u> برای <strong>ترک آموزش (Aufgabe)</strong> یا <strong>تغییر به یک رشته شغلی دیگر</strong> (نه عوض کردن شرکت در همان رشته!).</li>
-            <li><strong>فرم اجباری فسخ:</strong> بعد از Probezeit هر فسخی باید <strong>کتبی روی کاغذ با امضای دستی و با ذکر دلیل (<span class="chip">schriftlich und begründet</span>)</strong> باشد.</li>
+            <li>دوره آزمایشی آوسبیلدونگ اجباری و ۱ تا ۴ ماه است (فسخ فوری و بدون دلیل، ولی کتبی).</li>
+            <li>بعد از دوره آزمایشی، شرکت اصلاً حق اخراج عادی ندارد؛ کارآموز هم مهلت ۴ هفته‌ای را <u>فقط</u> برای ترک آموزش یا تغییر رشته دارد (نه رفتن به شرکت دیگر در همان رشته!).</li>
           </ul>`
         },
         {
           h: "پایان، ورود به امتحان، تکرار و ادامه همکاری (Übernahme)",
+          de: `<ul class="clean-list ltr">
+            <li><strong>Beendigung (§ 21 BBiG):</strong> endet sofort mit Bekanntgabe des bestandenen Prüfungsergebnisses (auch vor Vertragsdatum).</li>
+            <li><strong>Zulassung (§ 43 BBiG):</strong> Ausbildungszeit erfüllt, Zwischenprüfung/AP1 absolviert, <strong>Berichtsheft</strong> geführt.</li>
+            <li><strong>Nichtbestehen (§ 21 Abs. 3 &amp; § 37 BBiG):</strong> Verlängerung auf Verlangen des Azubis um <strong>höchstens 1 Jahr</strong>; Prüfung max. <strong>2× wiederholbar</strong> (insgesamt 3 Versuche).</li>
+            <li><strong>Übernahmevereinbarung:</strong> reguläre Azubis in den letzten <strong>6 Monaten</strong> (§ 12 Abs. 1 BBiG); JAV-Mitglieder schriftlicher Antrag in den letzten <strong>3 Monaten</strong> (§ 78a BetrVG).</li>
+          </ul>`,
           p: `<ul class="clean-list">
-            <li>با اعلام قبولی در امتحان نهایی، آوسبیلدونگ <strong>فوراً تمام می‌شود</strong> (حتی زودتر از تاریخ قرارداد).</li>
-            <li><strong>۳ شرط ورود به امتحان نهایی (§ 43 BBiG):</strong> طی کردن دوره آموزش، شرکت در میان‌دوره/AP1، نوشتن <span class="chip">Berichtsheft</span>.</li>
-            <li>در صورت مردودی، به درخواست کارآموز تا <strong>حداکثر ۱ سال (höchstens 1 Jahr)</strong> تمدید می‌شود (§ 21 Abs. 3 BBiG) و امتحان حداکثر <strong>۲ بار قابل تکرار</strong> است (جمعاً ۳ شانس، § 37 BBiG).</li>
-            <li><strong>نکته دقیق قانونی درباره ادامه همکاری (Übernahme):</strong> در جزوه Herr Gent آمده در «۳ ماه آخر» (این مهلت دقیقاً مربوط به درخواست کتبی اعضای <strong>JAV</strong> طبق § 78a BetrVG است)؛ برای کارآموزان عادی طبق قانون فعلی § 12 Abs. 1 BBiG در <strong>۶ ماه آخر</strong> می‌توان قرارداد ادامه کار بست (قبل از آن، شروط الزامیِ ماندن در شرکت باطل‌اند!).</li>
+            <li>با قبولی در امتحان نهایی، آوسبیلدونگ فوراً تمام می‌شود؛ در صورت مردودی حداکثر ۱ سال تمدید و ۲ بار تکرار (جمعاً ۳ شانس) داری.</li>
+            <li>تفاوت ۳ ماه و ۶ ماه در ادامه همکاری: ۶ ماه برای همه کارآموزان (§ 12 BBiG) و ۳ ماه آخر برای درخواست کتبی اعضای JAV (§ 78a BetrVG).</li>
           </ul>`
         }
       ],
@@ -200,19 +356,25 @@ window.COURSES.push({
       blocks: [
         {
           h: "آزادی قرارداد، بندهای اصلی و حداقل‌های اجباری",
+          de: `<ul class="clean-list ltr">
+            <li><strong>Vertragsfreiheit:</strong> Arbeitsvertrag ist auch <strong>mündlich</strong> wirksam; Arbeitgeber muss jedoch wesentliche Bedingungen nach <strong>§ 2 NachwG</strong> dokumentieren (seit BEG IV 2025 auch in Textform, außer § 2a SchwarzArbG).</li>
+            <li><strong>8 Kerninhalte (Skript 1.3):</strong> Art der Tätigkeit, Beginn, Probezeit, Entgelt (Lohn/Gehalt), Arbeitszeit, Urlaub, Kündigungsfristen, Sonderleistungen.</li>
+            <li><strong>ArbZG (Erwachsene):</strong> max. <strong>48 Std./Woche</strong>, <strong>8 Std./Tag</strong> (bis 10 Std. mit Ausgleich in 6 Mon./24 Wo.); Pause &gt; 6 Std. = <strong>30 Min.</strong>, &gt; 9 Std. = <strong>45 Min.</strong>; <strong>Ruhezeit (§ 5): mind. 11 Std.</strong></li>
+            <li><strong>BUrlG &amp; EFZG:</strong> mind. <strong>24 Werktage</strong> Urlaub (20 Arbeitstage bei 5-Tage-Woche) | Entgeltfortzahlung bei Krankheit bis <strong>6 Wochen</strong>.</li>
+          </ul>`,
           p: `<ul class="clean-list">
-            <li>در <span class="chip">Arbeitsvertrag</span> اصل بر <strong>آزادی قرارداد (<span class="chip">Vertragsfreiheit</span>)</strong> است: حتی می‌تواند <strong>شفاهی (mündlich)</strong> بسته شود، ولی طبق <strong>Nachweisgesetz (§ 2 NachwG)</strong> کارفرما موظف است شروط اصلی را مستند تحویل دهد (از ۲۰۲۵ در Textform هم مجاز، به درخواست کارمند Schriftform).</li>
-            <li><strong>۸ بند اصلی (جزوه 1.3):</strong> نوع فعالیت، تاریخ شروع، Probezeit، نوع و مبلغ حقوق (Lohn/Gehalt)، ساعت کاری، مرخصی، مهلت‌های فسخ، مزایای جانبی.</li>
-            <li><strong>ساعت کار، استراحت و Ruhezeit (<span class="chip">ArbZG</span>):</strong> حداکثر <strong>48 Std./Woche</strong>، روزانه <strong>8 Std.</strong> (تا <strong>10 Std.</strong> فقط با جبران به میانگین ۸ ساعت ظرف <strong>6 Monate / 24 Wochen</strong>)؛ استراحت بالای ۶ ساعت ➔ حداقل <strong>30 Min.</strong>، بالای ۹ ساعت ➔ <strong>45 Min.</strong>؛ <strong>استراحت پیوسته بین دو روز کاری (<span class="chip">Ruhezeit</span>، § 5 ArbZG): حداقل 11 Stunden</strong>.</li>
-            <li><strong>مرخصی (<span class="chip">BUrlG</span>) و بیماری (<span class="chip">EFZG</span>):</strong> حداقل <strong>24 Werktage</strong> (هفته ۶ روزه = ۲۰ روز در هفته ۵ روزه) | پرداخت کامل حقوق در بیماری تا <strong>6 Wochen</strong>.</li>
+            <li>قرارداد کار آزادی بالایی دارد و حتی شفاهی هم معتبر است، ولی کارفرما باید شروط اصلی را طبق <strong>NachwG</strong> مکتوب/متنی تحویل دهد.</li>
+            <li>اعداد قطعی بزرگسالان: حداکثر ۴۸ ساعت/هفته، استراحت ۳۰/۴۵ دقیقه، حداقل ۱۱ ساعت Ruhezeit بین دو شیفت، حداقل ۲۴ Werktag مرخصی و ۶ هفته حقوق بیماری.</li>
           </ul>`
         },
         {
           h: "هرم قوانین کار و اصل Günstigkeitsprinzip",
-          p: `<p>ترتیب از بالا به پایین (قوی‌تر به جزئی‌تر):</p>
-          <ul class="clean-list">
-            <li><strong>۱. Gesetze</strong> (دولت) ➔ <strong>۲. Tarifverträge</strong> (اتحادیه + کارفرما مثل <strong>TVöD</strong> در شهرداری تریر) ➔ <strong>۳. Betriebs-/Dienstvereinbarung</strong> ➔ <strong>۴. Einzelarbeitsvertrag</strong>.</li>
-            <li><strong>قانون فلش بنفش جزوه 1.3:</strong> فقط بهتر شدن به نفع کارمند مجاز است، نه بدتر شدن (<span class="chip">nur Verbesserungen, keine Verschlechterungen</span>).</li>
+          de: `<ul class="clean-list ltr">
+            <li><strong>Normenpyramide (von oben nach unten):</strong> 1) Gesetze → 2) Tarifverträge (z. B. <strong>TVöD</strong>) → 3) Betriebs-/Dienstvereinbarung → 4) Einzelarbeitsvertrag.</li>
+            <li><strong>Günstigkeitsprinzip:</strong> Nachrangige Regelungen dürfen nur <strong>Verbesserungen</strong>, niemals Verschlechterungen gegenüber höherrangigem Recht enthalten!</li>
+          </ul>`,
+          p: `<ul class="clean-list">
+            <li>اصل طلایی هرم: هرچه پایین‌تر می‌آییم، فقط بهتر شدن به نفع کارمند مجاز است (<span class="chip">nur Verbesserungen, keine Verschlechterungen</span>).</li>
           </ul>`
         }
       ],
@@ -225,17 +387,24 @@ window.COURSES.push({
       blocks: [
         {
           h: "تفکیک وظایف اصلی و فرعی در قرارداد کار",
+          de: `<ul class="clean-list ltr">
+            <li><strong>Hauptpflichten (§ 611a BGB):</strong> Arbeitnehmer = höchstpersönliche Arbeitspflicht (<strong>§ 613 BGB</strong>) | Arbeitgeber = Zahlung der vereinbarten Vergütung.</li>
+            <li><strong>Fürsorgepflicht (Arbeitgeber):</strong> Arbeitsschutz &amp; Sicherheit, Sozialversicherungsmeldung, Datenschutz, Ausstellung eines <strong>Arbeitszeugnisses (§ 109 GewO)</strong>.</li>
+            <li><strong>Treuepflicht (Arbeitnehmer):</strong> Verschwiegenheit, Wettbewerbsverbot, keine Schwarzarbeit; Schadensersatz bei Vorsatz oder Fahrlässigkeit.</li>
+          </ul>`,
           p: `<ul class="clean-list">
-            <li><strong>وظایف اصلی (<span class="chip">Hauptpflichten</span>، § 611a BGB):</strong> کارمند = انجام دقیق و <strong>شخصی</strong> کار (§ 613 BGB) | کارفرما = پرداخت حقوق توافق‌شده (Lohn/Gehalt).</li>
-            <li><strong><span class="chip">Fürsorgepflicht</span> (وظیفه مراقبت کارفرما):</strong> ایمنی و سلامت محیط کار، اتاق استراحت مناسب، رعایت قوانین کار، ثبت‌نام در بیمه‌های اجتماعی و صدور <span class="chip">Arbeitszeugnis</span> (§ 109 GewO).</li>
-            <li><strong><span class="chip">Treuepflicht</span> (وظیفه وفاداری کارمند):</strong> نداشتن کار سیاه (<em>keine Schwarzarbeit</em>)، رازداری (<em>Verschwiegenheit</em>) و پرهیز از رقابت و آسیب به شرکت (<em>Wettbewerbsverbot</em>). کارمند بابت خسارت عمدی (<em>vorsätzlich</em>) یا سهل‌انگاری (<em>fahrlässig</em>) مسئول است.</li>
+            <li>وظایف اصلی: انجام <strong>شخصی</strong> کار در برابر پرداخت حقوق.</li>
+            <li>وظایف فرعی: مراقبت کارفرما (<span class="chip">Fürsorgepflicht</span>) در برابر وفاداری و رازداری کارمند (<span class="chip">Treuepflicht</span>).</li>
           </ul>`
         },
         {
           h: "تحلیل کاریکاتور گوتس ویدنروت (صفحه ۲ جزوه 1.3)",
+          de: `<ul class="clean-list ltr">
+            <li><strong>Beschreibung:</strong> Ein Mann betrachtet verwirrt mit einer Lupe einen Blumentopf mit der Aufschrift <strong>ARBEITSRECHT</strong>, aus dem ein verworrenes Dickicht einzelner Gesetze wächst (Tarif-, Kündigungs-, Urlaubs-, Betriebsverfassungsrecht).</li>
+            <li><strong>Interpretation:</strong> Kritik an der Zersplitterung des deutschen Arbeitsrechts – es existiert kein einheitliches „Arbeitsgesetzbuch“, sondern ein unübersichtlicher <strong>Paragrafendschungel</strong>.</li>
+          </ul>`,
           p: `<ul class="clean-list">
-            <li><strong>توصیف (Beschreibung):</strong> مردی با ذره‌بین مات‌ومبهوت به گلدانی با برچسب <strong>ARBEITSRECHT</strong> نگاه می‌کند که شاخه‌های درهم‌پیچیده (<em>Tarifrecht، Kündigungsrecht، Kündigungsschutz، Urlaubsrecht، Arbeitsvertragsrecht، Betriebsverfassungsrecht</em>) از آن بیرون زده است.</li>
-            <li><strong>تفسیر (Interpretation):</strong> نقد پراکندگی و پیچیدگی شدید حقوق کار آلمان — چون یک کتاب قانون کار واحد («Arbeitsgesetzbuch») وجود ندارد و به جای آن یک «جنگل قوانین / Paragrafendschungel» ساخته شده است.</li>
+            <li>تفسیر نمره ۱: حقوق کار آلمان یک کتاب قانون واحد ندارد، بلکه از ده‌ها قانون پراکنده («جنگل قوانین / Paragrafendschungel») تشکیل شده است.</li>
           </ul>`
         }
       ],
@@ -248,23 +417,29 @@ window.COURSES.push({
       blocks: [
         {
           h: "۴ دسته شایستگی‌های کلیدی (Schlüsselqualifikationen) برای Azubiها",
+          de: `<ul class="clean-list ltr">
+            <li><strong>Fachkompetenz:</strong> Berufliches Basiswissen (IT-Hardware, Netzwerke, Grundrechenarten, Fachdeutsch).</li>
+            <li><strong>Methodenkompetenz:</strong> Arbeitsplanung, strukturierte Problemlösung, Recherche &amp; Dokumentation (Berichtsheft).</li>
+            <li><strong>Sozialkompetenz:</strong> Teamfähigkeit, respektvolle Kommunikation (z. B. Helpdesk bei der Stadtverwaltung Trier), Umgangsformen, Konfliktlösung.</li>
+            <li><strong>Selbst-/Personalkompetenz:</strong> Motivation, Zuverlässigkeit, Pünktlichkeit, Disziplin, Belastbarkeit &amp; Lernbereitschaft.</li>
+          </ul>`,
           p: `<ul class="clean-list">
-            <li><strong>Fachkompetenz (تخصصی):</strong> دانش پایه شغلی (مثلاً شبکه و سخت‌افزار در FiSi، ریاضی پایه و زبان آلمانی شغلی).</li>
-            <li><strong>Methodenkompetenz (روشی):</strong> برنامه‌ریزی کار، حل مسئله ساختاریافته، جستجوی هدفمند اطلاعات و مستندسازی دقیق (Berichtsheft).</li>
-            <li><strong>Sozialkompetenz (اجتماعی):</strong> کار تیمی (Teamfähigkeit)، ارتباط محترمانه و شفاف (مثلاً پاسخ‌گویی به بیش از ۵۰ تماس روزانه در Helpdesk شهرداری تریر)، آداب معاشرت (Umgangsformen) و حل تعارض.</li>
-            <li><strong>Selbstkompetenz / Personalkompetenz (فردی):</strong> انگیزه و تلاش (Motivation)، قابلیت اعتماد (Zuverlässigkeit)، وقت‌شناسی، انضباط (Disziplin)، تاب‌آوری (Belastbarkeit) و یادگیری‌پذیری (Lernbereitschaft).</li>
+            <li>در سوالات کیس عملی، رفتار هر کارآموز را به یکی از این ۴ ستون وصل کن: دانش فنی = Fach | برنامه‌ریزی و مستندسازی = Methoden | تعامل و کار تیمی = Sozial | نظم، وقت‌شناسی و انگیزه = Selbstkompetenz.</li>
           </ul>`
         },
         {
           h: "نقشه سریع تشخیص قوانین در تست‌های Ankreuzaufgaben",
+          de: `<ul class="clean-list ltr">
+            <li>Ausbildung, Probezeit 1–4 Mon., Berichtsheft, kostenlose Mittel → <strong>BBiG</strong> (Handwerk + <strong>HwO</strong>)</li>
+            <li>Unter 18 Jahre, 60 Min. Pause, max. 40 Std., Erstuntersuchung → <strong>JArbSchG</strong></li>
+            <li>Erwachsene: 48 Std./Wo., 8–10 Std./Tag, 30/45 Min. Pause, 11 Std. Ruhezeit → <strong>ArbZG</strong></li>
+            <li>24 Werktage Urlaub → <strong>BUrlG</strong> | 6 Wochen Lohnfortzahlung krank → <strong>EFZG</strong></li>
+            <li>Schriftform Kündigung (§ 623) &amp; Grundfristen (§ 622) → <strong>BGB</strong> | Schutz &gt; 10 MA &amp; &gt; 6 Mon. / 3 Wo. Klage → <strong>KSchG</strong></li>
+            <li>Nachweis Vertragsbedingungen → <strong>NachwG</strong> | Arbeitszeugnis AN → <strong>§ 109 GewO</strong></li>
+            <li>Betriebsrat (privat) → <strong>BetrVG</strong> | Personalrat (Stadtverwaltung Trier) → <strong>LPersVG RLP</strong></li>
+          </ul>`,
           p: `<ul class="clean-list">
-            <li>هر چیز درباره <strong>آوسبیلدونگ، Probezeit ۱–۴ ماه، Berichtsheft، وسایل رایگان</strong> ➔ <span class="chip">BBiG</span> (در صنایع دستی + <span class="chip">HwO</span>).</li>
-            <li>هر چیز درباره <strong>زیر ۱۸ سال، ۶۰ دقیقه استراحت، ۴۰ ساعت، Erstuntersuchung</strong> ➔ <span class="chip">JArbSchG</span>.</li>
-            <li><strong>۴۸ ساعت/هفته، ۸–۱۰ ساعت/روز، ۳۰/۴۵ دقیقه Pause بزرگسال</strong> ➔ <span class="chip">ArbZG</span>.</li>
-            <li><strong>۲۴ Werktag مرخصی</strong> ➔ <span class="chip">BUrlG</span> | <strong>۶ هفته حقوق بیماری</strong> ➔ <span class="chip">EFZG</span>.</li>
-            <li><strong>شکل کتبی فسخ قرارداد کار (§ 623) و مهلت پایه ۴ هفته (§ 622)</strong> ➔ <span class="chip">BGB</span> | <strong>حمایت بالای ۱۰ نفر و ۶ ماه + ۳ هفته شکایت</strong> ➔ <span class="chip">KSchG</span>.</li>
-            <li><strong>تحویل کتبی/متنی شروط قرارداد کار</strong> ➔ <span class="chip">NachwG</span> | <strong>گواهی کار کارمند</strong> ➔ <span class="chip">§ 109 GewO</span>.</li>
-            <li><strong>شورای بخش خصوصی</strong> ➔ <span class="chip">BetrVG</span> | <strong>شورای شهرداری تریر (Personalrat)</strong> ➔ <span class="chip">LPersVG RLP</span>.</li>
+            <li>این جدول دقیقاً چک‌لیست ۵ ثانیه‌ای برای زدن تیک درست در سوالات تطبیق قوانین Herr Gent است!</li>
           </ul>`
         }
       ],

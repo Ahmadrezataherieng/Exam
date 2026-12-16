@@ -1,10 +1,22 @@
-// Interactive Netzplan Workbench V4.7 — BBS GuT Trier (LF02) & IHK AP1
+// Interactive Netzplan Workbench V5.0 — BBS GuT Trier (LF02) & IHK AP1
+// Engineering-Grade Interactive SVG Diagram: Rounded Orthogonal Side-Only Arrows, Crossing Halos,
+// Color-Coded Lanes, Interactive Hover/Tap Path Tracing, Step-by-Step Calculator & Zoom Controls.
 // Modes: 1) Blank (from scratch), 2) Partial (Lücken-Netzplan), 3) Buggy (Find & Fix errors), 4) Complete + Delay Analysis
-// Includes 6 Real Curated Projects (Übung 1, Übung 2, Übung 3 Endboss, Stadtverwaltung Trier Rollout, Server Migration, WLAN Ausbau) + Unlimited DAG Generator!
 (function () {
   const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   const randInt = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
   const shuffle = a => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
+
+  const EDGE_PALETTE = [
+    "#38bdf8", // sky
+    "#a78bfa", // violet
+    "#34d399", // emerald
+    "#fbbf24", // amber
+    "#f472b6", // pink
+    "#60a5fa", // blue
+    "#2dd4bf", // teal
+    "#fb923c"  // orange
+  ];
 
   // ===================== EXACT MATHEMATICAL DAG SOLVER =====================
   function solveDAG(rawNodes) {
@@ -160,11 +172,11 @@
     }
   ];
 
-  function generateRandomProject() {
-    const topoChoice = randInt(0, 2);
+  function generateRandomProject(forceChoice) {
+    const topoChoice = typeof forceChoice === "number" ? forceChoice : randInt(0, 2);
     if (topoChoice === 0) {
       return {
-        key: "rand_" + Math.random().toString(36).slice(2,7),
+        key: "rand_" + Math.random().toString(36).slice(2, 7),
         titleDe: "Zufallsprojekt: IT-Arbeitsplatz-Ausstattung (6 Vorgänge)",
         titleFa: "پروژه تصادفی جدید (۶ کار — برای تمرین نامحدود!)",
         unitDe: "Tage", unitFa: "روز",
@@ -180,7 +192,7 @@
     }
     if (topoChoice === 1) {
       return {
-        key: "rand_" + Math.random().toString(36).slice(2,7),
+        key: "rand_" + Math.random().toString(36).slice(2, 7),
         titleDe: "Zufallsprojekt: Struktur wie Übung 1 (7 Vorgänge)",
         titleFa: "پروژه تصادفی جدید دقیقاً با ساختار Übung 1 (۷ کار!)",
         unitDe: "Tage", unitFa: "روز",
@@ -196,7 +208,7 @@
       };
     }
     return {
-      key: "rand_" + Math.random().toString(36).slice(2,7),
+      key: "rand_" + Math.random().toString(36).slice(2, 7),
       titleDe: "Zufallsprojekt: Struktur wie Übung 2 (8 Vorgänge)",
       titleFa: "پروژه تصادفی جدید دقیقاً با ساختار Übung 2 (۸ کار!)",
       unitDe: "Tage", unitFa: "روز",
@@ -300,6 +312,84 @@
     return given;
   }
 
+  // ===================== STEP-BY-STEP CALCULATOR GUIDE BUILDER =====================
+  function buildStepList(solved) {
+    const steps = [];
+    // Phase 1: Forward pass (FAZ -> FEZ)
+    solved.topo.forEach(id => {
+      const n = solved.map[id];
+      let deFormula, faText;
+      if (n.preds.length === 0) {
+        deFormula = `Startknoten ${n.id}: FAZ = 0  →  FEZ = FAZ + D = 0 + ${n.d} = ${n.FEZ}`;
+        faText = `<strong>گره شروع (${n.id}):</strong> اولین کار همیشه از <code>FAZ = 0</code> شروع می‌شود؛ بعد مدت کار را جمع می‌زنیم: <code>FEZ = 0 + ${n.d} = <strong>${n.FEZ}</strong></code>.`;
+      } else if (n.preds.length === 1) {
+        const p = solved.map[n.preds[0]];
+        deFormula = `FAZ(${n.id}) = FEZ(${p.id}) = ${p.FEZ}  →  FEZ(${n.id}) = ${n.FAZ} + ${n.d} = ${n.FEZ}`;
+        faText = `تنها پیش‌نیاز (خط آبی) گره <code>${p.id}</code> است که روی <code>FEZ = ${p.FEZ}</code> تمام می‌شود؛ پس <code>FAZ(${n.id}) = ${n.FAZ}</code> و با جمع مدت <code>D = ${n.d}</code> می‌شود <code>FEZ = <strong>${n.FEZ}</strong></code>.`;
+      } else {
+        const pExpr = n.preds.map(pid => `FEZ(${pid})=${solved.map[pid].FEZ}`).join(", ");
+        deFormula = `Zusammenführung (MAX): FAZ(${n.id}) = max(${pExpr}) = ${n.FAZ}  →  FEZ = ${n.FAZ} + ${n.d} = ${n.FEZ}`;
+        faText = `به گره <code>${n.id}</code> چند خط آبی وارد شده (${n.preds.join(" و ")})! در محاسبه رفت همیشه <strong>بزرگ‌ترین FEZ (MAX = ${n.FAZ})</strong> را برمی‌داریم و بعد <code>+${n.d}</code> می‌زنیم ➔ <code>FEZ = <strong>${n.FEZ}</strong></code>.`;
+      }
+      steps.push({
+        phase: "forward", phaseDe: "Vorwärtsrechnung (FAZ → FEZ)", phaseFa: "فاز ۱: محاسبه رفت (چپ به راست)",
+        nodeId: n.id, fields: ["FAZ", "FEZ"],
+        predsHi: [...n.preds], succsHi: [],
+        deFormula, faText
+      });
+    });
+
+    // Phase 2: Backward pass (SEZ -> SAZ)
+    [...solved.topo].reverse().forEach(id => {
+      const n = solved.map[id];
+      let deFormula, faText;
+      if (n.succs.length === 0) {
+        deFormula = `Endknoten ${n.id}: SEZ = FEZ = ${n.SEZ}  →  SAZ = SEZ − D = ${n.SEZ} − ${n.d} = ${n.SAZ}`;
+        faText = `<strong>گره آخر (${n.id}):</strong> در شروع برگشت، <code>SEZ</code> را برابر <code>FEZ = ${n.FEZ}</code> می‌گذاریم و مدت کار را <strong>کم</strong> می‌کنیم: <code>SAZ = ${n.SEZ} − ${n.d} = <strong>${n.SAZ}</strong></code>.`;
+      } else if (n.succs.length === 1) {
+        const s = solved.map[n.succs[0]];
+        deFormula = `SEZ(${n.id}) = SAZ(${s.id}) = ${s.SAZ}  →  SAZ(${n.id}) = ${n.SEZ} − ${n.d} = ${n.SAZ}`;
+        faText = `تنها کار بعدی (خط نارنجی) گره <code>${s.id}</code> با <code>SAZ = ${s.SAZ}</code> است؛ پس <code>SEZ(${n.id}) = ${n.SEZ}</code> و با تفریق <code>D = ${n.d}</code> می‌شود <code>SAZ = <strong>${n.SAZ}</strong></code>.`;
+      } else {
+        const sExpr = n.succs.map(sid => `SAZ(${sid})=${solved.map[sid].SAZ}`).join(", ");
+        deFormula = `Verzweigung (MIN): SEZ(${n.id}) = min(${sExpr}) = ${n.SEZ}  →  SAZ = ${n.SEZ} − ${n.d} = ${n.SAZ}`;
+        faText = `از گره <code>${n.id}</code> چند خط نارنجی خارج شده (${n.succs.join(" و ")})! در محاسبه برگشت همیشه <strong>کوچک‌ترین SAZ (MIN = ${n.SEZ})</strong> را برمی‌داریم و <code>−${n.d}</code> می‌کنیم ➔ <code>SAZ = <strong>${n.SAZ}</strong></code>.`;
+      }
+      steps.push({
+        phase: "backward", phaseDe: "Rückwärtsrechnung (SEZ → SAZ)", phaseFa: "فاز ۲: محاسبه برگشت (راست به چپ)",
+        nodeId: n.id, fields: ["SEZ", "SAZ"],
+        predsHi: [], succsHi: [...n.succs],
+        deFormula, faText
+      });
+    });
+
+    // Phase 3: Buffers (GP & FP)
+    solved.topo.forEach(id => {
+      const n = solved.map[id];
+      let fpFormula, fpFa;
+      if (n.succs.length === 0) {
+        fpFormula = `FP = 0 (Endknoten)`;
+        fpFa = `چون آخرین کار است، <code>FP = 0</code> می‌شود.`;
+      } else {
+        const sExpr = n.succs.map(sid => `FAZ(${sid})=${solved.map[sid].FAZ}`).join(", ");
+        const minF = Math.min(...n.succs.map(sid => solved.map[sid].FAZ));
+        fpFormula = `FP = min(${sExpr}) − FEZ(${n.FEZ}) = ${minF} − ${n.FEZ} = ${n.FP}`;
+        fpFa = `برای <code>FP</code> کوچک‌ترین <code>FAZ</code> کارهای بعدی (نارنجی‌ها = ${minF}) منهای <code>FEZ</code> فعلی (${n.FEZ}) = <strong>${n.FP}</strong>.`;
+      }
+      const critTagDe = n.isCrit ? " → 🔴 KRITISCHER PFAD (GP = 0)!" : " → Nicht kritisch";
+      const critTagFa = n.isCrit ? ` <span style="color:var(--bad);font-weight:800;">🔴 روی مسیر بحرانی است!</span>` : ` (غیربحرانی — فضای تأخیر دارد)`;
+      steps.push({
+        phase: "buffer", phaseDe: "Pufferzeiten (GP & FP)", phaseFa: "فاز ۳: محاسبه پوفرها و مسیر بحرانی",
+        nodeId: n.id, fields: ["GP", "FP"],
+        predsHi: [], succsHi: [...n.succs],
+        deFormula: `GP(${n.id}) = SAZ(${n.SAZ}) − FAZ(${n.FAZ}) = ${n.GP}  |  ${fpFormula}${critTagDe}`,
+        faText: `پوفر کل: <code>GP = SAZ (${n.SAZ}) − FAZ (${n.FAZ}) = <strong>${n.GP}</strong></code>.${critTagFa}<br>${fpFa}`
+      });
+    });
+
+    return steps;
+  }
+
   // ===================== DELAY ANALYSIS QUESTIONS FOR MODE 4 =====================
   function buildDelayScenarios(solved, unitDe, unitFa) {
     const scenarios = [];
@@ -394,13 +484,13 @@
     return scenarios;
   }
 
-  // ===================== PERSONALIZED PER-CELL MISTAKE EXPLAINER (BILINGUAL DE + .fa-hideable) =====================
+  // ===================== PERSONALIZED PER-CELL MISTAKE EXPLAINER =====================
   function explainWrongCell(node, field, userVal, solved) {
     const rightVal = node[field];
     const isEmpty = (userVal === "" || userVal === null || isNaN(userVal));
     const uDe = isEmpty ? "leer" : esc(userVal);
     const uFa = isEmpty ? "خالی" : esc(userVal);
-    const wrap = (deHtml, faHtml) => `<div class="ltr" lang="de" style="font-size:0.86rem;font-weight:600;">🇩🇪 ${deHtml}</div><div class="fa-hideable rtl" lang="fa" style="margin-top:4px;font-size:0.86rem;color:var(--text-soft);">💬 ${faHtml}</div>`;
+    const wrap = (deHtml, faHtml) => `<div class="ltr" lang="de" style="font-size:0.86rem;font-weight:600;">🇩🇪 ${deHtml}</div><div class="fa-hideable rtl" lang="fa" style="margin-top:5px;font-size:0.86rem;color:var(--text-soft);">💬 ${faHtml}</div>`;
 
     if (field === "FAZ") {
       if (node.preds.length === 0) {
@@ -480,7 +570,7 @@
     return "";
   }
 
-  // ===================== WORKBENCH STATE & RENDERER =====================
+  // ===================== WORKBENCH STATE =====================
   const LAB = {
     mode: "blank",
     presetKey: "uebung1",
@@ -494,7 +584,18 @@
     userCrit: {},
     userTotal: "",
     checked: false,
-    revealed: false
+    revealed: false,
+    // V5.0 Engineering Visual & Learning State
+    colorEdges: true,
+    showCritToggle: false,
+    tracedNode: null,
+    hoverNode: null,
+    zoom: 1,
+    stepMode: false,
+    stepIdx: 0,
+    steps: [],
+    lastCanvasW: 1100,
+    lastCanvasH: 400
   };
 
   function initProject(proj) {
@@ -504,7 +605,12 @@
     LAB.partialGiven = buildPartialMask(LAB.solved);
     LAB.buggyData = buildBuggyValues(LAB.solved);
     LAB.delayScenarios = buildDelayScenarios(LAB.solved, proj.unitDe, proj.unitFa);
+    LAB.steps = buildStepList(LAB.solved);
     LAB.delayAns = {};
+    LAB.tracedNode = null;
+    LAB.hoverNode = null;
+    LAB.stepMode = false;
+    LAB.stepIdx = 0;
     resetInputsForMode(LAB.mode);
   }
 
@@ -512,10 +618,13 @@
     LAB.mode = mode;
     LAB.checked = false;
     LAB.revealed = false;
+    LAB.showCritToggle = (mode === "delay");
     LAB.userInputs = {};
     LAB.userCrit = {};
     LAB.userTotal = "";
     LAB.delayAns = {};
+    LAB.tracedNode = null;
+    LAB.hoverNode = null;
 
     LAB.solved.nodes.forEach(n => {
       LAB.userInputs[n.id] = { FAZ: "", FEZ: "", SAZ: "", SEZ: "", GP: "", FP: "" };
@@ -535,76 +644,153 @@
     });
   }
 
-  function renderDiagramHTML() {
-    const s = LAB.solved;
-    const NODE_W = 152, NODE_H = 112, COL_GAP = 56, ROW_GAP = 40, PAD_X = 24, PAD_Y = 20;
-    const maxCol = Math.max(...s.nodes.map(n => n.col));
-    const maxRow = Math.max(...s.nodes.map(n => n.row));
+  // ===================== ENGINEERING GEOMETRY & ROUTER (ZERO INTERSECTIONS, NUR SEITLICH) =====================
+  function simplifyOrthoPoints(rawPts) {
+    const pts = [];
+    for (const p of rawPts) {
+      if (!pts.length) { pts.push(p); continue; }
+      const last = pts[pts.length - 1];
+      if (Math.hypot(p[0] - last[0], p[1] - last[1]) < 0.5) continue;
+      pts.push(p);
+    }
+    const clean = [];
+    for (let i = 0; i < pts.length; i++) {
+      if (i > 0 && i < pts.length - 1) {
+        const a = clean[clean.length - 1], b = pts[i], c = pts[i + 1];
+        const sameX = Math.abs(a[0] - b[0]) < 0.5 && Math.abs(b[0] - c[0]) < 0.5;
+        const sameY = Math.abs(a[1] - b[1]) < 0.5 && Math.abs(b[1] - c[1]) < 0.5;
+        if (sameX || sameY) continue;
+      }
+      clean.push(pts[i]);
+    }
+    return clean;
+  }
+
+  function buildRoundedOrthoPath(rawPts, radius = 11) {
+    const pts = simplifyOrthoPoints(rawPts);
+    if (pts.length < 2) return "";
+    if (pts.length === 2) return `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)} L ${pts[1][0].toFixed(1)} ${pts[1][1].toFixed(1)}`;
+    let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1], p1 = pts[i], p2 = pts[i + 1];
+      const dx1 = p1[0] - p0[0], dy1 = p1[1] - p0[1];
+      const dx2 = p2[0] - p1[0], dy2 = p2[1] - p1[1];
+      const l1 = Math.hypot(dx1, dy1), l2 = Math.hypot(dx2, dy2);
+      const r = Math.min(radius, l1 * 0.42, l2 * 0.42);
+      const ax = p1[0] - (dx1 / l1) * r, ay = p1[1] - (dy1 / l1) * r;
+      const bx = p1[0] + (dx2 / l2) * r, by = p1[1] + (dy2 / l2) * r;
+      d += ` L ${ax.toFixed(1)} ${ay.toFixed(1)} Q ${p1[0].toFixed(1)} ${p1[1].toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
+    }
+    const last = pts[pts.length - 1];
+    d += ` L ${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
+    return d;
+  }
+
+  function findBadgePoint(rawPts) {
+    const pts = simplifyOrthoPoints(rawPts);
+    let bestLen = -1, bestPt = pts[0];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = pts[i], b = pts[i + 1];
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (len > bestLen) {
+        bestLen = len;
+        bestPt = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      }
+    }
+    return bestPt;
+  }
+
+  function computeLayout(solved) {
+    const NODE_W = 196, NODE_H = 146, COL_GAP = 78, ROW_GAP = 56, PAD_X = 28, PAD_Y = 26;
+    const maxCol = Math.max(...solved.nodes.map(n => n.col));
+    const maxRow = Math.max(...solved.nodes.map(n => n.row));
     const canvasW = PAD_X * 2 + (maxCol + 1) * NODE_W + maxCol * COL_GAP;
     const canvasH = PAD_Y * 2 + (maxRow + 1) * NODE_H + maxRow * ROW_GAP;
 
     const pos = {};
-    s.nodes.forEach(n => {
+    solved.nodes.forEach(n => {
       pos[n.id] = { x: PAD_X + n.col * (NODE_W + COL_GAP), y: PAD_Y + n.row * (NODE_H + ROW_GAP) };
     });
 
     const segHitsNode = (ax, ay, bx, by, n) => {
       const p = pos[n.id];
-      const pad = 4;
+      const pad = 7;
       const minX = Math.min(ax, bx), maxX = Math.max(ax, bx);
       const minY = Math.min(ay, by), maxY = Math.max(ay, by);
       return !(maxX < p.x - pad || minX > p.x + NODE_W + pad || maxY < p.y - pad || minY > p.y + NODE_H + pad);
     };
-    const pathHitsAny = (pts, interNodes) => {
+    const pathHitsAny = (pts, obstacles) => {
       for (let i = 0; i < pts.length - 1; i++) {
         const [ax, ay] = pts[i], [bx, by] = pts[i + 1];
-        if (interNodes.some(n => segHitsNode(ax, ay, bx, by, n))) return true;
+        if (obstacles.some(n => segHitsNode(ax, ay, bx, by, n))) return true;
       }
       return false;
     };
 
-    const showCritHighlight = (LAB.mode === "delay" || LAB.revealed || LAB.checked);
-    const midLaneY = PAD_Y + NODE_H + ROW_GAP / 2;
-    const portOffset = (peerRows, selfRow, targetRow) => {
-      if (peerRows.length <= 1) return 0;
-      if (targetRow === selfRow) return 0;
-      return targetRow < selfRow ? -11 : 11;
+    const sortedPortOffset = (peerIds, selfNode, targetId) => {
+      if (peerIds.length <= 1) return 0;
+      const ordered = [...peerIds].sort((a, b) => {
+        const na = solved.map[a], nb = solved.map[b];
+        if (na.row !== nb.row) return na.row - nb.row;
+        return na.col - nb.col;
+      });
+      const idx = ordered.indexOf(targetId);
+      const count = ordered.length;
+      if (count === 2) return idx === 0 ? -13 : 13;
+      const step = 28 / (count - 1);
+      return -14 + idx * step;
     };
 
-    let svgEdges = "";
-    s.nodes.forEach(u => {
-      const succRows = u.succs.map(id => s.map[id].row);
+    const midLaneY = PAD_Y + NODE_H + ROW_GAP / 2;
+    let midLaneUseCount = 0;
+    const gapBendCount = {};
+    const edges = [];
+    let edgeIdx = 0;
+
+    solved.nodes.forEach(u => {
+      const succRows = u.succs.map(id => solved.map[id].row);
       const uHasSameRowSucc = succRows.some(r => r === u.row);
       u.succs.forEach(vId => {
-        const v = s.map[vId];
-        const predRows = v.preds.map(id => s.map[id].row);
+        const v = solved.map[vId];
+        const predRows = v.preds.map(id => solved.map[id].row);
         const vHasSameRowPred = predRows.some(r => r === v.row);
+
         const x1 = pos[u.id].x + NODE_W;
-        const y1 = pos[u.id].y + NODE_H / 2 + portOffset(succRows, u.row, v.row);
+        const y1 = pos[u.id].y + NODE_H / 2 + sortedPortOffset(u.succs, u, v.id);
         const x2 = pos[v.id].x;
-        const y2 = pos[v.id].y + NODE_H / 2 + portOffset(predRows, v.row, u.row);
-        const isCritEdge = showCritHighlight && u.isCrit && v.isCrit && (u.FEZ === v.FAZ);
+        const y2 = pos[v.id].y + NODE_H / 2 + sortedPortOffset(v.preds, v, u.id);
+        const targetX = x2 - 4;
+        const obstacles = solved.nodes.filter(w => w.id !== u.id && w.id !== v.id);
+
         let pts;
         if (v.col - u.col <= 1) {
           if (Math.abs(y1 - y2) < 1) {
-            pts = [[x1, y1], [x2 - 3, y2]];
+            pts = [[x1, y1], [targetX, y2]];
           } else {
-            const frac = (u.row < v.row) ? 0.42 : 0.58;
+            const gapKey = `${u.col}_${u.row < v.row ? 'd' : 'u'}`;
+            const k = gapBendCount[gapKey] || 0;
+            gapBendCount[gapKey] = k + 1;
+            const baseFrac = (u.row < v.row) ? 0.36 : 0.64;
+            const shift = (k % 2 === 0 ? 1 : -1) * Math.ceil(k / 2) * 0.08;
+            const frac = Math.max(0.22, Math.min(0.78, baseFrac + shift));
             const midX = x1 + (x2 - x1) * frac;
-            pts = [[x1, y1], [midX, y1], [midX, y2], [x2 - 3, y2]];
+            pts = [[x1, y1], [midX, y1], [midX, y2], [targetX, y2]];
           }
         } else {
-          const interNodes = s.nodes.filter(w => w.col > u.col && w.col < v.col);
-          const gapAfterU = x1 + COL_GAP * 0.42;
-          const gapBeforeV = x2 - COL_GAP * 0.42;
-          const topLaneY = Math.max(8, PAD_Y * 0.5);
-          const botLaneY = canvasH - Math.max(8, PAD_Y * 0.5);
-          const directLine = [[x1, y1], [x2 - 3, y2]];
-          const midRoute = [[x1, y1], [gapAfterU, y1], [gapAfterU, midLaneY], [gapBeforeV, midLaneY], [gapBeforeV, y2], [x2 - 3, y2]];
-          const beforeVRoute = [[x1, y1], [gapBeforeV, y1], [gapBeforeV, y2], [x2 - 3, y2]];
-          const afterURoute = [[x1, y1], [gapAfterU, y1], [gapAfterU, y2], [x2 - 3, y2]];
-          const topRoute = [[x1, y1], [gapAfterU, y1], [gapAfterU, topLaneY], [gapBeforeV, topLaneY], [gapBeforeV, y2], [x2 - 3, y2]];
-          const botRoute = [[x1, y1], [gapAfterU, y1], [gapAfterU, botLaneY], [gapBeforeV, botLaneY], [gapBeforeV, y2], [x2 - 3, y2]];
+          const laneShift = (midLaneUseCount % 2 === 0 ? 1 : -1) * Math.ceil(midLaneUseCount / 2) * 9;
+          const myMidY = midLaneY + laneShift;
+          const gapAfterU = x1 + COL_GAP * 0.34;
+          const gapBeforeV = x2 - COL_GAP * 0.34;
+          const topLaneY = Math.max(11, PAD_Y * 0.45);
+          const botLaneY = canvasH - Math.max(11, PAD_Y * 0.45);
+
+          const directLine = [[x1, y1], [targetX, y2]];
+          const midRoute = [[x1, y1], [gapAfterU, y1], [gapAfterU, myMidY], [gapBeforeV, myMidY], [gapBeforeV, y2], [targetX, y2]];
+          const beforeVRoute = [[x1, y1], [gapBeforeV, y1], [gapBeforeV, y2], [targetX, y2]];
+          const afterURoute = [[x1, y1], [gapAfterU, y1], [gapAfterU, y2], [targetX, y2]];
+          const topRoute = [[x1, y1], [gapAfterU, y1], [gapAfterU, topLaneY], [gapBeforeV, topLaneY], [gapBeforeV, y2], [targetX, y2]];
+          const botRoute = [[x1, y1], [gapAfterU, y1], [gapAfterU, botLaneY], [gapBeforeV, botLaneY], [gapBeforeV, y2], [targetX, y2]];
+
           let candidates;
           if (Math.abs(y1 - y2) < 1) {
             candidates = [directLine, midRoute, topRoute, botRoute];
@@ -613,12 +799,164 @@
           } else {
             candidates = [beforeVRoute, afterURoute, midRoute, topRoute, botRoute];
           }
-          pts = candidates.find(c => !pathHitsAny(c, interNodes)) || midRoute;
+          pts = candidates.find(c => !pathHitsAny(c, obstacles)) || midRoute;
+          if (pts === midRoute) midLaneUseCount++;
         }
-        const dStr = pts.map((pt, idx) => `${idx === 0 ? "M" : "L"} ${pt[0]} ${pt[1]}`).join(" ");
-        svgEdges += `<path d="${dStr}" data-edge="${esc(u.id)}->${esc(v.id)}" fill="none" stroke="${isCritEdge ? '#ef4444' : '#64748b'}" stroke-width="${isCritEdge ? '3.2' : '2'}" marker-end="${isCritEdge ? 'url(#npArrowCrit)' : 'url(#npArrow)'}" />`;
+
+        const isCrit = u.isCrit && v.isCrit && (u.FEZ === v.FAZ);
+        const hue = EDGE_PALETTE[edgeIdx % EDGE_PALETTE.length];
+        edgeIdx++;
+        edges.push({
+          from: u.id, to: v.id, x1, y1, x2, y2, pts,
+          dStr: buildRoundedOrthoPath(pts, 11),
+          badgePt: findBadgePoint(pts),
+          isCrit, hue,
+          hitsObstacle: pathHitsAny(pts, obstacles)
+        });
       });
     });
+
+    return { NODE_W, NODE_H, canvasW, canvasH, pos, edges };
+  }
+
+  // ===================== LIVE INTERACTIVE TRACE UPDATER (NO RE-RENDER, PRESERVES INPUT FOCUS!) =====================
+  function getEffectiveTraceState() {
+    if (LAB.stepMode && LAB.steps[LAB.stepIdx]) {
+      const st = LAB.steps[LAB.stepIdx];
+      return {
+        mode: "step",
+        nodeId: st.nodeId,
+        preds: st.predsHi,
+        succs: st.succsHi
+      };
+    }
+    const activeId = LAB.hoverNode || LAB.tracedNode;
+    if (!activeId || !LAB.solved || !LAB.solved.map[activeId]) return null;
+    const n = LAB.solved.map[activeId];
+    return {
+      mode: LAB.tracedNode === activeId ? "locked" : "hover",
+      nodeId: activeId,
+      preds: n.preds,
+      succs: n.succs
+    };
+  }
+
+  function applyTraceVisuals() {
+    const root = document.getElementById("netzplanLabRoot");
+    if (!root || !LAB.solved) return;
+    const tr = getEffectiveTraceState();
+
+    const edgeGroups = root.querySelectorAll(".np-edge-group");
+    const nodeWraps = root.querySelectorAll(".np-node-wrap");
+
+    edgeGroups.forEach(g => {
+      const from = g.dataset.from, to = g.dataset.to;
+      const mainPath = g.querySelector(".np-edge-main");
+      const baseMarker = g.dataset.baseMarker || "url(#npArrNeutral)";
+      g.classList.remove("np-dim", "np-hi-in", "np-hi-out");
+      if (mainPath) mainPath.setAttribute("marker-end", baseMarker);
+
+      if (!tr) return;
+      const isIn = (to === tr.nodeId && tr.preds.includes(from));
+      const isOut = (from === tr.nodeId && tr.succs.includes(to));
+      if (isIn) {
+        g.classList.add("np-hi-in");
+        if (mainPath) mainPath.setAttribute("marker-end", "url(#npArrIn)");
+      } else if (isOut) {
+        g.classList.add("np-hi-out");
+        if (mainPath) mainPath.setAttribute("marker-end", "url(#npArrOut)");
+      } else {
+        g.classList.add("np-dim");
+      }
+    });
+
+    nodeWraps.forEach(nw => {
+      const nid = nw.dataset.node;
+      nw.classList.remove("np-dim", "np-active", "np-pred-hi", "np-succ-hi");
+      if (!tr) return;
+      if (nid === tr.nodeId) nw.classList.add("np-active");
+      else if (tr.preds.includes(nid)) nw.classList.add("np-pred-hi");
+      else if (tr.succs.includes(nid)) nw.classList.add("np-succ-hi");
+      else nw.classList.add("np-dim");
+    });
+
+    const bar = document.getElementById("npTraceBar");
+    if (bar) {
+      if (!tr) {
+        bar.classList.remove("np-trace-live");
+        bar.innerHTML = `<span class="ltr" lang="de" style="color:var(--muted);font-size:0.81rem;">🔍 Trace-Modus: Knoten anklicken → Vorgänger (Blau) &amp; Nachfolger (Orange)</span><span class="fa-hideable" style="color:var(--muted);font-size:0.8rem;">کلیک روی هدر گره = قفل مسیر</span>`;
+      } else {
+        const n = LAB.solved.map[tr.nodeId];
+        const predsTxt = n.preds.length ? n.preds.join(", ") : "— (Start)";
+        const succsTxt = n.succs.length ? n.succs.join(", ") : "— (Ende)";
+        bar.classList.add("np-trace-live");
+        bar.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+            <strong class="ltr" lang="de">🔍 Knoten ${esc(n.id)} (${esc(n.nameDe)})</strong>
+            <span class="ltr" lang="de" style="color:#06b6d4;font-weight:700;">⬅ Vorgänger: ${esc(predsTxt)}</span>
+            <span class="ltr" lang="de" style="color:#f59e0b;font-weight:700;">Nachfolger ➔ ${esc(succsTxt)}</span>
+          </div>
+          ${tr.mode === "locked" ? `<button class="pill pill-sm" onclick="window.NETZPLAN_LAB.clearTrace()">✕ قفل مسیر را باز کن</button>` : `<span class="fa-hideable" style="font-size:0.78rem;color:var(--muted);">${tr.mode === "step" ? "حالت آموزش مرحله‌به‌مرحله فعال است" : "برای قفل کردن روی هدر گره کلیک کن"}</span>`}`;
+      }
+    }
+  }
+
+  function applyZoomToDOM() {
+    const stage = document.getElementById("npZoomStage");
+    const canvas = document.getElementById("npCanvasEl");
+    const readout = document.getElementById("npZoomReadout");
+    if (stage && canvas) {
+      stage.style.width = `${Math.round(LAB.lastCanvasW * LAB.zoom)}px`;
+      stage.style.height = `${Math.round(LAB.lastCanvasH * LAB.zoom)}px`;
+      canvas.style.transform = `scale(${LAB.zoom})`;
+    }
+    if (readout) readout.textContent = `${Math.round(LAB.zoom * 100)}%`;
+  }
+
+  // ===================== DIAGRAM RENDERER =====================
+  function renderDiagramHTML() {
+    const s = LAB.solved;
+    const layout = computeLayout(s);
+    const { NODE_W, NODE_H, canvasW, canvasH, pos, edges } = layout;
+    LAB.lastCanvasW = canvasW;
+    LAB.lastCanvasH = canvasH;
+
+    const showCritHighlight = (LAB.mode === "delay" || LAB.revealed || LAB.checked || LAB.showCritToggle);
+    const activeStep = LAB.stepMode ? LAB.steps[LAB.stepIdx] : null;
+
+    // Build SVG marker defs for every color + Critical + Trace In (Cyan) + Trace Out (Amber)
+    const paletteMarkers = EDGE_PALETTE.map((hex, i) =>
+      `<marker id="npArrP${i}" markerWidth="10" markerHeight="10" refX="8.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0.8 L 8.5 4 L 0 7.2 L 1.8 4 Z" fill="${hex}"/></marker>`
+    ).join("");
+    const svgDefs = `
+      <defs>
+        <marker id="npArrNeutral" markerWidth="10" markerHeight="10" refX="8.2" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0.8 L 8.5 4 L 0 7.2 L 1.8 4 Z" fill="#64748b"/></marker>
+        <marker id="npArrCrit" markerWidth="11" markerHeight="11" refX="8.8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0.8 L 9.4 4.5 L 0 8.2 L 2 4.5 Z" fill="#ef4444"/></marker>
+        <marker id="npArrIn" markerWidth="11" markerHeight="11" refX="8.8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0.8 L 9.4 4.5 L 0 8.2 L 2 4.5 Z" fill="#06b6d4"/></marker>
+        <marker id="npArrOut" markerWidth="11" markerHeight="11" refX="8.8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M 0 0.8 L 9.4 4.5 L 0 8.2 L 2 4.5 Z" fill="#f59e0b"/></marker>
+        ${paletteMarkers}
+      </defs>`;
+
+    // Render halos first in a separate lower layer? Actually inside each group so opacity dims halo + edge together!
+    const svgEdges = edges.map((e, idx) => {
+      const isCritEdge = showCritHighlight && e.isCrit;
+      const strokeColor = isCritEdge ? "#ef4444" : (LAB.colorEdges ? e.hue : "#64748b");
+      const strokeW = isCritEdge ? 3.3 : 2.35;
+      const markerUrl = isCritEdge ? "url(#npArrCrit)" : (LAB.colorEdges ? `url(#npArrP${idx % EDGE_PALETTE.length})` : "url(#npArrNeutral)");
+      const label = `${e.from} → ${e.to}`;
+      const bx = e.badgePt[0], by = e.badgePt[1];
+      return `
+        <g class="np-edge-group" data-from="${esc(e.from)}" data-to="${esc(e.to)}" data-edge="${esc(e.from)}->${esc(e.to)}" data-base-marker="${markerUrl}">
+          <path class="np-edge-halo" d="${e.dStr}" fill="none" stroke="var(--np-canvas-bg)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="np-edge-main" d="${e.dStr}" fill="none" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round" marker-end="${markerUrl}" />
+          <circle cx="${e.x1.toFixed(1)}" cy="${e.y1.toFixed(1)}" r="3.6" fill="${strokeColor}" stroke="var(--np-canvas-bg)" stroke-width="1.5" />
+          <circle cx="${e.x2.toFixed(1)}" cy="${e.y2.toFixed(1)}" r="2.8" fill="${strokeColor}" stroke="var(--np-canvas-bg)" stroke-width="1.2" />
+          <g class="np-edge-badge" transform="translate(${bx.toFixed(1)}, ${by.toFixed(1)})">
+            <rect x="-24" y="-10" width="48" height="20" rx="10" fill="var(--card)" stroke="var(--primary)" stroke-width="1.4" />
+            <text x="0" y="3.8" text-anchor="middle" fill="var(--text)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800">${esc(label)}</text>
+          </g>
+        </g>`;
+    }).join("");
 
     const boxesHtml = s.nodes.map(n => {
       const p = pos[n.id];
@@ -637,38 +975,110 @@
           if (wasBug) stCls = (parsed === n[field]) ? "np-ok" : "np-bad";
           else if (parsed !== n[field]) stCls = "np-bad";
         }
-        return `<input type="text" inputmode="numeric" class="np-inp ${colorCls} ${locked ? 'np-locked' : ''} ${stCls}" value="${esc(val)}" ${locked ? 'readonly tabindex="-1"' : ''} placeholder="${field}" oninput="window.NETZPLAN_LAB.onInput('${n.id}','${field}',this.value)" />`;
+        const stepFocus = (activeStep && activeStep.nodeId === n.id && activeStep.fields.includes(field)) ? "np-step-focus" : "";
+        return `<input type="text" inputmode="numeric" aria-label="${esc(n.id)} ${field}" class="np-inp ${colorCls} ${locked ? 'np-locked' : ''} ${stCls} ${stepFocus}" value="${esc(val)}" ${locked ? 'readonly tabindex="-1"' : ''} placeholder="${field}" onfocus="window.NETZPLAN_LAB.onHover('${n.id}')" onblur="window.NETZPLAN_LAB.onHover(null)" oninput="window.NETZPLAN_LAB.onInput('${n.id}','${field}',this.value)" />`;
       };
 
       return `
-        <div class="np-node-wrap" style="left:${p.x}px;top:${p.y}px;width:${NODE_W}px;height:${NODE_H}px;">
-          <div class="np-ext-row">${cell("FAZ", "np-f")}${cell("FEZ", "np-f")}</div>
+        <div class="np-node-wrap" data-node="${esc(n.id)}" style="left:${p.x}px;top:${p.y}px;width:${NODE_W}px;height:${NODE_H}px;"
+             onmouseenter="window.NETZPLAN_LAB.onHover('${n.id}')" onmouseleave="window.NETZPLAN_LAB.onHover(null)">
+          <div class="np-ext-row">
+            <div class="np-corner-field"><span class="np-micro np-micro-f">FAZ</span>${cell("FAZ", "np-f")}</div>
+            <div class="np-corner-field">${cell("FEZ", "np-f")}<span class="np-micro np-micro-f">FEZ</span></div>
+          </div>
           <div class="np-box ${isCritBox ? 'np-crit-box' : ''}">
-            <div class="np-box-top" title="${esc(n.nameDe)}">
-              <span class="np-id">${esc(n.id)}</span>
-              <span class="np-lbl">${esc(n.nameDe)}</span>
+            <div class="np-box-top" title="کلیک/لمس برای ردیابی مسیر گره ${esc(n.id)} (${esc(n.nameDe)})" onclick="window.NETZPLAN_LAB.toggleTrace('${n.id}')">
+              <div class="np-box-top-main">
+                <span class="np-id">${esc(n.id)}</span>
+                <span class="np-lbl">${esc(n.nameDe)}</span>
+              </div>
+              ${isCritBox ? `<span class="np-crit-badge">KP</span>` : `<span class="np-trace-ico" title="مسیر گره">🔍</span>`}
             </div>
             <div class="np-box-bot">
-              <div class="np-d-cell" title="Dauer">${n.d}</div>
-              <div class="np-buf-cell">${cell("GP", "np-gp")}</div>
-              <div class="np-buf-cell">${cell("FP", "np-fp")}</div>
+              <div class="np-d-cell" title="Dauer">
+                <span class="np-micro np-micro-d">D</span>
+                <span class="np-d-val">${n.d}</span>
+              </div>
+              <div class="np-buf-cell">
+                <span class="np-micro np-micro-gp">GP</span>
+                ${cell("GP", "np-gp")}
+              </div>
+              <div class="np-buf-cell">
+                <span class="np-micro np-micro-fp">FP</span>
+                ${cell("FP", "np-fp")}
+              </div>
             </div>
           </div>
-          <div class="np-ext-row">${cell("SAZ", "np-s")}${cell("SEZ", "np-s")}</div>
+          <div class="np-ext-row np-bot-row">
+            <div class="np-corner-field"><span class="np-micro np-micro-s">SAZ</span>${cell("SAZ", "np-s")}</div>
+            <div class="np-corner-field">${cell("SEZ", "np-s")}<span class="np-micro np-micro-s">SEZ</span></div>
+          </div>
         </div>`;
     }).join("");
 
+    const scaledW = Math.round(canvasW * LAB.zoom);
+    const scaledH = Math.round(canvasH * LAB.zoom);
+
     return `
-      <div class="np-canvas-scroll">
-        <div class="np-canvas" style="width:${canvasW}px;height:${canvasH}px;">
-          <svg class="np-svg" width="${canvasW}" height="${canvasH}">
-            <defs>
-              <marker id="npArrow" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#64748b"/></marker>
-              <marker id="npArrowCrit" markerWidth="8" markerHeight="8" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#ef4444"/></marker>
-            </defs>
-            ${svgEdges}
-          </svg>
-          ${boxesHtml}
+      <div class="np-toolbar">
+        <div class="np-toolbar-group">
+          <button class="pill pill-sm" onclick="window.NETZPLAN_LAB.zoomStep(-0.1)" title="کوچک‌نمایی">➖</button>
+          <span class="np-zoom-readout" id="npZoomReadout">${Math.round(LAB.zoom * 100)}%</span>
+          <button class="pill pill-sm" onclick="window.NETZPLAN_LAB.zoomFit()" title="اندازه صفحه / ۱۰۰٪">100% / Fit</button>
+          <button class="pill pill-sm" onclick="window.NETZPLAN_LAB.zoomStep(0.1)" title="بزرگ‌نمایی">➕</button>
+        </div>
+        <div class="np-toolbar-group">
+          <button class="pill pill-sm ${LAB.colorEdges ? 'active' : ''}" onclick="window.NETZPLAN_LAB.toggleColorEdges()">🎨 رنگ‌بندی خطوط</button>
+          <button class="pill pill-sm ${showCritHighlight ? 'active' : ''}" onclick="window.NETZPLAN_LAB.toggleCritHighlight()">🔴 مسیر بحرانی</button>
+          <button class="pill pill-sm ${LAB.stepMode ? 'active' : ''}" onclick="window.NETZPLAN_LAB.toggleStepMode()">🧭 آموزش مرحله‌به‌مرحله</button>
+        </div>
+      </div>
+
+      ${renderStepCoachHTML()}
+
+      <div class="np-trace-bar" id="npTraceBar"></div>
+
+      <div class="np-legend-strip ltr" lang="de">
+        <span><span class="np-legend-dot" style="background:#06b6d4;"></span>Vorgänger (Eingehend)</span>
+        <span><span class="np-legend-dot" style="background:#f59e0b;"></span>Nachfolger (Ausgehend)</span>
+        <span><span class="np-legend-dot" style="background:#ef4444;"></span>Kritischer Pfad (GP = 0)</span>
+        <span class="fa-hideable rtl" style="color:var(--text-soft);">💡 روی هدر هر جعبه کلیک کن یا موس ببر تا مسیر ورودی/خروجی‌اش روشن بشه!</span>
+      </div>
+
+      <div class="np-canvas-scroll" id="npCanvasScroll">
+        <div class="np-zoom-stage" id="npZoomStage" style="width:${scaledW}px;height:${scaledH}px;">
+          <div class="np-canvas" id="npCanvasEl" style="width:${canvasW}px;height:${canvasH}px;transform:scale(${LAB.zoom});">
+            <svg class="np-svg" width="${canvasW}" height="${canvasH}" viewBox="0 0 ${canvasW} ${canvasH}">
+              ${svgDefs}
+              ${svgEdges}
+            </svg>
+            ${boxesHtml}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderStepCoachHTML() {
+    if (!LAB.stepMode || !LAB.steps.length) return "";
+    const st = LAB.steps[LAB.stepIdx];
+    const n = LAB.solved.map[st.nodeId];
+    const canFill = (LAB.mode === "blank" || LAB.mode === "partial") && !LAB.revealed;
+    return `
+      <div class="np-step-coach">
+        <div class="np-step-top">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+            <span class="tag tag-t3">🧭 گام ${LAB.stepIdx + 1} از ${LAB.steps.length}</span>
+            <strong class="ltr" lang="de" style="font-size:0.9rem;">${esc(st.phaseDe)} — Knoten ${esc(n.id)}</strong>
+            <span class="fa-hideable" style="font-size:0.83rem;color:var(--muted);">(${esc(st.phaseFa)})</span>
+          </div>
+          <button class="pill pill-sm" onclick="window.NETZPLAN_LAB.toggleStepMode()">بستن ✕</button>
+        </div>
+        <div class="np-step-formula">${esc(st.deFormula)}</div>
+        <div class="fa-panel rtl fa-hideable" lang="fa">${st.faText}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+          <button class="btn btn-outline" onclick="window.NETZPLAN_LAB.stepMove(-1)" ${LAB.stepIdx === 0 ? 'disabled' : ''}>➡️ گام قبلی</button>
+          ${canFill ? `<button class="btn btn-ok" onclick="window.NETZPLAN_LAB.fillCurrentStep()">✍️ پر کردن همین مرحله در نمودار</button>` : ""}
+          <button class="btn" onclick="window.NETZPLAN_LAB.stepMove(1)" ${LAB.stepIdx === LAB.steps.length - 1 ? 'disabled' : ''}>گام بعدی محاسبه ⬅️</button>
         </div>
       </div>`;
   }
@@ -681,16 +1091,20 @@
           <h4 class="ltr" style="margin:0;">📋 Vorgangsliste (${esc(LAB.project.titleDe)})</h4>
           <span class="fa-hideable" style="font-size:0.82rem;color:var(--muted);">واحد زمان: <strong>${esc(LAB.project.unitFa)}</strong> (${esc(LAB.project.unitDe)})</span>
         </div>
-        <div class="table-wrap">
+        <div class="table-wrap" style="margin-bottom:4px;">
           <table class="cheat-table ltr">
-            <tr><th style="text-align:left;">Vorgang</th><th style="text-align:left;">Bezeichnung</th><th style="text-align:center;">Dauer (${esc(LAB.project.unitDe)})</th><th style="text-align:left;">Vorgänger</th></tr>
-            ${s.nodes.map(n => `
-              <tr>
-                <td style="text-align:left;font-weight:800;color:var(--primary);">${esc(n.id)}</td>
-                <td style="text-align:left;">${esc(n.nameDe)} <span class="fa-hideable rtl" style="color:var(--muted);font-size:0.8rem;">(${esc(n.nameFa)})</span></td>
-                <td style="text-align:center;font-weight:800;">${n.d}</td>
-                <td style="text-align:left;font-weight:700;">${n.preds.length ? n.preds.join(", ") : "— (Start)"}</td>
-              </tr>`).join("")}
+            <thead>
+              <tr><th style="text-align:left;">Vorgang</th><th style="text-align:left;">Bezeichnung</th><th style="text-align:center;">Dauer (${esc(LAB.project.unitDe)})</th><th style="text-align:left;">Vorgänger</th></tr>
+            </thead>
+            <tbody>
+              ${s.nodes.map(n => `
+                <tr>
+                  <td style="text-align:left;font-weight:800;color:var(--primary);">${esc(n.id)}</td>
+                  <td style="text-align:left;">${esc(n.nameDe)} <span class="fa-hideable rtl" style="color:var(--muted);font-size:0.8rem;">(${esc(n.nameFa)})</span></td>
+                  <td style="text-align:center;font-weight:800;">${n.d}</td>
+                  <td style="text-align:left;font-weight:700;">${n.preds.length ? n.preds.join(", ") : "— (Start)"}</td>
+                </tr>`).join("")}
+            </tbody>
           </table>
         </div>
       </div>`;
@@ -704,15 +1118,14 @@
       const pathStr = s.critPaths.map(p => p.join(" → ")).join("  |  ");
       return `
         <div class="explain-box show is-neutral">
-          <div style="font-weight:800;margin-bottom:8px;">👁️ پاسخ کامل نمایش داده شد!</div>
+          <div class="coach-head"><span class="ltr" lang="de">👁️ Musterlösung eingeblendet</span><span class="fa-hideable">پاسخ کامل نمایش داده شد</span></div>
           <div class="coach-step right">
-            <strong>مسیر بحرانی (<span class="ltr">Kritischer Pfad</span>):</strong> <span class="chip">${esc(pathStr)}</span><br>
-            <strong>مدت کل پروژه (<span class="ltr">Gesamtdauer</span>):</strong> <span class="chip">${s.projEnd} ${esc(LAB.project.unitDe)}</span>
+            <div class="ltr" lang="de"><strong>Kritischer Pfad:</strong> <span class="chip">${esc(pathStr)}</span> &nbsp;|&nbsp; <strong>Gesamtdauer:</strong> <span class="chip">${s.projEnd} ${esc(LAB.project.unitDe)}</span></div>
           </div>
           ${LAB.mode === "buggy" ? `
             <div class="coach-step trap">
-              <span class="coach-title">🕵️ ۲ باگی که توی این تمرین مخفی شده بود:</span>
-              ${LAB.buggyData.bugs.map((b, i) => `<div style="margin-top:8px;padding:8px 10px;background:var(--bg-elev);border-radius:8px;"><strong>${i+1})</strong> <span class="ltr" style="font-weight:700;">${esc(b.deReason)}</span><div class="fa-hideable" style="margin-top:4px;">💬 ${b.faReason}</div></div>`).join("")}
+              <div class="coach-title"><span class="ltr" lang="de">🕵️ Die 2 versteckten Fehler</span><span class="fa-hideable">۲ باگی که در این تمرین مخفی بود</span></div>
+              ${LAB.buggyData.bugs.map((b, i) => `<div style="margin-top:8px;padding:10px 12px;background:var(--bg-elev);border-radius:9px;"><div class="ltr" lang="de" style="font-weight:700;">${i+1}) ${esc(b.deReason)}</div><div class="fa-hideable" style="margin-top:5px;">💬 ${b.faReason}</div></div>`).join("")}
             </div>` : ""}
         </div>`;
     }
@@ -726,9 +1139,9 @@
         if (ok) fixedBugs++;
         return `
           <div class="coach-step ${ok ? 'right' : 'trap'}">
-            <span class="coach-title">${ok ? '✅ باگ #'+(idx+1)+' رو عالی پیدا و اصلاح کردی!' : '❌ باگ #'+(idx+1)+' هنوز درست نشده!'}</span>
-            <div class="ltr" style="font-size:0.86rem;margin:5px 0;font-weight:700;padding:6px 9px;background:var(--bg-elev);border-radius:7px;">🇩🇪 ${esc(b.deReason)}</div>
-            <div class="fa-hideable" style="margin-top:4px;">💬 ${b.faReason}</div>
+            <div class="coach-title"><span>${ok ? '✅ باگ #'+(idx+1)+' رو عالی پیدا و اصلاح کردی!' : '❌ باگ #'+(idx+1)+' هنوز درست نشده!'}</span></div>
+            <div class="coach-de-note ltr" lang="de">🇩🇪 ${esc(b.deReason)}</div>
+            <div class="coach-fa-note rtl fa-hideable" lang="fa">💬 ${b.faReason}</div>
           </div>`;
       });
 
@@ -744,11 +1157,11 @@
       const allGood = (fixedBugs === LAB.buggyData.bugs.length && brokenOthers === 0);
       return `
         <div class="explain-box show ${allGood ? 'is-ok' : 'is-bad'}">
-          <div style="font-weight:800;font-size:1rem;margin-bottom:8px;">
+          <div class="coach-head">
             ${allGood ? "🎉 فوق‌العاده! هر ۲ باگ مخفی رو مثل یک مهندس Senior پیدا و اصلاح کردی!" : `🔎 نتیجه عیب‌یابی: ${fixedBugs} از ${LAB.buggyData.bugs.length} باگ اصلاح شد${brokenOthers ? ` (و ${brokenOthers} خانه درست قبلی تغییر اشتباه کرده!)` : ""}`}
           </div>
           ${bugReports.join("")}
-          ${wrongExps.length ? `<div class="coach-step trap"><span class="coach-title"><span class="ltr" lang="de">⚠️ Unnötig veränderte Felder:</span> <span class="fa-hideable">خانه‌هایی که اشتباهی عوض کردی:</span></span><div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">${wrongExps.map(x=>`<div style="padding:9px 12px;background:var(--bg-elev);border-radius:8px;">${x}</div>`).join("")}</div></div>` : ""}
+          ${wrongExps.length ? `<div class="coach-step trap"><div class="coach-title"><span class="ltr" lang="de">⚠️ Unnötig veränderte Felder</span><span class="fa-hideable">خانه‌هایی که اشتباهی عوض کردی</span></div><div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">${wrongExps.map(x=>`<div style="padding:10px 12px;background:var(--bg-elev);border-radius:9px;">${x}</div>`).join("")}</div></div>` : ""}
         </div>`;
     }
 
@@ -775,22 +1188,22 @@
 
     return `
       <div class="explain-box show ${allPerfect ? 'is-ok' : (pct >= 70 ? 'is-neutral' : 'is-bad')}">
-        <div style="font-weight:800;font-size:1.02rem;margin-bottom:8px;">
+        <div class="coach-head">
           ${allPerfect ? "🏆 نمره ۱ واقعی! کل Netzplan، مسیر بحرانی و مدت کل ۱۰۰٪ بی‌نقص بود!" : `📊 نتیجه تصحیح: ${rightCount} از ${totalChecked} خانه درست (${pct}٪)`}
         </div>
         <div class="coach-step ${totalOk ? 'right' : 'trap'}">
           <div class="ltr" lang="de"><strong>Gesamtdauer:</strong> ${totalOk ? `✅ Korrekt (${s.projEnd} ${esc(LAB.project.unitDe)})!` : `❌ Eingabe <code>${esc(LAB.userTotal || 'leer')}</code> — richtig ist der größte FEZ: <strong>${s.projEnd} ${esc(LAB.project.unitDe)}</strong>.`}</div>
-          <div class="fa-hideable" style="margin-top:4px;"><strong>مدت کل پروژه:</strong> ${totalOk ? `✅ دقیقاً درست (${s.projEnd} ${esc(LAB.project.unitFa)})!` : `❌ تو نوشتی <code>${esc(LAB.userTotal || 'خالی')}</code>، ولی مدت کل برابر بزرگ‌ترین FEZ یعنی <strong>${s.projEnd}</strong> است.`}</div>
+          <div class="fa-hideable" style="margin-top:5px;"><strong>مدت کل پروژه:</strong> ${totalOk ? `✅ دقیقاً درست (${s.projEnd} ${esc(LAB.project.unitFa)})!` : `❌ تو نوشتی <code>${esc(LAB.userTotal || 'خالی')}</code>، ولی مدت کل برابر بزرگ‌ترین FEZ یعنی <strong>${s.projEnd}</strong> است.`}</div>
         </div>
         <div class="coach-step ${critOk ? 'right' : 'trap'}">
           <div class="ltr" lang="de"><strong>Kritischer Pfad:</strong> ${critOk ? `✅ Korrekt (${esc(s.critPaths.map(p => p.join(" → ")).join(" | "))})!` : `❌ Alle Vorgänge mit <strong>GP = 0</strong>: <span class="chip">${esc(expectedCritIds.join(", "))}</span> (${esc(s.critPaths.map(p => p.join(" → ")).join(" | "))}).`}</div>
-          <div class="fa-hideable" style="margin-top:4px;"><strong>مسیر بحرانی:</strong> ${critOk ? `✅ دقیقاً درست!` : `❌ شامل تمام گره‌هایی است که <strong>GP = 0</strong> دارند: <span class="chip">${esc(expectedCritIds.join(", "))}</span>.`}</div>
+          <div class="fa-hideable" style="margin-top:5px;"><strong>مسیر بحرانی:</strong> ${critOk ? `✅ دقیقاً درست!` : `❌ شامل تمام گره‌هایی است که <strong>GP = 0</strong> دارند: <span class="chip">${esc(expectedCritIds.join(", "))}</span>.`}</div>
         </div>
         ${wrongExps.length ? `
           <div class="coach-step trap">
-            <span class="coach-title"><span class="ltr" lang="de">🧠 Fehler-Coach (Formeln &amp; Rechenweg):</span> <span class="fa-hideable">مربی هوشمند خطاها (دقیق ببین هر خانه چرا اشتباه شد)</span></span>
+            <div class="coach-title"><span class="ltr" lang="de">🧠 Fehler-Coach (Formeln &amp; Rechenweg)</span><span class="fa-hideable">مربی هوشمند خطاها</span></div>
             <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;">
-              ${wrongExps.slice(0, 14).map(x => `<div style="padding:9px 12px;background:var(--bg-elev);border-radius:8px;">${x}</div>`).join("")}
+              ${wrongExps.slice(0, 14).map(x => `<div style="padding:10px 12px;background:var(--bg-elev);border-radius:9px;">${x}</div>`).join("")}
               ${wrongExps.length > 14 ? `<div style="font-size:0.83rem;color:var(--muted);"><span class="ltr">… +${wrongExps.length - 14} weitere Felder</span> <span class="fa-hideable">(با دکمه «نمایش حل کامل» همه را ببین!)</span></div>` : ""}
             </div>
           </div>` : ""}
@@ -801,9 +1214,9 @@
     const letters = ["A", "B", "C", "D"];
     return `
       <div class="block-box" style="margin-top:16px;">
-        <h3 style="margin-bottom:6px;">⏳ سوالات تحلیل تأخیر روی همین Netzplan (سبک واقعی امتحان AP1 &amp; LF02)</h3>
-        <p class="fa-hideable" style="font-size:0.85rem;color:var(--muted);margin-bottom:14px;">
-          به نمودار کامل بالا نگاه کن (مسیر بحرانی با رنگ قرمز مشخصه!) و به هر ۳ سوال تأخیر جواب بده:
+        <h3 style="margin-bottom:6px;">⏳ <span class="ltr" lang="de">Verzögerungsanalyse (IHK AP1 &amp; LF02)</span></h3>
+        <p class="fa-hideable" style="font-size:0.86rem;color:var(--muted);margin-bottom:14px;">
+          به نمودار کامل بالا نگاه کن (مسیر بحرانی قرمز مشخص شده!) و به هر ۳ سوال تأخیر جواب بده:
         </p>
         ${LAB.delayScenarios.map((sc, sIdx) => {
           const saved = LAB.delayAns[sc.id];
@@ -812,10 +1225,10 @@
             <div class="card" style="margin-bottom:16px;background:var(--bg-elev);">
               <div style="margin-bottom:8px;"><span class="tag tag-t2">${esc(sc.badge)}</span></div>
               <div class="de-box ltr" lang="de">
-                <span>${esc(sc.deQ)}</span>
+                <div class="de-box-inner"><span class="box-eyebrow">🇩🇪 Szenario ${sIdx + 1}</span>${esc(sc.deQ)}</div>
                 <button class="speak-btn" onclick="speakDE(window.NETZPLAN_LAB.getScenarioText(${sIdx}))">🔊</button>
               </div>
-              <div class="fa-box rtl fa-hideable" lang="fa">🇮🇷 ${esc(sc.faQ)}</div>
+              <div class="fa-box rtl fa-hideable" lang="fa"><span class="fa-eyebrow">🇮🇷 صورت سوال</span>${esc(sc.faQ)}</div>
               <div class="options-list">
                 ${sc.options.map((o, oIdx) => {
                   let cls = "";
@@ -832,12 +1245,11 @@
               </div>
               ${saved !== undefined ? `
                 <div class="explain-box show ${isOk ? 'is-ok' : 'is-bad'}">
-                  <div style="font-weight:800;margin-bottom:8px;">${isOk ? "✅ دقیقاً درست! عالی تحلیل کردی!" : "❌ اشتباه شد — بیا دقیق بفهمیم چرا:"}</div>
-                  ${!isOk ? `<div class="coach-step trap fa-hideable"><span class="coach-title">⚠️ چرا انتخاب تو اشتباه بود؟</span><div>${sc.trapNote}</div></div>` : ""}
+                  <div class="coach-head"><span class="ltr" lang="de">${isOk ? "✅ Richtig analysiert!" : "❌ Nicht korrekt"}</span><span class="fa-hideable">${isOk ? "عالی تحلیل کردی!" : "بیا دقیق بفهمیم چرا:"}</span></div>
+                  ${!isOk ? `<div class="coach-step trap fa-hideable"><div class="coach-title">⚠️ تله سوال</div><div>${sc.trapNote}</div></div>` : ""}
                   <div class="coach-step right">
-                    <span class="coach-title">✅ تحلیل درست و دقیق:</span>
-                    <div class="ltr" style="font-size:0.86rem;margin:5px 0;padding:6px 9px;background:var(--bg-elev);border-left:3px solid var(--primary);border-radius:6px;">🇩🇪 ${esc(sc.deExp)}</div>
-                    <div class="fa-hideable" style="margin-top:6px;">💬 ${sc.faExp}</div>
+                    <div class="coach-de-note ltr" lang="de"><span class="box-eyebrow">📌 Rechenweg</span>${esc(sc.deExp)}</div>
+                    <div class="coach-fa-note rtl fa-hideable" lang="fa"><span class="fa-eyebrow">💡 توضیح خودمونی</span>${sc.faExp}</div>
                   </div>
                 </div>` : ""}
             </div>`;
@@ -873,8 +1285,8 @@
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
           <div>
-            <h2>🕸️ آزمایشگاه تعاملی و ۴-حالته Netzplan (دقیق مطابق امتحان LF02 &amp; AP1)</h2>
-            <p class="fa-hideable" style="font-size:0.85rem;color:var(--muted);margin-top:4px;">همه قوانین رسم جزوه کلاست (اتصال فقط از طرفین، جای دقیق FAZ/FEZ/SAZ/SEZ و D|GP|FP) + مربی هوشمند تصحیح تک‌تک خانه‌ها!</p>
+            <h2>🕸️ <span class="ltr" lang="de">Netzplan Engineering Lab V5.0</span></h2>
+            <p class="fa-hideable" style="font-size:0.86rem;color:var(--muted);margin-top:4px;">نمودار مهندسی با خطوط رنگی + ردیابی تعاملی گره‌ها + آموزش مرحله‌به‌مرحله + ۴ حالت واقعی امتحان LF02 &amp; AP1</p>
           </div>
           <button class="btn btn-accent" onclick="window.NETZPLAN_LAB.newRandom()">🎲 ساخت Netzplan تصادفی جدید</button>
         </div>
@@ -887,38 +1299,30 @@
         </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
-          ${PRESETS.map(p => `<button class="pill ${LAB.presetKey===p.key?'active':''}" onclick="window.NETZPLAN_LAB.selectPreset('${p.key}')">${esc(p.btnLabel || p.key)}</button>`).join("")}
+          ${PRESETS.map(p => `<button class="pill pill-sm ${LAB.presetKey===p.key?'active':''}" onclick="window.NETZPLAN_LAB.selectPreset('${p.key}')">${esc(p.btnLabel || p.key)}</button>`).join("")}
         </div>
 
-        <div class="de-box ltr" lang="de" style="font-size:0.9rem;"><span>🇩🇪 ${esc(modeDesc.de)}</span></div>
-        <div class="fa-box rtl fa-hideable" lang="fa">🇮🇷 ${modeDesc.fa}</div>
+        <div class="de-box ltr" lang="de" style="font-size:0.9rem;margin-bottom:0;"><div class="de-box-inner"><span class="box-eyebrow">🇩🇪 Aufgabenstellung</span>${esc(modeDesc.de)}</div></div>
+        <div class="fa-box rtl fa-hideable" lang="fa" style="margin-bottom:14px;"><span class="fa-eyebrow">🇮🇷 راهنمای این حالت</span>${modeDesc.fa}</div>
 
         ${renderVorgangslisteHTML()}
-
-        <div class="ltr" lang="de" style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.78rem;color:var(--muted);margin-bottom:8px;justify-content:center;">
-          <span><strong style="color:#60a5fa;">Oben:</strong> FAZ | FEZ <span class="fa-hideable">(بالا چپ/راست)</span></span>
-          <span>•</span>
-          <span><strong style="color:var(--text);">Innen:</strong> D | <strong style="color:#fbbf24;">GP</strong> | <strong style="color:#34d399;">FP</strong></span>
-          <span>•</span>
-          <span><strong style="color:#f87171;">Unten:</strong> SAZ | SEZ <span class="fa-hideable">(پایین چپ/راست)</span></span>
-        </div>
 
         ${renderDiagramHTML()}
 
         ${LAB.mode !== "delay" ? `
           ${LAB.mode !== "buggy" ? `
-            <div class="block-box" style="margin-top:14px;">
-              <h4 style="margin-bottom:8px;">🎯 تعیین مسیر بحرانی (Kritischer Pfad) و مدت کل پروژه (Gesamtdauer)</h4>
-              <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
+            <div class="block-box" style="margin-top:16px;">
+              <h4 style="margin-bottom:10px;">🎯 <span class="ltr" lang="de">Kritischer Pfad &amp; Gesamtdauer</span></h4>
+              <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;">
                 <div>
-                  <div class="fa-hideable" style="font-size:0.82rem;color:var(--muted);margin-bottom:5px;">روی همه گره‌هایی که <strong>GP = 0</strong> دارند کلیک کن:</div>
+                  <div class="fa-hideable" style="font-size:0.83rem;color:var(--muted);margin-bottom:6px;">روی همه گره‌هایی که <strong>GP = 0</strong> دارند کلیک کن:</div>
                   <div style="display:flex;flex-wrap:wrap;gap:6px;direction:ltr;">
-                    ${LAB.solved.nodes.map(n => `<button class="pill ${LAB.userCrit[n.id]?'active':''}" onclick="window.NETZPLAN_LAB.toggleCrit('${n.id}')">${esc(n.id)}</button>`).join("")}
+                    ${LAB.solved.nodes.map(n => `<button class="pill pill-sm ${LAB.userCrit[n.id]?'active':''}" onclick="window.NETZPLAN_LAB.toggleCrit('${n.id}')">${esc(n.id)}</button>`).join("")}
                   </div>
                 </div>
                 <div>
-                  <div style="font-size:0.82rem;color:var(--muted);margin-bottom:5px;">مدت کل پروژه (<span class="ltr">Gesamtdauer</span>):</div>
-                  <input type="text" inputmode="numeric" class="text-input" style="max-width:140px;padding:7px 10px;" value="${esc(LAB.userTotal)}" placeholder="مثلاً 18" oninput="window.NETZPLAN_LAB.onTotal(this.value)" />
+                  <div style="font-size:0.83rem;color:var(--muted);margin-bottom:6px;"><span class="ltr" lang="de">Gesamtdauer</span> <span class="fa-hideable">(مدت کل پروژه)</span>:</div>
+                  <input type="text" inputmode="numeric" class="text-input" style="max-width:140px;padding:7px 10px;" value="${esc(LAB.userTotal)}" placeholder="z. B. 18" oninput="window.NETZPLAN_LAB.onTotal(this.value)" />
                 </div>
               </div>
             </div>` : ""}
@@ -926,12 +1330,15 @@
           <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:14px;">
             <button class="btn btn-ok" onclick="window.NETZPLAN_LAB.check()">✔️ بررسی و تصحیح هوشمند</button>
             ${LAB.mode !== "buggy" ? `<button class="btn btn-warn" onclick="window.NETZPLAN_LAB.hintOne()">💡 راهنمایی ۱ خانه</button>` : ""}
+            <button class="btn btn-accent" onclick="window.NETZPLAN_LAB.startStepMode()">🧭 گام بعدی محاسبه (Step-by-Step)</button>
             <button class="btn btn-outline" onclick="window.NETZPLAN_LAB.revealAll()">👁️ نمایش حل کامل</button>
             <button class="btn btn-outline" onclick="window.NETZPLAN_LAB.resetCurrent()">🔄 شروع مجدد همین تمرین</button>
           </div>
           ${renderFeedbackHTML()}
         ` : renderDelayModeHTML()}
       </div>`;
+
+    applyTraceVisuals();
   }
 
   window.NETZPLAN_LAB = {
@@ -947,9 +1354,77 @@
       render();
     },
     onInput(nodeId, field, val) { LAB.userInputs[nodeId][field] = val; },
+    onHover(nodeId) {
+      if (LAB.stepMode) return;
+      LAB.hoverNode = nodeId;
+      applyTraceVisuals();
+    },
+    toggleTrace(nodeId) {
+      if (LAB.stepMode) { LAB.stepMode = false; LAB.tracedNode = nodeId; render(); return; }
+      LAB.tracedNode = (LAB.tracedNode === nodeId) ? null : nodeId;
+      LAB.hoverNode = null;
+      applyTraceVisuals();
+    },
+    clearTrace() {
+      LAB.tracedNode = null;
+      LAB.hoverNode = null;
+      applyTraceVisuals();
+    },
+    toggleColorEdges() {
+      LAB.colorEdges = !LAB.colorEdges;
+      render();
+    },
+    toggleCritHighlight() {
+      LAB.showCritToggle = !LAB.showCritToggle;
+      render();
+    },
+    toggleStepMode() {
+      LAB.stepMode = !LAB.stepMode;
+      if (LAB.stepMode) { LAB.tracedNode = null; LAB.hoverNode = null; }
+      render();
+    },
+    startStepMode() {
+      if (!LAB.stepMode) {
+        LAB.stepMode = true;
+        LAB.stepIdx = 0;
+        LAB.tracedNode = null;
+        LAB.hoverNode = null;
+      } else if (LAB.stepIdx < LAB.steps.length - 1) {
+        LAB.stepIdx++;
+      }
+      render();
+    },
+    stepMove(delta) {
+      if (!LAB.steps.length) return;
+      LAB.stepIdx = Math.max(0, Math.min(LAB.steps.length - 1, LAB.stepIdx + delta));
+      render();
+    },
+    fillCurrentStep() {
+      const st = LAB.steps[LAB.stepIdx];
+      if (!st || !LAB.solved) return;
+      const n = LAB.solved.map[st.nodeId];
+      st.fields.forEach(f => { LAB.userInputs[n.id][f] = String(n[f]); });
+      if (typeof showToast === "function") showToast(`✅ گره ${n.id} (${st.fields.join(" و ")}) در نمودار پر شد!`);
+      render();
+    },
+    zoomStep(delta) {
+      LAB.zoom = Math.round(Math.max(0.5, Math.min(1.3, LAB.zoom + delta)) * 100) / 100;
+      applyZoomToDOM();
+    },
+    zoomFit() {
+      const scrollEl = document.getElementById("npCanvasScroll");
+      if (Math.abs(LAB.zoom - 1) > 0.03) {
+        LAB.zoom = 1;
+      } else if (scrollEl && LAB.lastCanvasW > 0) {
+        const avail = Math.max(260, scrollEl.clientWidth - 24);
+        const fit = Math.max(0.5, Math.min(1, avail / LAB.lastCanvasW));
+        LAB.zoom = Math.round(fit * 100) / 100;
+      }
+      applyZoomToDOM();
+    },
     toggleCrit(nodeId) { LAB.userCrit[nodeId] = !LAB.userCrit[nodeId]; render(); },
     onTotal(val) { LAB.userTotal = val; },
-    check() { LAB.checked = true; render(); },
+    check() { LAB.checked = true; LAB.showCritToggle = true; render(); },
     hintOne() {
       const s = LAB.solved;
       const tryFill = (ids, fields) => {
@@ -974,7 +1449,7 @@
       if (typeof showToast === "function") showToast("✅ همه خانه‌ها همین الان پر و درستن!");
     },
     revealAll() {
-      LAB.revealed = true; LAB.checked = false;
+      LAB.revealed = true; LAB.checked = false; LAB.showCritToggle = true;
       LAB.solved.nodes.forEach(n => {
         ["FAZ","FEZ","SAZ","SEZ","GP","FP"].forEach(f => { LAB.userInputs[n.id][f] = String(n[f]); });
         LAB.userCrit[n.id] = n.isCrit;
@@ -984,7 +1459,25 @@
     },
     resetCurrent() { resetInputsForMode(LAB.mode); render(); },
     pickDelay(scId, optIdx) { LAB.delayAns[scId] = optIdx; render(); },
-    getScenarioText(idx) { return LAB.delayScenarios[idx]?.deQ || ""; }
+    getScenarioText(idx) { return LAB.delayScenarios[idx]?.deQ || ""; },
+    // Expose geometry verifier for automated integrity checks (read-only)
+    _verifyAllGeometries() {
+      const results = [];
+      for (const p of PRESETS) {
+        const s = solveDAG(p.nodes);
+        const l = computeLayout(s);
+        const hits = l.edges.filter(e => e.hitsObstacle).map(e => `${e.from}->${e.to}`);
+        results.push({ key: p.key, edges: l.edges.length, hits });
+      }
+      for (let t = 0; t < 3; t++) {
+        const p = generateRandomProject(t);
+        const s = solveDAG(p.nodes);
+        const l = computeLayout(s);
+        const hits = l.edges.filter(e => e.hitsObstacle).map(e => `${e.from}->${e.to}`);
+        results.push({ key: `random_topo_${t}`, edges: l.edges.length, hits });
+      }
+      return results;
+    }
   };
 })();
-// END OF netzplan_lab.js
+// END OF netzplan_lab.js V5.0

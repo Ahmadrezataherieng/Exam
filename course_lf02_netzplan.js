@@ -11,89 +11,122 @@ window.COURSES.push({
   desc: "مرجع کامل Netzplantechnik مطابق جزوه کلاسی Stefan Schmitz (LF02) و استاندارد IHK AP1 (هر ۵ قانون رسم و محاسبه، FAZ/FEZ/SAZ/SEZ، قانون Max/Min، GP و FP، مسیر بحرانی، تحلیل تأخیرها + Übung 1، Übung 2 و Übung 3 Prüfungs-Endboss + آزمایشگاه تعاملی ۴-حالته و مولد نامحدود).",
 
   CHEAT_SHEET_HTML: `
-    <h2>📋 خلاصه تک‌صفحه‌ای شب امتحان — LF02 Netzplantechnik</h2>
-    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:10px;">تمام ۵ قانون رسمی رسم و محاسبه (Stefan Schmitz / LF02)، فرمول‌های قطعی IHK AP1 و کلید مرجع تمرین‌های ۱، ۲ و ۳ یکجا.</p>
+    <h2>📋 <span class="ltr" lang="de">Kompakt-Übersicht: LF02 Netzplantechnik (IHK AP1 &amp; Stefan Schmitz)</span></h2>
+    <p class="fa-hideable" style="font-size:0.9rem;color:var(--muted);margin:6px 0 14px;">هر ۵ قانون رسمی رسم و محاسبه، ساختار جعبه، فرمول‌های قطعی و کلید مرجع تمرین‌های ۱، ۲ و ۳.</p>
 
-    <h3 style="margin-top:12px;color:var(--primary);">۱. هر ۵ قانون رسمی رسم و محاسبه Netzplan (Vorgaben LF02 – Stefan Schmitz)</h3>
+    <div class="callout callout-law">
+      <div class="callout-head">📌 Goldene Rechenregeln / فرمول طلایی رفت و برگشت</div>
+      <div class="de-line"><strong>Vorwärts (→):</strong> <code>FEZ = FAZ + D</code> | Bei Zusammenführung: <strong>MAX(FEZ Vorgänger)</strong> &nbsp;•&nbsp; <strong>Rückwärts (←):</strong> <code>SAZ = SEZ − D</code> | Bei Verzweigung: <strong>MIN(SAZ Nachfolger)</strong></div>
+      <div class="fa-line fa-hideable">رفت از چپ به راست = جمع با D و انتخاب <strong>بزرگ‌ترین (MAX)</strong> | برگشت از راست به چپ = تفریق D و انتخاب <strong>کوچک‌ترین (MIN)</strong> | تست سلامت: گره اول حتماً باید <code>SAZ = 0</code> شود!</div>
+    </div>
+
+    <h3 style="margin-top:16px;color:var(--primary);">۱. <span class="ltr" lang="de">5 Zeichen- &amp; Rechenvorgaben (LF02 – Stefan Schmitz)</span></h3>
     <div class="table-wrap">
       <table class="cheat-table">
-        <tr><th>قانون (Vorgabe)</th><th>نکته مهم برای از دست ندادن نمره در کلاس و امتحان</th></tr>
-        <tr><td><strong>۱. کاغذ افقی</strong></td><td><code>DIN-A4-Blatt im Querformat</code> (حالت افقی / Landscape).</td></tr>
-        <tr><td><strong>۲. یک ردیف پیوسته</strong></td><td>کل Netzplan را در یک ردیف (<code>in einer Zeile</code>) از چپ به راست بکش (وسط صفحه نشکن و نبر خط پایین).</td></tr>
-        <tr><td><strong>۳. فاصله بین کارهای موازی</strong></td><td>بسته‌های کاری موازی (<code>Parallele Arbeitspakete</code>) را با فاصله کافی زیر هم بکش تا اعداد بیرون جعبه <code>FAZ/FEZ/SAZ/SEZ</code> قاطی نشوند.</td></tr>
-        <tr><td><strong>۴. خطوط اتصال فقط از طرفین</strong></td><td><code>Verbindungslinien werden nur seitlich eingezeichnet</code> — خط فقط از سمت راست یک جعبه به سمت چپ جعبه بعدی وصل می‌شود (هرگز از بالا یا پایین نه!).</td></tr>
-        <tr><td><strong>۵. قانون رفت (Max) و برگشت (Min)</strong></td><td>در محاسبه رفت (<code>Vorwärtsrechnung</code>) هنگام تلاقی چند پیش‌نیاز <strong>بزرگ‌ترین FEZ</strong> (<code>größerer FEZ</code>) و در محاسبه برگشت (<code>Rückwärtsrechnung</code>) هنگام چند کار بعدی <strong>کوچک‌ترین SAZ</strong> (<code>kleinerer SAZ</code>) منتقل می‌شود.</td></tr>
+        <thead>
+          <tr><th style="width:26%;">Vorgabe / قانون</th><th>Regel (DE) &amp; <span class="fa-hideable">نکته فارسی</span></th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="ltr"><strong>1. Querformat</strong></div><div class="fa-hideable" style="font-size:0.8rem;color:var(--muted);">کاغذ افقی</div></td>
+            <td><div class="ltr"><code>DIN-A4-Blatt im Querformat</code> verwenden.</div><div class="fa-panel rtl fa-hideable" style="margin-top:6px;">برگه A4 حتماً افقی (Landscape) باشد.</div></td>
+          </tr>
+          <tr>
+            <td><div class="ltr"><strong>2. In einer Zeile</strong></div><div class="fa-hideable" style="font-size:0.8rem;color:var(--muted);">یک ردیف پیوسته</div></td>
+            <td><div class="ltr">Kompletter Netzplan <code>in einer Zeile</code> von links nach rechts (kein Zeilenumbruch!).</div><div class="fa-panel rtl fa-hideable" style="margin-top:6px;">کل نمودار در یک ردیف از چپ به راست کشیده شود و وسط صفحه نشکند.</div></td>
+          </tr>
+          <tr>
+            <td><div class="ltr"><strong>3. Abstand Parallel</strong></div><div class="fa-hideable" style="font-size:0.8rem;color:var(--muted);">فاصله موازی‌ها</div></td>
+            <td><div class="ltr"><code>Parallele Arbeitspakete</code> mit genügend vertikalem Abstand zeichnen.</div><div class="fa-panel rtl fa-hideable" style="margin-top:6px;">فاصله کافی بین کارهای موازی تا اعداد بیرون جعبه (FAZ/FEZ/SAZ/SEZ) قاطی نشوند.</div></td>
+          </tr>
+          <tr>
+            <td><div class="ltr"><strong>4. Nur seitlich!</strong></div><div class="fa-hideable" style="font-size:0.8rem;color:var(--muted);">اتصال فقط از طرفین</div></td>
+            <td><div class="ltr"><code>Verbindungslinien werden nur seitlich eingezeichnet</code> (rechts raus → links rein, nie oben/unten).</div><div class="fa-panel rtl fa-hideable" style="margin-top:6px;">خط اتصال فقط از ضلع راست به ضلع چپ جعبه بعدی می‌رود؛ هرگز از بالا یا پایین نه!</div></td>
+          </tr>
+          <tr>
+            <td><div class="ltr"><strong>5. Max / Min</strong></div><div class="fa-hideable" style="font-size:0.8rem;color:var(--muted);">قانون رفت و برگشت</div></td>
+            <td><div class="ltr">Vorwärtsrechnung: <strong>größerer FEZ (Max)</strong> | Rückwärtsrechnung: <strong>kleinerer SAZ (Min)</strong>.</div><div class="fa-panel rtl fa-hideable" style="margin-top:6px;">در تلاقی رفت بزرگ‌ترین FEZ و در انشعاب برگشت کوچک‌ترین SAZ منتقل می‌شود.</div></td>
+          </tr>
+        </tbody>
       </table>
     </div>
 
-    <h3 style="margin-top:16px;color:var(--primary);">۲. ساختار هر جعبه (Vorgangsknoten) و ۷ مخفف حیاتی</h3>
-    <div style="display:flex;justify-content:center;margin:12px 0;">
-      <div style="direction:ltr;font-family:'Inter',sans-serif;width:230px;text-align:center;">
-        <div style="display:flex;justify-content:space-between;font-weight:800;color:#60a5fa;font-size:0.84rem;padding:0 2px;">
-          <span>FAZ (بالا چپ)</span><span>FEZ (بالا راست)</span>
+    <h3 style="margin-top:20px;color:var(--primary);">۲. <span class="ltr" lang="de">Aufbau Vorgangsknoten &amp; 7 Kernformeln</span></h3>
+    <div style="display:flex;justify-content:center;margin:14px 0;">
+      <div style="direction:ltr;font-family:'Inter',sans-serif;width:248px;text-align:center;">
+        <div style="display:flex;justify-content:space-between;font-weight:800;color:#60a5fa;font-size:0.82rem;padding:0 4px;">
+          <span>FAZ <span class="fa-hideable" style="font-weight:600;">(بالا چپ)</span></span><span>FEZ <span class="fa-hideable" style="font-weight:600;">(بالا راست)</span></span>
         </div>
-        <div style="border:2px solid var(--primary);border-radius:6px;overflow:hidden;background:var(--bg-elev);margin:3px 0;">
-          <div style="padding:7px;font-weight:800;border-bottom:2px solid var(--primary);">Vorgang (مثلاً A)</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;font-weight:700;font-size:0.86rem;">
-            <div style="padding:6px;border-right:1px solid var(--border);">D</div>
-            <div style="padding:6px;border-right:1px solid var(--border);color:#fbbf24;">GP</div>
-            <div style="padding:6px;color:#34d399;">FP</div>
+        <div style="border:2px solid var(--primary);border-radius:10px;overflow:hidden;background:var(--bg-elev);margin:4px 0;box-shadow:0 6px 18px rgba(0,0,0,0.2);">
+          <div style="padding:8px;font-weight:800;border-bottom:2px solid var(--border);background:var(--card-2);">Vorgang (z. B. A)</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;font-weight:800;font-size:0.86rem;">
+            <div style="padding:8px;border-right:1px solid var(--border);">D</div>
+            <div style="padding:8px;border-right:1px solid var(--border);color:#fbbf24;">GP</div>
+            <div style="padding:8px;color:#34d399;">FP</div>
           </div>
         </div>
-        <div style="display:flex;justify-content:space-between;font-weight:800;color:#f87171;font-size:0.84rem;padding:0 2px;">
-          <span>SAZ (پایین چپ)</span><span>SEZ (پایین راست)</span>
+        <div style="display:flex;justify-content:space-between;font-weight:800;color:#f87171;font-size:0.82rem;padding:0 4px;">
+          <span>SAZ <span class="fa-hideable" style="font-weight:600;">(پایین چپ)</span></span><span>SEZ <span class="fa-hideable" style="font-weight:600;">(پایین راست)</span></span>
         </div>
       </div>
     </div>
 
     <div class="table-wrap">
       <table class="cheat-table">
-        <tr><th>مخفف</th><th>اسم آلمانی</th><th>فرمول دقیق محاسبه</th></tr>
-        <tr><td><strong>FAZ</strong></td><td>Frühester Anfangszeitpunkt</td><td>شروع = <code>0</code> | بعدی = <code>FEZ</code> قبلی | <strong>در تلاقی (چند قبلی): بزرگ‌ترین FEZ (Max)</strong></td></tr>
-        <tr><td><strong>FEZ</strong></td><td>Frühester Endzeitpunkt</td><td><code>FEZ = FAZ + D</code> (از چپ به راست / Vorwärtsrechnung)</td></tr>
-        <tr><td><strong>SEZ</strong></td><td>Spätester Endzeitpunkt</td><td>آخری: <code>SEZ = FEZ</code> | قبلی = <code>SAZ</code> بعدی | <strong>در انشعاب (چند بعدی): کوچک‌ترین SAZ (Min)</strong></td></tr>
-        <tr><td><strong>SAZ</strong></td><td>Spätester Anfangszeitpunkt</td><td><code>SAZ = SEZ − D</code> (از راست به چپ / Rückwärtsrechnung) — <em>تست صحت: اولی باید SAZ = 0 شود.</em></td></tr>
-        <tr><td><strong>GP</strong></td><td><strong>Gesamtpuffer</strong></td><td><code>GP = SAZ − FAZ</code> (یا <code>SEZ − FEZ</code>) — حداکثر تأخیر بدون تغییر پایان کل پروژه.</td></tr>
-        <tr><td><strong>FP</strong></td><td><strong>Freier Puffer</strong></td><td><code>FP = min(FAZ بعدی‌ها) − FEZ فعلی</code> — حداکثر تأخیر بدون جابه‌جایی شروع زودترین کار بعدی.</td></tr>
-        <tr><td><strong>Kritischer Pfad</strong></td><td>مسیر بحرانی</td><td>مسیر پیوسته از شروع تا پایان که روی تمام کارهایش <strong><code>GP = 0</code></strong> (و <code>FP = 0</code>) است.</td></tr>
+        <thead>
+          <tr><th style="width:16%;">Kürzel</th><th style="width:28%;">Bezeichnung (DE)</th><th>Formel &amp; Bedeutung</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="ltr"><strong>FAZ</strong></td><td class="ltr">Frühester Anfangszeitpunkt</td><td><div class="ltr">Start = <code>0</code> | Nachfolger = <code>max(FEZ Vorgänger)</code></div><div class="fa-hideable" style="font-size:0.86rem;color:var(--muted);margin-top:4px;">شروع = ۰؛ در تلاقی چند کار قبلی، بزرگ‌ترین FEZ.</div></td></tr>
+          <tr><td class="ltr"><strong>FEZ</strong></td><td class="ltr">Frühester Endzeitpunkt</td><td><div class="ltr"><code>FEZ = FAZ + D</code> (Vorwärtsrechnung →)</div><div class="fa-hideable" style="font-size:0.86rem;color:var(--muted);margin-top:4px;">زودترین پایان = زودترین شروع + مدت کار.</div></td></tr>
+          <tr><td class="ltr"><strong>SEZ</strong></td><td class="ltr">Spätester Endzeitpunkt</td><td><div class="ltr">Ende: <code>SEZ = FEZ</code> | Vorgänger = <code>min(SAZ Nachfolger)</code></div><div class="fa-hideable" style="font-size:0.86rem;color:var(--muted);margin-top:4px;">کار آخر برابر FEZ؛ در انشعاب چند کار بعدی، کوچک‌ترین SAZ.</div></td></tr>
+          <tr><td class="ltr"><strong>SAZ</strong></td><td class="ltr">Spätester Anfangszeitpunkt</td><td><div class="ltr"><code>SAZ = SEZ − D</code> (Rückwärtsrechnung ←; Probe: Startknoten <code>SAZ = 0</code>)</div><div class="fa-hideable" style="font-size:0.86rem;color:var(--muted);margin-top:4px;">دیرترین شروع = دیرترین پایان منهای مدت کار.</div></td></tr>
+          <tr><td class="ltr"><strong>GP</strong></td><td class="ltr"><strong>Gesamtpuffer</strong></td><td><div class="ltr"><code>GP = SAZ − FAZ</code> (bzw. <code>SEZ − FEZ</code>) — max. Verzögerung ohne Verschiebung des Projektendes.</div><div class="fa-hideable" style="font-size:0.86rem;color:var(--muted);margin-top:4px;">حداکثر تأخیر بدون تغییر تاریخ پایان کل پروژه.</div></td></tr>
+          <tr><td class="ltr"><strong>FP</strong></td><td class="ltr"><strong>Freier Puffer</strong></td><td><div class="ltr"><code>FP = min(FAZ Nachfolger) − FEZ</code> — max. Verzögerung ohne Verschiebung eines Nachfolger-FAZ.</div><div class="fa-hideable" style="font-size:0.86rem;color:var(--muted);margin-top:4px;">حداکثر تأخیر بدون هل دادن شروع زودترین کار بعدی.</div></td></tr>
+          <tr><td class="ltr"><strong>KP</strong></td><td class="ltr"><strong>Kritischer Pfad</strong></td><td><div class="ltr">Durchgehender Pfad von Start bis Ende mit <code>GP = 0</code> (und <code>FP = 0</code>).</div><div class="fa-hideable" style="font-size:0.86rem;color:var(--muted);margin-top:4px;">مسیر پیوسته بدون پوفر؛ هر تأخیر روی آن ۱:۱ پروژه را عقب می‌اندازد.</div></td></tr>
+        </tbody>
       </table>
     </div>
 
-    <h3 style="margin-top:16px;color:var(--primary);">۳. کلید مرجع تمرین‌های ۱، ۲ و ۳ (Übung 1, 2 &amp; 3 Endboss — ۱۰۰٪ بررسی‌شده)</h3>
+    <h3 style="margin-top:20px;color:var(--primary);">۳. <span class="ltr" lang="de">Lösungsschlüssel: Übung 1, Übung 2 &amp; Übung 3 (Endboss)</span></h3>
     <div class="table-wrap">
       <table class="cheat-table">
-        <tr><th>تمرین</th><th>مسیر بحرانی و کل مدت</th><th>کارهای غیربحرانی (دارای Puffer)</th></tr>
-        <tr>
-          <td><strong>Übung 1</strong></td>
-          <td><code>A − B − C − F − G</code> | مدت کل: <strong>18</strong></td>
-          <td>
-            <ul class="clean-list">
-              <li><code>D</code> (D=2): FAZ=6, FEZ=8, SAZ=10, SEZ=12, <strong>GP=4, FP=1</strong></li>
-              <li><code>E</code> (D=1): FAZ=9, FEZ=10, SAZ=12, SEZ=13, <strong>GP=3, FP=3</strong></li>
-            </ul>
-          </td>
-        </tr>
-        <tr>
-          <td><strong>Übung 2</strong></td>
-          <td><code>A − B − C − E − G − H</code> | مدت کل: <strong>19</strong></td>
-          <td>
-            <ul class="clean-list">
-              <li><code>D</code> (D=2): FAZ=3, FEZ=5, SAZ=8, SEZ=10, <strong>GP=5, FP=0</strong> <em>(تله کلاسیک: GP=5 ولی FP=0!)</em></li>
-              <li><code>F</code> (D=4): FAZ=5, FEZ=9, SAZ=10, SEZ=14, <strong>GP=5, FP=5</strong></li>
-            </ul>
-          </td>
-        </tr>
-        <tr>
-          <td><strong>Übung 3<br><small>(Endboss)</small></strong></td>
-          <td><code>A − B − E − G − H</code> | مدت کل: <strong>18</strong><br><small>(هر ۴ نوع پوفر یکجا!)</small></td>
-          <td>
-            <ul class="clean-list">
-              <li><code>C</code> (D=2): FAZ=2, FEZ=4, SAZ=6, SEZ=8, <strong>GP=4, FP=0</strong> <em>(نوع ۲: GP &gt; 0 ولی FP = 0)</em></li>
-              <li><code>D</code> (D=2): FAZ=4, FEZ=6, SAZ=8, SEZ=10, <strong>GP=4, FP=1</strong> <em>(نوع ۳: 0 &lt; FP &lt; GP)</em></li>
-              <li><code>F</code> (D=2): FAZ=7, FEZ=9, SAZ=10, SEZ=12, <strong>GP=3, FP=3</strong> <em>(نوع ۴: GP = FP &gt; 0)</em></li>
-            </ul>
-          </td>
-        </tr>
+        <thead>
+          <tr><th style="width:18%;">Übung</th><th style="width:30%;">Kritischer Pfad &amp; Dauer</th><th>Nicht-kritische Vorgänge (Puffer-Fälle)</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="ltr"><strong>Übung 1</strong></td>
+            <td class="ltr"><code>A − B − C − F − G</code><div style="margin-top:4px;">Gesamtdauer: <strong>18</strong></div></td>
+            <td>
+              <ul class="clean-list ltr" lang="de">
+                <li><code>D</code> (D=2): FAZ=6, FEZ=8, SAZ=10, SEZ=12 → <strong>GP=4, FP=1</strong></li>
+                <li><code>E</code> (D=1): FAZ=9, FEZ=10, SAZ=12, SEZ=13 → <strong>GP=3, FP=3</strong></li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td class="ltr"><strong>Übung 2</strong></td>
+            <td class="ltr"><code>A − B − C − E − G − H</code><div style="margin-top:4px;">Gesamtdauer: <strong>19</strong></div></td>
+            <td>
+              <ul class="clean-list ltr" lang="de">
+                <li><code>D</code> (D=2): FAZ=3, FEZ=5, SAZ=8, SEZ=10 → <strong>GP=5, FP=0</strong> <em>(IHK-Falle: GP&gt;0, FP=0!)</em></li>
+                <li><code>F</code> (D=4): FAZ=5, FEZ=9, SAZ=10, SEZ=14 → <strong>GP=5, FP=5</strong></li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td class="ltr"><strong>Übung 3</strong><div style="font-size:0.78rem;color:var(--muted);">Endboss</div></td>
+            <td class="ltr"><code>A − B − E − G − H</code><div style="margin-top:4px;">Gesamtdauer: <strong>18</strong></div></td>
+            <td>
+              <ul class="clean-list ltr" lang="de">
+                <li><code>C</code> (D=2): FAZ=2, FEZ=4, SAZ=6, SEZ=8 → <strong>GP=4, FP=0</strong> (Typ 2)</li>
+                <li><code>D</code> (D=2): FAZ=4, FEZ=6, SAZ=8, SEZ=10 → <strong>GP=4, FP=1</strong> (Typ 3)</li>
+                <li><code>F</code> (D=2): FAZ=7, FEZ=9, SAZ=10, SEZ=12 → <strong>GP=3, FP=3</strong> (Typ 4)</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
       </table>
     </div>
   `,
@@ -103,8 +136,29 @@ window.COURSES.push({
       id: "np_l1",
       title: "۱. اصلاً Netzplan چیه و چطوری باید رسمش کنیم؟ (قوانین رسمی LF02) 🔴",
       blocks: [
-        { h: "چرا Netzplan توی پروژه‌های IT و امتحان AP1 اینقدر مهمه؟", p: "وقتی مثلاً در <strong>Stadtverwaltung Trier</strong> قرار است ۵۰ سیستم جدید نصب شود یا یک سرور مهاجرت کند، بعضی کارها باید پشت سر هم انجام شوند و بعضی کارها می‌توانند <strong>موازی (parallel)</strong> جلو بروند. نمودار <span class='chip'>Netzplan</span> دقیقاً به ۳ سوال حیاتی جواب می‌دهد:<ul class='clean-list'><li>کل پروژه حداقل چقدر طول می‌کشد؟</li><li>کدام کارها اصلاً نباید تأخیر بخورند (<span class='chip'>Kritischer Pfad</span>)؟</li><li>روی کدام کارها هنوز فضای تأخیر داریم (<span class='chip'>Pufferzeiten</span>)؟</li></ul>" },
-        { h: "۵ قانون رسمی رسم و محاسبه (Stefan Schmitz / LF02)", p: "<ul class='clean-list'><li>۱) کاغذ A4 حتماً <strong>افقی (<span class='chip'>Querformat / Landscape</span>)</strong>.</li><li>۲) کل Netzplan در <strong>یک ردیف پیوسته (<span class='chip'>in einer Zeile</span>)</strong> از چپ به راست.</li><li>۳) کارهای موازی با <strong>فاصله کافی</strong> زیر هم تا اعداد بیرون جعبه (FAZ/FEZ/SAZ/SEZ) تداخل پیدا نکنند.</li><li>۴) خطوط اتصال <strong>فقط از طرفین (<span class='chip'>nur seitlich</span>)</strong> — از سمت راست جعبه قبلی به سمت چپ جعبه بعدی؛ هرگز از بالا یا پایین نه!</li><li>۵) در محاسبه رفت <strong>بزرگ‌ترین FEZ (Max)</strong> و در محاسبه برگشت <strong>کوچک‌ترین SAZ (Min)</strong> منتقل می‌شود!</li></ul>" }
+        {
+          h: "چرا Netzplan توی پروژه‌های IT و امتحان AP1 اینقدر مهمه؟",
+          de: `<ul class="clean-list ltr">
+            <li>Ein <strong>Netzplan (DIN 69900)</strong> visualisiert logische Abhängigkeiten, zeitliche Abläufe und parallele Arbeitspakete in IT-Projekten (z. B. Client-Rollout bei der Stadtverwaltung Trier).</li>
+            <li>Er beantwortet exakt 3 Kernfragen: 1) Wie hoch ist die <strong>Gesamtprojektdauer</strong>? 2) Welche Vorgänge liegen auf dem <strong>Kritischen Pfad</strong>? 3) Wo bestehen <strong>Pufferzeiten (GP / FP)</strong>?</li>
+          </ul>`,
+          p: `<ul class="clean-list">
+            <li>نمودار <span class="chip">Netzplan</span> نشان می‌دهد کدام کارها باید پشت سر هم و کدام‌ها موازی انجام شوند، کل پروژه حداقل چقدر طول می‌کشد، مسیر بحرانی کجاست و کجا فضای تأخیر داریم.</li>
+          </ul>`
+        },
+        {
+          h: "۵ قانون رسمی رسم و محاسبه (Stefan Schmitz / LF02)",
+          de: `<ul class="clean-list ltr">
+            <li>1) <strong>DIN-A4-Blatt im Querformat</strong> (Landscape).</li>
+            <li>2) Kompletter Netzplan <strong>in einer Zeile</strong> von links nach rechts.</li>
+            <li>3) <strong>Parallele Arbeitspakete</strong> mit genügend vertikalem Abstand.</li>
+            <li>4) Verbindungslinien <strong>nur seitlich</strong> (rechts aus dem Vorgänger → links in den Nachfolger).</li>
+            <li>5) Vorwärtsrechnung: <strong>größerer FEZ (Max)</strong> | Rückwärtsrechnung: <strong>kleinerer SAZ (Min)</strong>.</li>
+          </ul>`,
+          p: `<ul class="clean-list">
+            <li>دلیل قانون «فقط از طرفین (<span class="chip">nur seitlich</span>)»: چون بیرون بالا و پایین هر جعبه اعداد FAZ/FEZ و SAZ/SEZ نوشته می‌شوند، اگر خط از بالا/پایین برود اعداد ناخوانا می‌شوند!</li>
+          </ul>`
+        }
       ],
       simpleAlt: "تصور کن می‌خواهی پاستا با سس درست کنی: جوشیدن پاستا ۱۰ دقیقه طول می‌کشد، پختن سس ۱۵ دقیقه. هر دو را همزمان می‌گذاری روی گاز (موازی). غذا کی آماده می‌شود؟ دقیقه ۱۵ (بزرگ‌تره!). پس سس روی <strong>مسیر بحرانی</strong> قرار دارد (اگر ۵ دقیقه دیر شود، شام ۵ دقیقه دیر می‌شود). ولی پاستا ۵ دقیقه <strong>پوفر (Puffer)</strong> دارد: حتی اگر ۵ دقیقه دیرتر بگذاری روی گاز، باز هم دقیقه ۱۵ شام حاضر است!",
       storyAlt: "در امتحان‌های مدرسه، بعضی دانش‌آموزها برای جا شدن نقاشی روی کاغذ عمودی، بعد از گره D خط می‌کشند می‌روند سطر پایین صفحه! دقیقاً به همین خاطر در جزوه LF02 تأکید شده: <strong>DIN-A4 im Querformat + kompletter Netzplan in einer Zeile + Linien nur seitlich!</strong>"
@@ -113,7 +167,18 @@ window.COURSES.push({
       id: "np_l2",
       title: "۲. رمزگشایی جعبه (Vorgangsknoten) + محاسبه رفت (Vorwärtsrechnung) 🔴",
       blocks: [
-        { h: "رفت از چپ به راست: پیدا کردن FAZ و FEZ", p: "<ul class='clean-list'><li>کار اول همیشه با <span class='chip'>FAZ = 0</span> شروع می‌شود.</li><li>برای هر کار: <strong><code>FEZ = FAZ + D</code></strong> (زودترین زمان پایان = زودترین شروع + مدت کار).</li><li>وقتی یک خط به کار بعدی می‌رود، <code>FEZ</code> قبلی می‌شود <code>FAZ</code> بعدی.</li><li><strong>قانون طلایی تلاقی (<span class='chip'>Zusammenführung</span>):</strong> اگر دو یا چند فلش به یک جعبه وارد شوند (مثل <code>E</code> یا <code>G</code> در Übung 1)، <strong>بزرگ‌ترین FEZ (Maximum)</strong> را برمی‌داریم؛ چون کار بعدی نمی‌تواند شروع شود تا <u>همه</u> پیش‌نیازهایش تمام شده باشند!</li></ul>" }
+        {
+          h: "رفت از چپ به راست: پیدا کردن FAZ و FEZ",
+          de: `<ul class="clean-list ltr">
+            <li>Der Startvorgang beginnt stets bei <strong><code>FAZ = 0</code></strong>.</li>
+            <li>Für jeden Vorgang gilt: <strong><code>FEZ = FAZ + D</code></strong> (links → rechts addieren).</li>
+            <li><strong>Zusammenführung (mehrere Vorgänger):</strong> Es wird stets der <strong>GRÖSSTE FEZ-Wert (Maximum)</strong> als neuer FAZ übernommen, da ein Arbeitspaket erst starten kann, wenn alle Vorgänger abgeschlossen sind.</li>
+          </ul>`,
+          p: `<ul class="clean-list">
+            <li>از چپ به راست حرکت کن: <code>FEZ = FAZ + D</code>.</li>
+            <li>هرجا دو یا چند فلش به یک جعبه وارد شد (مثل <code>E</code> یا <code>G</code> در Übung 1)، همیشه <strong>بزرگ‌ترین FEZ (MAX)</strong> را بردار!</li>
+          </ul>`
+        }
       ],
       simpleAlt: "فرض کن برای نصب ویندوز روی سرور هم باید <strong>سخت‌افزار</strong> برسد (روز ۹) و هم <strong>لایسنس</strong> آماده شود (روز ۶). کی می‌توانی نصب را شروع کنی؟ روز ۶ که هنوز سرور نیامده! پس باید صبر کنی تا دیرتره تمام شود = <strong>روز ۹ (بزرگ‌ترین عدد / Maximum)</strong>.",
       storyAlt: "در <strong>Übung 1</strong> ببین: به گره <code>E</code> هم <code>C</code> وارد می‌شود (FEZ=9) هم <code>D</code> (FEZ=8). کدام را برمی‌داریم؟ <strong>9 (بزرگ‌تره)</strong>. بعد به <code>G</code> هم <code>F</code> وارد می‌شود (13) هم <code>E</code> (10) ➔ باز هم بزرگ‌تره یعنی <strong>13</strong>."
@@ -122,7 +187,19 @@ window.COURSES.push({
       id: "np_l3",
       title: "۳. محاسبه برگشت (Rückwärtsrechnung): پیدا کردن SEZ و SAZ 🔴",
       blocks: [
-        { h: "برگشت از راست به چپ + تست سلامت محاسبه", p: "<ul class='clean-list'><li>از <strong>آخرین کار</strong> شروع می‌کنیم و <code>FEZ</code> آخر را عیناً در <code>SEZ</code> می‌نویسیم (چون نمی‌خواهیم کل پروژه دیرتر از کمترین زمان ممکن تمام شود).</li><li>برای هر کار: <strong><code>SAZ = SEZ − D</code></strong> (دیرترین زمان شروع = دیرترین پایان منهای مدت کار).</li><li>وقتی به چپ برمی‌گردیم، <code>SAZ</code> کار بعدی می‌شود <code>SEZ</code> کار قبلی.</li><li><strong>قانون طلایی برگشت (انشعاب به چند کار بعدی):</strong> اگر از یک کار دو یا چند خط خارج شود (مثل <code>C</code> در Übung 1 یا <code>D</code> در Übung 2)، هنگام برگشت <strong>کوچک‌ترین SAZ (Minimum)</strong> را برمی‌داریم!</li><li><strong>✅ تست سلامت ۱۰۰٪ سر جلسه:</strong> وقتی برگشتی به کار اول (<code>A</code>)، حتماً باید <strong><code>SAZ = 0</code></strong> دربیاید! اگر ۰ درنیامد، وسط راه جمع/تفریق یا Min را اشتباه کرده‌ای.</li></ul>" }
+        {
+          h: "برگشت از راست به چپ + تست سلامت محاسبه",
+          de: `<ul class="clean-list ltr">
+            <li>Am Endknoten gilt: <strong><code>SEZ = FEZ</code></strong> (Projektende = Gesamtdauer).</li>
+            <li>Für jeden Vorgang gilt: <strong><code>SAZ = SEZ − D</code></strong> (rechts → links subtrahieren!).</li>
+            <li><strong>Verzweigung (mehrere Nachfolger):</strong> Es wird stets der <strong>KLEINSTE SAZ-Wert (Minimum)</strong> der direkten Nachfolger als SEZ übernommen.</li>
+            <li><strong>Selbstkontrolle:</strong> Am Startknoten muss zwingend <strong><code>SAZ = 0</code></strong> herauskommen!</li>
+          </ul>`,
+          p: `<ul class="clean-list">
+            <li>در برگشت از راست به چپ، مدت <code>D</code> را <strong>کم</strong> کن (<code>SAZ = SEZ − D</code>) و هرجا چند خروجی بود <strong>کوچک‌ترین SAZ (MIN)</strong> را بردار.</li>
+            <li><strong>تست سلامت قطعی سر جلسه:</strong> اگر در گره اول <code>SAZ = 0</code> نشد، حتماً وسط راه اشتباه محاسباتی داشته‌ای!</li>
+          </ul>`
+        }
       ],
       simpleAlt: "حفظش خیلی ساده است:<ul class='clean-list'><li><strong>رفت (از چپ به راست ➔) = بزرگ‌ترین (MAX)</strong></li><li><strong>برگشت (از راست به چپ ⬅) = کوچک‌ترین (MIN)</strong></li></ul>چرا در برگشت کوچک‌ترین؟ فرض کن کار <code>D</code> هم برای <code>F</code> لازم است (دیرترین شروعش روز ۱۰) و هم برای <code>E</code> (دیرترین شروعش روز ۱۱). پس <code>D</code> نهایتاً تا کی باید تمام شود تا هیچ‌کدام لنگ نمانند؟ تا روز ۱۰ (کوچک‌تره).",
       storyAlt: "در <strong>Übung 2</strong> این دقیقاً روی گره <code>D</code> اتفاق می‌افتد: از <code>D</code> دو خط می‌رود به <code>E</code> (SAZ=11) و <code>F</code> (SAZ=10). در برگشت، کوچک‌ترین را برمی‌داریم یعنی <strong>10</strong> ➔ پس <code>SEZ(D)=10</code> و <code>SAZ(D)=10−2=8</code>."
@@ -131,7 +208,19 @@ window.COURSES.push({
       id: "np_l4",
       title: "۴. فرق حیاتی Gesamtpuffer (GP) و Freier Puffer (FP) + مسیر بحرانی 🔴",
       blocks: [
-        { h: "تله محبوب IHK: تفاوت GP و FP چیست؟", p: "<ul class='clean-list'><li><strong><span class='chip'>Gesamtpuffer (GP)</span> (پوفر کل):</strong> <code>GP = SAZ − FAZ</code> (یا <code>SEZ − FEZ</code>). نشان می‌دهد این کار حداکثر چقدر می‌تواند دیر شود <u>بدون اینکه تاریخ پایان کل پروژه</u> عقب بیفتد.</li><li><strong><span class='chip'>Freier Puffer (FP)</span> (پوفر آزاد):</strong> <code>FP = min(FAZ بعدی‌ها) − FEZ فعلی</code>. نشان می‌دهد این کار حداکثر چقدر می‌تواند دیر شود <u>بدون اینکه حتی زودترین شروع کار بعدی (FAZ)</u> را به عقب هل بدهد.</li><li><strong>قانون همیشه درست:</strong> همیشه <strong><code>0 ≤ FP ≤ GP</code></strong> (پوفر آزاد هیچ‌وقت از پوفر کل بزرگ‌تر نمی‌شود).</li><li><strong><span class='chip'>Kritischer Pfad</span> (مسیر بحرانی):</strong> مسیری از شروع تا پایان که روی تمام گره‌هایش <strong><code>GP = 0</code></strong> (و طبعاً <code>FP = 0</code>) باشد.</li></ul>" }
+        {
+          h: "تله محبوب IHK: تفاوت GP و FP چیست؟",
+          de: `<ul class="clean-list ltr">
+            <li><strong>Gesamtpuffer (GP):</strong> <code>GP = SAZ − FAZ</code> (oder <code>SEZ − FEZ</code>) — maximale Verzögerung ohne Gefährdung des Projektendes.</li>
+            <li><strong>Freier Puffer (FP):</strong> <code>FP = min(FAZ Nachfolger) − FEZ</code> — maximale Verzögerung ohne Verschiebung des frühesten Beginns (FAZ) eines Nachfolgers.</li>
+            <li><strong>Immer gültig:</strong> <code>0 ≤ FP ≤ GP</code>.</li>
+            <li><strong>Kritischer Pfad:</strong> Durchgehende Kette aller Vorgänge mit <strong><code>GP = 0</code></strong> (und <code>FP = 0</code>).</li>
+          </ul>`,
+          p: `<ul class="clean-list">
+            <li><strong>GP</strong> یعنی چقدر جا داری بدون اینکه <u>کل پروژه</u> دیر شود؛ <strong>FP</strong> یعنی چقدر جا داری بدون اینکه حتی <u>کار بعدی</u> از وقت زودش عقب بیفتد!</li>
+            <li>قانون همیشه درست: <code>0 ≤ FP ≤ GP</code> — پوفر آزاد هیچ‌وقت از پوفر کل بزرگ‌تر نمی‌شود.</li>
+          </ul>`
+        }
       ],
       simpleAlt: "تفاوت <strong>GP</strong> و <strong>FP</strong> را با <strong>Übung 2 گره D</strong> برای همیشه بفهم! در Übung 2، برای گره <code>D</code> می‌شود <code>GP = 5</code> ولی <code>FP = 0</code>! چرا؟ چون کار <code>F</code> دقیقاً به محض تمام شدن <code>D</code> (روز ۵) می‌خواهد شروع شود. اگر <code>D</code> حتی ۱ روز دیر شود، کار <code>F</code> مجبور است به جای روز ۵، روز ۶ شروع شود (پس <strong>FP = 0</strong>). اما کل پروژه دیر نمی‌شود چون <code>F</code> خودش ۵ روز فضا دارد (پس <strong>GP = 5</strong>)!",
       storyAlt: "قانون طلایی سوال‌های «تأخیر (Verzögerung)» در امتحان:<ul class='clean-list'><li>اگر کار روی <strong>مسیر بحرانی (GP=0)</strong> به اندازه X روز دیر شود ➔ پایان کل پروژه دقیقاً <strong>X روز</strong> دیر می‌شود.</li><li>اگر کار <strong>غیربحرانی (دارای GP)</strong> به اندازه X روز دیر شود و <code>X ≤ GP</code> باشد ➔ کل پروژه <strong>هیچ تأخیری</strong> ندارد.</li><li>اگر <code>X > GP</code> باشد ➔ کل پروژه دقیقاً <strong><code>X − GP</code> روز</strong> دیر می‌شود!</li></ul>"
