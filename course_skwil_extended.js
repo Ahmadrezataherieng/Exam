@@ -51,7 +51,7 @@ window.COURSES.push({
           <td><strong>تعرفه و اعتصاب (Tarifautonomie)</strong></td>
           <td>
             <ul class="clean-list">
-              <li>طرفین: اتحادیه (مثلاً <strong>ver.di</strong>) + کارفرمایان (مثلاً <strong>VKA</strong> ➔ قرارداد <strong>TVöD / TVAöD</strong> در شهرداری تریر).</li>
+              <li>طرفین: اتحادیه (مثلاً <strong>ver.di</strong>) + کارفرمایان (مثلاً <strong>VKA</strong> ➔ قرارداد <strong>TVöD / TVAöD</strong> در شهرداری تریر؛ بسیار بالاتر از کف ۲۰۲۶ <strong>§ 17 BBiG</strong>: 724 / 854 / 977 / 1.014 €).</li>
               <li>در طول مدت قرارداد: <strong>Friedenspflicht</strong> (ممنوعیت اعتصاب). برای اعتصاب نامحدود: <strong>Urabstimmung با 75 %</strong> رأی اعضا.</li>
               <li>ابزار کارفرما: <strong>Aussperrung</strong> (تعطیل کردن محل کار).</li>
             </ul>
@@ -84,25 +84,25 @@ window.COURSES.push({
       id: "ske_l1",
       title: "۱. قانون حمایت از کار جوانان (JArbSchG) در برابر کارمندان بالغ 🔴",
       blocks: [
-        { h: "فرق قوانین کار زیر ۱۸ سال با بالای ۱۸ سال", p: "برای کارآموزان ۱۵ تا زیر ۱۸ سال قانون <span class='chip'>JArbSchG</span> خیلی سخت‌گیرانه‌تر از ArbZG بزرگسالانه:<br>• <strong>ساعت کار:</strong> حداکثر <strong>8 ساعت در روز</strong> و <strong>40 ساعت در هفته</strong> (هفته ۵ روزه).<br>• <strong>استراحت (Pause):</strong> بالای ۴.۵ تا ۶ ساعت کار ➔ <strong>30 دقیقه</strong>؛ بالای ۶ ساعت کار ➔ <strong>60 دقیقه</strong> (در بزرگسالان ۳۰ دقیقه بود!).<br>• <strong>مرخصی (§ 19):</strong> شروع سال زیر ۱۶ سال = ۳۰ Werktag | زیر ۱۷ = ۲۷ | زیر ۱۸ = ۲۵.<br>• <strong>مدرسه حرفه‌ای (§ 15 BBiG / § 9 JArbSchG):</strong> روز مدرسه با بیش از ۵ زنگ ۴۵ دقیقه‌ای (هفته‌ای یک‌بار) کامل به عنوان ساعت کاری حساب میشه و دیگه لازم نیست بعد مدرسه برگردی شرکت!" }
+        { h: "فرق قوانین کار زیر ۱۸ سال با بالای ۱۸ سال", p: `برای کارآموزان ۱۵ تا زیر ۱۸ سال قانون <span class="chip">JArbSchG</span> خیلی سخت‌گیرانه‌تر از ArbZG بزرگسالان است:<ul class="clean-list"><li><strong>ساعت کار:</strong> حداکثر <strong>8 ساعت در روز</strong> و <strong>40 ساعت در هفته</strong> (هفته ۵ روزه).</li><li><strong>استراحت (Pause):</strong> بالای ۴.۵ تا ۶ ساعت کار ➔ <strong>30 دقیقه</strong>؛ بالای ۶ ساعت کار ➔ <strong>60 دقیقه</strong> (در بزرگسالان ۳۰ دقیقه بود!).</li><li><strong>مرخصی (§ 19):</strong> شروع سال زیر ۱۶ سال = ۳۰ Werktag | زیر ۱۷ = ۲۷ | زیر ۱۸ = ۲۵.</li><li><strong>مدرسه حرفه‌ای (§ 15 BBiG / § 9 JArbSchG):</strong> روز مدرسه با بیش از ۵ زنگ ۴۵ دقیقه‌ای (هفته‌ای یک‌بار) کامل به عنوان ساعت کاری حساب می‌شود و دیگر لازم نیست بعد مدرسه به محل کار برگردی!</li></ul>` }
       ],
-      simpleAlt: "دو تا عدد رو سریع با بزرگسال مقایسه کن تا هیچ‌وقت اشتباه نزنی:<br>• بزرگسال بعد ۶ ساعت ➔ ۳۰ دقیقه استراحت | نوجوان بعد ۶ ساعت ➔ <strong>۶۰ دقیقه</strong> استراحت!<br>• بزرگسال حداکثر ۴۸ ساعت/هفته | نوجوان حداکثر <strong>۴۰ ساعت/هفته</strong>!",
+      simpleAlt: `دو عدد کلیدی را سریع با بزرگسال مقایسه کن تا هیچ‌وقت اشتباه نزنی:<ul class="clean-list"><li>بزرگسال بالای ۶ ساعت ➔ ۳۰ دقیقه استراحت | نوجوان بالای ۶ ساعت ➔ <strong>۶۰ دقیقه</strong> استراحت!</li><li>بزرگسال حداکثر ۴۸ ساعت/هفته | نوجوان حداکثر <strong>۴۰ ساعت/هفته</strong>!</li></ul>`,
       storyAlt: "تله IHK: قانون <strong>Freistellung</strong> برای روز مدرسه حرفه‌ایِ بالای ۵ زنگ (که بعدش دیگه لازم نیست برگردی محل کار) از اصلاحیه سال ۲۰۲۰ دیگه فقط مال زیر ۱۸ سال نیست و شامل <strong>کارآموزان بالغ (بالای ۱۸ سال)</strong> هم میشه!"
     },
     {
       id: "ske_l2",
       title: "۲. حمایت در برابر اخراج (KSchG و § 622 BGB) 🔴",
       blocks: [
-        { h: "اخراج عادی، فوری و حمایت عمومی/ویژه", p: "• <strong>مهلت پایه (§ 622 BGB):</strong> در Probezeit قرارداد کار (حداکثر ۶ ماه) مهلت <strong>2 Wochen</strong>؛ بعدش مهلت پایه <strong>4 Wochen zum 15. oder Monatsende</strong> (با سابقه بیشتر برای اخراج توسط کارفرما طولانی‌تر میشه).<br>• <strong>حمایت عمومی (<span class='chip'>KSchG</span>):</strong> در شرکت‌های بالای <strong>10 نفر تمام‌وقت</strong> و بعد از <strong>6 ماه</strong> سابقه، کارفرما فقط به یکی از ۳ دلیل می‌تونه اخراج عادی کنه: ۱) <strong>personenbedingt</strong> (مثلاً بیماری طولانی) ۲) <strong>verhaltensbedingt</strong> (تخلف بعد از تذکر کتبی <em>Abmahnung</em>) ۳) <strong>betriebsbedingt</strong> (ورشکستگی/حذف پست با <em>Sozialauswahl</em>).<br>• <strong>مهلت شکایت:</strong> فقط <strong>3 Wochen</strong> پس از دریافت نامه کتبی فسخ!<br>• <strong>حمایت ویژه:</strong> مادران باردار (MuSchG)، معلولان شدید، اعضای <strong>Betriebsrat / Personalrat / JAV</strong>." }
+        { h: "اخراج عادی، فوری و حمایت عمومی/ویژه", p: `<ul class="clean-list"><li><strong>مهلت پایه (§ 622 BGB):</strong> در Probezeit قرارداد کار (حداکثر ۶ ماه) مهلت <strong>2 Wochen</strong>؛ بعدش مهلت پایه <strong>4 Wochen zum 15. oder Monatsende</strong> (با سابقه بیشتر برای اخراج توسط کارفرما طولانی‌تر می‌شود).</li><li><strong>حمایت عمومی (<span class="chip">KSchG</span>):</strong> در شرکت‌های بالای <strong>10 نفر تمام‌وقت</strong> و بعد از <strong>6 ماه</strong> سابقه، کارفرما فقط به یکی از ۳ دلیل می‌تواند اخراج عادی کند: ۱) <strong>personenbedingt</strong> (مثلاً بیماری طولانی) ۲) <strong>verhaltensbedingt</strong> (تخلف بعد از تذکر کتبی <em>Abmahnung</em>) ۳) <strong>betriebsbedingt</strong> (ورشکستگی/حذف پست با <em>Sozialauswahl</em>).</li><li><strong>مهلت شکایت:</strong> فقط <strong>3 Wochen</strong> پس از دریافت نامه کتبی فسخ!</li><li><strong>حمایت ویژه:</strong> مادران باردار (MuSchG)، معلولان شدید، اعضای <strong>Betriebsrat / Personalrat / JAV</strong>.</li></ul>` }
       ],
-      simpleAlt: "فرق ۳ دلیل اخراج رو با مثال حفظ کن:<br>• <strong>personenbedingt</strong> = نمی‌تونه کار کنه (مثلاً راننده‌ای که گواهینامه‌ش رو برای همیشه از دست داده یا بیماری طولانی).<br>• <strong>verhaltensbedingt</strong> = نمی‌خواد درست کار کنه (مثلاً مدام دیر میاد با وجود Abmahnung).<br>• <strong>betriebsbedingt</strong> = شرکت دیگه اون کار رو نداره (مثلاً بخش بسته شده).",
+      simpleAlt: `فرق ۳ دلیل اخراج را با مثال حفظ کن:<ul class="clean-list"><li><strong>personenbedingt</strong> = نمی‌تواند کار کند (مثلاً راننده‌ای که گواهینامه‌اش را برای همیشه از دست داده یا بیماری طولانی).</li><li><strong>verhaltensbedingt</strong> = نمی‌خواهد درست کار کند (مثلاً مدام دیر می‌آید با وجود Abmahnung).</li><li><strong>betriebsbedingt</strong> = شرکت دیگر آن شغل را ندارد (مثلاً بخش بسته شده).</li></ul>`,
       storyAlt: "تله بزرگ امتحان: فسخ قرارداد کار طبق § 623 BGB باید حتماً <strong>کتبی روی کاغذ با امضای دستی (Schriftform)</strong> باشه — ایمیل، فکس و واتساپ کاملاً باطلن! و برای شکایت هم فقط <strong>۳ هفته</strong> وقت داری."
     },
     {
       id: "ske_l3",
       title: "۳. مشارکت کارمندان: Betriebsrat در برابر Personalrat (شهرداری تریر) و JAV 🔴",
       blocks: [
-        { h: "کی از حق کارمندان و کارآموزها دفاع می‌کنه؟ (آپدیت قانون ۲۰۲۶!)", p: "• <strong>بخش خصوصی (<span class='chip'>BetrVG</span>):</strong> <strong>Betriebsrat</strong> (از ۵ کارمند واجد شرایط، انتخاب هر ۴ سال).<br>• <strong>بخش دولتی — دقیقاً Stadtverwaltung Trier (<span class='chip'>LPersVG RLP</span>):</strong> اسمش <strong>Personalrat</strong> هست نه Betriebsrat!<br>• <strong><span class='chip'>JAV</span> (شورای جوانان و کارآموزان، § 60 BetrVG):</strong> در شرکت یا اداره با حداقل <strong>5 نفر</strong> کارمند جوان زیر ۱۸ سال <u>یا کارآموز در هر سنی</u> (سقف سنی ۲۵ سال برای کارآموزان از سال ۲۰۲۱ حذف شده!) تشکیل میشه و هر ۲ سال انتخاب میشه.<br>• <strong>قبل از هر اخراجی</strong>، کارفرما باید شورای کارمندان رو مطلع کنه و نظرشو بشنوه (<span class='chip'>Anhörungspflicht</span>)، وگرنه اخراج از اساس باطله!" }
+        { h: "کی از حق کارمندان و کارآموزها دفاع می‌کنه؟ (آپدیت قانون ۲۰۲۶!)", p: `<ul class="clean-list"><li><strong>بخش خصوصی (<span class="chip">BetrVG</span>):</strong> <strong>Betriebsrat</strong> (از ۵ کارمند واجد شرایط، انتخاب هر ۴ سال).</li><li><strong>بخش دولتی — دقیقاً Stadtverwaltung Trier (<span class="chip">LPersVG RLP</span>):</strong> اسمش <strong>Personalrat</strong> است نه Betriebsrat!</li><li><strong><span class="chip">JAV</span> (شورای جوانان و کارآموزان، § 60 BetrVG):</strong> در شرکت یا اداره با حداقل <strong>5 نفر</strong> کارمند جوان زیر ۱۸ سال <u>یا کارآموز در هر سنی</u> (سقف سنی ۲۵ سال برای کارآموزان از سال ۲۰۲۱ حذف شده است!) تشکیل می‌شود و هر ۲ سال انتخاب می‌شود.</li><li><strong>قبل از هر اخراجی</strong>، کارفرما باید شورای کارمندان را مطلع کند و نظرش را بشنود (<span class="chip">Anhörungspflicht</span>)، وگرنه اخراج از اساس باطل است!</li></ul>` }
       ],
       simpleAlt: "اگه سر جلسه پرسیدن تو <strong>Stadtverwaltung Trier</strong> کی نماینده کارمندهاست، حواست باشه نگی Betriebsrat — تو ادارات دولتی آلمان اسمش <strong>Personalrat</strong> هست! توی شرکت‌های خصوصی (مثل Siemens یا Bosch) میشه Betriebsrat.",
       storyAlt: "کارفرما برای تغییر ساعات کاری روزانه یا نصب دوربین/نرم‌افزار نظارتی روی کامپیوتر کارمندان حق تصمیم یک‌طرفه نداره و باید موافقت شورا رو بگیره (<strong>echtes Mitbestimmungsrecht</strong>)!"
@@ -111,7 +111,7 @@ window.COURSES.push({
       id: "ske_l4",
       title: "۴. قرارداد تعرفه‌ای (Tarifvertrag / TVöD) و مراحل اعتصاب (Arbeitskampf) 🟡",
       blocks: [
-        { h: "Tarifautonomie یعنی دولت دخالت نمی‌کنه!", p: "• اتحادیه‌ها (مثل <strong>ver.di</strong> در بخش خدمات/دولتی یا IG Metall) و کارفرمایان (مثل <strong>VKA</strong> برای شهرداری‌ها) مستقل از دولت حقوق و شرایط رو تعیین می‌کنن (<span class='chip'>Tarifautonomie</span>). در شهرداری تریر قرارداد <strong>TVöD</strong> (و برای کارآموزها <strong>TVAöD</strong>) حاکمه.<br>• <strong>روند قانونی اعتصاب:</strong> ۱) پایان قرارداد و اتمام <strong>Friedenspflicht</strong> ۲) مذاکره (و در صورت شکست: Warnstreik کوتاه) ۳) <strong>Schlichtung</strong> (میانجیگری) ۴) رأی‌گیری اعضا (<strong>Urabstimmung با حداقل 75 %</strong> رأی موافق!) ۵) اعتصاب رسمی (<strong>Streik</strong> — فقط برای اعضای اتحادیه Streikgeld پرداخت میشه) ۶) پاسخ ممکن کارفرما: <strong>Aussperrung</strong>." }
+        { h: "Tarifautonomie یعنی دولت دخالت نمی‌کنه!", p: `<ul class="clean-list"><li>اتحادیه‌ها (مثل <strong>ver.di</strong> در بخش خدمات/دولتی یا IG Metall) و کارفرمایان (مثل <strong>VKA</strong> برای شهرداری‌ها) مستقل از دولت حقوق و شرایط را تعیین می‌کنند (<span class="chip">Tarifautonomie</span>). در شهرداری تریر قرارداد <strong>TVöD</strong> (و برای کارآموزها <strong>TVAöD</strong>) حاکم است.</li><li><strong>روند قانونی اعتصاب:</strong> ۱) پایان قرارداد و اتمام <strong>Friedenspflicht</strong> ۲) مذاکره (و در صورت شکست: Warnstreik کوتاه) ۳) <strong>Schlichtung</strong> (میانجیگری) ۴) رأی‌گیری اعضا (<strong>Urabstimmung با حداقل 75 %</strong> رأی موافق!) ۵) اعتصاب رسمی (<strong>Streik</strong> — فقط برای اعضای اتحادیه Streikgeld پرداخت می‌شود) ۶) پاسخ ممکن کارفرما: <strong>Aussperrung</strong>.</li></ul>` }
       ],
       simpleAlt: "تا وقتی تاریخ قرارداد تعرفه‌ای تموم نشده، هر دو طرف باید صلح رو نگه دارن (<strong>Friedenspflicht</strong>) و حق اعتصاب ندارن. وقتی مذاکره به بن‌بست خورد، ۷۵٪ اعضای اتحادیه باید رأی بدن تا اعتصاب نامحدود قانونی بشه!",
       storyAlt: "تله امتحان: حقوق کارمندان در روزهای اعتصاب توسط کارفرما پرداخت <u>نمیشه</u>! فقط اعضای رسمی اتحادیه از صندوق اتحادیه پول اعتصاب (<strong>Streikgeld</strong>) می‌گیرن."
@@ -120,8 +120,8 @@ window.COURSES.push({
       id: "ske_l5",
       title: "۵. فیش حقوقی (Brutto → Netto)، ۵ بیمه اجتماعی و رموز Arbeitszeugnis 🟡",
       blocks: [
-        { h: "چیا از Brutto کم میشن تا بشه Netto؟", p: "۱) <strong>مالیات‌ها (Steuern):</strong> Lohnsteuer (بر اساس Steuerklasse I تا VI)، Kirchensteuer (در صورت عضویت در کلیسا)، Solidaritätszuschlag (فقط برای درآمدهای بسیار بالا).<br>۲) <strong>۵ بیمه اجتماعی (<span class='chip'>Sozialversicherung</span>):</strong><br>  - <strong>KV</strong> (درمان)، <strong>RV</strong> (بازنشستگی)، <strong>AV</strong> (بیکاری)، <strong>PV</strong> (مراقبت) ➔ مشترک کارمند و کارفرما (نکته: افراد بالای ۲۳ سالِ بدون فرزند در PV سهم اضافه‌تری میدن).<br>  - <strong>UV</strong> (بیمه حوادث شغلی — Berufsgenossenschaft / Unfallkasse): <strong>۱۰۰٪ فقط کارفرما می‌پردازه!</strong>" },
-        { h: "کدهای مخفی Arbeitszeugnis (گواهی کار آلمانی)", p: "توی آلمان گواهی کار باید <strong>خیرخواهانه (wohlwollend)</strong> و در عین حال <strong>صادقانه (wahr)</strong> باشه؛ پس نمره واقعی رو تو جمله قایم می‌کنن:<br>• نمره ۱: <em>stets zur vollsten Zufriedenheit</em><br>• نمره ۲: <em>stets zur vollen Zufriedenheit</em><br>• نمره ۳: <em>zur vollen Zufriedenheit</em> (بدون stets!)<br>• نمره ۴: <em>zur Zufriedenheit</em><br>• نمره ۵: <em>hat sich bemüht, den Anforderungen gerecht zu werden</em>!" }
+        { h: "چیا از Brutto کم میشن تا بشه Netto؟", p: `<ul class="clean-list"><li><strong>۱) مالیات‌ها (Steuern):</strong> Lohnsteuer (بر اساس Steuerklasse I تا VI)، Kirchensteuer (در صورت عضویت در کلیسا)، Solidaritätszuschlag (فقط برای درآمدهای بسیار بالا).</li><li><strong>۲) ۵ بیمه اجتماعی (<span class="chip">Sozialversicherung</span>):</strong> <strong>KV</strong> (درمان)، <strong>RV</strong> (بازنشستگی)، <strong>AV</strong> (بیکاری) و <strong>PV</strong> (مراقبت) ➔ مشترک کارمند و کارفرما (نکته: افراد بالای ۲۳ سالِ بدون فرزند در PV سهم اضافه‌تری می‌دهند).</li><li><strong>UV (بیمه حوادث شغلی — Berufsgenossenschaft / Unfallkasse):</strong> <strong>۱۰۰٪ فقط کارفرما می‌پردازد!</strong></li></ul>` },
+        { h: "کدهای مخفی Arbeitszeugnis (گواهی کار آلمانی)", p: `در آلمان گواهی کار باید <strong>خیرخواهانه (wohlwollend)</strong> و در عین حال <strong>صادقانه (wahr)</strong> باشد؛ پس نمره واقعی را در عبارت استاندارد قرار می‌دهند:<ul class="clean-list"><li>نمره ۱: <em>stets zur vollsten Zufriedenheit</em></li><li>نمره ۲: <em>stets zur vollen Zufriedenheit</em></li><li>نمره ۳: <em>zur vollen Zufriedenheit</em> (بدون stets!)</li><li>نمره ۴: <em>zur Zufriedenheit</em></li><li>نمره ۵: <em>hat sich bemüht, den Anforderungen gerecht zu werden</em>!</li></ul>` }
       ],
       simpleAlt: "تو فیش حقوقیت (مثل حقوق آوسبیلدونگ TVAöD در شهرداری تریر)، یه تله همیشگی IHK اینه که می‌پرسن «کدوم بیمه از حقوق کارمند کم <u>نمیشه</u> و ۱۰۰٪ پای کارفرماست؟» جواب فقط یکی هست: <strong>Unfallversicherung (بیمه حوادث شغلی)</strong>!",
       storyAlt: "تفاوت <strong>einfaches</strong> و <strong>qualifiziertes Arbeitszeugnis</strong>: نوع ساده فقط میگه «کی بودی و چیکار کردی»؛ نوع <strong>qualifiziert</strong> عملکرد (Leistung) و رفتارت (Verhalten) رو هم ارزیابی می‌کنه — همیشه نوع qualifiziert رو بخواه!"
@@ -149,7 +149,7 @@ window.COURSES.push({
       faQ:"حداکثر ساعت کار مجاز برای نوجوانان (۱۵ تا زیر ۱۸ سال) طبق JArbSchG چقدره؟",
       options:[
         {de:"Höchstens 8 Stunden täglich und 40 Stunden wöchentlich an höchstens 5 Tagen pro Woche.", fa:"حداکثر ۸ ساعت در روز و ۴۰ ساعت در هفته در حداکثر ۵ روز کاری."},
-        {de:"Höchstens 10 Stunden täglich und 48 Stunden wöchentlich an höchstens 6 Tagen pro Woche.", fa:"حداکثر ۱۰ ساعت در روز و ۴۸ ساعت در هفته در حداکثر ۶ روز (این قانون بزرگسالان ArbZG است!)."},
+        {de:"Höchstens 10 Stunden täglich und 48 Stunden wöchentlich an höchstens 6 Tagen pro Woche.", fa:"حداکثر ۱۰ ساعت در روز و ۴۸ ساعت در هفته در حداکثر ۶ روز کاری."},
         {de:"Höchstens 6 Stunden täglich und 30 Stunden wöchentlich ohne Anrechnung der Berufsschule.", fa:"حداکثر ۶ ساعت در روز و ۳۰ ساعت در هفته بدون حساب کردن مدرسه."},
         {de:"Höchstens 9 Stunden täglich und 45 Stunden wöchentlich einschließlich bezahlter Pausen.", fa:"حداکثر ۹ ساعت در روز و ۴۵ ساعت در هفته."}
       ], ans:0,
@@ -419,8 +419,8 @@ window.COURSES.push({
       faQ:"برای یک کارآموز/کارمند مجرد و بدون فرزند با یک شغل اصلی کدام کلاس مالیاتی (Steuerklasse) اعمال میشه و برای شغل دوم مالیات‌دار کدام کلاس؟",
       options:[
         {de:"Hauptjob (ledig, kinderlos): Steuerklasse I | Zweiter steuerpflichtiger Job: Steuerklasse VI (höchste Abzüge).", fa:"شغل اول (مجرد بی‌فرزند): کلاس I | شغل دوم مالیات‌دار: کلاس VI (بیشترین کسورات)."},
-        {de:"Hauptjob (ledig, kinderlos): Steuerklasse II | Zweiter steuerpflichtiger Job: Steuerklasse III.", fa:"شغل اول کلاس II (تک‌والد!) و شغل دوم کلاس III (متأهل!)."},
-        {de:"Hauptjob (ledig, kinderlos): Steuerklasse IV | Zweiter steuerpflichtiger Job: Steuerklasse V.", fa:"شغل اول کلاس IV و شغل دوم کلاس V (هر دو مال متأهلین است!)."},
+        {de:"Hauptjob (ledig, kinderlos): Steuerklasse II | Zweiter steuerpflichtiger Job: Steuerklasse III.", fa:"شغل اول: کلاس مالیاتی II | شغل دوم مالیات‌دار: کلاس مالیاتی III."},
+        {de:"Hauptjob (ledig, kinderlos): Steuerklasse IV | Zweiter steuerpflichtiger Job: Steuerklasse V.", fa:"شغل اول: کلاس مالیاتی IV | شغل دوم مالیات‌دار: کلاس مالیاتی V."},
         {de:"Hauptjob (ledig, kinderlos): Steuerklasse VI | Zweiter steuerpflichtiger Job: Steuerklasse I.", fa:"جابه‌جایی کلاس I و کلاس VI با هم."}
       ], ans:0,
       deExp:"Steuerklassen: I = ledig | II = alleinerziehend | III/V oder IV/IV = verheiratet | VI = Zweitjob (höchster Abzug).",
@@ -434,9 +434,9 @@ window.COURSES.push({
       faQ:"کدام جمله در گواهی کار آلمانی (qualifiziertes Arbeitszeugnis) دقیقاً معادل نمره ۱ (عالی) هست؟",
       options:[
         {de:"„… erledigte seine Aufgaben stets zu unserer vollsten Zufriedenheit.“", fa:"«وظایفش را همواره (stets) با کامل‌ترین رضایت (vollsten Zufriedenheit) انجام داد.»"},
-        {de:"„… erledigte seine Aufgaben stets zu unserer vollen Zufriedenheit.“", fa:"«همواره با رضایت کامل» (این نمره ۲ هست!)."},
-        {de:"„… erledigte seine Aufgaben zu unserer vollen Zufriedenheit.“", fa:"«با رضایت کامل» بدون stets (این نمره ۳ هست!)."},
-        {de:"„… hat sich stets bemüht, den gestellten Anforderungen gerecht zu werden.“", fa:"«همواره تلاش کرد از عهده کارها برآید» (این نمره ۵ هست!)."}
+        {de:"„… erledigte seine Aufgaben stets zu unserer vollen Zufriedenheit.“", fa:"«وظایفش را همواره با رضایت کامل ما انجام داد.»"},
+        {de:"„… erledigte seine Aufgaben zu unserer vollen Zufriedenheit.“", fa:"«وظایفش را با رضایت کامل ما انجام داد.»"},
+        {de:"„… hat sich stets bemüht, den gestellten Anforderungen gerecht zu werden.“", fa:"«همواره تلاش کرد از عهده الزامات تعیین‌شده برآید.»"}
       ], ans:0,
       deExp:"Zeugnis-Code: 1 = stets zur vollsten | 2 = stets zur vollen | 3 = zur vollen | 4 = zur Zufriedenheit | 5 = hat sich bemüht!",
       faExp:"دو کلمه طلایی نمره ۱: هم <strong>stets</strong> (همواره) داشته باشه، هم صفت عالی <strong>vollsten</strong> (کامل‌ترین)!",

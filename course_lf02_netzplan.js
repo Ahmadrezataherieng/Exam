@@ -4,24 +4,25 @@ window.COURSES = window.COURSES || [];
 window.COURSES.push({
   id: "lf02_netzplan",
   shortTitle: "🕸️ LF02: Netzplantechnik",
-  title: "🕸️ LF02 Projektmanagement — Netzplantechnik (قوانین رسم، تمرین ۱ و ۲ + آزمایشگاه ۴-حالته)",
+  title: "🕸️ LF02 Projektmanagement — Netzplantechnik (۵ قانون رسم، تمرین‌های ۱ تا ۳ + آزمایشگاه ۴-حالته)",
   icon: "🕸️",
   badge: "📘 ماژول کلیدی — LF02 Projektmanagement",
   isPriority: true,
-  desc: "مرجع کامل Netzplantechnik مطابق جزوه کلاسی LF02 و استاندارد IHK AP1 (قوانین رسم DIN A4 افقی، FAZ/FEZ/SAZ/SEZ، قانون Max/Min، GP و FP، مسیر بحرانی، تحلیل تأخیرها + Übung 1 و Übung 2 + آزمایشگاه تعاملی ۴-حالته و مولد نامحدود).",
+  desc: "مرجع کامل Netzplantechnik مطابق جزوه کلاسی Stefan Schmitz (LF02) و استاندارد IHK AP1 (هر ۵ قانون رسم و محاسبه، FAZ/FEZ/SAZ/SEZ، قانون Max/Min، GP و FP، مسیر بحرانی، تحلیل تأخیرها + Übung 1، Übung 2 و Übung 3 Prüfungs-Endboss + آزمایشگاه تعاملی ۴-حالته و مولد نامحدود).",
 
   CHEAT_SHEET_HTML: `
     <h2>📋 خلاصه تک‌صفحه‌ای شب امتحان — LF02 Netzplantechnik</h2>
-    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:10px;">تمام قوانین رسم کلاسی، فرمول‌های قطعی IHK AP1 و کلید مرجع تمرین‌های ۱ و ۲ یکجا.</p>
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:10px;">تمام ۵ قانون رسمی رسم و محاسبه (Stefan Schmitz / LF02)، فرمول‌های قطعی IHK AP1 و کلید مرجع تمرین‌های ۱، ۲ و ۳ یکجا.</p>
 
-    <h3 style="margin-top:12px;color:var(--primary);">۱. قوانین رسمی رسم Netzplan (Vorgaben LF02)</h3>
+    <h3 style="margin-top:12px;color:var(--primary);">۱. هر ۵ قانون رسمی رسم و محاسبه Netzplan (Vorgaben LF02 – Stefan Schmitz)</h3>
     <div class="table-wrap">
       <table class="cheat-table">
-        <tr><th>قانون رسم (Vorgaben)</th><th>نکته مهم برای از دست ندادن نمره رسم</th></tr>
-        <tr><td><strong>کاغذ افقی</strong></td><td><code>DIN-A4-Blatt im Querformat</code> (حالت افقی / Landscape).</td></tr>
-        <tr><td><strong>یک ردیف پیوسته</strong></td><td>کل Netzplan را در یک ردیف (<code>in einer Zeile</code>) از چپ به راست بکش (وسط صفحه نشکن و نبر خط پایین).</td></tr>
-        <tr><td><strong>فاصله بین کارهای موازی</strong></td><td>بسته‌های کاری موازی (<code>Parallele Arbeitspakete</code>) را با فاصله کافی زیر هم بکش تا اعداد <code>FAZ/SAZ</code> قاطی نشوند.</td></tr>
-        <tr><td><strong>خطوط اتصال فقط از طرفین</strong></td><td><code>Verbindungslinien werden nur seitlich eingezeichnet</code> — خط فقط از سمت راست یک جعبه به سمت چپ جعبه بعدی وصل می‌شود (نه از بالا و نه از پایین).</td></tr>
+        <tr><th>قانون (Vorgabe)</th><th>نکته مهم برای از دست ندادن نمره در کلاس و امتحان</th></tr>
+        <tr><td><strong>۱. کاغذ افقی</strong></td><td><code>DIN-A4-Blatt im Querformat</code> (حالت افقی / Landscape).</td></tr>
+        <tr><td><strong>۲. یک ردیف پیوسته</strong></td><td>کل Netzplan را در یک ردیف (<code>in einer Zeile</code>) از چپ به راست بکش (وسط صفحه نشکن و نبر خط پایین).</td></tr>
+        <tr><td><strong>۳. فاصله بین کارهای موازی</strong></td><td>بسته‌های کاری موازی (<code>Parallele Arbeitspakete</code>) را با فاصله کافی زیر هم بکش تا اعداد بیرون جعبه <code>FAZ/FEZ/SAZ/SEZ</code> قاطی نشوند.</td></tr>
+        <tr><td><strong>۴. خطوط اتصال فقط از طرفین</strong></td><td><code>Verbindungslinien werden nur seitlich eingezeichnet</code> — خط فقط از سمت راست یک جعبه به سمت چپ جعبه بعدی وصل می‌شود (هرگز از بالا یا پایین نه!).</td></tr>
+        <tr><td><strong>۵. قانون رفت (Max) و برگشت (Min)</strong></td><td>در محاسبه رفت (<code>Vorwärtsrechnung</code>) هنگام تلاقی چند پیش‌نیاز <strong>بزرگ‌ترین FEZ</strong> (<code>größerer FEZ</code>) و در محاسبه برگشت (<code>Rückwärtsrechnung</code>) هنگام چند کار بعدی <strong>کوچک‌ترین SAZ</strong> (<code>kleinerer SAZ</code>) منتقل می‌شود.</td></tr>
       </table>
     </div>
 
@@ -58,7 +59,7 @@ window.COURSES.push({
       </table>
     </div>
 
-    <h3 style="margin-top:16px;color:var(--primary);">۳. کلید مرجع هر دو تمرین کلاسی (Übung 1 &amp; Übung 2 — ۱۰۰٪ بررسی‌شده)</h3>
+    <h3 style="margin-top:16px;color:var(--primary);">۳. کلید مرجع تمرین‌های ۱، ۲ و ۳ (Übung 1, 2 &amp; 3 Endboss — ۱۰۰٪ بررسی‌شده)</h3>
     <div class="table-wrap">
       <table class="cheat-table">
         <tr><th>تمرین</th><th>مسیر بحرانی و کل مدت</th><th>کارهای غیربحرانی (دارای Puffer)</th></tr>
@@ -82,6 +83,17 @@ window.COURSES.push({
             </ul>
           </td>
         </tr>
+        <tr>
+          <td><strong>Übung 3<br><small>(Endboss)</small></strong></td>
+          <td><code>A − B − E − G − H</code> | مدت کل: <strong>18</strong><br><small>(هر ۴ نوع پوفر یکجا!)</small></td>
+          <td>
+            <ul class="clean-list">
+              <li><code>C</code> (D=2): FAZ=2, FEZ=4, SAZ=6, SEZ=8, <strong>GP=4, FP=0</strong> <em>(نوع ۲: GP &gt; 0 ولی FP = 0)</em></li>
+              <li><code>D</code> (D=2): FAZ=4, FEZ=6, SAZ=8, SEZ=10, <strong>GP=4, FP=1</strong> <em>(نوع ۳: 0 &lt; FP &lt; GP)</em></li>
+              <li><code>F</code> (D=2): FAZ=7, FEZ=9, SAZ=10, SEZ=12, <strong>GP=3, FP=3</strong> <em>(نوع ۴: GP = FP &gt; 0)</em></li>
+            </ul>
+          </td>
+        </tr>
       </table>
     </div>
   `,
@@ -92,7 +104,7 @@ window.COURSES.push({
       title: "۱. اصلاً Netzplan چیه و چطوری باید رسمش کنیم؟ (قوانین رسمی LF02) 🔴",
       blocks: [
         { h: "چرا Netzplan توی پروژه‌های IT و امتحان AP1 اینقدر مهمه؟", p: "وقتی مثلاً در <strong>Stadtverwaltung Trier</strong> قرار است ۵۰ سیستم جدید نصب شود یا یک سرور مهاجرت کند، بعضی کارها باید پشت سر هم انجام شوند و بعضی کارها می‌توانند <strong>موازی (parallel)</strong> جلو بروند. نمودار <span class='chip'>Netzplan</span> دقیقاً به ۳ سوال حیاتی جواب می‌دهد:<ul class='clean-list'><li>کل پروژه حداقل چقدر طول می‌کشد؟</li><li>کدام کارها اصلاً نباید تأخیر بخورند (<span class='chip'>Kritischer Pfad</span>)؟</li><li>روی کدام کارها هنوز فضای تأخیر داریم (<span class='chip'>Pufferzeiten</span>)؟</li></ul>" },
-        { h: "۴ قانون رسم کلاسی (برای از دست ندادن نمره رسم)", p: "<ul class='clean-list'><li>کاغذ A4 حتماً <strong>افقی (<span class='chip'>Querformat / Landscape</span>)</strong>.</li><li>کل Netzplan در <strong>یک ردیف پیوسته (in einer Zeile)</strong> از چپ به راست.</li><li>کارهای موازی با <strong>فاصله کافی</strong> زیر هم تا اعداد بیرون جعبه (FAZ/FEZ/SAZ/SEZ) تداخل پیدا نکنند.</li><li>خطوط اتصال <strong>فقط از طرفین (سمت راست به سمت چپ جعبه بعد — nur seitlich)</strong>؛ هرگز خط را از بالا یا پایین جعبه وصل نکن!</li></ul>" }
+        { h: "۵ قانون رسمی رسم و محاسبه (Stefan Schmitz / LF02)", p: "<ul class='clean-list'><li>۱) کاغذ A4 حتماً <strong>افقی (<span class='chip'>Querformat / Landscape</span>)</strong>.</li><li>۲) کل Netzplan در <strong>یک ردیف پیوسته (<span class='chip'>in einer Zeile</span>)</strong> از چپ به راست.</li><li>۳) کارهای موازی با <strong>فاصله کافی</strong> زیر هم تا اعداد بیرون جعبه (FAZ/FEZ/SAZ/SEZ) تداخل پیدا نکنند.</li><li>۴) خطوط اتصال <strong>فقط از طرفین (<span class='chip'>nur seitlich</span>)</strong> — از سمت راست جعبه قبلی به سمت چپ جعبه بعدی؛ هرگز از بالا یا پایین نه!</li><li>۵) در محاسبه رفت <strong>بزرگ‌ترین FEZ (Max)</strong> و در محاسبه برگشت <strong>کوچک‌ترین SAZ (Min)</strong> منتقل می‌شود!</li></ul>" }
       ],
       simpleAlt: "تصور کن می‌خواهی پاستا با سس درست کنی: جوشیدن پاستا ۱۰ دقیقه طول می‌کشد، پختن سس ۱۵ دقیقه. هر دو را همزمان می‌گذاری روی گاز (موازی). غذا کی آماده می‌شود؟ دقیقه ۱۵ (بزرگ‌تره!). پس سس روی <strong>مسیر بحرانی</strong> قرار دارد (اگر ۵ دقیقه دیر شود، شام ۵ دقیقه دیر می‌شود). ولی پاستا ۵ دقیقه <strong>پوفر (Puffer)</strong> دارد: حتی اگر ۵ دقیقه دیرتر بگذاری روی گاز، باز هم دقیقه ۱۵ شام حاضر است!",
       storyAlt: "در امتحان‌های مدرسه، بعضی دانش‌آموزها برای جا شدن نقاشی روی کاغذ عمودی، بعد از گره D خط می‌کشند می‌روند سطر پایین صفحه! دقیقاً به همین خاطر در جزوه LF02 تأکید شده: <strong>DIN-A4 im Querformat + kompletter Netzplan in einer Zeile + Linien nur seitlich!</strong>"
@@ -329,9 +341,9 @@ window.COURSES.push({
       faQ:"[تمرین ۱] برای گره D (مدت ۲، FAZ=6، FEZ=8، تنها بعدیش E با FAZ=9 و SAZ=12)، مقادیر GP و FP چنده؟",
       options:[
         {de:"GP = 4 (SAZ 10 − FAZ 6) und FP = 1 (FAZ von E 9 − FEZ von D 8).", fa:"GP = 4 (یعنی 10−6) و FP = 1 (یعنی 9−8)."},
-        {de:"GP = 1 (FAZ von E 9 − FEZ von D 8) und FP = 4 (SAZ 10 − FAZ 6).", fa:"GP = 1 و FP = 4 (برعکس!)."},
-        {de:"GP = 4 (SAZ 10 − FAZ 6) und FP = 4 (SEZ 12 − FEZ 8).", fa:"GP = 4 و FP = 4 (اشتباه: استفاده از SEZ به جای FAZ بعدی)."},
-        {de:"GP = 6 (SEZ 12 − FAZ 6) und FP = 1 (FAZ von E 9 − FEZ von D 8).", fa:"GP = 6 (فراموش کردن مدت D در GP!) و FP = 1."}
+        {de:"GP = 1 (FAZ von E 9 − FEZ von D 8) und FP = 4 (SAZ 10 − FAZ 6).", fa:"GP = 1 (۹ منهای ۸) و FP = 4 (۱۰ منهای ۶)."},
+        {de:"GP = 4 (SAZ 10 − FAZ 6) und FP = 4 (SEZ 12 − FEZ 8).", fa:"GP = 4 (۱۰ منهای ۶) و FP = 4 (۱۲ منهای ۸)."},
+        {de:"GP = 6 (SEZ 12 − FAZ 6) und FP = 1 (FAZ von E 9 − FEZ von D 8).", fa:"GP = 6 (۱۲ منهای ۶) و FP = 1 (۹ منهای ۸)."}
       ], ans:0,
       deExp:"D: FAZ=6, FEZ=8; SEZ=SAZ(E)=12, SAZ=12−2=10 → GP = 10−6 = 4; FP = FAZ(E)−FEZ(D) = 9−8 = 1!",
       faExp:"ببین چقدر زیباست: <code>D</code> می‌تونه ۱ روز دیر بشه بدون اینکه حتی <code>E</code> تکون بخوره (FP=1)، و تا ۴ روز دیر بشه بدون اینکه کل پروژه دیر بشه (GP=4)!",
@@ -372,9 +384,9 @@ window.COURSES.push({
       faQ:"[تمرین ۲ — عالی‌ترین تله امتحان!] گره D (FAZ=3، FEZ=5) دو کار بعدی داره: E (FAZ/SAZ=11) و F (FAZ=5، SAZ=10). مقادیر SEZ، SAZ، GP و FP برای D چنده؟",
       options:[
         {de:"SEZ = 10 (min aus 11 & 10), SAZ = 8 | GP = 5 | FP = 0 (min FAZ 5 − FEZ 5).", fa:"SEZ=10 (مینیمم ۱۱ و ۱۰)، SAZ=8 | GP=5 | FP=0 (مینیمم FAZ یعنی ۵ منهای FEZ یعنی ۵)."},
-        {de:"SEZ = 11 (max aus 11 & 10), SAZ = 9 | GP = 6 | FP = 6 (FAZ von E 11 − FEZ 5).", fa:"SEZ=11 (ماکزیمم!)، SAZ=9 | GP=6 | FP=6."},
-        {de:"SEZ = 10 (min aus 11 & 10), SAZ = 8 | GP = 5 | FP = 5 (identisch mit GP).", fa:"SEZ=10، SAZ=8 | GP=5 | FP=5 (اشتباه: برابر گرفتن FP با GP!)."},
-        {de:"SEZ = 10 (min aus 11 & 10), SAZ = 8 | GP = 5 | FP = 6 (FAZ von E 11 − FEZ 5).", fa:"SEZ=10، SAZ=8 | GP=5 | FP=6 (غیرممکن چون FP > GP!)."}
+        {de:"SEZ = 11 (max aus 11 & 10), SAZ = 9 | GP = 6 | FP = 6 (FAZ von E 11 − FEZ 5).", fa:"SEZ=11 (ماکزیمم ۱۱ و ۱۰)، SAZ=9 | GP=6 | FP=6 (۱۱ منهای ۵)."},
+        {de:"SEZ = 10 (min aus 11 & 10), SAZ = 8 | GP = 5 | FP = 5 (identisch mit GP).", fa:"SEZ=10 (مینیمم ۱۱ و ۱۰)، SAZ=8 | GP=5 | FP=5."},
+        {de:"SEZ = 10 (min aus 11 & 10), SAZ = 8 | GP = 5 | FP = 6 (FAZ von E 11 − FEZ 5).", fa:"SEZ=10 (مینیمم ۱۱ و ۱۰)، SAZ=8 | GP=5 | FP=6 (۱۱ منهای ۵)."}
       ], ans:0,
       deExp:"D in Übung 2: SEZ = min(SAZ_E=11, SAZ_F=10) = 10; SAZ = 10−2 = 8; GP = 8−3 = 5; FP = min(FAZ_E=11, FAZ_F=5) − FEZ_D(5) = 5 − 5 = 0!",
       faExp:"خیلی قشنگ بود که تو دفترت هم دقیقاً <code>2 | 5 | 0</code> درآوردی! برای FP هم وقتی دو تا کار بعدی داری باید <strong>کوچک‌ترین FAZ</strong> (یعنی ۵ مال F) رو منهای FEZ کنی ➔ <code>5 − 5 = 0</code>!",
@@ -442,8 +454,8 @@ window.COURSES.push({
       faQ:"[محاسبه برگشت AP1] بعد از کار X (مدت ۳)، دو کار موازی Y (با SAZ=12) و Z (با SAZ=9) میان. SEZ و SAZ کار X چنده؟",
       options:[
         {de:"SEZ = 9 (Minimum aus 12 und 9) und SAZ = 6 (SEZ 9 − Dauer 3).", fa:"SEZ = 9 (کوچک‌ترین از ۱۲ و ۹) و SAZ = 6 (9 − 3)."},
-        {de:"SEZ = 12 (Maximum aus 12 und 9) und SAZ = 9 (SEZ 12 − Dauer 3).", fa:"SEZ = 12 (بزرگ‌ترین!) و SAZ = 9."},
-        {de:"SEZ = 9 (Minimum aus 12 und 9) und SAZ = 12 (SEZ 9 + Dauer 3).", fa:"SEZ = 9 و SAZ = 12 (جمع به جای تفریق!)."},
+        {de:"SEZ = 12 (Maximum aus 12 und 9) und SAZ = 9 (SEZ 12 − Dauer 3).", fa:"SEZ = 12 (بزرگ‌ترین از ۱۲ و ۹) و SAZ = 9 (12 − 3)."},
+        {de:"SEZ = 9 (Minimum aus 12 und 9) und SAZ = 12 (SEZ 9 + Dauer 3).", fa:"SEZ = 9 (کوچک‌ترین از ۱۲ و ۹) و SAZ = 12 (9 + 3)."},
         {de:"SEZ = 21 (Summe 12 + 9) und SAZ = 18 (SEZ 21 − Dauer 3).", fa:"SEZ = 21 و SAZ = 18."}
       ], ans:0,
       deExp:"Rückwärtsrechnung: SEZ(X) = min(12, 9) = 9; SAZ(X) = 9 − 3 = 6.",
@@ -519,7 +531,52 @@ window.COURSES.push({
       deExp:"Parallelität hängt ausschließlich von den Vorgänger-/Nachfolger-Beziehungen ab – NICHT von der Dauer!",
       faExp:"مثلاً در Übung 1، هم <code>C</code> (مدت ۳) و هم <code>D</code> (مدت ۲) پیش‌نیازشون <code>B</code> بود و به هم ربطی نداشتن ➔ پس زیر هم (موازی) کشیدیمشون، با اینکه مدتشون فرق داشت!",
       trapNote:"مدت زمان مساوی (گزینه ۲) هیچ ربطی به موازی بودن نداره!",
-      hook:"پیش‌نیاز یکسان و بی‌ربط به هم ➔ موازی زیر هم!" }
+      hook:"پیش‌نیاز یکسان و بی‌ربط به هم ➔ موازی زیر هم!" },
+
+    // --- 3 NEW EXAM-CRITICAL QUESTIONS (np29..np31): 5 REGELN STEFAN SCHMITZ & ÜBUNG 3 ENDBOSS ---
+    { id:"np29", tier:1, topic:"Grundlagen & Zeichenregeln",
+      deQ:"Welche fünf Vorgaben und Grundregeln aus dem LF02-Unterricht (Stefan Schmitz) fassen das korrekte Zeichnen und Berechnen eines Netzplans vollständig zusammen?",
+      faQ:"کدام ۵ قانون و قاعده اصلی از جزوه LF02 (Stefan Schmitz) رسم و محاسبه صحیح یک Netzplan را به طور کامل جمع‌بندی می‌کنند؟",
+      options:[
+        {de:"1. DIN-A4 Querformat, 2. kompletter Netzplan in einer Zeile, 3. parallele Pakete mit genügend Abstand, 4. Verbindungslinien nur seitlich, 5. Vorwärts = größerer FEZ / Rückwärts = kleinerer SAZ.", fa:"۱) A4 افقی، ۲) کل نمودار در یک ردیف، ۳) فاصله کافی کارهای موازی، ۴) خطوط اتصال فقط از طرفین، ۵) رفت = بزرگ‌ترین FEZ / برگشت = کوچک‌ترین SAZ."},
+        {de:"1. DIN-A4 Querformat, 2. kompletter Netzplan in einer Zeile, 3. parallele Pakete mit genügend Abstand, 4. Verbindungslinien nur seitlich, 5. Vorwärts = kleinerer FEZ / Rückwärts = größerer SAZ.", fa:"۱) A4 افقی، ۲) یک ردیف، ۳) فاصله کافی، ۴) خطوط فقط از طرفین، ۵) رفت = کوچک‌ترین FEZ / برگشت = بزرگ‌ترین SAZ."},
+        {de:"1. DIN-A4 Hochformat, 2. Zeilenumbruch nach parallelen Zweigen, 3. parallele Pakete direkt aneinander, 4. Verbindungslinien von oben nach unten, 5. Vorwärts = größerer FEZ / Rückwärts = kleinerer SAZ.", fa:"۱) A4 عمودی، ۲) شکستن سطر پس از انشعاب، ۳) چسباندن کارهای موازی، ۴) خطوط از بالا به پایین، ۵) رفت = Max / برگشت = Min."},
+        {de:"1. DIN-A4 Querformat, 2. kompletter Netzplan in einer Zeile, 3. parallele Pakete mit genügend Abstand, 4. Verbindungslinien von oben und seitlich, 5. Vorwärts = Summe der FEZ / Rückwärts = Differenz der SAZ.", fa:"۱) A4 افقی، ۲) یک ردیف، ۳) فاصله کافی، ۴) خطوط از بالا و طرفین، ۵) رفت = جمع FEZها / برگشت = تفاضل SAZها."}
+      ], ans:0,
+      deExp:"Alle 5 Regeln (LF02): DIN-A4 Querformat, eine Zeile, genügend Abstand für parallele Pakete, Verbindungslinien nur seitlich, Vorwärts = größerer FEZ (Max) / Rückwärts = kleinerer SAZ (Min)!",
+      faExp:"این ۵ قانون دقیقاً چک‌لیست کامل نمره ۱ سر جلسه LF02 هستند: ۴ قانون رسم + قانون طلایی رفت (Max) و برگشت (Min)!",
+      trapNote:"مراقب گزینه ۲ باش: ۴ قانون اولش کاملاً درست بود ولی در قانون ۵ جای Max و Min را برعکس کرده بود!",
+      hook:"۵ قانون LF02: A4 افقی + ۱ ردیف + فاصله موازی‌ها + خطوط فقط seitlich + رفت Max / برگشت Min!" },
+
+    { id:"np30", tier:1, topic:"Übung 3 (Prüfungs-Endboss)",
+      deQ:"[Übung 3 – Prüfungs-Endboss] Berechnen Sie anhand der Vorgangsliste die minimale Gesamtprojektdauer und den kritischen Pfad!",
+      deTable:{ headers:["Vorgang","Dauer","Vorgänger"], rows:[["A","2","—"],["B","5","A"],["C","2","A"],["D","2","C"],["E","5","B"],["F","2","B, D"],["G","4","E, F"],["H","2","G"]] },
+      faQ:"[تمرین ۳ — غول آخر امتحان] از روی جدول بالا، کمترین مدت کل پروژه و مسیر بحرانی در Übung 3 چیست؟",
+      options:[
+        {de:"Gesamtdauer = 18 | Kritischer Pfad: A − B − E − G − H.", fa:"مدت کل = ۱۸ | مسیر بحرانی: A − B − E − G − H."},
+        {de:"Gesamtdauer = 15 | Kritischer Pfad: A − B − F − G − H.", fa:"مدت کل = ۱۵ | مسیر بحرانی: A − B − F − G − H."},
+        {de:"Gesamtdauer = 14 | Kritischer Pfad: A − C − D − F − G − H.", fa:"مدت کل = ۱۴ | مسیر بحرانی: A − C − D − F − G − H."},
+        {de:"Gesamtdauer = 18 | Kritischer Pfad: A − B − F − G − H.", fa:"مدت کل = ۱۸ | مسیر بحرانی: A − B − F − G − H."}
+      ], ans:0,
+      deExp:"Übung 3: Pfad A(2)+B(5)+E(5)+G(4)+H(2) = 18 (kritisch, überall GP=0!). Pfad A-B-F-G-H = 15, Pfad A-C-D-F-G-H = 14.",
+      faExp:"طولانی‌ترین مسیر زمانی: <code>A(2) + B(5) + E(5) + G(4) + H(2) = <strong>18</strong></code> (مسیر بحرانی: <code>A − B − E − G − H</code>). حتماً این تمرین را در تب «🕸️ آزمایشگاه Netzplan» هم حل کن!",
+      trapNote:"گره F به دو پیش‌نیاز B (FEZ=7) و D (FEZ=6) وصل است، پس <code>FAZ(F)=7</code> و <code>FEZ(F)=9</code> می‌شود؛ ولی E تا ۱۲ طول می‌کشد، پس شاخه E بحرانی است!",
+      hook:"Übung 3 Endboss = A − B − E − G − H (مدت کل ۱۸)!" },
+
+    { id:"np31", tier:1, topic:"Übung 3 (Prüfungs-Endboss)",
+      deQ:"[Übung 3 – Alle 4 Puffer-Typen!] Wie lauten Gesamtpuffer (GP) und Freier Puffer (FP) der drei nicht-kritischen Vorgänge C, D und F in Übung 3?",
+      deTable:{ headers:["Vorgang","D","FAZ","FEZ","SAZ","SEZ","Nachfolger (FAZ)"], rows:[["C","2","2","4","6","8","D (FAZ = 4)"],["D","2","4","6","8","10","F (FAZ = 7)"],["F","2","7","9","10","12","G (FAZ = 12)"]] },
+      faQ:"[تمرین ۳ — هر ۴ نوع پوفر یکجا!] مقادیر GP و FP برای سه گره غیربحرانی C، D و F در Übung 3 دقیقاً کدام است؟",
+      options:[
+        {de:"C: GP = 4, FP = 0 (GP > 0, FP = 0) | D: GP = 4, FP = 1 (0 < FP < GP) | F: GP = 3, FP = 3 (GP = FP > 0).", fa:"C: GP=4, FP=0 | D: GP=4, FP=1 | F: GP=3, FP=3."},
+        {de:"C: GP = 4, FP = 4 | D: GP = 4, FP = 4 | F: GP = 3, FP = 3.", fa:"C: GP=4, FP=4 | D: GP=4, FP=4 | F: GP=3, FP=3."},
+        {de:"C: GP = 4, FP = 0 | D: GP = 4, FP = 0 | F: GP = 3, FP = 0.", fa:"C: GP=4, FP=0 | D: GP=4, FP=0 | F: GP=3, FP=0."},
+        {de:"C: GP = 6, FP = 0 | D: GP = 6, FP = 1 | F: GP = 5, FP = 3.", fa:"C: GP=6, FP=0 | D: GP=6, FP=1 | F: GP=5, FP=3."}
+      ], ans:0,
+      deExp:"Alle 4 Puffer-Typen in einem Netzplan: Kritisch (A,B,E,G,H: GP=0, FP=0) | C: GP=6−2=4, FP=4−4=0 | D: GP=8−4=4, FP=7−6=1 | F: GP=10−7=3, FP=12−9=3!",
+      faExp:"زیبایی Übung 3 این است که هر ۴ حالت ممکن در کل علم Netzplan را یکجا تمرین می‌کنی: ۱) بحرانی <code>GP=FP=0</code>، ۲) گره C با <code>GP=4, FP=0</code>، ۳) گره D با <code>GP=4, FP=1</code> (بین ۰ و GP)، ۴) گره F با <code>GP=FP=3</code>!",
+      trapNote:"تله گزینه ۴: به جای <code>SAZ − FAZ</code> رفته <code>SEZ − FAZ</code> گرفته (مدت D=2 را اضافه حساب کرده)! و گزینه ۲ همه FPها را مساوی GP گرفته است!",
+      hook:"Übung 3 = C(4|0), D(4|1), F(3|3) + بحرانی‌ها(0|0) — هر ۴ نوع پوفر!" }
   ],
 
   MATCH_DECKS: [
@@ -573,7 +630,10 @@ window.COURSES.push({
     { id:"npcl13", tier:1, topic:"Übung 1 (Heft)", deBefore:"In Übung 1 beträgt die Gesamtprojektdauer auf dem kritischen Pfad (A-B-C-F-G) genau ", deAfter:".", faHint:"کل مدت زمان Übung 1 چقدر بود؟", answer:"18", accept:["18"], bank:["15","18","19","21"], faExp:"A(2)+B(4)+C(3)+F(4)+G(5) = 18." },
     { id:"npcl14", tier:1, topic:"Übung 2 (Heft)", deBefore:"In Übung 2 beträgt die Gesamtprojektdauer auf dem kritischen Pfad (A-B-C-E-G-H) genau ", deAfter:".", faHint:"کل مدت زمان Übung 2 چقدر بود؟", answer:"19", accept:["19"], bank:["14","18","19","22"], faExp:"A(3)+B(5)+C(3)+E(3)+G(3)+H(2) = 19." },
     { id:"npcl15", tier:1, topic:"Übung 2 (Heft)", deBefore:"In Übung 2 hat Vorgang D einen Gesamtpuffer von 5, aber einen Freien Puffer von ", deAfter:", weil F direkt bei 5 startet.", faHint:"مقدار FP برای گره D در Übung 2؟", answer:"0", accept:["0","null"], bank:["0","2","5","8"], faExp:"FAZ(F)=5 و FEZ(D)=5 ➔ FP = 5 − 5 = 0!" },
-    { id:"npcl16", tier:2, topic:"Puffer & Kritischer Pfad", deBefore:"Wenn ein Vorgang mit GP = 4 sich um 6 Tage verzögert, verschiebt sich das Projektende um genau ", deAfter:" Tage.", faHint:"اگر کاری با GP=4 به اندازه ۶ روز تأخیر بخوره، کل پروژه چند روز دیر میشه؟", answer:"2", accept:["2","zwei"], bank:["0","2","4","6"], faExp:"6 − 4 = 2 روز تأخیر در پایان کل پروژه!" }
+    { id:"npcl16", tier:2, topic:"Puffer & Kritischer Pfad", deBefore:"Wenn ein Vorgang mit GP = 4 sich um 6 Tage verzögert, verschiebt sich das Projektende um genau ", deAfter:" Tage.", faHint:"اگر کاری با GP=4 به اندازه ۶ روز تأخیر بخوره، کل پروژه چند روز دیر میشه؟", answer:"2", accept:["2","zwei"], bank:["0","2","4","6"], faExp:"6 − 4 = 2 روز تأخیر در پایان کل پروژه!" },
+    // 2 NEW Cloze Questions for Übung 3 (npcl17..npcl18)
+    { id:"npcl17", tier:1, topic:"Übung 3 (Prüfungs-Endboss)", deBefore:"In Übung 3 (Prüfungs-Endboss) beträgt die minimale Gesamtprojektdauer auf dem kritischen Pfad (A-B-E-G-H) genau ", deAfter:".", faHint:"مدت کل پروژه در Übung 3 (مسیر A-B-E-G-H) چقدر است؟", answer:"18", accept:["18"], bank:["14","15","18","20"], faExp:"A(2) + B(5) + E(5) + G(4) + H(2) = 18." },
+    { id:"npcl18", tier:1, topic:"Übung 3 (Prüfungs-Endboss)", deBefore:"In Übung 3 hat Vorgang D (FEZ = 6, Nachfolger F mit FAZ = 7) einen Gesamtpuffer von 4 und einen Freien Puffer von genau ", deAfter:".", faHint:"مقدار Freier Puffer برای گره D در Übung 3 چقدر است؟ (7 − 6)", answer:"1", accept:["1","eins"], bank:["0","1","3","4"], faExp:"FP(D) = FAZ(F) − FEZ(D) = 7 − 6 = 1 (در حالی که GP = 4 است ➔ نمونه کلاسیک 0 < FP < GP!)." }
   ],
 
   OPEN_QUESTIONS: [
@@ -616,7 +676,12 @@ window.COURSES.push({
       deQ:"Vergleichen Sie Netzplan und Gantt-Diagramm (Balkendiagramm) im IT-Projektmanagement (je 1 Vorteil & 1 Nachteil)!",
       faQ:"مقایسه Netzplan با نمودار Gantt (هر کدوم ۱ مزیت و ۱ عیب) رو بنویس!",
       deModel:"• Netzplan: Vorteil = exakte Berechnung von Abhängigkeiten, Puffern (GP/FP) und kritischem Pfad | Nachteil = bei großen Projekten schnell unübersichtlich, keine direkte Kalender-Zeitachse.\n• Gantt-Diagramm: Vorteil = sehr anschauliche Zeitachse (Tage/Kalenderwochen) für Kunden und Management | Nachteil = Pufferzeiten und komplexe Abhängigkeiten sind weniger exakt ersichtlich.",
-      faModel:"Netzplan عالی برای محاسبه دقیق وابستگی‌ها، پوفرها و مسیر بحرانی (ولی در پروژه‌های بزرگ شلوغ) | Gantt عالی برای نمایش تقویمی و خوانا برای مدیرها." }
+      faModel:"Netzplan عالی برای محاسبه دقیق وابستگی‌ها، پوفرها و مسیر بحرانی (ولی در پروژه‌های بزرگ شلوغ) | Gantt عالی برای نمایش تقویمی و خوانا برای مدیرها." },
+    { id:"npop9", tier:1, topic:"Übung 3 (Prüfungs-Endboss)", pts:10,
+      deQ:"[Vollständige Rechenaufgabe – Übung 3 Prüfungs-Endboss] Berechnen Sie für A:2 (—), B:5 (←A), C:2 (←A), D:2 (←C), E:5 (←B), F:2 (←B,D), G:4 (←E,F), H:2 (←G) sämtliche FAZ, FEZ, SAZ, SEZ, GP, FP sowie Gesamtdauer und kritischen Pfad – und ordnen Sie alle 4 Puffer-Typen zu!",
+      faQ:"[تمرین کامل ۳ — غول آخر امتحان!] کل جدول Übung 3 را از صفر (روی کاغذ یا در آزمایشگاه Netzplan) حل کن و هر ۴ نوع پوفر را مشخص کن!",
+      deModel:"• A (D=2): 0–2 | 0–2 | GP=0, FP=0 (kritisch)\n• B (D=5): 2–7 | 2–7 | GP=0, FP=0 (kritisch)\n• C (D=2): 2–4 | 6–8 | GP=4, FP=0 (Typ 2: GP > 0, FP = 0)\n• D (D=2): 4–6 | 8–10 | GP=4, FP=1 (Typ 3: 0 < FP < GP)\n• E (D=5): 7–12 | 7–12 | GP=0, FP=0 (kritisch)\n• F (D=2): 7–9 | 10–12 | GP=3, FP=3 (Typ 4: GP = FP > 0)\n• G (D=4): 12–16 | 12–16 | GP=0, FP=0 (kritisch)\n• H (D=2): 16–18 | 16–18 | GP=0, FP=0 (kritisch)\n→ Kritischer Pfad: A − B − E − G − H | Gesamtdauer: 18.",
+      faModel:"مسیر بحرانی: A-B-E-G-H (مدت کل ۱۸) | هر ۴ نوع پوفر یکجا: بحرانی (0|0)، C دارای GP=4 و FP=0، D دارای GP=4 و FP=1، و F دارای GP=3 و FP=3!" }
   ],
 
   FLASHCARDS: [
@@ -639,7 +704,9 @@ window.COURSES.push({
     {id:"npfc17", tier:1, de:"Übung 1 (Heft-Referenz)", fa:"مرجع تمرین ۱ دفترت", tip:"مسیر بحرانی: A-B-C-F-G (مدت ۱۸) | D: GP=4, FP=1 | E: GP=3, FP=3."},
     {id:"npfc18", tier:1, de:"Übung 2 (Heft-Referenz)", fa:"مرجع تمرین ۲ دفترت", tip:"مسیر بحرانی: A-B-C-E-G-H (مدت ۱۹) | D: GP=5, FP=0 | F: GP=5, FP=5."},
     {id:"npfc19", tier:2, de:"Endknoten im Netzplan", fa:"آخرین کار در Netzplan", tip:"همیشه SEZ = FEZ و GP = 0 و FP = 0 (چون کار بعدی ندارد)."},
-    {id:"npfc20", tier:2, de:"Netzplan vs. Gantt-Diagramm", fa:"مقایسه Netzplan و Gantt", tip:"Netzplan برای وابستگی‌ها/پوفر/مسیر بحرانی؛ Gantt برای نمایش میله‌ای تقویمی (هفته‌ها/روزها)."}
+    {id:"npfc20", tier:2, de:"Netzplan vs. Gantt-Diagramm", fa:"مقایسه Netzplan و Gantt", tip:"Netzplan برای وابستگی‌ها/پوفر/مسیر بحرانی؛ Gantt برای نمایش میله‌ای تقویمی (هفته‌ها/روزها)."},
+    {id:"npfc21", tier:1, de:"5 Regeln Netzplan (Stefan Schmitz)", fa:"هر ۵ قانون رسم و محاسبه LF02", tip:"۱. DIN-A4 افقی ۲. یک ردیف ۳. فاصله کافی موازی‌ها ۴. خطوط فقط seitlich ۵. رفت = Max FEZ / برگشت = Min SAZ!"},
+    {id:"npfc22", tier:1, de:"Übung 3 (Endboss – 4 Puffer-Typen)", fa:"مرجع تمرین ۳ (غول آخر امتحان)", tip:"مسیر بحرانی: A-B-E-G-H (کل ۱۸) | C: GP=4, FP=0 | D: GP=4, FP=1 | F: GP=3, FP=3 (هر ۴ نوع پوفر!)."}
   ],
 
   // REAL PROCEDURAL NETZPLAN DAG SOLVER (WITH CLEAN Vorgangsliste TABLE!)
@@ -714,7 +781,7 @@ window.COURSES.push({
       const raw = [
         { de:`FAZ = ${FAZ.E}, FEZ = ${FEZ.E}`, fa:`FAZ = ${FAZ.E} و FEZ = ${FEZ.E}`, ok:true },
         { de:`FAZ = ${minE}, FEZ = ${minE + d.E}`, fa:`FAZ = ${minE} و FEZ = ${minE + d.E}`, ok:false },
-        { de:`FAZ = ${FEZ.B + FEZ.C}, FEZ = ${FEZ.B + FEZ.C + d.E}`, fa:`FAZ = ${FEZ.B + FEZ.C} (مجموع FEZها!)`, ok:false },
+        { de:`FAZ = ${FEZ.B + FEZ.C}, FEZ = ${FEZ.B + FEZ.C + d.E}`, fa:`FAZ = ${FEZ.B + FEZ.C} و FEZ = ${FEZ.B + FEZ.C + d.E}`, ok:false },
         { de:`FAZ = ${FAZ.E}, FEZ = ${Math.max(0, FAZ.E - d.E)}`, fa:`FAZ = ${FAZ.E} و FEZ = ${Math.max(0, FAZ.E - d.E)}`, ok:false }
       ];
       const sh = shuffle(raw);
@@ -732,11 +799,12 @@ window.COURSES.push({
 
     if (qt === "minB") {
       const maxB = Math.max(SAZ.D, SAZ.E);
+      const altSEZ = SAZ.D === SAZ.E ? SEZ.B + 2 : maxB;
       const raw = [
         { de:`SEZ = ${SEZ.B}, SAZ = ${SAZ.B}`, fa:`SEZ = ${SEZ.B} و SAZ = ${SAZ.B}`, ok:true },
-        { de:`SEZ = ${SAZ.D === SAZ.E ? SEZ.B + 2 : maxB}, SAZ = ${(SAZ.D === SAZ.E ? SEZ.B + 2 : maxB) - d.B}`, fa:`انتخاب اشتباه SEZ در برگشت`, ok:false },
-        { de:`SEZ = ${SEZ.B}, SAZ = ${SEZ.B + d.B}`, fa:`SEZ = ${SEZ.B} و SAZ = ${SEZ.B + d.B} (جمع به جای منها!)`, ok:false },
-        { de:`SEZ = ${SAZ.D + SAZ.E}, SAZ = ${SAZ.D + SAZ.E - d.B}`, fa:`مجموع SAZها منهای D`, ok:false }
+        { de:`SEZ = ${altSEZ}, SAZ = ${altSEZ - d.B}`, fa:`SEZ = ${altSEZ} و SAZ = ${altSEZ - d.B}`, ok:false },
+        { de:`SEZ = ${SEZ.B}, SAZ = ${SEZ.B + d.B}`, fa:`SEZ = ${SEZ.B} و SAZ = ${SEZ.B + d.B}`, ok:false },
+        { de:`SEZ = ${SAZ.D + SAZ.E}, SAZ = ${SAZ.D + SAZ.E - d.B}`, fa:`SEZ = ${SAZ.D + SAZ.E} و SAZ = ${SAZ.D + SAZ.E - d.B}`, ok:false }
       ];
       const sh = shuffle(raw);
       return {

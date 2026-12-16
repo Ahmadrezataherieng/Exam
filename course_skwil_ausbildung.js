@@ -9,7 +9,7 @@ window.COURSES.push({
   icon: "⚖️",
   badge: "🔴 اولویت اول — قفل‌شده روی محدوده KA",
   isPriority: true,
-  desc: "نسخه V3 Pro دقیقاً مطابق پیام Herr Gent و جزوه‌های 1.1 تا 1.3: الزامات کارآموز (Anforderungen)، حقوق و وظایف هر دو قرارداد، بندهای اجباری، جدول کامل تطبیق قوانین (Welche Gesetze regeln was genau?)، ۴۸ تست واقعی بدون گزینه‌های تابلو و ۱۶ سوال تشریحی (بازتولید + کیس کاربردی).",
+  desc: "نسخه V3 Pro دقیقاً مطابق پیام Herr Gent و جزوه‌های 1.1 تا 1.3 + قانون به‌روز ۲۰۲۶: الزامات کارآموز (Anforderungen)، حقوق و وظایف هر دو قرارداد، § 11 BBiG (۹ بند جزوه در برابر ۱۲ بند و Textform قانون ۲۰۲۴/۲۰۲۶)، حداقل حقوق ۲۰۲۶ (§ 17 BBiG)، جدول کامل تطبیق قوانین، ۵۱ تست استاندارد و ۱۸ سوال تشریحی.",
 
   CHEAT_SHEET_HTML: `
     <h2>📋 خلاصه منظم و تک‌صفحه‌ای شب امتحان — SK WiL (Herr Gent)</h2>
@@ -55,12 +55,12 @@ window.COURSES.push({
     <div class="table-wrap">
       <table class="cheat-table">
         <tr><th style="width:24%;">قانون (Gesetz)</th><th>دقیقاً چه چیزی را تنظیم می‌کند؟</th></tr>
-        <tr><td class="ltr"><strong>BBiG</strong><br><small>Berufsbildungsgesetz</small></td><td>قانون مادر آوسبیلدونگ: قرارداد (§ 11)، حقوق و وظایف دو طرف (§§ 13–14)، دوره آزمایشی ۱–۴ ماه (§ 20)، فسخ (§ 22)، پایان و تکرار امتحان (§§ 21, 37)، Freistellung مدرسه (§ 15)، گواهی پایان دوره (§ 16).</td></tr>
+        <tr><td class="ltr"><strong>BBiG</strong><br><small>Berufsbildungsgesetz</small></td><td>قانون مادر آوسبیلدونگ: قرارداد (§ 11 — <strong>۹ بند جزوه ۲۰۲۱ / ۱۲ بند و Textform از ۰۱.۰۸.۲۰۲۴ با BVaDiG</strong>)، حقوق و وظایف (§§ 13–14)، Freistellung (§ 15)، گواهی (§ 16)، <strong>حداقل حقوق ۲۰۲۶ (§ 17): 724 € / 854 € / 977 € / 1.014 €</strong> (TVAöD بالاتر است)، دوره آزمایشی ۱–۴ ماه (§ 20)، پایان و تمدید تا حداکثر ۱ سال و ۲ تکرار (§§ 21, 37)، فسخ کتبی کاغذی (§ 22).</td></tr>
         <tr><td class="ltr"><strong>HwO</strong><br><small>Handwerksordnung</small></td><td>مقررات تکمیلی آموزش در صنایع دستی (Handwerk)، ثبت در <strong>Lehrlingsrolle</strong> و شرط Meisterprüfung در حرفه‌های دارای مجوز.</td></tr>
         <tr><td class="ltr"><strong>JArbSchG</strong><br><small>Jugendarbeitsschutzgesetz</small></td><td>حمایت از نوجوانان ۱۵ تا زیر ۱۸ سال: حداکثر ۸ ساعت/روز و ۴۰ ساعت/هفته، استراحت بالای ۶ ساعت = ۶۰ دقیقه، ممنوعیت شب (۲۰ تا ۶)، مرخصی ۳۰/۲۷/۲۵ Werktag، گواهی پزشکی <strong>Erstuntersuchung</strong>.</td></tr>
         <tr><td class="ltr"><strong>BGB</strong><br><small>§§ 611a, 613, 622, 623</small></td><td>تعریف قرارداد کار و وظایف اصلی (§ 611a)، انجام شخصی کار (§ 613)، مهلت‌های پایه فسخ قرارداد کار (۲ هفته در Probezeit؛ ۴ هفته به ۱۵ام یا آخر ماه در § 622) و الزام <strong>Schriftform کاغذی</strong> برای هر فسخ (§ 623).</td></tr>
         <tr><td class="ltr"><strong>NachwG</strong><br><small>Nachweisgesetz (§ 2)</small></td><td>الزام کارفرما به مستندسازی و تحویل کتبی/متنی شروط اصلی قرارداد کار (مخصوصاً وقتی قرارداد شفاهی بسته شده؛ از ۲۰۲۵ Textform هم مجاز است، مگر کارمند Schriftform بخواهد).</td></tr>
-        <tr><td class="ltr"><strong>ArbZG</strong><br><small>Arbeitszeitgesetz</small></td><td>ساعت کار بزرگسالان: حداکثر <strong>48 Std./Woche</strong>، روزانه <strong>8 Std.</strong> (با جبران تا <strong>10 Std.</strong>)؛ استراحت پس از بیش از ۶ ساعت = <strong>30 Min.</strong>، پس از بیش از ۹ ساعت = <strong>45 Min.</strong></td></tr>
+        <tr><td class="ltr"><strong>ArbZG</strong><br><small>Arbeitszeitgesetz</small></td><td>ساعت کار بزرگسالان: حداکثر <strong>48 Std./Woche</strong>، روزانه <strong>8 Std.</strong> (تا <strong>10 Std.</strong> فقط با جبران به میانگین ۸ ساعت ظرف <strong>6 Monate / 24 Wochen</strong>)؛ استراحت بالای ۶ ساعت = <strong>30 Min.</strong>، بالای ۹ ساعت = <strong>45 Min.</strong>؛ <strong>استراحت بین دو شیفت (Ruhezeit، § 5): حداقل 11 Stunden</strong>.</td></tr>
         <tr><td class="ltr"><strong>BUrlG</strong><br><small>Bundesurlaubsgesetz</small></td><td>حداقل مرخصی سالانه بزرگسالان: <strong>24 Werktage</strong> (هفته ۶ روزه = <strong>20 Arbeitstage</strong> در هفته ۵ روزه).</td></tr>
         <tr><td class="ltr"><strong>EFZG</strong><br><small>Entgeltfortzahlungsgesetz</small></td><td>پرداخت کامل حقوق هنگام بیماری (<strong>Lohnfortzahlung</strong>) توسط کارفرما تا <strong>6 Wochen</strong> (پس از ۴ هفته سابقه کار).</td></tr>
         <tr><td class="ltr"><strong>KSchG</strong><br><small>Kündigungsschutzgesetz</small></td><td>حمایت عمومی در برابر اخراج عادی (شرکت بالای ۱۰ کارمند تمام‌وقت + بیش از ۶ ماه سابقه)؛ اخراج فقط با دلیل موجه (<em>personen-, verhaltens-, betriebsbedingt</em>)؛ مهلت شکایت فقط <strong>3 Wochen</strong>.</td></tr>
@@ -73,8 +73,8 @@ window.COURSES.push({
     <div class="table-wrap">
       <table class="cheat-table">
         <tr><th style="width:22%;">معیار</th><th style="width:39%;">Berufsausbildungsvertrag (BBiG)</th><th style="width:39%;">Arbeitsvertrag (BGB / NachwG)</th></tr>
-        <tr><td><strong>آزادی و شکل</strong></td><td>آزادی به‌شدت محدود. در جزوه Herr Gent: <strong>Schriftform zwingend</strong> <em>(آپدیت قانونی § 11 BBiG از اوت ۲۰۲۴: Textform هم مجاز شده؛ ولی فسخ همیشه Schriftform کاغذی است!)</em>.</td><td>آزادی بسیار زیاد (در چارچوب قانون و تعرفه). حتی <strong>شفاهی (mündlich)</strong> هم معتبر است (توصیه: کتبی + الزام مستندسازی کارفرما طبق § 2 NachwG).</td></tr>
-        <tr><td><strong>موارد اجباری (Was muss drin stehen?)</strong></td><td><strong>۹ بند اصلی (§ 11 BBiG):</strong> نوع/هدف/برنامه زمانی، شروع و مدت، آموزش بیرون از شرکت، ساعت کار روزانه، Probezeit، مبلغ/زمان Vergütung، مرخصی، شرایط فسخ، اشاره به Tarif-/Betriebs-/Dienstvereinbarung.</td><td><strong>۸ بند اصلی (جزوه 1.3 &amp; NachwG):</strong> نوع فعالیت، تاریخ شروع، Probezeit، نوع و مبلغ حقوق (Lohn/Gehalt)، ساعت کاری، مرخصی، مهلت‌های فسخ، مزایای جانبی (و محل کار/تعرفه).</td></tr>
+        <tr><td><strong>آزادی و شکل</strong></td><td>آزادی به‌شدت محدود. <strong>تله دوگانه § 11 BBiG:</strong> جزوه ۲۰۲۱ معلم: <em>Schriftform zwingend</em> و ۹ بند | قانون فعلی از ۰۱.۰۸.۲۰۲۴ (<strong>BVaDiG</strong>، معتبر در ۲۰۲۶): <strong>Textform</strong> (مثل PDF دیجیتال + <em>Empfangsnachweis</em> + <strong>3 Jahre Aufbewahrung</strong>) و <strong>12 Mindestangaben</strong>. <u>مهم:</u> <strong>فسخ (§ 22 BBiG &amp; § 623 BGB)</strong> همچنان اکیداً <strong>Schriftform کاغذی با امضای دستی</strong> است!</td><td>آزادی بسیار زیاد (در چارچوب قانون و تعرفه). حتی <strong>شفاهی (mündlich)</strong> هم معتبر است (توصیه: کتبی + الزام مستندسازی کارفرما طبق § 2 NachwG، از ۲۰۲۵ در Textform هم مجاز به جز § 2a SchwarzArbG).</td></tr>
+        <tr><td><strong>موارد اجباری &amp; حقوق پایه</strong></td><td><strong>۹ بند اصلی در جزوه (۱۲ بند در § 11 BBiG ۲۰۲۴/۲۰۲۶):</strong> نوع/هدف/برنامه زمانی، شروع و مدت، آموزش بیرون از شرکت، ساعت روزانه، Probezeit، Vergütung، مرخصی، شرایط فسخ، اشاره به Tarif-/Betriebs-/Dienstvereinbarung (+ در قانون جدید: محل آموزش، جزئیات پرداخت و اضافه‌کاری، نام طرفین).<br><strong>حداقل حقوق کارآموزی ۲۰۲۶ (§ 17 BBiG):</strong> سال ۱: <strong>724 €</strong> | سال ۲: <strong>854 €</strong> | سال ۳: <strong>977 €</strong> | سال ۴: <strong>1.014 €</strong> (در بخش دولتی <strong>TVAöD / TVöD</strong> بالاتر می‌پردازد!).</td><td><strong>۸ بند اصلی (جزوه 1.3 &amp; NachwG):</strong> نوع فعالیت، تاریخ شروع، Probezeit، نوع و مبلغ حقوق (Lohn/Gehalt)، ساعت کاری، مرخصی، مهلت‌های فسخ، مزایای جانبی (و محل کار/تعرفه).</td></tr>
         <tr><td><strong>Probezeit</strong></td><td><strong>اجباری:</strong> حداقل <strong>1 Monat</strong>، حداکثر <strong>4 Monate</strong> (§ 20 BBiG).</td><td><strong>اختیاری:</strong> حداکثر <strong>6 Monate</strong> (§ 622 Abs. 3 BGB).</td></tr>
         <tr><td><strong>فسخ در Probezeit</strong></td><td>هر دو طرف، <strong>کتبی، بدون دلیل و فوری (fristlos)</strong>.</td><td>هر دو طرف، کتبی، بدون دلیل اما با مهلت <strong>2 Wochen</strong>.</td></tr>
         <tr><td><strong>فسخ بعد از Probezeit</strong></td><td>• شرکت: <strong>فقط فوری با دلیل سنگین</strong> (wichtiger Grund).<br>• کارآموز: فوری با دلیل سنگین، یا <strong>4 Wochen</strong> فقط برای <strong>ترک آموزش یا تغییر رشته</strong> (نه عوض کردن شرکت در همون رشته!).<br>• همیشه <strong>کتبی و با ذکر دلیل</strong>.</td><td>• هر دو طرف: عادی با مهلت پایه <strong>4 Wochen zum 15. oder Monatsende</strong> (§ 622 BGB؛ با سابقه بیشتر برای کارفرما طولانی‌تر) یا فوری با دلیل سنگین (§ 626 BGB).<br>• در شرکت‌های بزرگ محدود به <strong>KSchG</strong>.</td></tr>
@@ -145,11 +145,12 @@ window.COURSES.push({
       title: "۳. قرارداد آوسبیلدونگ (§ 11 BBiG) + حقوق و وظایف دو طرف 🔴",
       blocks: [
         {
-          h: "۹ بند اجباری قرارداد (§ 11 BBiG) و Ausbildungsordnung",
+          h: "بندهای اجباری قرارداد (§ 11 BBiG)، تله Textform و حداقل حقوق ۲۰۲۶ (§ 17 BBiG)",
           p: `<ul class="clean-list">
-            <li><strong>۹ مورد اجباری (جزوه 1.2):</strong> ۱) نوع، تقسیم‌بندی موضوعی/زمانی و هدف ۲) شروع و مدت ۳) آموزش خارج از محل کار ۴) ساعت کار روزانه ۵) مدت Probezeit ۶) مبلغ و زمان Vergütung ۷) مدت مرخصی ۸) شرایط فسخ ۹) اشاره به Tarifvertrag / Betriebs- یا Dienstvereinbarung.</li>
+            <li><strong>۹ مورد اجباری (جزوه 1.2 / سال ۲۰۲۱):</strong> ۱) نوع، تقسیم‌بندی موضوعی/زمانی و هدف ۲) شروع و مدت ۳) آموزش خارج از محل کار ۴) ساعت کار روزانه ۵) مدت Probezeit ۶) مبلغ و زمان Vergütung ۷) مدت مرخصی ۸) شرایط فسخ ۹) اشاره به Tarifvertrag / Betriebs- یا Dienstvereinbarung.</li>
+            <li><strong>تله دوگانه § 11 BBiG (جزوه ۲۰۲۱ در برابر قانون ۲۰۲۴/۲۰۲۶ — BVaDiG):</strong> در جزوه قدیمی معلم آمده <span class="chip">Schriftform zwingend</span> و ۹ بند؛ اما از <strong>۰۱.۰۸.۲۰۲۴</strong> قانون فعلی (<strong>BVaDiG</strong>) برای تنظیم قرارداد، قالب <span class="chip">Textform</span> (مثلاً PDF دیجیتال با <span class="chip">Empfangsnachweis</span> و <strong>نگهداری ۳ ساله / 3 Jahre Aufbewahrung</strong>) را مجاز کرده و فهرست را به <strong>12 Mindestangaben</strong> گسترش داده است. <u>هشدار حیاتی:</u> <strong>فسخ (Kündigung طبق § 22 BBiG و § 623 BGB)</strong> همچنان اکیداً <span class="chip">Schriftform</span> کاغذی با امضای دستی می‌خواهد!</li>
+            <li><strong>حداقل حقوق کارآموزی ۲۰۲۶ (<span class="chip">§ 17 BBiG Mindestausbildungsvergütung</span>):</strong> برای شروع آموزش در سال ۲۰۲۶: سال اول <strong>724 €</strong> | سال دوم <strong>854 €</strong> | سال سوم <strong>977 €</strong> | سال چهارم <strong>1.014 €</strong> (نکته: در بخش دولتی مثل <strong>Stadtverwaltung Trier</strong> قرارداد تعرفه‌ای <strong>TVAöD / TVöD</strong> حقوق بالاتری می‌پردازد).</li>
             <li><strong>۳ بخش <span class="chip">Ausbildungsordnung</span>:</strong> ۱) Berufsbild (دانش و مهارت‌ها) ۲) Ausbildungsrahmenplan (روند محتوایی و زمانی) ۳) شرایط امتحانات.</li>
-            <li><strong>نکته شکل قرارداد (جزوه در برابر قانون ۲۰۲۶):</strong> در جزوه Herr Gent آمده <span class="chip">Schriftform zwingend</span>. برای اطلاع دقیق IHK بدان که از اوت ۲۰۲۴ (§ 11 BBiG اصلاح‌شده با BVaDiG) نسخه دیجیتال قابل ذخیره و چاپ (<span class="chip">Textform</span>) هم برای قرارداد مجاز شده؛ ولی <strong>فسخ (Kündigung)</strong> همچنان ۱۰۰٪ کاغذی است!</li>
           </ul>`
         },
         {
@@ -181,7 +182,7 @@ window.COURSES.push({
           p: `<ul class="clean-list">
             <li>با اعلام قبولی در امتحان نهایی، آوسبیلدونگ <strong>فوراً تمام می‌شود</strong> (حتی زودتر از تاریخ قرارداد).</li>
             <li><strong>۳ شرط ورود به امتحان نهایی (§ 43 BBiG):</strong> طی کردن دوره آموزش، شرکت در میان‌دوره/AP1، نوشتن <span class="chip">Berichtsheft</span>.</li>
-            <li>در صورت مردودی، به درخواست کارآموز تمدید می‌شود و امتحان حداکثر <strong>۲ بار قابل تکرار</strong> است (جمعاً ۳ شانس).</li>
+            <li>در صورت مردودی، به درخواست کارآموز تا <strong>حداکثر ۱ سال (höchstens 1 Jahr)</strong> تمدید می‌شود (§ 21 Abs. 3 BBiG) و امتحان حداکثر <strong>۲ بار قابل تکرار</strong> است (جمعاً ۳ شانس، § 37 BBiG).</li>
             <li><strong>نکته دقیق قانونی درباره ادامه همکاری (Übernahme):</strong> در جزوه Herr Gent آمده در «۳ ماه آخر» (این مهلت دقیقاً مربوط به درخواست کتبی اعضای <strong>JAV</strong> طبق § 78a BetrVG است)؛ برای کارآموزان عادی طبق قانون فعلی § 12 Abs. 1 BBiG در <strong>۶ ماه آخر</strong> می‌توان قرارداد ادامه کار بست (قبل از آن، شروط الزامیِ ماندن در شرکت باطل‌اند!).</li>
           </ul>`
         }
@@ -202,7 +203,7 @@ window.COURSES.push({
           p: `<ul class="clean-list">
             <li>در <span class="chip">Arbeitsvertrag</span> اصل بر <strong>آزادی قرارداد (<span class="chip">Vertragsfreiheit</span>)</strong> است: حتی می‌تواند <strong>شفاهی (mündlich)</strong> بسته شود، ولی طبق <strong>Nachweisgesetz (§ 2 NachwG)</strong> کارفرما موظف است شروط اصلی را مستند تحویل دهد (از ۲۰۲۵ در Textform هم مجاز، به درخواست کارمند Schriftform).</li>
             <li><strong>۸ بند اصلی (جزوه 1.3):</strong> نوع فعالیت، تاریخ شروع، Probezeit، نوع و مبلغ حقوق (Lohn/Gehalt)، ساعت کاری، مرخصی، مهلت‌های فسخ، مزایای جانبی.</li>
-            <li><strong>ساعت کار و استراحت (<span class="chip">ArbZG</span>):</strong> حداکثر <strong>48 Std./Woche</strong>، روزانه <strong>8 Std.</strong> (با جبران تا <strong>10 Std.</strong>)؛ پس از بیش از ۶ ساعت کار ➔ حداقل <strong>30 Min. Pause</strong> (بیش از ۹ ساعت ➔ ۴۵ دقیقه).</li>
+            <li><strong>ساعت کار، استراحت و Ruhezeit (<span class="chip">ArbZG</span>):</strong> حداکثر <strong>48 Std./Woche</strong>، روزانه <strong>8 Std.</strong> (تا <strong>10 Std.</strong> فقط با جبران به میانگین ۸ ساعت ظرف <strong>6 Monate / 24 Wochen</strong>)؛ استراحت بالای ۶ ساعت ➔ حداقل <strong>30 Min.</strong>، بالای ۹ ساعت ➔ <strong>45 Min.</strong>؛ <strong>استراحت پیوسته بین دو روز کاری (<span class="chip">Ruhezeit</span>، § 5 ArbZG): حداقل 11 Stunden</strong>.</li>
             <li><strong>مرخصی (<span class="chip">BUrlG</span>) و بیماری (<span class="chip">EFZG</span>):</strong> حداقل <strong>24 Werktage</strong> (هفته ۶ روزه = ۲۰ روز در هفته ۵ روزه) | پرداخت کامل حقوق در بیماری تا <strong>6 Wochen</strong>.</li>
           </ul>`
         },
@@ -491,7 +492,7 @@ window.COURSES.push({
       options:[
         {de:"Zwingend mindestens 1 Monat und höchstens 4 Monate; beide Vertragspartner können schriftlich, jederzeit fristlos und ohne Angabe von Gründen kündigen.", fa:"اجباراً حداقل ۱ ماه و حداکثر ۴ ماه؛ هر دو طرف می‌توانند کتبی، هر زمان فوری (بدون مهلت) و بدون ذکر دلیل فسخ کنند."},
         {de:"Mindestens 1 Monat und höchstens 4 Monate; beide Vertragspartner müssen dabei jedoch eine Kündigungsfrist von 2 Wochen einhalten.", fa:"۱ تا ۴ ماه؛ اما هر دو طرف باید مهلت ۲ هفته‌ای فسخ را رعایت کنند."},
-        {de:"Freiwillig vereinbar bis höchstens 6 Monate; während dieser Zeit gilt eine beiderseitige Kündigungsfrist von 2 Wochen ohne Grund.", fa:"اختیاری تا حداکثر ۶ ماه با مهلت فسخ ۲ هفته‌ای (این قانون قرارداد کار عادی است!)."},
+        {de:"Freiwillig vereinbar bis höchstens 6 Monate; während dieser Zeit gilt eine beiderseitige Kündigungsfrist von 2 Wochen ohne Grund.", fa:"اختیاری تا حداکثر ۶ ماه با مهلت فسخ دوطرفه ۲ هفته بدون ذکر دلیل."},
         {de:"Mindestens 1 Monat und höchstens 4 Monate; der Betrieb braucht zur Kündigung einen wichtigen Grund, während der Azubi ohne Grund fristlos kündigen darf.", fa:"۱ تا ۴ ماه؛ ولی شرکت دلیل سنگین می‌خواهد و فقط کارآموز می‌تواند بی‌دلیل فسخ کند."}
       ], ans:0,
       deExp:"§§ 20, 22 Abs. 1 BBiG: Probezeit zwingend 1–4 Monate! Beidseitige Kündigung jederzeit fristlos, ohne Angabe von Gründen, aber zwingend schriftlich (§ 22 Abs. 3).",
@@ -631,7 +632,7 @@ window.COURSES.push({
       faQ:"جزوه 1.3 چه حداقل‌ها و سقف‌های قانونی برای ساعت کار، استراحت و مرخصی کارمند بالغ (۱۸ سال به بالا) ذکر کرده است؟",
       options:[
         {de:"Max. 48 Std./Woche und max. 10 Std./Tag (mit Ausgleich); nach mehr als 6 Std. mind. 30 Min. Pause; Mindesturlaub 24 Werktage (bei 6-Tage-Woche = 20 Arbeitstage).", fa:"حداکثر ۴۸ ساعت/هفته و ۱۰ ساعت/روز (با جبران)؛ پس از بیش از ۶ ساعت حداقل ۳۰ دقیقه استراحت؛ حداقل ۲۴ Werktag مرخصی (= ۲۰ روز کاری در هفته ۵ روزه)."},
-        {de:"Max. 40 Std./Woche und max. 8 Std./Tag; nach mehr als 6 Std. mind. 60 Min. Pause; Mindesturlaub 25 Werktage.", fa:"حداکثر ۴۰ ساعت/هفته، ۸ ساعت/روز، ۶۰ دقیقه استراحت و ۲۵ Werktag مرخصی (تله قانون زیر ۱۸ سال JArbSchG!)."},
+        {de:"Max. 40 Std./Woche und max. 8 Std./Tag; nach mehr als 6 Std. mind. 60 Min. Pause; Mindesturlaub 25 Werktage.", fa:"حداکثر ۴۰ ساعت/هفته، ۸ ساعت/روز، ۶۰ دقیقه استراحت پس از بیش از ۶ ساعت و حداقل ۲۵ Werktag مرخصی."},
         {de:"Max. 48 Std./Woche und max. 10 Std./Tag; nach mehr als 6 Std. mind. 45 Min. Pause; Mindesturlaub 24 Arbeitstage (bei 5-Tage-Woche).", fa:"۴۵ دقیقه استراحت پس از ۶ ساعت و ۲۴ Arbeitstag به جای ۲۴ Werktag!"},
         {de:"Max. 48 Std./Woche und max. 8 Std./Tag ohne Ausnahmen; nach mehr als 4,5 Std. mind. 30 Min. Pause; Mindesturlaub 20 Werktage.", fa:"حداکثر ۸ ساعت بی‌استثنا، استراحت بعد از ۴.۵ ساعت و ۲۰ Werktag."}
       ], ans:0,
@@ -659,7 +660,7 @@ window.COURSES.push({
       faQ:"منظور از «وظیفه مراقبت کارفرما» (Fürsorgepflicht — سوال 5b جزوه 1.3) دقیقاً چیست؟",
       options:[
         {de:"Die Pflicht des Arbeitgebers, für Sicherheit und Gesundheit am Arbeitsplatz, geeignete Aufenthaltsräume, Arbeitsschutz und die Anmeldung bei den Sozialversicherungen zu sorgen.", fa:"وظیفه کارفرما برای تامین ایمنی و سلامت محیط کار، اتاق استراحت مناسب، رعایت حفاظت کار و ثبت‌نام کارمند در بیمه‌های اجتماعی."},
-        {de:"Die Pflicht des Arbeitnehmers, keine Schwarzarbeit zu verrichten, innerbetriebliche Verschwiegenheit zu wahren und dem Betrieb keine Konkurrenz zu machen.", fa:"وظیفه کارمند برای نداشتن کار سیاه، رازداری و عدم رقابت با شرکت (این Treuepflicht است!)."},
+        {de:"Die Pflicht des Arbeitnehmers, keine Schwarzarbeit zu verrichten, innerbetriebliche Verschwiegenheit zu wahren und dem Betrieb keine Konkurrenz zu machen.", fa:"وظیفه کارمند برای نداشتن کار سیاه، حفظ رازداری داخلی و عدم رقابت با شرکت."},
         {de:"Die ausschließliche Hauptpflicht des Arbeitgebers, den vereinbarten Lohn pünktlich zu zahlen und im Krankheitsfall Lohnfortzahlung zu leisten.", fa:"تنها وظیفه اصلی کارفرما یعنی پرداخت به موقع حقوق و حقوق ایام بیماری."},
         {de:"Die Pflicht des Arbeitgebers, jedem Mitarbeiter nach der Probezeit einen unbefristeten Arbeitsvertrag und regelmäßige Lohnerhöhungen zu garantieren.", fa:"وظیفه کارفرما برای تضمین قرارداد دائمی و افزایش حقوق منظم پس از دوره آزمایشی."}
       ], ans:0,
@@ -687,7 +688,7 @@ window.COURSES.push({
       faQ:"تفاوت قرارداد کار فردی (Einzelarbeitsvertrag) و قرارداد کار جمعی / تعرفه‌ای (Kollektivarbeitsvertrag / Tarifvertrag) چیست؟",
       options:[
         {de:"Einzelarbeitsvertrag: individuell zwischen Arbeitnehmer und Arbeitgeber | Tarifvertrag (Kollektivvertrag): zwischen Gewerkschaften und Arbeitgeberverbänden/Arbeitgebern als gemeinsame Grundlage.", fa:"فردی: میان یک کارمند و یک کارفرما | تعرفه‌ای (جمعی): میان اتحادیه‌های کارگری و انجمن‌های کارفرمایی (یا یک کارفرما) به عنوان چارچوب مشترک."},
-        {de:"Einzelarbeitsvertrag: gilt nur in Kleinbetrieben unter 10 Mitarbeitern | Tarifvertrag: wird vom Betriebsrat und der Geschäftsleitung auf Betriebsebene abgeschlossen.", fa:"فردی فقط برای شرکت‌های زیر ۱۰ نفر است؛ تعرفه‌ای بین Betriebsrat و مدیریت بسته می‌شود (این Betriebsvereinbarung است!)."},
+        {de:"Einzelarbeitsvertrag: gilt nur in Kleinbetrieben unter 10 Mitarbeitern | Tarifvertrag: wird vom Betriebsrat und der Geschäftsleitung auf Betriebsebene abgeschlossen.", fa:"فردی فقط در شرکت‌های زیر ۱۰ نفر است | تعرفه‌ای بین شورای کارمندان و مدیریت در سطح شرکت بسته می‌شود."},
         {de:"Einzelarbeitsvertrag: regelt ausschließlich die Probezeit | Tarifvertrag: wird vom Bundesarbeitsministerium per Gesetz für alle Branchen erlassen.", fa:"فردی فقط برای Probezeit است و تعرفه را وزارت کار با قانون تصویب می‌کند."},
         {de:"Sobald für einen Betrieb ein Tarifvertrag (z. B. TVöD) gilt, ersetzt er den Einzelarbeitsvertrag vollständig, sodass kein individueller Vertrag mehr geschlossen wird.", fa:"با وجود TVöD دیگر اصلاً قرارداد کار فردی بسته نمی‌شود."}
       ], ans:0,
@@ -715,7 +716,7 @@ window.COURSES.push({
       faQ:"طبق فهرست ۸ موردی جزوه 1.3 (جدول Tafelbild)، چه مواردی معمولاً باید در قرارداد کار مشخص شوند؟",
       options:[
         {de:"Art der Tätigkeit, Eintrittstermin, Probezeit, Art und Höhe der Entlohnung, Arbeitszeit, Urlaub, Kündigungsfristen und sonstige Leistungen.", fa:"نوع فعالیت، تاریخ شروع، دوره آزمایشی، نوع و مبلغ حقوق، ساعت کاری، مرخصی، مهلت‌های فسخ و مزایای جانبی."},
-        {de:"Art/Gliederung/Ziel der Ausbildung, Ausbildungsrahmenplan, Berufsschultage, Ausbildungsvergütung, Probezeit und Eintragung bei der IHK.", fa:"نوع/برنامه/هدف آموزش، برنامه چارچوب، روزهای مدرسه، حقوق کارآموزی و ثبت در IHK (این قرارداد آوسبیلدونگ است!)."},
+        {de:"Art/Gliederung/Ziel der Ausbildung, Ausbildungsrahmenplan, Berufsschultage, Ausbildungsvergütung, Probezeit und Eintragung bei der IHK.", fa:"نوع/برنامه/هدف آموزش، برنامه چارچوب، روزهای مدرسه، حقوق کارآموزی، دوره آزمایشی و ثبت در IHK."},
         {de:"Art der Tätigkeit, Eintrittstermin, Steuer-Identifikationsnummer, Sozialversicherungsnachweis, Arbeitszeugnis und Urlaubsnachweis.", fa:"مخلوط کردن بندهای قرارداد با ۴ مدرکی که کارمند جداگانه تحویل می‌دهد!"},
         {de:"Art der Tätigkeit, Höhe des gesetzlichen Mindestlohns, Zusammensetzung des Betriebsrats, Tarifautonomie und Friedenspflicht.", fa:"نوع کار به همراه مفاهیم حقوق کار جمعی که در قرارداد فردی نوشته نمی‌شوند."}
       ], ans:0,
@@ -788,7 +789,7 @@ window.COURSES.push({
         {de:"Ausschließlich reine Fachkompetenz (Hardware- und Netzwerkkenntnisse), da soziale Fähigkeiten im IT-Support keine Rolle spielen.", fa:"فقط مهارت تخصصی (سخت‌افزار و شبکه)، چون مهارت اجتماعی در پشتیبانی IT نقشی ندارد."},
         {de:"Vor allem Sozialkompetenz (Kommunikationsfähigkeit, Umgangsformen, Empathie) in Verbindung mit Methodenkompetenz (gezielte Fehleranalyse) und Selbstkompetenz (Belastbarkeit, Zuverlässigkeit).", fa:"به‌ویژه مهارت اجتماعی (ارتباط و آداب معاشرت) همراه با مهارت روشی (عیب‌یابی هدفمند) و فردی (تاب‌آوری و قابلیت اعتماد)."},
         {de:"Ausschließlich Selbstkompetenz (Pünktlichkeit und Disziplin), während Kommunikations- und Problemlösungsfähigkeiten erst nach der Ausbildung gefordert werden.", fa:"فقط مهارت فردی (وقت‌شناسی و انضباط)، در حالی که ارتباط و حل مسئله بعد از آموزش لازم است."},
-        {de:"Vor allem formale Handelsrechtskompetenz und Kenntnis der Handwerksordnung (HwO) für den telefonischen Kontakt.", fa:"به‌ویژه تسلط بر قانون تجارت و قانون اصناف برای مکالمه تلفنی."}
+        {de:"Vor allem juristische Fachkompetenz im Arbeits- und Tarifrecht, da rechtliche Prüfungen den Hauptanteil im IT-Helpdesk ausmachen.", fa:"به‌ویژه دانش تخصصی حقوق کار و تعرفه، چون بررسی‌های حقوقی بخش اصلی کار Helpdesk را تشکیل می‌دهند."}
       ], ans:1,
       deExp:"Schlüsselqualifikationen für Azubis (Fach-, Methoden-, Sozial- & Selbstkompetenz): Gerade im IT-Helpdesk treffen Kommunikation/Umgangsformen (Sozial-), strukturiertes Nachfragen (Methoden-) und Belastbarkeit/Motivation (Selbstkompetenz) direkt aufeinander!",
       faExp:"توی پیام Herr Gent دقیقاً پرسیده «Welche Anforderungen an Azubis?»! کارفرما فقط دانش فنی نمی‌خواهد؛ ۴ ستون <strong>Schlüsselqualifikationen</strong> (تخصصی، روشی، اجتماعی، فردی) را با هم می‌خواهد.",
@@ -897,8 +898,8 @@ window.COURSES.push({
       deQ:"[Vergleich Vertragsarten] Welche Pflichten gelten SPEZIELL im Berufsausbildungsvertrag (BBiG), NICHT aber im regulären Arbeitsvertrag?",
       faQ:"[مقایسه دو قرارداد] کدام وظایف به‌طور خاص فقط در قرارداد آوسبیلدونگ (BBiG) وجود دارند و نه در قرارداد کار عادی؟",
       options:[
-        {de:"Pflicht zur Verschwiegenheit über Betriebsgeheimnisse, Anspruch auf ein Zeugnis bei Beendigung sowie Anspruch auf 6 Wochen Entgeltfortzahlung bei Krankheit.", fa:"رازداری، حق دریافت گواهی پایان کار و ۶ هفته حقوق بیماری (این‌ها در هر دو قرارداد وجود دارند!)."},
-        {de:"Einhaltung der gesetzlichen Arbeitszeiten, Anspruch auf bezahlten Mindesturlaub sowie Fürsorgepflicht des Betriebs für Arbeitssicherheit.", fa:"رعایت ساعت کار، مرخصی قانونی و وظیفه ایمنی (این‌ها در هر دو قرارداد هستند!)."},
+        {de:"Pflicht zur Verschwiegenheit über Betriebsgeheimnisse, Anspruch auf ein Zeugnis bei Beendigung sowie Anspruch auf 6 Wochen Entgeltfortzahlung bei Krankheit.", fa:"وظیفه رازداری درباره اسرار شرکت، حق دریافت گواهی پایان کار و حق ۶ هفته حقوق کامل در بیماری."},
+        {de:"Einhaltung der gesetzlichen Arbeitszeiten, Anspruch auf bezahlten Mindesturlaub sowie Fürsorgepflicht des Betriebs für Arbeitssicherheit.", fa:"رعایت ساعت‌های کار قانونی، حق مرخصی با حقوق و وظیفه ایمنی محیط کار."},
         {de:"Pflicht zum Führen des Ausbildungsnachweises (Berichtsheft), kostenlose Bereitstellung von Ausbildungsmitteln, Berufsschulpflicht/Freistellung und Beschränkung auf ausbildungszweckdienliche Aufgaben.", fa:"نوشتن Berichtsheft، تامین رایگان وسایل آموزشی، اجبار و Freistellung مدرسه حرفه‌ای و محدودیت به کارهای مرتبط با هدف آموزش."},
         {de:"Anspruch auf Zahlung von Lohn oder Gehalt, Pflicht zur Unterlassung von Schwarzarbeit sowie Haftung bei vorsätzlichen Schäden.", fa:"دریافت Lohn/Gehalt، عدم کار سیاه و مسئولیت خسارت عمدی."}
       ], ans:2,
@@ -947,7 +948,50 @@ window.COURSES.push({
       deExp:"Doppelter Rechtsverstoß: 1. § 14 Abs. 3 BBiG verbietet ausbildungsfremde Privatdienste (Autoputzen). 2. BUrlG gilt auch für volljährige Azubis (§ 2 BUrlG) → mind. 24 Werktage (= 20 Arbeitstage bei 5-Tage-Woche); 16 Tage sind wegen Verstoß gegen Gesetz & Günstigkeitsprinzip unwirksam!",
       faExp:"دقیقاً سبک سوالات کاربردی (Anwendung von Wissen) که Herr Gent گفته! همیشه کیس را روی <strong>دو قانون دقیق</strong> بررسی کن: شستن ماشین شخصی ➔ نقض <strong>§ 14 BBiG</strong> | ۱۶ روز مرخصی در هفته ۵ روزه ➔ نقض <strong>§ 3 BUrlG</strong> (حداقل ۲۰ روز).",
       trapNote:"تله گزینه ۲: قانون مرخصی (BUrlG) شامل کارآموزان بالای ۱۸ سال هم می‌شود (و زیر ۱۸ سال حتی مرخصی بیشترِ JArbSchG دارند)!",
-      hook:"کار شخصی رئیس ➔ نقض § 14 BBiG | زیر ۲۰ روز مرخصی (هفته ۵ روزه) ➔ نقض § 3 BUrlG!" }
+      hook:"کار شخصی رئیس ➔ نقض § 14 BBiG | زیر ۲۰ روز مرخصی (هفته ۵ روزه) ➔ نقض § 3 BUrlG!" },
+
+    // --- 3 NEW EXAM-CRITICAL QUESTIONS (sk49..sk51): § 11 BBiG BVaDiG 2024/2026, § 17 BBiG 2026, ArbZG Ausgleich & Ruhezeit ---
+    { id:"sk49", tier:1, topic:"1.2 Duales System & BBiG",
+      deQ:"[Aktuelles Recht 2024/2026 – § 11 BBiG vs. § 22 BBiG] Was gilt seit dem 01.08.2024 (BVaDiG) für die Abfassung des Berufsausbildungsvertrages im Vergleich zur Kündigung?",
+      faQ:"[تله دوگانه قانون به‌روز ۲۰۲۴/۲۰۲۶] از ۰۱.۰۸.۲۰۲۴ (قانون BVaDiG) درباره شکل و بندهای قرارداد آوسبیلدونگ (§ 11 BBiG) در مقایسه با فسخ (§ 22 BBiG) چه حکمی برقرار است؟",
+      options:[
+        {de:"Vertragsniederschrift (§ 11 BBiG): Textform zulässig (z. B. PDF + Empfangsnachweis, 3 Jahre Aufbewahrung) & 12 Mindestangaben (im älteren Padlet 2021 noch Schriftform & 9 Angaben) | Kündigung (§ 22 BBiG / § 623 BGB): weiterhin zwingend Schriftform mit eigenhändiger Unterschrift!", fa:"ثبت قرارداد (§ 11 BBiG): قالب Textform مجاز است (مثل PDF + رسید دریافت، ۳ سال نگهداری) و ۱۲ بند اجباری دارد (در جزوه ۲۰۲۱ هنوز Schriftform و ۹ بند بود) | فسخ (§ 22 BBiG / § 623 BGB): همچنان اکیداً Schriftform کاغذی با امضای دستی!"},
+        {de:"Sowohl der Abschluss des Ausbildungsvertrages als auch die Kündigung (§ 22 BBiG) sind seit dem 01.08.2024 vollständig formfrei per E-Mail oder Messenger ohne Empfangsnachweis wirksam.", fa:"هم انعقاد قرارداد و هم فسخ (§ 22 BBiG) از اوت ۲۰۲۴ کاملاً بدون فرم و از طریق ایمیل یا پیام‌رسان معتبرند."},
+        {de:"Der Ausbildungsvertrag bedarf weiterhin zwingend der Papier-Schriftform mit 9 Mindestangaben, während eine Kündigung seit 2024 elektronisch in Textform ausgesprochen werden darf.", fa:"قرارداد آوسبیلدونگ همچنان اجباراً کاغذی با ۹ بند است، اما فسخ از ۲۰۲۴ به صورت الکترونیکی (Textform) مجاز شده است."},
+        {de:"Die Textform nach § 11 BBiG gilt nur für volljährige Auszubildende im öffentlichen Dienst; private Betriebe müssen den Vertrag 10 Jahre lang notariell beglaubigt aufbewahren.", fa:"قالب Textform فقط برای کارآموزان بالغ بخش دولتی مجاز است و شرکت‌های خصوصی باید قرارداد را ۱۰ سال محضری نگه دارند."}
+      ], ans:0,
+      deExp:"§ 11 BBiG (BVaDiG seit 01.08.2024, gültig 2026): Abfassung in Textform (PDF/elektronisch + Empfangsnachweis, 3 Jahre Aufbewahrung) & 12 Mindestangaben (ältere Schulunterlagen 2021 nennen noch 9 Angaben & Schriftform). ABER: Kündigung (§ 22 BBiG & § 623 BGB) bleibt zwingend Schriftform (Papier + eigenhändige Unterschrift)!",
+      faExp:"این دقیقاً تله دوگانه جزوه ۲۰۲۱ در برابر قانون ۲۰۲۶ است! سر جلسه مدرسه اگر بندهای جزوه را پرسید ۹ بند اصلی را بلدی، و اگر قانون به‌روز ۲۰۲۶ را پرسید می‌دانی الان <strong>۱۲ بند</strong> و <strong>Textform (با رسید دریافت و ۳ سال نگهداری)</strong> مجاز شده — ولی <strong>فسخ همیشه کاغذی + امضای دستی</strong> می‌ماند!",
+      trapNote:"گزینه ۳ دقیقاً جای Textform قرارداد و Schriftform فسخ را برعکس کرده است — هرگز در فسخ به Textform یا ایمیل رای نده!",
+      hook:"§ 11 BBiG (۲۰۲۴/۲۰۲۶): Textform + 3 Jahre + 12 Angaben | Kündigung (§ 22 / § 623): همیشه Schriftform کاغذی!" },
+
+    { id:"sk50", tier:1, topic:"1.2 Duales System & BBiG",
+      deQ:"[Aktuelles Recht 2026 – § 17 BBiG] Wie hoch ist die gesetzliche Mindestausbildungsvergütung für Auszubildende mit Ausbildungsbeginn im Jahr 2026 – und was gilt bei tarifgebundenen Betrieben (z. B. Stadtverwaltung Trier)?",
+      faQ:"[قانون به‌روز ۲۰۲۶ — § 17 BBiG] حداقل حقوق قانونی کارآموزی (Mindestausbildungsvergütung) برای شروع آوسبیلدونگ در سال ۲۰۲۶ چقدر است و در سازمان‌های دارای تعرفه (مثل شهرداری تریر) چه وضعی حاکم است؟",
+      options:[
+        {de:"2026: 1. LJ = 649 € | 2. LJ = 766 € | 3. LJ = 876 € | 4. LJ = 909 €; im öffentlichen Dienst darf der TVAöD diese Sätze um bis zu 20 % unterschreiten.", fa:"سال ۱ تا ۴ به ترتیب ۶۴۹ / ۷۶۶ / ۸۷۶ / ۹۰۹ یورو، و TVAöD می‌تواند تا ۲۰٪ کمتر بپردازد."},
+        {de:"2026: 1. LJ = 724 € | 2. LJ = 854 € | 3. LJ = 977 € | 4. LJ = 1.014 € brutto/Monat; tarifgebundene Arbeitgeber wie die Stadtverwaltung Trier (TVöD / TVAöD) zahlen deutlich höher.", fa:"سال ۱: ۷۲۴ € | سال ۲: ۸۵۴ € | سال ۳: ۹۷۷ € | سال ۴: ۱.۰۱۴ € ناخالص در ماه؛ کارفرمایان دارای تعرفه مثل شهرداری تریر (TVöD / TVAöD) مبلغ بسیار بالاتری می‌پردازند."},
+        {de:"Für Auszubildende gilt im Jahr 2026 statt § 17 BBiG der reguläre allgemeine gesetzliche Stunden-Mindestlohn nach dem MiLoG für sämtliche Berufsschul- und Betriebsstunden.", fa:"در سال ۲۰۲۶ به جای § 17 BBiG، حداقل دستمزد ساعتی عادی کارمندان (MiLoG) برای کارآموزان اعمال می‌شود."},
+        {de:"2026 gilt ein einheitlicher Festbetrag von 724 € brutto in allen vier Ausbildungsjahren ohne jährliche Steigerung.", fa:"در سال ۲۰۲۶ مبلغ ثابت ۷۲۴ یورو در هر ۴ سال بدون افزایش سالانه اعمال می‌شود."}
+      ], ans:1,
+      deExp:"§ 17 BBiG (Ausbildungsbeginn 2026): 1. Jahr = 724 €, 2. Jahr = 854 € (+18 %), 3. Jahr = 977 € (+35 %), 4. Jahr = 1.014 € (+40 %). Die Vergütung muss jährlich ansteigen! Tarifverträge wie TVAöD/TVöD liegen deutlich darüber.",
+      faExp:"اعداد رسمی حداقل حقوق کارآموزی برای شروع در ۲۰۲۶: <strong>724 € / 854 € / 977 € / 1.014 €</strong> (و طبق § 17 BBiG حقوق کارآموز باید هر سال بیشتر شود). در شهرداری تریر (TVAöD) حقوق کارآموزان خیلی بالاتر از این کف قانونی است!",
+      trapNote:"حواست به گزینه ۳ باشد: قانون حداقل دستمزد عمومی (MiLoG) شامل کارآموزان نمی‌شود؛ آن‌ها کف اختصاصی خودشان یعنی <strong>§ 17 BBiG</strong> را دارند! و اعداد گزینه ۱ مال سال ۲۰۲۴ بودند نه ۲۰۲۶.",
+      hook:"§ 17 BBiG (شروع ۲۰۲۶): 724 € → 854 € → 977 € → 1.014 € (و TVAöD بسیار بالاتر)!" },
+
+    { id:"sk51", tier:1, topic:"1.3 Der Arbeitsvertrag",
+      deQ:"[ArbZG §§ 3–5 Detail] Welche drei Regeln gelten für volljährige Arbeitnehmer zu täglicher Höchstarbeitszeit (Ausgleich), Pausen und Ruhezeit zwischen zwei Arbeitstagen?",
+      faQ:"[جزئیات دقیق §§ 3–5 ArbZG] کدام ۳ قاعده برای کارمندان بالغ درباره سقف ساعت روزانه (با جبران)، استراحت‌ها و زمان استراحت بین دو روز کاری (Ruhezeit) دقیقاً برقرار است؟",
+      options:[
+        {de:"Max. 8 Std./Werktag (bis 10 Std. nur bei Ausgleich auf Ø 8 Std. innerhalb von 6 Monaten / 24 Wochen) | Pausen: > 6 Std. = 30 Min., > 9 Std. = 45 Min. | Ruhezeit (§ 5): mind. 11 Stunden ununterbrochen.", fa:"حداکثر ۸ ساعت/روز کاری (تا ۱۰ ساعت فقط با جبران به میانگین ۸ ساعت ظرف ۶ ماه / ۲۴ هفته) | استراحت: بالای ۶ ساعت = ۳۰ دقیقه، بالای ۹ ساعت = ۴۵ دقیقه | استراحت بین دو شیفت (Ruhezeit): حداقل ۱۱ ساعت پیوسته."},
+        {de:"Max. 8 Std./Werktag (bis 10 Std. bei Ausgleich innerhalb von 12 Monaten) | Pausen: > 6 Std. = 45 Min., > 9 Std. = 60 Min. | Ruhezeit: mind. 9 Stunden.", fa:"جبران ظرف ۱۲ ماه، استراحت ۴۵ و ۶۰ دقیقه و Ruhezeit حداقل ۹ ساعت."},
+        {de:"Max. 8 Std./Werktag (bis 10 Std. ohne zeitlichen Ausgleich) | Pausen: > 4,5 Std. = 30 Min., > 6 Std. = 60 Min. | Ruhezeit: mind. 12 Stunden.", fa:"تا ۱۰ ساعت بدون نیاز به جبران، استراحت ۳۰ و ۶۰ دقیقه (بالای ۴.۵ و ۶ ساعت) و Ruhezeit حداقل ۱۲ ساعت."},
+        {de:"Max. 10 Std./Werktag dauerhaft (60 Std./Woche) | Pausen: > 6 Std. = 30 Min., > 9 Std. = 45 Min. | Ruhezeit: mind. 8 Stunden.", fa:"۱۰ ساعت دائمی در روز (۶۰ ساعت/هفته) و Ruhezeit حداقل ۸ ساعت."}
+      ], ans:0,
+      deExp:"ArbZG (§§ 3, 4, 5): Regelmäßig max. 8 Std./Werktag (48 Std./Woche); Ausweitung auf max. 10 Std. nur, wenn innerhalb von 6 Kalendermonaten bzw. 24 Wochen im Durchschnitt 8 Std. nicht überschritten werden. Pausen: > 6 Std. = 30 Min., > 9 Std. = 45 Min. Ununterbrochene Ruhezeit nach Arbeitsende: mind. 11 Std.!",
+      faExp:"سه عدد طلایی که در امتحان IHK و کلاس SkWil خیلی می‌پرسند: ۱) جبران ۱۰ ساعت به میانگین ۸ ساعت ظرف <strong>۶ ماه یا ۲۴ هفته</strong>، ۲) استراحت بالای ۶ ساعت <strong>۳۰ دقیقه</strong> و بالای ۹ ساعت <strong>۴۵ دقیقه</strong>، ۳) استراحت شبانه بین دو شیفت (<strong>Ruhezeit</strong>) حداقل <strong>۱۱ ساعت</strong>!",
+      trapNote:"گزینه ۳ استراحت ۶۰ دقیقه (بالای ۶ ساعت) و ۱۲ ساعت Freizeitِ قانون جوانان (JArbSchG) را قاطی کرده؛ برای بزرگسالان (ArbZG) استراحت بین دو شیفت دقیقاً <strong>11 Stunden</strong> است!",
+      hook:"ArbZG بزرگسال: 8h (تا 10h با جبران ۶ ماه/۲۴ هفته) | Pause >6h=30, >9h=45 | Ruhezeit = 11h!" }
   ],
 
   MATCH_DECKS: [
@@ -1026,7 +1070,11 @@ window.COURSES.push({
     { id:"skcl21", tier:1, topic:"1.4 Gesetze: Was regelt was?", deBefore:"Jede Kündigung eines Arbeitsverhältnisses bedarf gemäß § 623 BGB zwingend der ", deAfter:" (Papier mit eigenhändiger Unterschrift).", faHint:"فرم اجباری کاغذی برای فسخ قرارداد کار و آوسبیلدونگ؟", answer:"Schriftform", accept:["schriftform"], bank:["Schriftform","Textform","Einzelform","Tarifform"], faExp:"فسخ قرارداد (§ 623 BGB و § 22 BBiG) فقط با Schriftform کاغذی و امضای دستی معتبر است — ایمیل و واتساپ باطل‌اند!" },
     { id:"skcl22", tier:1, topic:"1.4 Gesetze: Was regelt was?", deBefore:"Das Prinzip, dass ein Einzelarbeitsvertrag gegenüber Gesetz oder Tarifvertrag nur Verbesserungen und keine Verschlechterungen enthalten darf, heißt ", deAfter:".", faHint:"نام اصل «فقط بهتر شدن به نفع کارمند» در هرم قوانین کار؟", answer:"Günstigkeitsprinzip", accept:["günstigkeitsprinzip","guenstigkeitsprinzip"], bank:["Günstigkeitsprinzip","Minimalprinzip","Weisungsrecht","Tarifautonomie"], faExp:"Günstigkeitsprinzip: از بالا به پایین هرم قوانین کار فقط بهتر شدن به نفع کارمند مجاز است." },
     { id:"skcl23", tier:1, topic:"1.1 Ausbildung & Anforderungen", deBefore:"Überfachliche Fähigkeiten wie Teamfähigkeit, Zuverlässigkeit, Belastbarkeit und Kommunikationsfähigkeit nennt man ", deAfter:".", faHint:"نام مهارت‌های کلیدی فراتر از دانش فنی صرف؟", answer:"Schlüsselqualifikationen", accept:["schlüsselqualifikationen","schluesselqualifikationen"], bank:["Schlüsselqualifikationen","Mindestangaben","Nebenpflichten","Lernorte"], faExp:"Schlüsselqualifikationen (Fach-, Methoden-, Sozial- و Selbstkompetenz) کلید موفقیت در آوسبیلدونگ و ارتقای شغلی هستند." },
-    { id:"skcl24", tier:1, topic:"1.4 Gesetze: Was regelt was?", deBefore:"Bei der Stadtverwaltung Trier vertritt nicht der Betriebsrat (BetrVG), sondern der ", deAfter:" (LPersVG RLP) die Interessen der Beschäftigten.", faHint:"نام شورای نمایندگان کارمندان در شهرداری تریر (بخش دولتی)؟", answer:"Personalrat", accept:["personalrat"], bank:["Personalrat","Betriebsrat","Aufsichtsrat","Tarifrat"], faExp:"بخش خصوصی = Betriebsrat (BetrVG) | بخش دولتی مثل شهرداری تریر = Personalrat (LPersVG RLP)." }
+    { id:"skcl24", tier:1, topic:"1.4 Gesetze: Was regelt was?", deBefore:"Bei der Stadtverwaltung Trier vertritt nicht der Betriebsrat (BetrVG), sondern der ", deAfter:" (LPersVG RLP) die Interessen der Beschäftigten.", faHint:"نام شورای نمایندگان کارمندان در شهرداری تریر (بخش دولتی)؟", answer:"Personalrat", accept:["personalrat"], bank:["Personalrat","Betriebsrat","Aufsichtsrat","Tarifrat"], faExp:"بخش خصوصی = Betriebsrat (BetrVG) | بخش دولتی مثل شهرداری تریر = Personalrat (LPersVG RLP)." },
+    // 3 NEW Cloze Questions (skcl25..skcl27)
+    { id:"skcl25", tier:1, topic:"1.2 Duales System & BBiG", deBefore:"Seit dem 01.08.2024 (BVaDiG) darf die Niederschrift des Berufsausbildungsvertrages nach § 11 BBiG auch elektronisch in ", deAfter:" erfolgen (Kündigung bleibt aber zwingend Schriftform!).", faHint:"قالب دیجیتال مجاز برای ثبت قرارداد آوسبیلدونگ از اوت ۲۰۲۴ (در برابر Schriftform)؟", answer:"Textform", accept:["textform"], bank:["Textform","Schriftform","Mündlich","Notarform"], faExp:"قانون BVaDiG از اوت ۲۰۲۴ برای ثبت قرارداد Textform (مثل PDF + رسید دریافت + ۳ سال نگهداری) را مجاز کرد، ولی فسخ همچنان Schriftform کاغذی است!" },
+    { id:"skcl26", tier:1, topic:"1.2 Duales System & BBiG", deBefore:"Die gesetzliche Mindestausbildungsvergütung nach § 17 BBiG beträgt bei Ausbildungsbeginn 2026 im 1. Lehrjahr mindestens ", deAfter:" € brutto pro Monat.", faHint:"حداقل حقوق کارآموزی سال اول برای شروع در سال ۲۰۲۶ چند یورو است؟", answer:"724", accept:["724","724 €","724€"], bank:["649","724","854","977"], faExp:"اعداد ۲۰۲۶ طبق § 17 BBiG: سال ۱ = ۷۲۴ € | سال ۲ = ۸۵۴ € | سال ۳ = ۹۷۷ € | سال ۴ = ۱.۰۱۴ € (TVAöD بسیار بالاتر است)." },
+    { id:"skcl27", tier:1, topic:"1.3 Der Arbeitsvertrag", deBefore:"Nach Beendigung der täglichen Arbeitszeit müssen volljährige Arbeitnehmer gemäß § 5 ArbZG eine ununterbrochene Ruhezeit von mindestens ", deAfter:" Stunden haben.", faHint:"حداقل زمان استراحت پیوسته بین دو روز کاری بزرگسالان (§ 5 ArbZG) چند ساعت است؟", answer:"11", accept:["11","elf"], bank:["8","9","11","12"], faExp:"طبق § 5 ArbZG برای بزرگسالان حداقل ۱۱ ساعت Ruhezeit بین پایان کار امروز و شروع کار فردا اجباری است (برای جوانان زیر ۱۸ سال در JArbSchG حداقل ۱۲ ساعت)." }
   ],
 
   OPEN_QUESTIONS: [
@@ -1110,7 +1158,18 @@ window.COURSES.push({
       deQ:"[Anwendungsfall 2 – Arbeitsvertrag] Nach erfolgreicher Abschlussprüfung erhält Silvia ihren ersten Arbeitsvertrag (5-Tage-Woche, tarifgebundener Betrieb mit 30 Tagen Tarifurlaub). Im Einzelvertrag stehen folgende Klauseln:\n1) „Die tägliche Arbeitszeit beträgt dauerhaft 11 Stunden bei 20 Minuten Pause.“\n2) „Der Jahresurlaub beträgt 18 Arbeitstage.“\n3) „Bei Krankheit zahlt der Arbeitgeber maximal 2 Wochen Lohn.“\nPrüfen Sie alle drei Klauseln rechtlich (Gesetz + Rechtsfolge)!",
       faQ:"[کیس کاربردی ۲ — قرارداد کار] سیلویا بعد از قبولی، قرارداد کارش را (در شرکت دارای Tarifvertrag با ۳۰ روز مرخصی) می‌گیرد. این ۳ بند داخلش نوشته شده: ۱) روزی ۱۱ ساعت کار و ۲۰ دقیقه استراحت ۲) ۱۸ روز مرخصی ۳) حداکثر ۲ هفته حقوق بیماری. هر ۳ بند را با ذکر قانون و نتیجه بررسی کن.",
       deModel:"• Klausel 1 (+2 Pkt.): Unwirksam – Verstoß gegen das ArbZG (§§ 3, 4): Höchstarbeitszeit max. 8 Std. (vorübergehend bis 10 Std. mit Ausgleich, niemals dauerhaft 11 Std.) und nach > 6 Std. mind. 30 Min. Pause (nach > 9 Std. 45 Min.).\n• Klausel 2 (+2 Pkt.): Unwirksam – Verstoß gegen BUrlG (mind. 20 Arbeitstage bei 5-Tage-Woche), Tarifvertrag und Günstigkeitsprinzip. Es gelten die günstigeren 30 Arbeitstage aus dem Tarifvertrag.\n• Klausel 3 (+2 Pkt.): Unwirksam – Verstoß gegen § 3 EFZG (Anspruch auf bis zu 6 Wochen Lohnfortzahlung).\n• Gesamtwirkung: Nicht der ganze Arbeitsvertrag ist nichtig – nur die rechtswidrigen Klauseln werden durch die zwingenden gesetzlichen bzw. tariflichen Regeln ersetzt.",
-      faModel:"بند ۱: باطل (نقض ArbZG: سقف روزانه ۸ و نهایتاً ۱۰ ساعت؛ استراحت بالای ۶ ساعت حداقل ۳۰ دقیقه و بالای ۹ ساعت ۴۵ دقیقه).\nبند ۲: باطل (نقض BUrlG، تعرفه و Günstigkeitsprinzip ➔ ۳۰ روز تعرفه اجرا می‌شود).\nبند ۳: باطل (نقض EFZG ➔ تا ۶ هفته حقوق بیماری).\nکل قرارداد باطل نمی‌شود، فقط این ۳ بند با قانون/تعرفه جایگزین می‌شوند." }
+      faModel:"بند ۱: باطل (نقض ArbZG: سقف روزانه ۸ و نهایتاً ۱۰ ساعت؛ استراحت بالای ۶ ساعت حداقل ۳۰ دقیقه و بالای ۹ ساعت ۴۵ دقیقه).\nبند ۲: باطل (نقض BUrlG، تعرفه و Günstigkeitsprinzip ➔ ۳۰ روز تعرفه اجرا می‌شود).\nبند ۳: باطل (نقض EFZG ➔ تا ۶ هفته حقوق بیماری).\nکل قرارداد باطل نمی‌شود، فقط این ۳ بند با قانون/تعرفه جایگزین می‌شوند." },
+    // 2 NEW OPEN QUESTIONS (skop17..skop18) — § 11/17 BBiG 2026 UPDATE & KARIKATUR MEISTER/STIFT
+    { id:"skop17", tier:1, topic:"1.2 Duales System & BBiG", pts:6,
+      deQ:"[Aktuelles Recht 2026 – § 11 & § 17 BBiG] a) Erklären Sie die Neuerung bei der Vertragsform des Berufsausbildungsvertrages seit 01.08.2024 (BVaDiG) im Vergleich zur Kündigungsform!\nb) Nennen Sie die gesetzliche Mindestausbildungsvergütung für den Ausbildungsbeginn 2026 (1.–4. Lehrjahr) und ordnen Sie den TVöD/TVAöD ein!",
+      faQ:"[آپدیت قانون ۲۰۲۶] الف) تغییر شکل قرارداد آوسبیلدونگ (§ 11 BBiG) از ۲۰۲۴ را با شکل فسخ مقایسه کن.\nب) حداقل حقوق کارآموزی ۲۰۲۶ (§ 17 BBiG) را برای سال ۱ تا ۴ بنویس و جایگاه TVöD/TVAöD را بگو.",
+      deModel:"• a) Form § 11 vs. § 22 BBiG (+3 Pkt.): Seit 01.08.2024 (BVaDiG) kann die Niederschrift des Ausbildungsvertrages elektronisch in Textform erfolgen (speicher-/ausdruckbar, z. B. PDF mit Empfangsnachweis, 3 Jahre Aufbewahrung; inzwischen 12 Mindestangaben statt früher 9 im Padlet 2021). WICHTIG: Jede Kündigung (§ 22 BBiG / § 623 BGB) bedarf weiterhin zwingend der Schriftform (Papier mit eigenhändiger Unterschrift – E-Mail/PDF sind nichtig!).\n• b) Mindestausbildungsvergütung 2026 (§ 17 BBiG, +3 Pkt.): 1. LJ = 724 €, 2. LJ = 854 €, 3. LJ = 977 €, 4. LJ = 1.014 € brutto/Monat (muss jährlich steigen). Tarifverträge wie der TVAöD/TVöD (z. B. Stadtverwaltung Trier) zahlen deutlich höhere Vergütungen.",
+      faModel:"الف) قرارداد آوسبیلدونگ (§ 11 BBiG، از ۰۱.۰۸.۲۰۲۴): قالب Textform (PDF + رسید دریافت + ۳ سال نگهداری) و ۱۲ بند اجباری (در جزوه ۲۰۲۱ هنوز ۹ بند و Schriftform بود). ولی فسخ (§ 22 BBiG و § 623 BGB) همچنان اکیداً Schriftform کاغذی با امضای دستی است!\nب) حداقل حقوق ۲۰۲۶ (§ 17 BBiG): 724 € / 854 € / 977 € / 1.014 € ناخالص؛ و در بخش دولتی (TVAöD/TVöD) حقوق کارآموزان خیلی بالاتر است." },
+    { id:"skop18", tier:2, topic:"1.2 Duales System & BBiG", pts:5,
+      deQ:"[Karikatur-Analyse – Padlet 1.2] Beschreiben und interpretieren Sie die Karikatur „He Meister, steh nicht dumm rum… / Aber ja, Stift!“ und stellen Sie den Bezug zu § 14 BBiG sowie dem Spruch „Lehrjahre sind keine Herrenjahre“ her!",
+      faQ:"[تحلیل کاریکاتور جزوه 1.2] کاریکاتور «استادکار و شاگرد» (Meister/Stift) را توصیف و تفسیر کن و به § 14 BBiG و ضرب‌المثل «Lehrjahre sind keine Herrenjahre» ربطش بده!",
+      deModel:"• Beschreibung (+1,5 Pkt.): Ein Auszubildender („Stift“) putzt mit Eimer und Schrubber unter einem Waschbecken den Boden, kommandiert dabei aber ironisch den Meister herum („reparier die Heizung, hol Kaffee“), der unterwürfig „Aber ja, Stift!“ antwortet.\n• Interpretation (+2 Pkt.): Durch die satirische Rollenumkehr kritisiert die Karikatur Betriebe, die Azubis als billige Hilfskräfte für ausbildungsfremde Tätigkeiten (Putzen, Kaffee holen) ausnutzen, statt sie fachlich auszubilden.\n• Rechtsbezug & Bewertung (+1,5 Pkt.): Verstoß gegen § 14 Abs. 3 BBiG (nur Aufgaben übertragen, die dem Ausbildungszweck dienen). „Lehrjahre sind keine Herrenjahre“ gilt heute nur insoweit, als Azubis einfache fachliche Grundaufgaben erlernen müssen – nicht aber respektlose Behandlung oder sachfremde Hilfsdienste.",
+      faModel:"۱) توصیف: شاگرد زیر روشویی زمین می‌شوید اما به طنز به استادکار دستور می‌دهد شوفاژ را تعمیر کند و قهوه بیاورد.\n۲) تفسیر: با وارونه‌سازی نقش، شرکت‌هایی را نقد می‌کند که از کارآموز برای کارهای بی‌ربط (نظافت و قهوه) سوءاستفاده می‌کنند.\n۳) ربط به قانون: نقض § 14 BBiG (فقط کار مرتبط با Ausbildungszweck) و تفسیر درست ضرب‌المثل (کار ساده تخصصی بله، بیگاری بی‌ربط خیر)." }
   ],
 
   FLASHCARDS: [
@@ -1129,11 +1188,11 @@ window.COURSES.push({
     {id:"skfc13", tier:1, de:"Probezeit im BBiG (§ 20)", fa:"دوره آزمایشی آوسبیلدونگ", tip:"اجباری ۱ تا ۴ ماه! هر دو طرف کتبی، فوری (fristlos) و بدون دلیل می‌توانند فسخ کنند."},
     {id:"skfc14", tier:1, de:"Kündigung Betrieb nach Probezeit", fa:"اخراج توسط شرکت بعد از دوره آزمایشی", tip:"شرکت حق اخراج عادی ندارد! فقط و فقط فوری با دلیل سنگین (wichtiger Grund، کتبی و با دلیل)."},
     {id:"skfc15", tier:1, de:"Kündigung Azubi nach Probezeit", fa:"فسخ توسط کارآموز بعد از دوره آزمایشی", tip:"فوری با دلیل سنگین، یا ۴ هفته مهلت فقط برای ترک آموزش یا تغییر رشته (تعویض شرکت در همان رشته = Aufhebungsvertrag)."},
-    {id:"skfc16", tier:1, de:"Ende & Wiederholung der Prüfung", fa:"پایان قرارداد و تکرار امتحان", tip:"با قبولی فوری تمام می‌شود؛ در مردودی به درخواست کارآموز تمدید می‌شود و امتحان حداکثر ۲ بار قابل تکرار است."},
+    {id:"skfc16", tier:1, de:"Ende & Wiederholung der Prüfung", fa:"پایان قرارداد و تکرار امتحان (§§ 21, 37 BBiG)", tip:"با اعلام قبولی فوری تمام می‌شود؛ در مردودی به درخواست کارآموز تا حداکثر ۱ سال تمدید می‌شود و امتحان حداکثر ۲ بار قابل تکرار است."},
     {id:"skfc17", tier:1, de:"Erstuntersuchung (§ 32 JArbSchG)", fa:"معاینه اولیه پزشک برای زیر ۱۸ سال", tip:"برای کارآموز زیر ۱۸ سال، شرکت باید گواهی پزشک Erstuntersuchung را به IHK تحویل دهد."},
     {id:"skfc18", tier:1, de:"Vertragsfreiheit (Arbeitsvertrag)", fa:"آزادی قرارداد در قرارداد کار", tip:"بسیار زیاد (حتی شفاهی معتبر است!)، اما محدود به قوانین کار، Tarifvertrag و Betriebsvereinbarung."},
     {id:"skfc19", tier:1, de:"Normenpyramide & Günstigkeitsprinzip", fa:"هرم قوانین کار و اصل به نفع کارمند", tip:"Gesetze ➔ Tarifverträge ➔ Betriebsvereinbarung ➔ Einzelvertrag | فقط بهتر شدن مجاز است، نه بدتر شدن!"},
-    {id:"skfc20", tier:1, de:"ArbZG: Arbeitszeit & Pause", fa:"ساعت کار و استراحت قانونی بزرگسالان", tip:"حداکثر ۴۸ ساعت/هفته، ۸ ساعت/روز (تا ۱۰ ساعت با جبران)؛ بالای ۶ ساعت ➔ ۳۰ دقیقه، بالای ۹ ساعت ➔ ۴۵ دقیقه."},
+    {id:"skfc20", tier:1, de:"ArbZG: Arbeitszeit, Pause & Ruhezeit", fa:"ساعت کار، استراحت و Ruhezeit بزرگسالان", tip:"حداکثر ۴۸ ساعت/هفته، ۸ ساعت/روز (تا ۱۰ ساعت با جبران ظرف ۶ ماه/۲۴ هفته)؛ بالای ۶ ساعت ➔ ۳۰ دقیقه، بالای ۹ ساعت ➔ ۴۵ دقیقه؛ Ruhezeit = حداقل ۱۱ ساعت!"},
     {id:"skfc21", tier:1, de:"BUrlG: Gesetzlicher Mindesturlaub", fa:"حداقل مرخصی قانونی بزرگسالان", tip:"حداقل ۲۴ Werktage (هفته ۶ روزه) = ۲۰ Arbeitstage در هفته ۵ روزه."},
     {id:"skfc22", tier:1, de:"Lohnfortzahlung (§ 3 EFZG)", fa:"پرداخت حقوق در بیماری", tip:"تا ۶ هفته ۱۰۰٪ توسط کارفرما؛ از هفته هفتم به بعد Krankengeld از بیمه درمان."},
     {id:"skfc23", tier:1, de:"Fürsorgepflicht vs. Treuepflicht", fa:"مراقبت کارفرما در برابر وفاداری کارمند", tip:"کارفرما = ایمنی، سلامت، اتاق استراحت، بیمه | کارمند = بی‌کار سیاه، رازداری، بی‌رقابت."},
@@ -1144,7 +1203,12 @@ window.COURSES.push({
     {id:"skfc27", tier:1, de:"Nachweisgesetz (§ 2 NachwG – 2025)", fa:"الزام مستندسازی شروط قرارداد کار", tip:"قرارداد کار شفاهی معتبر است، اما کارفرما باید شروط اصلی را مستند (از ۲۰۲۵ Textform یا به درخواست کارمند Schriftform) تحویل دهد."},
     {id:"skfc28", tier:1, de:"Schriftform (§ 623 BGB / § 22 BBiG)", fa:"شکل اجباری کاغذی برای فسخ", tip:"هر فسخ قرارداد کار یا آوسبیلدونگ باید روی کاغذ با امضای دستی باشد؛ ایمیل، PDF و واتساپ کاملاً باطل‌اند!"},
     {id:"skfc29", tier:1, de:"Haupt- vs. Nebenpflichten (§ 611a/613 BGB)", fa:"وظایف اصلی در برابر فرعی قرارداد کار", tip:"اصلی = انجام شخصی کار (§ 613) در برابر پرداخت حقوق (§ 611a) | فرعی = Treuepflicht و Fürsorgepflicht."},
-    {id:"skfc30", tier:1, de:"Zulassung Abschlussprüfung (§ 43 BBiG)", fa:"۳ شرط ورود به امتحان نهایی IHK", tip:"۱) طی کردن مدت آموزش ۲) شرکت در میان‌دوره/AP1 ۳) نوشتن منظم Berichtsheft!"}
+    {id:"skfc30", tier:1, de:"Zulassung Abschlussprüfung (§ 43 BBiG)", fa:"۳ شرط ورود به امتحان نهایی IHK", tip:"۱) طی کردن مدت آموزش ۲) شرکت در میان‌دوره/AP1 ۳) نوشتن منظم Berichtsheft!"},
+    // 4 NEW Flashcards (skfc31..skfc34)
+    {id:"skfc31", tier:1, de:"§ 11 BBiG (BVaDiG 2024/2026) vs. Kündigung", fa:"تله دوگانه Textform در برابر Schriftform", tip:"ثبت قرارداد (§ 11): از اوت ۲۰۲۴ قالب Textform (PDF + رسید دریافت + ۳ سال نگهداری) و ۱۲ بند (جزوه ۲۰۲۱: ۹ بند و Schriftform) | فسخ (§ 22 / § 623): همیشه Schriftform کاغذی!"},
+    {id:"skfc32", tier:1, de:"§ 17 BBiG: Mindestvergütung 2026", fa:"حداقل حقوق کارآموزی برای شروع ۲۰۲۶", tip:"سال ۱: 724 € | سال ۲: 854 € | سال ۳: 977 € | سال ۴: 1.014 € ناخالص (در شهرداری تریر TVAöD بسیار بالاتر می‌پردازد!)."},
+    {id:"skfc33", tier:1, de:"ArbZG (§§ 3, 5): Ausgleich & Ruhezeit", fa:"جبران ۱۰ ساعت و ۱۱ ساعت استراحت بین دو شیفت", tip:"تا ۱۰ ساعت کار روزانه فقط با جبران به میانگین ۸ ساعت ظرف ۶ ماه یا ۲۴ هفته مجاز است | Ruhezeit بین دو روز کاری = حداقل ۱۱ ساعت پیوسته!"},
+    {id:"skfc34", tier:2, de:"2 Karikaturen (Meister/Stift & Wiedenroth)", fa:"دو کاریکاتور امتحانی جزوه 1.2 و 1.3", tip:"Meister/Stift = نقد کارهای بی‌ربط به آموزش (§ 14 BBiG) | گلدان Wiedenroth (Arbeitsrecht + ذره‌بین) = نقد پراکندگی و نبود کتاب قانون کار واحد!"}
   ],
 
   // Course-specific Infinite Question Generator (5 Serious Generators, Guaranteed 4 Unique Balanced Options!)

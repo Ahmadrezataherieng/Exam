@@ -1,6 +1,6 @@
-// Interactive Netzplan Workbench V4.5 — BBS GuT Trier (LF02) & IHK AP1
+// Interactive Netzplan Workbench V4.7 — BBS GuT Trier (LF02) & IHK AP1
 // Modes: 1) Blank (from scratch), 2) Partial (Lücken-Netzplan), 3) Buggy (Find & Fix errors), 4) Complete + Delay Analysis
-// Includes 5 Real Curated Projects (Übung 1, Übung 2, Stadtverwaltung Trier Rollout, Server Migration, WLAN Ausbau) + Unlimited DAG Generator!
+// Includes 6 Real Curated Projects (Übung 1, Übung 2, Übung 3 Endboss, Stadtverwaltung Trier Rollout, Server Migration, WLAN Ausbau) + Unlimited DAG Generator!
 (function () {
   const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   const randInt = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
@@ -60,10 +60,11 @@
     return { nodes, map, topo, projEnd, critPaths };
   }
 
-  // ===================== 5 CURATED EXAM PROJECTS + UNLIMITED GENERATOR =====================
+  // ===================== 6 CURATED EXAM PROJECTS + UNLIMITED GENERATOR =====================
   const PRESETS = [
     {
       key: "uebung1",
+      btnLabel: "📘 Übung 1",
       titleDe: "Übung 1 (Original aus dem Unterricht LF02)",
       titleFa: "تمرین ۱ (دقیقاً تمرین اول دفتر کلاست — ۷ کار، کل ۱۸)",
       unitDe: "Tage", unitFa: "روز",
@@ -79,6 +80,7 @@
     },
     {
       key: "uebung2",
+      btnLabel: "📗 Übung 2",
       titleDe: "Übung 2 (Original aus dem Unterricht LF02 – inkl. GP=5 / FP=0 Falle!)",
       titleFa: "تمرین ۲ (دقیقاً تمرین دوم دفترت — ۸ کار، کل ۱۹، با تله طلایی D: GP=5 ولی FP=0!)",
       unitDe: "Tage", unitFa: "روز",
@@ -94,7 +96,25 @@
       ]
     },
     {
+      key: "uebung3",
+      btnLabel: "🏆 Übung 3 (Endboss)",
+      titleDe: "Übung 3 (Prüfungs-Endboss – alle 4 Puffer-Typen: GP=0, FP=0<GP, 0<FP<GP, GP=FP>0)",
+      titleFa: "تمرین ۳ (غول آخر امتحان — هر ۴ نوع پوفر یکجا! ۸ کار، کل ۱۸، مسیر بحرانی A-B-E-G-H)",
+      unitDe: "Tage", unitFa: "روز",
+      nodes: [
+        { id:"A", nameDe:"Vorgang A", nameFa:"کار A", d:2, preds:[], col:0, row:0.5 },
+        { id:"B", nameDe:"Vorgang B", nameFa:"کار B", d:5, preds:["A"], col:1, row:0 },
+        { id:"C", nameDe:"Vorgang C", nameFa:"کار C", d:2, preds:["A"], col:1, row:1 },
+        { id:"D", nameDe:"Vorgang D", nameFa:"کار D", d:2, preds:["C"], col:2, row:1 },
+        { id:"E", nameDe:"Vorgang E", nameFa:"کار E", d:5, preds:["B"], col:3, row:0 },
+        { id:"F", nameDe:"Vorgang F", nameFa:"کار F", d:2, preds:["B","D"], col:3, row:1 },
+        { id:"G", nameDe:"Vorgang G", nameFa:"کار G", d:4, preds:["E","F"], col:4, row:0.5 },
+        { id:"H", nameDe:"Vorgang H", nameFa:"کار H", d:2, preds:["G"], col:5, row:0.5 }
+      ]
+    },
+    {
       key: "trier_rollout",
+      btnLabel: "🏛️ Rollout Trier",
       titleDe: "IHK-Projekt: Client-Rollout Stadtverwaltung Trier",
       titleFa: "پروژه واقعی شهرداری تریر: نصب ۳۰ سیستم جدید اداری (۶ کار، کل ۱۲ روز)",
       unitDe: "Arbeitstage", unitFa: "روز کاری",
@@ -109,6 +129,7 @@
     },
     {
       key: "server_mig",
+      btnLabel: "🖥️ Server-Migration",
       titleDe: "IHK-Projekt: Server-Migration & Datensicherung",
       titleFa: "پروژه واقعی مهاجرت سرور و بکاپ (۷ کار، کل ۲۵ ساعت)",
       unitDe: "Stunden", unitFa: "ساعت",
@@ -124,6 +145,7 @@
     },
     {
       key: "wlan_bbs",
+      btnLabel: "📡 WLAN BBS",
       titleDe: "IHK-Projekt: WLAN-Ausbau BBS GuT Trier (2 kritische Pfade!)",
       titleFa: "پروژه وای‌فای مدرسه BBS GuT Trier (۶ کار با ۲ مسیر بحرانی همزمان!)",
       unitDe: "Tage", unitFa: "روز",
@@ -372,36 +394,88 @@
     return scenarios;
   }
 
-  // ===================== PERSONALIZED PER-CELL MISTAKE EXPLAINER =====================
+  // ===================== PERSONALIZED PER-CELL MISTAKE EXPLAINER (BILINGUAL DE + .fa-hideable) =====================
   function explainWrongCell(node, field, userVal, solved) {
     const rightVal = node[field];
-    const uTxt = (userVal === "" || userVal === null || isNaN(userVal)) ? "خالی" : userVal;
+    const isEmpty = (userVal === "" || userVal === null || isNaN(userVal));
+    const uDe = isEmpty ? "leer" : esc(userVal);
+    const uFa = isEmpty ? "خالی" : esc(userVal);
+    const wrap = (deHtml, faHtml) => `<div class="ltr" lang="de" style="font-size:0.86rem;font-weight:600;">🇩🇪 ${deHtml}</div><div class="fa-hideable rtl" lang="fa" style="margin-top:4px;font-size:0.86rem;color:var(--text-soft);">💬 ${faHtml}</div>`;
+
     if (field === "FAZ") {
-      if (node.preds.length === 0) return `<strong>گره ${node.id} ← FAZ:</strong> تو نوشتی <code>${uTxt}</code> ولی جواب <strong>0</strong> هست! اولین کار پروژه همیشه از زمان 0 شروع میشه.`;
+      if (node.preds.length === 0) {
+        return wrap(
+          `<strong>${node.id} → FAZ:</strong> Eingabe <code>${uDe}</code>, richtig ist <strong>0</strong> (Startknoten beginnt immer bei FAZ = 0).`,
+          `<strong>گره ${node.id} ← FAZ:</strong> تو نوشتی <code>${uFa}</code> ولی جواب <strong>0</strong> است؛ اولین کار پروژه همیشه از زمان 0 شروع می‌شود.`
+        );
+      }
       if (node.preds.length === 1) {
         const p = solved.map[node.preds[0]];
-        return `<strong>گره ${node.id} ← FAZ:</strong> تو نوشتی <code>${uTxt}</code> ولی درستش <strong>${rightVal}</strong> هست؛ چون تنها پیش‌نیازش <code>${p.id}</code> روی <code>FEZ = ${p.FEZ}</code> تموم میشه و مستقیم منتقل میشه به <code>FAZ(${node.id})</code>.`;
+        return wrap(
+          `<strong>${node.id} → FAZ:</strong> Eingabe <code>${uDe}</code>, richtig ist <strong>${rightVal}</strong>. Formel: <code>FAZ(${node.id}) = FEZ(${p.id}) = ${p.FEZ}</code>.`,
+          `<strong>گره ${node.id} ← FAZ:</strong> تو نوشتی <code>${uFa}</code> ولی درستش <strong>${rightVal}</strong> است؛ چون تنها پیش‌نیازش <code>${p.id}</code> روی <code>FEZ = ${p.FEZ}</code> تمام می‌شود.`
+        );
       }
-      const pList = node.preds.map(pid => `${pid} (FEZ=${solved.map[pid].FEZ})`).join(" و ");
-      return `<strong>گره ${node.id} ← FAZ (قانون MAX!):</strong> تو نوشتی <code>${uTxt}</code> ولی درستش <strong>${rightVal}</strong> هست! اینجا تلاقی داریم: پیش‌نیازها ${pList} هستن. در محاسبه رفت (چپ به راست) همیشه <strong>بزرگ‌ترین FEZ</strong> رو برمی‌داریم!`;
+      const pDe = node.preds.map(pid => `${pid}: ${solved.map[pid].FEZ}`).join(", ");
+      const pFa = node.preds.map(pid => `${pid} (FEZ=${solved.map[pid].FEZ})`).join(" و ");
+      return wrap(
+        `<strong>${node.id} → FAZ (Max-Regel):</strong> Eingabe <code>${uDe}</code>, richtig ist <strong>${rightVal}</strong>. Formel: <code>FAZ = max(FEZ Vorgänger) = max(${pDe}) = ${rightVal}</code>.`,
+        `<strong>گره ${node.id} ← FAZ (قانون MAX):</strong> تو نوشتی <code>${uFa}</code> ولی درستش <strong>${rightVal}</strong> است! پیش‌نیازها ${pFa} هستند؛ در محاسبه رفت همیشه <strong>بزرگ‌ترین FEZ</strong> را برمی‌داریم.`
+      );
     }
-    if (field === "FEZ") return `<strong>گره ${node.id} ← FEZ:</strong> تو نوشتی <code>${uTxt}</code> ولی درستش <strong>${rightVal}</strong> هست! فرمول رفت: <code>FAZ (${node.FAZ}) + D (${node.d}) = ${rightVal}</code>.`;
+    if (field === "FEZ") {
+      return wrap(
+        `<strong>${node.id} → FEZ:</strong> Eingabe <code>${uDe}</code>, richtig ist <strong>${rightVal}</strong>. Formel: <code>FEZ = FAZ + D = ${node.FAZ} + ${node.d} = ${rightVal}</code>.`,
+        `<strong>گره ${node.id} ← FEZ:</strong> تو نوشتی <code>${uFa}</code> ولی درستش <strong>${rightVal}</strong> است! فرمول رفت: <code>FAZ (${node.FAZ}) + D (${node.d}) = ${rightVal}</code>.`
+      );
+    }
     if (field === "SEZ") {
-      if (node.succs.length === 0) return `<strong>گره ${node.id} ← SEZ:</strong> تو نوشتی <code>${uTxt}</code> ولی برای آخرین کار پروژه همیشه <code>SEZ = FEZ = <strong>${rightVal}</strong></code> هست!`;
+      if (node.succs.length === 0) {
+        return wrap(
+          `<strong>${node.id} → SEZ:</strong> Eingabe <code>${uDe}</code>, richtig ist <strong>${rightVal}</strong>. Endknoten: <code>SEZ = FEZ = ${rightVal}</code>.`,
+          `<strong>گره ${node.id} ← SEZ:</strong> تو نوشتی <code>${uFa}</code> ولی برای آخرین کار پروژه همیشه <code>SEZ = FEZ = <strong>${rightVal}</strong></code> است.`
+        );
+      }
       if (node.succs.length === 1) {
         const s = solved.map[node.succs[0]];
-        return `<strong>گره ${node.id} ← SEZ:</strong> تو نوشتی <code>${uTxt}</code> ولی درستش <strong>${rightVal}</strong> هست؛ چون تنها کار بعدیش <code>${s.id}</code> دارای <code>SAZ = ${s.SAZ}</code> هست که تو برگشت مستقیم میاد اینجا.`;
+        return wrap(
+          `<strong>${node.id} → SEZ:</strong> Eingabe <code>${uDe}</code>, richtig ist <strong>${rightVal}</strong>. Formel: <code>SEZ(${node.id}) = SAZ(${s.id}) = ${s.SAZ}</code>.`,
+          `<strong>گره ${node.id} ← SEZ:</strong> تو نوشتی <code>${uFa}</code> ولی درستش <strong>${rightVal}</strong> است؛ چون تنها کار بعدی‌اش <code>${s.id}</code> دارای <code>SAZ = ${s.SAZ}</code> است.`
+        );
       }
-      const sList = node.succs.map(sid => `${sid} (SAZ=${solved.map[sid].SAZ})`).join(" و ");
-      return `<strong>گره ${node.id} ← SEZ (قانون MIN!):</strong> تو نوشتی <code>${uTxt}</code> ولی درستش <strong>${rightVal}</strong> هست! اینجا در برگشت چند کار بعدی داریم: ${sList}. در محاسبه برگشت (راست به چپ) همیشه <strong>کوچک‌ترین SAZ</strong> رو برمی‌داریم!`;
+      const sDe = node.succs.map(sid => `${sid}: ${solved.map[sid].SAZ}`).join(", ");
+      const sFa = node.succs.map(sid => `${sid} (SAZ=${solved.map[sid].SAZ})`).join(" و ");
+      return wrap(
+        `<strong>${node.id} → SEZ (Min-Regel):</strong> Eingabe <code>${uDe}</code>, richtig ist <strong>${rightVal}</strong>. Formel: <code>SEZ = min(SAZ Nachfolger) = min(${sDe}) = ${rightVal}</code>.`,
+        `<strong>گره ${node.id} ← SEZ (قانون MIN):</strong> تو نوشتی <code>${uFa}</code> ولی درستش <strong>${rightVal}</strong> است! کارهای بعدی ${sFa} هستند؛ در محاسبه برگشت همیشه <strong>کوچک‌ترین SAZ</strong> را برمی‌داریم.`
+      );
     }
-    if (field === "SAZ") return `<strong>گره ${node.id} ← SAZ:</strong> تو نوشتی <code>${uTxt}</code> ولی درستش <strong>${rightVal}</strong> هست! فرمول برگشت (منها کن نه جمع!): <code>SEZ (${node.SEZ}) − D (${node.d}) = ${rightVal}</code>.`;
-    if (field === "GP") return `<strong>گره ${node.id} ← GP (پوفر کل):</strong> تو نوشتی <code>${uTxt}</code> ولی درستش <strong>${rightVal}</strong> هست! فرمول: <code>SAZ (${node.SAZ}) − FAZ (${node.FAZ}) = ${rightVal}</code> (یا <code>SEZ ${node.SEZ} − FEZ ${node.FEZ}</code>).`;
+    if (field === "SAZ") {
+      return wrap(
+        `<strong>${node.id} → SAZ:</strong> Eingabe <code>${uDe}</code>, richtig ist <strong>${rightVal}</strong>. Formel: <code>SAZ = SEZ − D = ${node.SEZ} − ${node.d} = ${rightVal}</code>.`,
+        `<strong>گره ${node.id} ← SAZ:</strong> تو نوشتی <code>${uFa}</code> ولی درستش <strong>${rightVal}</strong> است! فرمول برگشت (منها نه جمع): <code>SEZ (${node.SEZ}) − D (${node.d}) = ${rightVal}</code>.`
+      );
+    }
+    if (field === "GP") {
+      return wrap(
+        `<strong>${node.id} → GP (Gesamtpuffer):</strong> Eingabe <code>${uDe}</code>, richtig ist <strong>${rightVal}</strong>. Formel: <code>GP = SAZ − FAZ = ${node.SAZ} − ${node.FAZ} = ${rightVal}</code> (bzw. <code>SEZ − FEZ</code>).`,
+        `<strong>گره ${node.id} ← GP (پوفر کل):</strong> تو نوشتی <code>${uFa}</code> ولی درستش <strong>${rightVal}</strong> است! فرمول: <code>SAZ (${node.SAZ}) − FAZ (${node.FAZ}) = ${rightVal}</code>.`
+      );
+    }
     if (field === "FP") {
-      if (node.succs.length === 0) return `<strong>گره ${node.id} ← FP (پوفر آزاد):</strong> تو نوشتی <code>${uTxt}</code> ولی برای کار آخر پروژه همیشه <code>FP = 0</code> هست!`;
-      const sList = node.succs.map(sid => `${sid} (FAZ=${solved.map[sid].FAZ})`).join(" و ");
+      if (node.succs.length === 0) {
+        return wrap(
+          `<strong>${node.id} → FP (Freier Puffer):</strong> Eingabe <code>${uDe}</code>, richtig ist <strong>0</strong> (Endknoten hat keinen Nachfolger → FP = 0).`,
+          `<strong>گره ${node.id} ← FP (پوفر آزاد):</strong> تو نوشتی <code>${uFa}</code> ولی برای کار آخر پروژه همیشه <code>FP = 0</code> است.`
+        );
+      }
+      const sDe = node.succs.map(sid => `${sid}: ${solved.map[sid].FAZ}`).join(", ");
+      const sFa = node.succs.map(sid => `${sid} (FAZ=${solved.map[sid].FAZ})`).join(" و ");
       const minNextFAZ = Math.min(...node.succs.map(sid => solved.map[sid].FAZ));
-      return `<strong>گره ${node.id} ← FP (پوفر آزاد):</strong> تو نوشتی <code>${uTxt}</code> ولی درستش <strong>${rightVal}</strong> هست! فرمول: کوچک‌ترین <code>FAZ</code> کارهای بعدی (${sList} ➔ مینیمم = ${minNextFAZ}) منهای <code>FEZ</code> فعلی (${node.FEZ}) ➔ <code>${minNextFAZ} − ${node.FEZ} = <strong>${rightVal}</strong></code>!`;
+      return wrap(
+        `<strong>${node.id} → FP (Freier Puffer):</strong> Eingabe <code>${uDe}</code>, richtig ist <strong>${rightVal}</strong>. Formel: <code>FP = min(FAZ Nachfolger) − FEZ = min(${sDe}) − ${node.FEZ} = ${minNextFAZ} − ${node.FEZ} = ${rightVal}</code>.`,
+        `<strong>گره ${node.id} ← FP (پوفر آزاد):</strong> تو نوشتی <code>${uFa}</code> ولی درستش <strong>${rightVal}</strong> است! کوچک‌ترین <code>FAZ</code> کارهای بعدی (${sFa} ➔ مینیمم = ${minNextFAZ}) منهای <code>FEZ</code> فعلی (${node.FEZ}) = <strong>${rightVal}</strong>.`
+      );
     }
     return "";
   }
@@ -491,31 +565,55 @@
 
     const showCritHighlight = (LAB.mode === "delay" || LAB.revealed || LAB.checked);
     const midLaneY = PAD_Y + NODE_H + ROW_GAP / 2;
+    const portOffset = (peerRows, selfRow, targetRow) => {
+      if (peerRows.length <= 1) return 0;
+      if (targetRow === selfRow) return 0;
+      return targetRow < selfRow ? -11 : 11;
+    };
+
     let svgEdges = "";
     s.nodes.forEach(u => {
+      const succRows = u.succs.map(id => s.map[id].row);
+      const uHasSameRowSucc = succRows.some(r => r === u.row);
       u.succs.forEach(vId => {
         const v = s.map[vId];
-        const x1 = pos[u.id].x + NODE_W, y1 = pos[u.id].y + NODE_H / 2;
-        const x2 = pos[v.id].x, y2 = pos[v.id].y + NODE_H / 2;
+        const predRows = v.preds.map(id => s.map[id].row);
+        const vHasSameRowPred = predRows.some(r => r === v.row);
+        const x1 = pos[u.id].x + NODE_W;
+        const y1 = pos[u.id].y + NODE_H / 2 + portOffset(succRows, u.row, v.row);
+        const x2 = pos[v.id].x;
+        const y2 = pos[v.id].y + NODE_H / 2 + portOffset(predRows, v.row, u.row);
         const isCritEdge = showCritHighlight && u.isCrit && v.isCrit && (u.FEZ === v.FAZ);
         let pts;
         if (v.col - u.col <= 1) {
-          const midX = x1 + (x2 - x1) * 0.5;
-          pts = [[x1, y1], [midX, y1], [midX, y2], [x2 - 3, y2]];
+          if (Math.abs(y1 - y2) < 1) {
+            pts = [[x1, y1], [x2 - 3, y2]];
+          } else {
+            const frac = (u.row < v.row) ? 0.42 : 0.58;
+            const midX = x1 + (x2 - x1) * frac;
+            pts = [[x1, y1], [midX, y1], [midX, y2], [x2 - 3, y2]];
+          }
         } else {
           const interNodes = s.nodes.filter(w => w.col > u.col && w.col < v.col);
-          const gapAfterU = x1 + COL_GAP * 0.45;
-          const gapBeforeV = x2 - COL_GAP * 0.45;
+          const gapAfterU = x1 + COL_GAP * 0.42;
+          const gapBeforeV = x2 - COL_GAP * 0.42;
           const topLaneY = Math.max(8, PAD_Y * 0.5);
           const botLaneY = canvasH - Math.max(8, PAD_Y * 0.5);
-          const candidates = [
-            [[x1, y1], [gapBeforeV, y1], [gapBeforeV, y2], [x2 - 3, y2]],
-            [[x1, y1], [gapAfterU, y1], [gapAfterU, y2], [x2 - 3, y2]],
-            [[x1, y1], [gapAfterU, y1], [gapAfterU, midLaneY], [gapBeforeV, midLaneY], [gapBeforeV, y2], [x2 - 3, y2]],
-            [[x1, y1], [gapAfterU, y1], [gapAfterU, topLaneY], [gapBeforeV, topLaneY], [gapBeforeV, y2], [x2 - 3, y2]],
-            [[x1, y1], [gapAfterU, y1], [gapAfterU, botLaneY], [gapBeforeV, botLaneY], [gapBeforeV, y2], [x2 - 3, y2]]
-          ];
-          pts = candidates.find(c => !pathHitsAny(c, interNodes)) || candidates[2];
+          const directLine = [[x1, y1], [x2 - 3, y2]];
+          const midRoute = [[x1, y1], [gapAfterU, y1], [gapAfterU, midLaneY], [gapBeforeV, midLaneY], [gapBeforeV, y2], [x2 - 3, y2]];
+          const beforeVRoute = [[x1, y1], [gapBeforeV, y1], [gapBeforeV, y2], [x2 - 3, y2]];
+          const afterURoute = [[x1, y1], [gapAfterU, y1], [gapAfterU, y2], [x2 - 3, y2]];
+          const topRoute = [[x1, y1], [gapAfterU, y1], [gapAfterU, topLaneY], [gapBeforeV, topLaneY], [gapBeforeV, y2], [x2 - 3, y2]];
+          const botRoute = [[x1, y1], [gapAfterU, y1], [gapAfterU, botLaneY], [gapBeforeV, botLaneY], [gapBeforeV, y2], [x2 - 3, y2]];
+          let candidates;
+          if (Math.abs(y1 - y2) < 1) {
+            candidates = [directLine, midRoute, topRoute, botRoute];
+          } else if (uHasSameRowSucc || vHasSameRowPred) {
+            candidates = [midRoute, beforeVRoute, afterURoute, topRoute, botRoute];
+          } else {
+            candidates = [beforeVRoute, afterURoute, midRoute, topRoute, botRoute];
+          }
+          pts = candidates.find(c => !pathHitsAny(c, interNodes)) || midRoute;
         }
         const dStr = pts.map((pt, idx) => `${idx === 0 ? "M" : "L"} ${pt[0]} ${pt[1]}`).join(" ");
         svgEdges += `<path d="${dStr}" data-edge="${esc(u.id)}->${esc(v.id)}" fill="none" stroke="${isCritEdge ? '#ef4444' : '#64748b'}" stroke-width="${isCritEdge ? '3.2' : '2'}" marker-end="${isCritEdge ? 'url(#npArrowCrit)' : 'url(#npArrow)'}" />`;
@@ -583,8 +681,8 @@
           <h4 class="ltr" style="margin:0;">📋 Vorgangsliste (${esc(LAB.project.titleDe)})</h4>
           <span class="fa-hideable" style="font-size:0.82rem;color:var(--muted);">واحد زمان: <strong>${esc(LAB.project.unitFa)}</strong> (${esc(LAB.project.unitDe)})</span>
         </div>
-        <div style="overflow-x:auto;">
-          <table class="cheat-table ltr" style="margin-top:4px;">
+        <div class="table-wrap">
+          <table class="cheat-table ltr">
             <tr><th style="text-align:left;">Vorgang</th><th style="text-align:left;">Bezeichnung</th><th style="text-align:center;">Dauer (${esc(LAB.project.unitDe)})</th><th style="text-align:left;">Vorgänger</th></tr>
             ${s.nodes.map(n => `
               <tr>
@@ -650,20 +748,23 @@
             ${allGood ? "🎉 فوق‌العاده! هر ۲ باگ مخفی رو مثل یک مهندس Senior پیدا و اصلاح کردی!" : `🔎 نتیجه عیب‌یابی: ${fixedBugs} از ${LAB.buggyData.bugs.length} باگ اصلاح شد${brokenOthers ? ` (و ${brokenOthers} خانه درست قبلی تغییر اشتباه کرده!)` : ""}`}
           </div>
           ${bugReports.join("")}
-          ${wrongExps.length ? `<div class="coach-step trap fa-hideable"><span class="coach-title">⚠️ خانه‌هایی که اشتباهی عوض کردی:</span><div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">${wrongExps.map(x=>`<div style="padding:7px 10px;background:var(--bg-elev);border-radius:8px;">• ${x}</div>`).join("")}</div></div>` : ""}
+          ${wrongExps.length ? `<div class="coach-step trap"><span class="coach-title"><span class="ltr" lang="de">⚠️ Unnötig veränderte Felder:</span> <span class="fa-hideable">خانه‌هایی که اشتباهی عوض کردی:</span></span><div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">${wrongExps.map(x=>`<div style="padding:9px 12px;background:var(--bg-elev);border-radius:8px;">${x}</div>`).join("")}</div></div>` : ""}
         </div>`;
     }
 
     let totalChecked = 0, rightCount = 0;
+    const wrongFilled = [], wrongEmpty = [];
     s.nodes.forEach(n => {
       ["FAZ","FEZ","SAZ","SEZ","GP","FP"].forEach(f => {
         if (LAB.mode === "partial" && LAB.partialGiven[n.id][f]) return;
         totalChecked++;
         const v = LAB.userInputs[n.id][f].trim();
         if (v !== "" && Number(v) === n[f]) rightCount++;
-        else wrongExps.push(explainWrongCell(n, f, v, s));
+        else if (v !== "") wrongFilled.push(explainWrongCell(n, f, v, s));
+        else wrongEmpty.push(explainWrongCell(n, f, v, s));
       });
     });
+    wrongExps.push(...wrongFilled, ...wrongEmpty);
 
     const expectedCritIds = s.nodes.filter(n => n.isCrit).map(n => n.id);
     const userCritIds = Object.keys(LAB.userCrit).filter(k => LAB.userCrit[k]);
@@ -678,21 +779,19 @@
           ${allPerfect ? "🏆 نمره ۱ واقعی! کل Netzplan، مسیر بحرانی و مدت کل ۱۰۰٪ بی‌نقص بود!" : `📊 نتیجه تصحیح: ${rightCount} از ${totalChecked} خانه درست (${pct}٪)`}
         </div>
         <div class="coach-step ${totalOk ? 'right' : 'trap'}">
-          <strong>مدت کل پروژه (<span class="ltr">Gesamtdauer</span>):</strong>
-          ${totalOk ? `✅ دقیقاً درست (${s.projEnd} ${esc(LAB.project.unitDe)})!` : `❌ تو نوشتی <code>${esc(LAB.userTotal || 'خالی')}</code>، ولی مدت کل برابر بزرگ‌ترین FEZ یعنی <strong>${s.projEnd}</strong> هست.`}
+          <div class="ltr" lang="de"><strong>Gesamtdauer:</strong> ${totalOk ? `✅ Korrekt (${s.projEnd} ${esc(LAB.project.unitDe)})!` : `❌ Eingabe <code>${esc(LAB.userTotal || 'leer')}</code> — richtig ist der größte FEZ: <strong>${s.projEnd} ${esc(LAB.project.unitDe)}</strong>.`}</div>
+          <div class="fa-hideable" style="margin-top:4px;"><strong>مدت کل پروژه:</strong> ${totalOk ? `✅ دقیقاً درست (${s.projEnd} ${esc(LAB.project.unitFa)})!` : `❌ تو نوشتی <code>${esc(LAB.userTotal || 'خالی')}</code>، ولی مدت کل برابر بزرگ‌ترین FEZ یعنی <strong>${s.projEnd}</strong> است.`}</div>
         </div>
         <div class="coach-step ${critOk ? 'right' : 'trap'}">
-          <strong>مسیر بحرانی (<span class="ltr">Kritischer Pfad</span>):</strong>
-          ${critOk
-            ? `✅ دقیقاً درست! (${s.critPaths.map(p => p.join(" → ")).join(" | ")})`
-            : `❌ مسیر بحرانی شامل تمام گره‌هایی هست که <strong>GP = 0</strong> دارن: <span class="chip">${esc(expectedCritIds.join(", "))}</span> (مسیر: <span class="chip">${esc(s.critPaths.map(p => p.join(" → ")).join(" | "))}</span>).`}
+          <div class="ltr" lang="de"><strong>Kritischer Pfad:</strong> ${critOk ? `✅ Korrekt (${esc(s.critPaths.map(p => p.join(" → ")).join(" | "))})!` : `❌ Alle Vorgänge mit <strong>GP = 0</strong>: <span class="chip">${esc(expectedCritIds.join(", "))}</span> (${esc(s.critPaths.map(p => p.join(" → ")).join(" | "))}).`}</div>
+          <div class="fa-hideable" style="margin-top:4px;"><strong>مسیر بحرانی:</strong> ${critOk ? `✅ دقیقاً درست!` : `❌ شامل تمام گره‌هایی است که <strong>GP = 0</strong> دارند: <span class="chip">${esc(expectedCritIds.join(", "))}</span>.`}</div>
         </div>
         ${wrongExps.length ? `
-          <div class="coach-step trap fa-hideable">
-            <span class="coach-title">🧠 مربی هوشمند خطاها (دقیق ببین هر خانه چرا اشتباه شد):</span>
-            <div style="margin-top:8px;display:flex;flex-direction:column;gap:7px;">
-              ${wrongExps.slice(0, 14).map(x => `<div style="padding:8px 11px;background:var(--bg-elev);border-radius:8px;font-size:0.88rem;">• ${x}</div>`).join("")}
-              ${wrongExps.length > 14 ? `<div style="font-size:0.83rem;color:var(--muted);">... و ${wrongExps.length - 14} خانه دیگه (با دکمه «نمایش حل کامل» همه رو ببین!).</div>` : ""}
+          <div class="coach-step trap">
+            <span class="coach-title"><span class="ltr" lang="de">🧠 Fehler-Coach (Formeln &amp; Rechenweg):</span> <span class="fa-hideable">مربی هوشمند خطاها (دقیق ببین هر خانه چرا اشتباه شد)</span></span>
+            <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;">
+              ${wrongExps.slice(0, 14).map(x => `<div style="padding:9px 12px;background:var(--bg-elev);border-radius:8px;">${x}</div>`).join("")}
+              ${wrongExps.length > 14 ? `<div style="font-size:0.83rem;color:var(--muted);"><span class="ltr">… +${wrongExps.length - 14} weitere Felder</span> <span class="fa-hideable">(با دکمه «نمایش حل کامل» همه را ببین!)</span></div>` : ""}
             </div>
           </div>` : ""}
       </div>`;
@@ -788,7 +887,7 @@
         </div>
 
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
-          ${PRESETS.map(p => `<button class="pill ${LAB.presetKey===p.key?'active':''}" onclick="window.NETZPLAN_LAB.selectPreset('${p.key}')">${p.key==='uebung1'?'📘 Übung 1':(p.key==='uebung2'?'📗 Übung 2':(p.key==='trier_rollout'?'🏛️ Rollout Trier':(p.key==='server_mig'?'🖥️ Server-Migration':'📡 WLAN BBS')))}</button>`).join("")}
+          ${PRESETS.map(p => `<button class="pill ${LAB.presetKey===p.key?'active':''}" onclick="window.NETZPLAN_LAB.selectPreset('${p.key}')">${esc(p.btnLabel || p.key)}</button>`).join("")}
         </div>
 
         <div class="de-box ltr" lang="de" style="font-size:0.9rem;"><span>🇩🇪 ${esc(modeDesc.de)}</span></div>
@@ -796,12 +895,12 @@
 
         ${renderVorgangslisteHTML()}
 
-        <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.78rem;color:var(--muted);margin-bottom:8px;justify-content:center;">
-          <span><strong style="color:#60a5fa;">بالا:</strong> FAZ (چپ) | FEZ (راست)</span>
+        <div class="ltr" lang="de" style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.78rem;color:var(--muted);margin-bottom:8px;justify-content:center;">
+          <span><strong style="color:#60a5fa;">Oben:</strong> FAZ | FEZ <span class="fa-hideable">(بالا چپ/راست)</span></span>
           <span>•</span>
-          <span><strong style="color:var(--text);">داخل پایین:</strong> D | <strong style="color:#fbbf24;">GP</strong> | <strong style="color:#34d399;">FP</strong></span>
+          <span><strong style="color:var(--text);">Innen:</strong> D | <strong style="color:#fbbf24;">GP</strong> | <strong style="color:#34d399;">FP</strong></span>
           <span>•</span>
-          <span><strong style="color:#f87171;">پایین:</strong> SAZ (چپ) | SEZ (راست)</span>
+          <span><strong style="color:#f87171;">Unten:</strong> SAZ | SEZ <span class="fa-hideable">(پایین چپ/راست)</span></span>
         </div>
 
         ${renderDiagramHTML()}
