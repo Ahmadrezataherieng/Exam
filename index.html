@@ -3,156 +3,382 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Azubi Pro Studio V4.5 | BBS GuT Trier</title>
+  <title>Azubi Pro Studio V4.6 | BBS GuT Trier</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg:#090e1a; --bg-elev:#111827; --card:#151e32; --card-2:#1c2740; --border:#263554;
-      --text:#f1f5f9; --muted:#94a3b8; --primary:#3b82f6; --primary-2:#2563eb; --accent:#8b5cf6;
-      --ok:#10b981; --ok-bg:rgba(16,185,129,0.14); --bad:#ef4444; --bad-bg:rgba(239,68,68,0.14);
-      --warn:#f59e0b; --warn-bg:rgba(245,158,11,0.14); --de-bg:#0d1526; --fa-bg:#18233d;
-      --radius:16px; --shadow:0 12px 32px rgba(0,0,0,0.35);
+      --bg:#0b1120; --bg-elev:#111a2e; --card:#162036; --card-2:#1d2a45; --border:#2a3b5c;
+      --text:#f1f5f9; --text-soft:#cbd5e1; --muted:#94a3b8;
+      --primary:#3b82f6; --primary-2:#2563eb; --accent:#8b5cf6;
+      --ok:#10b981; --ok-bg:rgba(16,185,129,0.13);
+      --bad:#ef4444; --bad-bg:rgba(239,68,68,0.13);
+      --warn:#f59e0b; --warn-bg:rgba(245,158,11,0.13);
+      --de-bg:#0e1729; --fa-bg:#17233c;
+      --radius:16px; --shadow:0 12px 32px rgba(0,0,0,0.32);
     }
     body.light {
-      --bg:#f1f5f9; --bg-elev:#e2e8f0; --card:#ffffff; --card-2:#f8fafc; --border:#cbd5e1;
-      --text:#0f172a; --muted:#475569; --de-bg:#f8fafc; --fa-bg:#eff6ff;
-      --shadow:0 10px 26px rgba(15,23,42,0.08);
+      --bg:#f1f5f9; --bg-elev:#f8fafc; --card:#ffffff; --card-2:#f1f5f9; --border:#cbd5e1;
+      --text:#0f172a; --text-soft:#334155; --muted:#475569;
+      --de-bg:#f8fafc; --fa-bg:#eff6ff;
+      --shadow:0 8px 24px rgba(15,23,42,0.07);
     }
+
     *{box-sizing:border-box;margin:0;padding:0;}
-    body{font-family:'Vazirmatn',system-ui,-apple-system,Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.85;min-height:100vh;}
-    .ltr{direction:ltr;text-align:left!important;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;unicode-bidi:isolate;}
-    .rtl{direction:rtl;text-align:right!important;font-family:'Vazirmatn',system-ui,Tahoma,sans-serif;unicode-bidi:isolate;}
+    html{scroll-behavior:smooth;}
+    body{
+      font-family:'Vazirmatn',system-ui,-apple-system,Tahoma,sans-serif;
+      background:var(--bg); color:var(--text);
+      font-size:15.5px; line-height:1.9; min-height:100vh;
+      -webkit-font-smoothing:antialiased;
+    }
+    @media(max-width:600px){ body{font-size:14.8px; line-height:1.85;} }
+
+    .ltr{
+      direction:ltr; text-align:left!important;
+      font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+      line-height:1.68; unicode-bidi:isolate;
+    }
+    .rtl{
+      direction:rtl; text-align:right!important;
+      font-family:'Vazirmatn',system-ui,Tahoma,sans-serif;
+      line-height:1.92; unicode-bidi:isolate;
+    }
     body.de-only .fa-hideable{display:none!important;}
 
-    .app-shell{display:grid;grid-template-columns:274px 1fr;min-height:100vh;}
-    .sidebar{background:var(--card);border-left:1px solid var(--border);padding:16px 13px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px;}
-    .brand{display:flex;align-items:center;gap:10px;padding:4px 6px 12px;border-bottom:1px solid var(--border);cursor:pointer;}
-    .brand-icon{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--primary),var(--accent));display:grid;place-items:center;font-size:1.3rem;flex-shrink:0;}
-    .brand-title{font-weight:800;font-size:0.95rem;line-height:1.3;}
-    .brand-sub{font-size:0.72rem;color:var(--muted);}
+    h1,h2,h3,h4{letter-spacing:-0.01em; line-height:1.45;}
+    h2{font-size:1.22rem; font-weight:800;}
+    h3{font-size:1.05rem; font-weight:800;}
+    p{line-height:1.9;}
+    p + p{margin-top:10px;}
 
-    .active-course-box{background:var(--bg-elev);border:1px solid var(--primary);border-radius:12px;padding:10px 12px;font-size:0.8rem;}
-    .active-course-box small{display:block;color:var(--muted);font-size:0.71rem;}
-    .active-course-box strong{color:var(--text);display:block;margin-top:3px;line-height:1.5;}
+    /* Clean structured lists inside lessons, cheat sheets and explanations */
+    .clean-list, .block-box ul, .coach-step ul, .alt-explain ul, .story-explain ul{
+      margin:10px 0 6px; padding-right:20px; list-style:disc;
+    }
+    .clean-list li, .block-box li, .coach-step li, .alt-explain li, .story-explain li{
+      margin-bottom:8px; line-height:1.9;
+    }
+    .clean-list.ltr, .ltr ul{padding-right:0; padding-left:20px;}
 
-    .nav-list{display:flex;flex-direction:column;gap:4px;}
-    .nav-item{width:100%;background:transparent;border:1px solid transparent;color:var(--muted);padding:9px 11px;border-radius:11px;font-family:inherit;font-size:0.84rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:space-between;text-align:right;transition:0.15s;}
-    .nav-item:hover{background:var(--card-2);color:var(--text);}
-    .nav-item.active{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;box-shadow:0 6px 18px rgba(59,130,246,0.28);}
-    .nav-badge{background:var(--bg-elev);color:var(--text);padding:1px 8px;border-radius:999px;font-size:0.71rem;font-weight:800;}
-    .nav-item.active .nav-badge{background:rgba(255,255,255,0.22);color:#fff;}
-    .nav-badge.danger{background:var(--bad);color:#fff;}
-    .nav-badge.inf{background:var(--accent);color:#fff;}
-    .nav-badge.lab{background:var(--ok);color:#fff;}
-    .sidebar-footer{margin-top:auto;padding-top:10px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:7px;}
+    .app-shell{display:grid;grid-template-columns:278px 1fr;min-height:100vh;}
+    .sidebar{
+      background:var(--card); border-left:1px solid var(--border);
+      padding:18px 14px; position:sticky; top:0; height:100vh; overflow-y:auto;
+      display:flex; flex-direction:column; gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:11px;
+      padding:4px 6px 14px; border-bottom:1px solid var(--border); cursor:pointer;
+    }
+    .brand-icon{
+      width:44px; height:44px; border-radius:13px;
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      display:grid; place-items:center; font-size:1.35rem; flex-shrink:0;
+    }
+    .brand-title{font-weight:800; font-size:0.96rem; line-height:1.35;}
+    .brand-sub{font-size:0.74rem; color:var(--muted);}
 
-    .main-area{min-width:0;display:flex;flex-direction:column;}
-    .topbar{position:sticky;top:0;z-index:40;background:rgba(9,14,26,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+    .active-course-box{
+      background:var(--bg-elev); border:1px solid var(--primary);
+      border-radius:13px; padding:12px 13px; font-size:0.82rem;
+    }
+    .active-course-box small{display:block; color:var(--muted); font-size:0.73rem;}
+    .active-course-box strong{color:var(--text); display:block; margin-top:4px; line-height:1.55;}
+
+    .nav-list{display:flex; flex-direction:column; gap:5px;}
+    .nav-item{
+      width:100%; background:transparent; border:1px solid transparent; color:var(--muted);
+      padding:10px 12px; border-radius:11px; font-family:inherit; font-size:0.85rem; font-weight:700;
+      cursor:pointer; display:flex; align-items:center; justify-content:space-between;
+      text-align:right; transition:0.15s;
+    }
+    .nav-item:hover{background:var(--card-2); color:var(--text);}
+    .nav-item.active{
+      background:linear-gradient(135deg,var(--primary),var(--accent));
+      color:#fff; box-shadow:0 6px 18px rgba(59,130,246,0.28);
+    }
+    .nav-badge{
+      background:var(--bg-elev); color:var(--text);
+      padding:2px 8px; border-radius:999px; font-size:0.72rem; font-weight:800;
+    }
+    .nav-item.active .nav-badge{background:rgba(255,255,255,0.22); color:#fff;}
+    .nav-badge.danger{background:var(--bad); color:#fff;}
+    .nav-badge.inf{background:var(--accent); color:#fff;}
+    .nav-badge.lab{background:var(--ok); color:#fff;}
+
+    .sidebar-footer{
+      margin-top:auto; padding-top:12px; border-top:1px solid var(--border);
+      display:flex; flex-direction:column; gap:8px;
+    }
+
+    .main-area{min-width:0; display:flex; flex-direction:column;}
+    .topbar{
+      position:sticky; top:0; z-index:40;
+      background:rgba(11,17,32,0.94); backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--border);
+      padding:11px 18px; display:flex; align-items:center; justify-content:space-between;
+      gap:10px; flex-wrap:wrap;
+    }
     body.light .topbar{background:rgba(255,255,255,0.96);}
-    .topbar-controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
-    .mobile-nav{display:none;gap:6px;overflow-x:auto;padding:9px 12px;background:var(--card);border-bottom:1px solid var(--border);}
-    .mobile-nav .nav-item{width:auto;white-space:nowrap;padding:7px 11px;font-size:0.8rem;border:1px solid var(--border);}
-    @media(max-width:920px){.app-shell{grid-template-columns:1fr;}.sidebar{display:none;}.mobile-nav{display:flex;}.topbar{padding:9px 12px;}}
+    .topbar-left{display:flex; align-items:center; gap:9px; min-width:0;}
+    .topbar-title{font-weight:800; font-size:0.95rem; line-height:1.4;}
+    .topbar-controls{display:flex; gap:7px; flex-wrap:wrap; align-items:center;}
 
-    .container{max-width:1060px;width:100%;margin:18px auto 80px;padding:0 15px;}
-    .view{display:none;animation:fadeUp 0.2s ease;}
+    .mobile-nav{
+      display:none; gap:7px; overflow-x:auto;
+      padding:10px 12px; background:var(--card); border-bottom:1px solid var(--border);
+    }
+    .mobile-nav .nav-item{width:auto; white-space:nowrap; padding:8px 12px; font-size:0.81rem; border:1px solid var(--border);}
+    @media(max-width:920px){
+      .app-shell{grid-template-columns:1fr;}
+      .sidebar{display:none;}
+      .mobile-nav{display:flex;}
+      .topbar{padding:10px 12px;}
+    }
+
+    .container{max-width:1040px; width:100%; margin:22px auto 90px; padding:0 16px;}
+    @media(max-width:600px){ .container{margin:14px auto 80px; padding:0 11px;} }
+
+    .view{display:none; animation:fadeUp 0.2s ease;}
     .view.active{display:block;}
     @keyframes fadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 
-    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-bottom:18px;}
-    .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px;}
-    .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(295px,1fr));gap:14px;}
-    .stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:6px;}
-    .stat-label{font-size:0.78rem;color:var(--muted);font-weight:700;}
-    .stat-val{font-size:1.6rem;font-weight:800;}
-    .stat-sub{font-size:0.75rem;color:var(--muted);}
-    .progress-outer{width:100%;height:10px;background:var(--bg-elev);border-radius:999px;overflow:hidden;border:1px solid var(--border);}
-    .progress-inner{height:100%;background:linear-gradient(90deg,var(--primary),var(--ok));border-radius:999px;transition:width 0.35s ease;}
+    .card{
+      background:var(--card); border:1px solid var(--border);
+      border-radius:var(--radius); padding:24px; box-shadow:var(--shadow); margin-bottom:20px;
+    }
+    @media(max-width:600px){ .card{padding:17px 15px; margin-bottom:15px;} }
 
-    .hub-section-title{font-size:1rem;font-weight:800;margin:20px 0 10px;display:flex;align-items:center;gap:8px;color:var(--text);}
-    .course-card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:19px;cursor:pointer;transition:0.2s;display:flex;flex-direction:column;gap:11px;position:relative;}
-    .course-card:hover{border-color:var(--primary);transform:translateY(-2px);}
-    .course-card.selected{border-color:var(--ok);box-shadow:0 0 0 3px rgba(16,185,129,0.2);}
-    .course-card.priority{border-color:var(--bad);background:linear-gradient(155deg,var(--card),rgba(239,68,68,0.08));}
-    .course-card.extended{border-color:var(--warn);background:linear-gradient(155deg,var(--card),rgba(245,158,11,0.07));}
-    .course-card.archived{opacity:0.9;border-style:dashed;}
+    .grid-4{display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:14px; margin-bottom:18px;}
+    .grid-2{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px;}
+    .stat-card{
+      background:var(--card); border:1px solid var(--border);
+      border-radius:var(--radius); padding:18px; display:flex; flex-direction:column; gap:7px;
+    }
+    .stat-label{font-size:0.8rem; color:var(--muted); font-weight:700;}
+    .stat-val{font-size:1.65rem; font-weight:800;}
+    .stat-sub{font-size:0.78rem; color:var(--muted);}
 
-    .pill{background:var(--card-2);border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:999px;font-family:inherit;font-size:0.78rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:0.15s;}
+    .progress-outer{width:100%; height:10px; background:var(--bg-elev); border-radius:999px; overflow:hidden; border:1px solid var(--border);}
+    .progress-inner{height:100%; background:linear-gradient(90deg,var(--primary),var(--ok)); border-radius:999px; transition:width 0.35s ease;}
+
+    .hub-section-title{
+      font-size:1.03rem; font-weight:800; margin:24px 0 12px;
+      display:flex; align-items:center; gap:8px; color:var(--text);
+    }
+    .course-card{
+      background:var(--card); border:2px solid var(--border); border-radius:18px;
+      padding:21px; cursor:pointer; transition:0.2s;
+      display:flex; flex-direction:column; gap:13px; position:relative;
+    }
+    .course-card:hover{border-color:var(--primary); transform:translateY(-2px);}
+    .course-card.selected{border-color:var(--ok); box-shadow:0 0 0 3px rgba(16,185,129,0.2);}
+    .course-card.priority{border-color:var(--bad); background:linear-gradient(155deg,var(--card),rgba(239,68,68,0.07));}
+    .course-card.extended{border-color:var(--warn); background:linear-gradient(155deg,var(--card),rgba(245,158,11,0.06));}
+    .course-card.archived{opacity:0.92; border-style:dashed;}
+
+    .pill{
+      background:var(--card-2); border:1px solid var(--border); color:var(--text);
+      padding:6px 13px; border-radius:999px; font-family:inherit;
+      font-size:0.8rem; font-weight:700; cursor:pointer;
+      display:inline-flex; align-items:center; gap:6px; transition:0.15s;
+    }
     .pill:hover{border-color:var(--primary);}
-    .pill.active{background:var(--primary);border-color:var(--primary);color:#fff;}
-    .topic-select{background:var(--card-2);border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:999px;font-family:inherit;font-size:0.78rem;font-weight:700;cursor:pointer;outline:none;max-width:240px;}
+    .pill.active{background:var(--primary); border-color:var(--primary); color:#fff;}
+    .pill.back-btn{border-color:var(--primary); color:var(--text); background:rgba(59,130,246,0.14);}
+    .pill.back-btn:hover{background:var(--primary); color:#fff;}
+
+    .topic-select{
+      background:var(--card-2); border:1px solid var(--border); color:var(--text);
+      padding:7px 13px; border-radius:999px; font-family:inherit;
+      font-size:0.8rem; font-weight:700; cursor:pointer; outline:none; max-width:260px;
+    }
     .topic-select:focus{border-color:var(--primary);}
 
-    .btn{background:var(--primary);color:#fff;border:none;padding:10px 16px;border-radius:11px;font-family:inherit;font-size:0.86rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:0.15s;}
-    .btn:hover:not(:disabled){background:var(--primary-2);transform:translateY(-1px);}
-    .btn:disabled{opacity:0.4;cursor:not-allowed;}
-    .btn-outline{background:transparent;border:1px solid var(--border);color:var(--text);}
-    .btn-outline:hover:not(:disabled){background:var(--card-2);border-color:var(--primary);}
+    .btn{
+      background:var(--primary); color:#fff; border:none;
+      padding:11px 18px; border-radius:12px; font-family:inherit;
+      font-size:0.89rem; font-weight:700; cursor:pointer;
+      display:inline-flex; align-items:center; justify-content:center; gap:8px; transition:0.15s;
+    }
+    .btn:hover:not(:disabled){background:var(--primary-2); transform:translateY(-1px);}
+    .btn:disabled{opacity:0.4; cursor:not-allowed;}
+    .btn-outline{background:transparent; border:1px solid var(--border); color:var(--text);}
+    .btn-outline:hover:not(:disabled){background:var(--card-2); border-color:var(--primary);}
     .btn-ok{background:var(--ok);} .btn-ok:hover:not(:disabled){background:#059669;}
     .btn-bad{background:var(--bad);} .btn-bad:hover:not(:disabled){background:#dc2626;}
-    .btn-warn{background:var(--warn);color:#111;}
+    .btn-warn{background:var(--warn); color:#111;}
     .btn-accent{background:var(--accent);} .btn-accent:hover:not(:disabled){background:#7c3aed;}
 
-    .tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:0.73rem;font-weight:700;}
-    .tag-t1{background:var(--bad-bg);color:#f87171;border:1px solid rgba(239,68,68,0.4);}
-    .tag-t2{background:var(--warn-bg);color:#fbbf24;border:1px solid rgba(245,158,11,0.4);}
-    .tag-t3{background:rgba(59,130,246,0.16);color:#60a5fa;border:1px solid rgba(59,130,246,0.4);}
-    .tag-inf{background:rgba(139,92,246,0.18);color:#c4b5fd;border:1px solid rgba(139,92,246,0.45);}
+    .tag{
+      display:inline-flex; align-items:center; gap:5px;
+      padding:4px 11px; border-radius:999px; font-size:0.75rem; font-weight:700;
+    }
+    .tag-t1{background:var(--bad-bg); color:#f87171; border:1px solid rgba(239,68,68,0.4);}
+    .tag-t2{background:var(--warn-bg); color:#fbbf24; border:1px solid rgba(245,158,11,0.4);}
+    .tag-t3{background:rgba(59,130,246,0.16); color:#60a5fa; border:1px solid rgba(59,130,246,0.4);}
+    .tag-inf{background:rgba(139,92,246,0.18); color:#c4b5fd; border:1px solid rgba(139,92,246,0.45);}
     body.light .tag-t1{color:#b91c1c;} body.light .tag-t2{color:#b45309;} body.light .tag-t3{color:#1d4ed8;} body.light .tag-inf{color:#6d28d9;}
 
-    .de-box{background:var(--de-bg);border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:12px;padding:15px 17px;margin:12px 0;font-size:0.96rem;font-weight:600;line-height:1.7;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
-    .fa-box{background:var(--fa-bg);border:1px solid var(--border);border-right:4px solid var(--accent);border-radius:12px;padding:13px 16px;margin:10px 0 14px;font-size:0.93rem;line-height:1.85;}
-    .speak-btn{background:var(--card-2);border:1px solid var(--border);color:var(--text);width:35px;height:35px;border-radius:9px;cursor:pointer;flex-shrink:0;display:grid;place-items:center;font-size:0.95rem;}
-    .speak-btn:hover{border-color:var(--primary);background:var(--primary);color:#fff;}
+    /* Spacious, Exam-Grade Question & Translation Boxes */
+    .q-stage{
+      padding-top:14px; border-top:1px solid var(--border); margin-top:4px;
+      scroll-margin-top:84px;
+    }
+    .q-meta-row{
+      display:flex; justify-content:space-between; align-items:center;
+      flex-wrap:wrap; gap:8px; margin-bottom:14px;
+    }
+    .de-box{
+      background:var(--de-bg); border:1px solid var(--border); border-left:4px solid var(--primary);
+      border-radius:14px; padding:18px 20px; margin:12px 0 14px;
+      font-size:1.02rem; font-weight:600; line-height:1.72;
+      display:flex; align-items:flex-start; justify-content:space-between; gap:14px;
+      white-space:pre-line;
+    }
+    .de-box-inner{flex:1; min-width:0;}
+    .box-eyebrow{
+      display:block; font-size:0.72rem; font-weight:800; letter-spacing:0.04em;
+      text-transform:uppercase; color:var(--primary); margin-bottom:6px; opacity:0.9;
+    }
+    .fa-box{
+      background:var(--fa-bg); border:1px solid var(--border); border-right:4px solid var(--accent);
+      border-radius:13px; padding:15px 18px; margin:10px 0 18px;
+      font-size:0.94rem; color:var(--text-soft); line-height:1.95; white-space:pre-line;
+    }
+    .speak-btn{
+      background:var(--card-2); border:1px solid var(--border); color:var(--text);
+      width:38px; height:38px; border-radius:10px; cursor:pointer; flex-shrink:0;
+      display:grid; place-items:center; font-size:1rem; transition:0.15s;
+    }
+    .speak-btn:hover{border-color:var(--primary); background:var(--primary); color:#fff;}
 
-    .options-list{display:flex;flex-direction:column;gap:10px;margin-top:14px;}
-    .opt-btn{width:100%;background:var(--bg-elev);border:2px solid var(--border);border-radius:13px;padding:13px 16px;cursor:pointer;color:var(--text);display:flex;flex-direction:column;align-items:stretch;gap:8px;transition:0.15s;}
-    .opt-btn:hover:not(:disabled){border-color:var(--primary);background:var(--card-2);}
-    .opt-btn.correct{border-color:var(--ok)!important;background:var(--ok-bg)!important;}
-    .opt-btn.wrong{border-color:var(--bad)!important;background:var(--bad-bg)!important;}
-    .opt-de{display:flex;align-items:flex-start;gap:10px;font-weight:700;font-size:0.93rem;line-height:1.55;}
-    .opt-letter{min-width:27px;height:27px;border-radius:7px;background:var(--card);border:1px solid var(--border);display:inline-grid;place-items:center;font-size:0.79rem;font-weight:800;flex-shrink:0;}
-    .opt-fa{font-size:0.86rem;color:var(--muted);padding-top:4px;border-top:1px dashed rgba(148,163,184,0.22);line-height:1.75;}
+    /* Clean, Calm, Readable Option Cards */
+    .options-list{display:flex; flex-direction:column; gap:12px; margin-top:16px;}
+    .opt-btn{
+      width:100%; background:var(--bg-elev); border:2px solid var(--border);
+      border-radius:14px; padding:16px 18px; cursor:pointer; color:var(--text);
+      display:flex; flex-direction:column; align-items:stretch; gap:10px;
+      transition:border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+    .opt-btn:hover:not(:disabled){border-color:var(--primary); background:var(--card-2); transform:translateY(-1px);}
+    .opt-btn.correct{border-color:var(--ok)!important; background:var(--ok-bg)!important;}
+    .opt-btn.wrong{border-color:var(--bad)!important; background:var(--bad-bg)!important;}
+    .opt-de{
+      display:flex; align-items:flex-start; gap:12px;
+      font-weight:600; font-size:0.96rem; line-height:1.65;
+    }
+    .opt-letter{
+      min-width:30px; height:30px; border-radius:8px;
+      background:var(--card); border:1px solid var(--border);
+      display:inline-grid; place-items:center; font-size:0.82rem; font-weight:800; flex-shrink:0;
+      margin-top:1px;
+    }
+    .opt-btn.correct .opt-letter{background:var(--ok); border-color:var(--ok); color:#fff;}
+    .opt-btn.wrong .opt-letter{background:var(--bad); border-color:var(--bad); color:#fff;}
+    .opt-fa{
+      font-size:0.88rem; color:var(--muted);
+      padding-top:9px; border-top:1px dashed rgba(148,163,184,0.26); line-height:1.85;
+    }
 
-    .palette{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;padding:10px;background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;max-height:140px;overflow-y:auto;}
-    .pal-dot{width:29px;height:29px;border-radius:7px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-family:'Inter',sans-serif;font-size:0.75rem;font-weight:700;cursor:pointer;display:grid;place-items:center;}
-    .pal-dot.current{border:2px solid var(--primary);color:var(--text);transform:scale(1.06);}
-    .pal-dot.ok{background:var(--ok);color:#fff;border-color:var(--ok);}
-    .pal-dot.bad{background:var(--bad);color:#fff;border-color:var(--bad);}
+    .palette{
+      display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px;
+      padding:11px; background:var(--bg-elev); border:1px solid var(--border);
+      border-radius:12px; max-height:118px; overflow-y:auto;
+    }
+    .pal-dot{
+      width:31px; height:31px; border-radius:8px; border:1px solid var(--border);
+      background:var(--card); color:var(--muted);
+      font-family:'Inter',sans-serif; font-size:0.76rem; font-weight:700;
+      cursor:pointer; display:grid; place-items:center; transition:0.12s;
+    }
+    .pal-dot:hover{border-color:var(--primary); color:var(--text);}
+    .pal-dot.current{border:2px solid var(--primary); color:var(--text); transform:scale(1.07); font-weight:800;}
+    .pal-dot.ok{background:var(--ok); color:#fff; border-color:var(--ok);}
+    .pal-dot.bad{background:var(--bad); color:#fff; border-color:var(--bad);}
 
     /* Deep Mistake Coach Box */
-    .explain-box{margin-top:16px;padding:18px;border-radius:14px;border:1px solid var(--border);display:none;}
-    .explain-box.show{display:block;animation:fadeUp 0.2s;}
-    .explain-box.is-ok{background:var(--ok-bg);border-color:var(--ok);}
-    .explain-box.is-bad{background:var(--bad-bg);border-color:var(--bad);}
-    .explain-box.is-neutral{background:var(--bg-elev);border-color:var(--primary);}
-    .coach-step{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 16px;margin-top:11px;font-size:0.91rem;line-height:1.85;}
+    .explain-box{
+      margin-top:20px; padding:20px; border-radius:15px;
+      border:1px solid var(--border); display:none;
+    }
+    .explain-box.show{display:block; animation:fadeUp 0.2s;}
+    .explain-box.is-ok{background:var(--ok-bg); border-color:var(--ok);}
+    .explain-box.is-bad{background:var(--bad-bg); border-color:var(--bad);}
+    .explain-box.is-neutral{background:var(--bg-elev); border-color:var(--primary);}
+    .coach-head{font-weight:800; font-size:1.03rem; margin-bottom:12px; line-height:1.6;}
+    .coach-step{
+      background:var(--card); border:1px solid var(--border);
+      border-radius:13px; padding:15px 18px; margin-top:13px;
+      font-size:0.93rem; line-height:1.95;
+    }
     .coach-step.trap{border-right:4px solid var(--bad);}
     .coach-step.right{border-right:4px solid var(--ok);}
     .coach-step.hook{border-right:4px solid var(--warn);}
-    .coach-title{display:block;font-weight:800;margin-bottom:5px;font-size:0.93rem;}
+    .coach-title{display:block; font-weight:800; margin-bottom:8px; font-size:0.95rem; color:var(--text);}
+    .coach-quote{
+      font-weight:700; padding:10px 13px; background:var(--bg-elev);
+      border-radius:9px; margin:8px 0; line-height:1.6;
+    }
+    .coach-de-note{
+      font-size:0.87rem; color:var(--text-soft); margin:10px 0;
+      padding:9px 12px; border-left:3px solid var(--primary);
+      background:var(--bg-elev); border-radius:8px; line-height:1.65;
+    }
 
-    .learn-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:14px;overflow:hidden;}
-    .learn-head{width:100%;background:var(--card);border:none;color:var(--text);padding:16px 19px;font-family:inherit;font-size:0.97rem;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:right;}
+    /* Learn Modules */
+    .learn-item{
+      background:var(--card); border:1px solid var(--border);
+      border-radius:var(--radius); margin-bottom:16px; overflow:hidden;
+    }
+    .learn-head{
+      width:100%; background:var(--card); border:none; color:var(--text);
+      padding:18px 20px; font-family:inherit; font-size:1rem; font-weight:800;
+      cursor:pointer; display:flex; justify-content:space-between; align-items:center;
+      gap:12px; text-align:right; line-height:1.55;
+    }
     .learn-head:hover{background:var(--card-2);}
-    .learn-body{display:none;padding:0 19px 19px;border-top:1px solid var(--border);}
+    .learn-body{display:none; padding:6px 20px 22px; border-top:1px solid var(--border);}
     .learn-item.open .learn-body{display:block;}
-    .block-box{background:var(--bg-elev);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-top:12px;}
-    .block-box h4{color:var(--primary);margin-bottom:7px;font-size:0.95rem;}
-    .alt-explain{display:none;margin-top:13px;padding:15px 17px;border-radius:12px;border:1px dashed var(--warn);background:var(--warn-bg);line-height:1.9;}
-    .alt-explain.show{display:block;animation:fadeUp 0.2s;}
-    .story-explain{display:none;margin-top:11px;padding:15px 17px;border-radius:12px;border:1px dashed var(--accent);background:rgba(139,92,246,0.12);line-height:1.9;}
-    .story-explain.show{display:block;animation:fadeUp 0.2s;}
-    .chip{display:inline-block;background:rgba(59,130,246,0.16);border:1px solid rgba(59,130,246,0.35);color:#93c5fd;padding:1px 8px;border-radius:7px;font-family:'Inter',sans-serif;font-size:0.82rem;font-weight:700;direction:ltr;margin:0 2px;}
-    body.light .chip{color:#1d4ed8;}
 
-    .cheat-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:0.85rem;}
-    .cheat-table th,.cheat-table td{border:1px solid var(--border);padding:9px 11px;text-align:right;vertical-align:top;line-height:1.7;}
-    .cheat-table th{background:var(--bg-elev);color:var(--primary);font-weight:800;}
+    .block-box{
+      background:var(--bg-elev); border:1px solid var(--border);
+      border-radius:13px; padding:17px 19px; margin-top:14px; line-height:1.95;
+    }
+    .block-box h4{color:var(--primary); margin-bottom:10px; font-size:0.98rem; font-weight:800;}
+    .alt-explain{
+      display:none; margin-top:15px; padding:17px 19px; border-radius:13px;
+      border:1px dashed var(--warn); background:var(--warn-bg); line-height:1.95;
+    }
+    .alt-explain.show{display:block; animation:fadeUp 0.2s;}
+    .story-explain{
+      display:none; margin-top:13px; padding:17px 19px; border-radius:13px;
+      border:1px dashed var(--accent); background:rgba(139,92,246,0.12); line-height:1.95;
+    }
+    .story-explain.show{display:block; animation:fadeUp 0.2s;}
 
-    /* Interactive Netzplan Lab Visual Styles */
+    .chip{
+      display:inline-block; background:rgba(59,130,246,0.15);
+      border:1px solid rgba(59,130,246,0.34); color:#93c5fd;
+      padding:1px 8px; border-radius:7px; font-family:'Inter',sans-serif;
+      font-size:0.83rem; font-weight:700; direction:ltr; margin:1px 3px; line-height:1.5;
+    }
+    body.light .chip{color:#1d4ed8; background:rgba(59,130,246,0.1);}
+
+    /* Clean Spacious Tables */
+    .table-wrap{overflow-x:auto; margin:12px 0 18px; border-radius:12px; border:1px solid var(--border);}
+    .cheat-table{width:100%; border-collapse:collapse; margin-top:10px; font-size:0.89rem;}
+    .table-wrap .cheat-table{margin-top:0;}
+    .cheat-table th,.cheat-table td{
+      border:1px solid var(--border); padding:12px 14px;
+      text-align:right; vertical-align:top; line-height:1.85;
+    }
+    .cheat-table tr:nth-child(even) td{background:rgba(148,163,184,0.04);}
+    .cheat-table th{background:var(--bg-elev); color:var(--primary); font-weight:800;}
+
+    /* Interactive Netzplan Lab Visual Styles (100% Preserved) */
     .np-canvas-scroll{overflow-x:auto;background:var(--bg-elev);border:1px solid var(--border);border-radius:14px;padding:12px 6px;direction:ltr;}
     .np-canvas{position:relative;margin:0 auto;}
     .np-svg{position:absolute;top:0;left:0;pointer-events:none;z-index:1;}
@@ -179,36 +405,72 @@
     .np-inp.np-ok{background:var(--ok-bg)!important;border:1.5px solid var(--ok)!important;color:var(--ok)!important;}
     .np-inp.np-bad{background:var(--bad-bg)!important;border:1.5px solid var(--bad)!important;color:#f87171!important;}
 
-    .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;}
-    .match-col{display:flex;flex-direction:column;gap:8px;}
-    .match-btn{width:100%;min-height:58px;background:var(--bg-elev);border:2px solid var(--border);border-radius:12px;padding:10px 13px;color:var(--text);font-size:0.85rem;font-weight:600;cursor:pointer;display:flex;align-items:center;transition:0.15s;line-height:1.55;}
-    @media(max-width:560px){.match-btn{font-size:0.77rem;padding:8px;min-height:50px;}}
+    .match-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px;}
+    .match-col{display:flex; flex-direction:column; gap:10px;}
+    .match-btn{
+      width:100%; min-height:62px; background:var(--bg-elev); border:2px solid var(--border);
+      border-radius:13px; padding:12px 14px; color:var(--text); font-size:0.88rem; font-weight:600;
+      cursor:pointer; display:flex; align-items:center; transition:0.15s; line-height:1.65;
+    }
+    @media(max-width:560px){.match-btn{font-size:0.8rem; padding:9px; min-height:54px;}}
     .match-btn:hover:not(.matched){border-color:var(--primary);}
-    .match-btn.selected{border-color:var(--accent);background:rgba(139,92,246,0.22);}
-    .match-btn.matched{border-color:var(--ok);background:var(--ok-bg);opacity:0.55;cursor:default;}
-    .match-btn.shake{border-color:var(--bad);background:var(--bad-bg);animation:shake 0.35s;}
+    .match-btn.selected{border-color:var(--accent); background:rgba(139,92,246,0.22);}
+    .match-btn.matched{border-color:var(--ok); background:var(--ok-bg); opacity:0.55; cursor:default;}
+    .match-btn.shake{border-color:var(--bad); background:var(--bad-bg); animation:shake 0.35s;}
     @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 
-    .text-input{width:100%;max-width:380px;padding:10px 14px;border-radius:10px;border:2px solid var(--border);background:var(--bg-elev);color:var(--text);font-family:'Inter',sans-serif;font-size:0.96rem;font-weight:700;direction:ltr;outline:none;}
+    .text-input{
+      width:100%; max-width:390px; padding:11px 15px; border-radius:11px;
+      border:2px solid var(--border); background:var(--bg-elev); color:var(--text);
+      font-family:'Inter',sans-serif; font-size:0.98rem; font-weight:700; direction:ltr; outline:none;
+    }
     .text-input:focus{border-color:var(--primary);}
-    .word-bank{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;direction:ltr;}
-    .word-chip{background:var(--card-2);border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:9px;font-family:'Inter',sans-serif;font-size:0.83rem;font-weight:700;cursor:pointer;}
-    .word-chip:hover{background:var(--primary);border-color:var(--primary);color:#fff;}
-    .open-area{width:100%;min-height:115px;padding:13px;border-radius:12px;border:1px solid var(--border);background:var(--bg-elev);color:var(--text);font-family:inherit;font-size:0.92rem;margin-top:10px;resize:vertical;line-height:1.8;}
+    .word-bank{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; direction:ltr;}
+    .word-chip{
+      background:var(--card-2); border:1px solid var(--border); color:var(--text);
+      padding:7px 14px; border-radius:10px; font-family:'Inter',sans-serif;
+      font-size:0.85rem; font-weight:700; cursor:pointer; transition:0.15s;
+    }
+    .word-chip:hover{background:var(--primary); border-color:var(--primary); color:#fff;}
+    .open-area{
+      width:100%; min-height:130px; padding:15px; border-radius:13px;
+      border:1px solid var(--border); background:var(--bg-elev); color:var(--text);
+      font-family:inherit; font-size:0.94rem; margin-top:12px; resize:vertical; line-height:1.85;
+    }
 
-    .flash-scene{perspective:1100px;max-width:660px;margin:16px auto;height:315px;cursor:pointer;}
-    .flash-card{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 0.5s cubic-bezier(.2,.8,.2,1);}
+    .flash-scene{perspective:1100px; max-width:680px; margin:18px auto; height:330px; cursor:pointer;}
+    .flash-card{width:100%; height:100%; position:relative; transform-style:preserve-3d; transition:transform 0.5s cubic-bezier(.2,.8,.2,1);}
     .flash-card.flipped{transform:rotateY(180deg);}
-    .flash-face{position:absolute;inset:0;backface-visibility:hidden;background:var(--card-2);border:2px solid var(--border);border-radius:20px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:var(--shadow);overflow-y:auto;}
-    .flash-back{transform:rotateY(180deg);border-color:var(--accent);background:linear-gradient(155deg,var(--card),var(--fa-bg));}
+    .flash-face{
+      position:absolute; inset:0; backface-visibility:hidden; background:var(--card-2);
+      border:2px solid var(--border); border-radius:20px; padding:26px;
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+      text-align:center; box-shadow:var(--shadow); overflow-y:auto;
+    }
+    .flash-back{transform:rotateY(180deg); border-color:var(--accent); background:linear-gradient(155deg,var(--card),var(--fa-bg));}
 
-    .topic-row{margin-bottom:10px;}
-    .topic-top{display:flex;justify-content:space-between;font-size:0.83rem;font-weight:700;margin-bottom:4px;}
-    .sync-textarea{width:100%;height:92px;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--bg-elev);color:var(--text);font-family:monospace;font-size:0.77rem;direction:ltr;}
-    .q-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--border);}
-    .timer-badge{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn);padding:5px 12px;border-radius:999px;font-family:'Inter',sans-serif;font-weight:800;font-size:0.86rem;}
-    .toast{position:fixed;bottom:18px;left:18px;background:var(--card);border:1px solid var(--primary);color:var(--text);padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);font-size:0.85rem;font-weight:700;z-index:999;opacity:0;pointer-events:none;transform:translateY(10px);transition:0.22s;}
-    .toast.show{opacity:1;transform:translateY(0);}
+    .topic-row{margin-bottom:12px;}
+    .topic-top{display:flex; justify-content:space-between; font-size:0.85rem; font-weight:700; margin-bottom:5px; gap:8px;}
+    .sync-textarea{
+      width:100%; height:96px; padding:12px; border-radius:11px;
+      border:1px solid var(--border); background:var(--bg-elev); color:var(--text);
+      font-family:monospace; font-size:0.79rem; direction:ltr;
+    }
+    .q-footer{
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+      gap:10px; margin-top:22px; padding-top:16px; border-top:1px solid var(--border);
+    }
+    .timer-badge{
+      background:var(--warn-bg); color:var(--warn); border:1px solid var(--warn);
+      padding:6px 13px; border-radius:999px; font-family:'Inter',sans-serif; font-weight:800; font-size:0.88rem;
+    }
+    .toast{
+      position:fixed; bottom:20px; left:20px; background:var(--card); border:1px solid var(--primary);
+      color:var(--text); padding:12px 18px; border-radius:13px; box-shadow:var(--shadow);
+      font-size:0.87rem; font-weight:700; z-index:999; opacity:0; pointer-events:none;
+      transform:translateY(10px); transition:0.22s;
+    }
+    .toast.show{opacity:1; transform:translateY(0);}
   </style>
 </head>
 <body>
@@ -218,21 +480,21 @@
     <div class="brand" onclick="switchTab('courses')">
       <div class="brand-icon">🎓</div>
       <div>
-        <div class="brand-title">Azubi Studio V4.5</div>
-        <div class="brand-sub">BBS GuT Trier • Multi-Kurs</div>
+        <div class="brand-title">Azubi Studio V4.6</div>
+        <div class="brand-sub">BBS GuT Trier • Multi-Kurs Pro</div>
       </div>
     </div>
 
     <div class="active-course-box">
       <small>درس فعال الان:</small>
       <strong id="sidebarCourseName">در حال بارگذاری...</strong>
-      <button class="pill" style="margin-top:7px;width:100%;justify-content:center;" onclick="switchTab('courses')">🗂️ تغییر درس / باکس امتحان</button>
+      <button class="pill" style="margin-top:8px;width:100%;justify-content:center;" onclick="switchTab('courses')">🗂️ تغییر درس / باکس امتحان</button>
     </div>
 
     <div class="nav-list" id="desktopNav"></div>
 
     <div class="sidebar-footer">
-      <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--muted);padding:0 4px;">
+      <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--muted);padding:0 4px;">
         <span>🔥 کمبو: <strong id="comboTxt" style="color:var(--warn);">0</strong></span>
         <span>⭐ XP: <strong id="xpTxt" style="color:var(--ok);">0</strong></span>
       </div>
@@ -242,7 +504,10 @@
 
   <div class="main-area">
     <div class="topbar">
-      <div style="font-weight:800;font-size:0.93rem;" id="topbarTitle">🗂️ انتخاب درس و باکس امتحان</div>
+      <div class="topbar-left">
+        <button class="pill back-btn" id="btnBackTop" style="display:none;" onclick="goBackStep()" title="برگشت به مرحله قبل">↩️ بازگشت</button>
+        <div class="topbar-title" id="topbarTitle">🗂️ انتخاب درس و باکس امتحان</div>
+      </div>
       <div class="topbar-controls">
         <button class="pill" id="btnPomo" onclick="togglePomodoro()">🍅 25:00</button>
         <button class="pill active" id="btnLang" onclick="toggleLang()">🇮🇷+🇩🇪 دوزبانه</button>
@@ -256,24 +521,27 @@
     <div class="container">
       <div id="missingDataBanner" class="card" style="display:none;border-color:var(--bad);background:var(--bad-bg);">
         <h3>⚠️ فایل‌های درس پیدا نشدند!</h3>
-        <p style="margin-top:6px;">مطمئن شو فایل‌های <code>course_*.js</code> و <code>netzplan_lab.js</code> دقیقاً کنار <code>index.html</code> ذخیره شده باشن، بعد صفحه رو Refresh کن.</p>
+        <p style="margin-top:8px;">مطمئن شو فایل‌های <code>course_*.js</code> و <code>netzplan_lab.js</code> دقیقاً کنار <code>index.html</code> ذخیره شده باشن، بعد صفحه رو Refresh کن.</p>
       </div>
 
       <!-- 0. COURSE SELECTOR HOME -->
       <section id="view-courses" class="view active">
         <div class="card">
-          <h2>🗂️ مرکز امتحان‌های پنج‌شنبه و آرشیو (Multi-Course Hub V4.5)</h2>
-          <p class="fa-hideable" style="font-size:0.89rem;color:var(--muted);margin-top:8px;">
-            برای هر دو امتحان پنج‌شنبه (<strong>SK WiL</strong> و <strong>LF02 Netzplan</strong>) دو حالت داری: اول باکس‌های <strong>🔴 قرمز</strong> رو ۱۰۰٪ ببند (دقیقاً مطابق جزوه‌های معلم + <strong>آزمایشگاه ۴-حالته Netzplan</strong>!)، بعد برو سراغ باکس‌های <strong>🟡 زرد</strong> (سرفصل جامع ۵–۶ ماه اول + IHK) تا هیچ غافلگیری‌ای سر جلسه نباشه. هر وقت هم خواستی فقط آلمانی تمرین کنی، دکمه <strong>«🇮🇷+🇩🇪 دوزبانه»</strong> بالا رو بزن تا فارسی تو کل اپ مخفی شه!
+          <h2>🗂️ مرکز امتحان‌ها و آرشیو (Multi-Course Hub V4.6)</h2>
+          <p class="fa-hideable" style="font-size:0.92rem;color:var(--text-soft);margin-top:10px;">
+            برای امتحان‌ها دو سطح داری: اول باکس‌های <strong>🔴 قرمز</strong> رو ۱۰۰٪ ببند (دقیقاً مطابق جزوه‌های معلم + آزمایشگاه ۴-حالته Netzplan)، بعد برو سراغ باکس‌های <strong>🟡 زرد</strong> (سرفصل جامع ۵–۶ ماه اول + IHK).
+          </p>
+          <p class="fa-hideable" style="font-size:0.86rem;color:var(--muted);margin-top:6px;">
+            هر وقت خواستی مثل جلسه واقعی فقط آلمانی تمرین کنی، دکمه <strong>«🇮🇷+🇩🇪 دوزبانه»</strong> بالا رو بزن تا فارسی تو کل اپ مخفی شه. دکمه <strong>Back گوشی/مرورگر</strong> هم حالا دقیقاً مرحله‌به‌مرحله برت می‌گردونه عقب!
           </p>
         </div>
 
         <div id="coursesHubContainer"></div>
 
-        <div class="card" style="margin-top:18px;">
-          <h3 style="margin-bottom:8px;">⌨️ میانبرهای سریع لپ‌تاپ (در تست‌ها، مولد نامحدود و جای خالی)</h3>
-          <p style="font-size:0.84rem;color:var(--muted);">
-            توی تست و مولد نامحدود: کلیدهای <span class="chip">1</span> <span class="chip">2</span> <span class="chip">3</span> <span class="chip">4</span> انتخاب گزینه • <span class="chip">Enter</span> سوال بعدی • <span class="chip">S</span> تلفظ صوتی آلمانی 🔊 • توی جای خالی: <span class="chip">Enter</span> بررسی جواب • توی فلش‌کارت: <span class="chip">Space</span> برگرداندن کارت!
+        <div class="card" style="margin-top:20px;">
+          <h3 style="margin-bottom:8px;">⌨️ میانبرهای سریع کیبورد</h3>
+          <p style="font-size:0.87rem;color:var(--muted);">
+            توی تست و مولد نامحدود: <span class="chip">1</span> <span class="chip">2</span> <span class="chip">3</span> <span class="chip">4</span> انتخاب گزینه • <span class="chip">Enter</span> سوال بعدی (با اسکرول به بالای سوال) • <span class="chip">S</span> تلفظ صوتی آلمانی 🔊 • توی جای خالی: <span class="chip">Enter</span> بررسی جواب • توی فلش‌کارت: <span class="chip">Space</span> برگرداندن کارت.
           </p>
         </div>
       </section>
@@ -305,19 +573,20 @@
         <div class="grid-2">
           <div class="card">
             <h3 style="margin-bottom:8px;" id="dashCourseTitle">🚀 مسیر مطالعه</h3>
-            <p style="font-size:0.86rem;color:var(--muted);margin-bottom:13px;" id="dashCourseDesc"></p>
-            <div style="display:flex;flex-direction:column;gap:9px;">
-              <button class="btn btn-ok" id="dashNpLabBtn" style="display:none;" onclick="switchTab('nplab')">🕸️ آزمایشگاه تعاملی Netzplan (خالی / نصفه / ایراددار / تأخیر!) 🔥</button>
-              <button class="btn" onclick="switchTab('learn')">۱. آموزش خودمونی (با دکمه «هنوز نفهمیدم 😕») 📚</button>
+            <p style="font-size:0.89rem;color:var(--muted);margin-bottom:15px;" id="dashCourseDesc"></p>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <button class="btn btn-ok" id="dashNpLabBtn" style="display:none;" onclick="switchTab('nplab')">🕸️ آزمایشگاه تعاملی Netzplan (خالی / نصفه / ایراددار / تأخیر)</button>
+              <button class="btn" onclick="switchTab('learn')">۱. آموزش خودمونی (۳ سطح توضیح) 📚</button>
               <button class="btn btn-ok" onclick="switchTab('mc')">۲. تست‌های استاندارد امتحان 🎯</button>
               <button class="btn btn-accent" onclick="switchTab('infinite')">۳. مولد نامحدود سوالات همین درس ♾️</button>
               <button class="btn btn-warn" onclick="switchTab('sim')">۴. شبیه‌ساز امتحان با تایمر و نمره ۱–۶ ⏱️</button>
-              <button class="btn btn-outline" onclick="switchTab('cheat')">۵. خلاصه تک‌صفحه‌ای شب امتحان 📋</button>
-              <button class="btn btn-bad" onclick="switchTab('mistakes')">۶. فقط اشتباهات من 🚨</button>
+              <button class="btn btn-outline" onclick="switchTab('open')">۵. سوالات تشریحی و کیس‌های کاربردی 📝</button>
+              <button class="btn btn-outline" onclick="switchTab('cheat')">۶. خلاصه تک‌صفحه‌ای شب امتحان 📋</button>
+              <button class="btn btn-bad" onclick="switchTab('mistakes')">۷. فقط اشتباهات من 🚨</button>
             </div>
           </div>
           <div class="card">
-            <h3 style="margin-bottom:12px;">🎯 درصد تسلط به تفکیک موضوعات این درس</h3>
+            <h3 style="margin-bottom:14px;">🎯 درصد تسلط به تفکیک مباحث</h3>
             <div id="topicBreakdown"></div>
           </div>
         </div>
@@ -326,9 +595,9 @@
       <!-- 2. LEARN (3-LEVEL EXPLANATION ENGINE) -->
       <section id="view-learn" class="view">
         <div class="card">
-          <h2>📚 آموزش خیلی خودمونی (۳ سطح توضیح!)</h2>
-          <p class="fa-hideable" style="font-size:0.86rem;color:var(--muted);margin-top:6px;">
-            اگه توضیح اول برات گنگ بود، اصلاً نگران نشو! زیر هر درسنامه دکمه <strong>«😕 هنوز نفهمیدم، ساده‌تر بگو!»</strong> هست که با مثال روزمره و داستان واقعی دوباره برات توضیح میده!
+          <h2>📚 آموزش خودمونی و ساختاریافته (۳ سطح توضیح)</h2>
+          <p class="fa-hideable" style="font-size:0.9rem;color:var(--muted);margin-top:8px;">
+            زیر هر درسنامه دکمه <strong>«😕 هنوز نفهمیدم، ساده‌تر بگو!»</strong> هست تا با مثال روزمره و داستان واقعی سر جلسه کاملاً برات جا بیفته.
           </p>
         </div>
         <div id="learnContainer"></div>
@@ -347,39 +616,39 @@
       <!-- 4. MULTIPLE CHOICE -->
       <section id="view-mc" class="view">
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;" id="mcFilterBar">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;" id="mcFilterBar">
               <button class="pill active" data-f="all" onclick="setMcFilter('all')">همه</button>
-              <button class="pill" data-f="1" onclick="setMcFilter('1')">🔴 سطح ۱: حیاتی</button>
-              <button class="pill" data-f="2" onclick="setMcFilter('2')">🟡 سطح ۲: پرتکرار</button>
-              <button class="pill" data-f="3" onclick="setMcFilter('3')">🔵 سطح ۳: تکمیلی</button>
-              <button class="pill" data-f="unanswered" onclick="setMcFilter('unanswered')">🆕 فقط جواب‌نداده‌ها</button>
+              <button class="pill" data-f="1" onclick="setMcFilter('1')">🔴 حیاتی</button>
+              <button class="pill" data-f="2" onclick="setMcFilter('2')">🟡 پرتکرار</button>
+              <button class="pill" data-f="3" onclick="setMcFilter('3')">🔵 تکمیلی</button>
+              <button class="pill" data-f="unanswered" onclick="setMcFilter('unanswered')">🆕 جواب‌نداده‌ها</button>
               <select id="mcTopicSelect" class="topic-select" onchange="setMcTopic(this.value)">
                 <option value="all">📂 همه مباحث</option>
               </select>
             </div>
-            <span id="mcCounter" style="font-weight:800;font-size:0.85rem;color:var(--muted);"></span>
+            <span id="mcCounter" style="font-weight:800;font-size:0.88rem;color:var(--muted);"></span>
           </div>
           <div class="palette" id="mcPalette"></div>
-          <div id="mcArea"></div>
+          <div id="mcArea" class="q-stage"></div>
         </div>
       </section>
 
       <!-- 5. INFINITE GENERATOR -->
       <section id="view-infinite" class="view">
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
             <div>
               <h2>♾️ مولد نامحدود سوالات دقیق همین درس</h2>
-              <p class="fa-hideable" style="font-size:0.85rem;color:var(--muted);" id="infSubtitle">سوال‌های محاسباتی و پرونده‌ای جدید، دقیقاً مطابق سرفصل درس فعال!</p>
+              <p class="fa-hideable" style="font-size:0.88rem;color:var(--muted);margin-top:4px;" id="infSubtitle">سوال‌های پرونده‌ای و محاسباتی تازه، دقیقاً مطابق سرفصل درس فعال</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-accent" onclick="generateInfiniteBatch(20,'course')">🎲 ساخت ۲۰ سوال جدید (دقیقاً از این درس)</button>
+              <button class="btn btn-accent" onclick="generateInfiniteBatch(20,'course')">🎲 ۲۰ سوال جدید (همه مباحث درس)</button>
               <button class="btn btn-outline" onclick="generateInfiniteBatch(20,'calc')">🧮 فقط محاسباتی و پرونده‌ای</button>
             </div>
           </div>
           <div id="infPalette" class="palette"></div>
-          <div id="infArea"></div>
+          <div id="infArea" class="q-stage"></div>
         </div>
       </section>
 
@@ -387,8 +656,8 @@
       <section id="view-sim" class="view">
         <div class="card" id="simIntro">
           <h2>⏱️ شبیه‌ساز امتحان واقعی (Klassenarbeit / IHK-Modus)</h2>
-          <p class="fa-hideable" style="color:var(--muted);margin:10px 0 14px;">
-            ۲۰ سوال جدی دقیقاً از <strong>درس فعال الان</strong> (۱۵ سوال منتخب + ۵ پرونده جدید از مولد اختصاصی همین درس!) در ۲۰ دقیقه، با گزینه‌های کاملاً تصادفی و نمره ۱ تا ۶ آلمان طبق کلید <strong>BBS GuT Trier</strong>. در پایان، برای تک‌تک اشتباهاتت توضیح کامل مربی خطاها نمایش داده میشه!
+          <p class="fa-hideable" style="color:var(--text-soft);margin:12px 0 18px;">
+            ۲۰ سوال جدی دقیقاً از <strong>درس فعال الان</strong> (۱۵ سوال منتخب + ۵ پرونده جدید از مولد اختصاصی همین درس) در ۲۰ دقیقه، با گزینه‌های تصادفی و نمره ۱ تا ۶ آلمان طبق کلید <strong>BBS GuT Trier</strong>.
           </p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button class="btn btn-ok" onclick="startSim(false)">شروع امتحان واقعی (دوزبانه) ▶️</button>
@@ -402,15 +671,15 @@
       <!-- 7. MATCHING -->
       <section id="view-match" class="view">
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
             <div>
               <h2>🧩 جفت‌کردن کارت‌ها (سبک Quizlet)</h2>
-              <p class="fa-hideable" style="font-size:0.84rem;color:var(--muted);">اول کارت آلمانی رو بزن و بعد معادل درستش رو انتخاب کن.</p>
+              <p class="fa-hideable" style="font-size:0.87rem;color:var(--muted);margin-top:4px;">اول کارت آلمانی را بزن و بعد معادل درستش را انتخاب کن.</p>
             </div>
             <button class="btn btn-outline" onclick="renderMatch()">🔄 چیدمان جدید</button>
           </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;" id="matchDeckTabs"></div>
-          <div style="display:flex;justify-content:space-between;font-size:0.85rem;font-weight:700;">
+          <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px;" id="matchDeckTabs"></div>
+          <div style="display:flex;justify-content:space-between;font-size:0.88rem;font-weight:700;">
             <span id="matchProg" style="color:var(--ok);"></span>
             <span id="matchErr" style="color:var(--bad);"></span>
           </div>
@@ -421,24 +690,24 @@
       <!-- 8. CLOZE -->
       <section id="view-cloze" class="view">
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
             <h2>✍️ جای خالی امتحانی (Lückentext)</h2>
-            <span id="clozeCounter" style="font-weight:800;color:var(--muted);font-size:0.85rem;"></span>
+            <span id="clozeCounter" style="font-weight:800;color:var(--muted);font-size:0.88rem;"></span>
           </div>
           <div class="palette" id="clozePalette"></div>
-          <div id="clozeArea"></div>
+          <div id="clozeArea" class="q-stage"></div>
         </div>
       </section>
 
       <!-- 9. OPEN EXAM -->
       <section id="view-open" class="view">
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-            <h2>📝 تشریحی Klassenarbeit (با بارم و پاسخ نمونه)</h2>
-            <span id="openCounter" style="font-weight:800;color:var(--muted);font-size:0.85rem;"></span>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <h2>📝 سوالات تشریحی و کاربردی Klassenarbeit</h2>
+            <span id="openCounter" style="font-weight:800;color:var(--muted);font-size:0.88rem;"></span>
           </div>
           <div class="palette" id="openPalette"></div>
-          <div id="openArea"></div>
+          <div id="openArea" class="q-stage"></div>
         </div>
       </section>
 
@@ -446,10 +715,10 @@
       <section id="view-flash" class="view">
         <div class="card" style="text-align:center;">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <h2>🃏 فلش‌کارت هوشمند (جعبه لایتنر / Anki)</h2>
-            <div style="display:flex;gap:6px;align-items:center;">
+            <h2>🃏 فلش‌کارت هوشمند (جعبه لایتنر)</h2>
+            <div style="display:flex;gap:7px;align-items:center;">
               <button class="pill" id="btnFlashOnlyHard" onclick="toggleFlashHardOnly()">فقط بلدنشده‌ها 🔁</button>
-              <span id="flashCounter" style="font-weight:800;color:var(--muted);font-size:0.85rem;"></span>
+              <span id="flashCounter" style="font-weight:800;color:var(--muted);font-size:0.88rem;"></span>
             </div>
           </div>
           <div class="flash-scene" onclick="flipFlash()">
@@ -458,7 +727,7 @@
               <div class="flash-face flash-back" id="flashBack"></div>
             </div>
           </div>
-          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <div style="display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:14px;">
             <button class="btn btn-outline" onclick="stepFlash(-1)">➡️ قبلی</button>
             <button class="btn btn-bad" onclick="rateFlash(false)">🔁 سخت بود (بیار جلو)</button>
             <button class="btn btn-ok" onclick="rateFlash(true)">✅ کامل بلدم</button>
@@ -470,17 +739,17 @@
       <!-- 11. MISTAKES BANK -->
       <section id="view-mistakes" class="view">
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
             <div>
               <h2>🚨 بانک هوشمند اشتباهات من</h2>
-              <p class="fa-hideable" style="font-size:0.85rem;color:var(--muted);">تمام اشتباهات این درس (شامل اشتباهات مولد نامحدود و شبیه‌ساز) اینجا جمع شده. با اولین جواب درست خودکار پاک میشه!</p>
+              <p class="fa-hideable" style="font-size:0.88rem;color:var(--muted);margin-top:4px;">تمام اشتباهات این درس اینجا جمع شده؛ با اولین جواب درست خودکار پاک میشه.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="pill" id="btnMistScope" onclick="toggleMistScope()">فقط این درس / همه درس‌ها</button>
               <button class="btn btn-bad" id="btnRunMistakes" onclick="startMistakesSession()">🔥 شروع آزمون فقط از اشتباهات</button>
             </div>
           </div>
-          <div id="mistakesSessionBox" style="display:none;margin-bottom:16px;padding:16px;border:2px solid var(--bad);border-radius:14px;background:var(--bg-elev);"></div>
+          <div id="mistakesSessionBox" style="display:none;margin-bottom:18px;padding:18px;border:2px solid var(--bad);border-radius:15px;background:var(--bg-elev);scroll-margin-top:84px;"></div>
           <div id="mistakesList"></div>
         </div>
       </section>
@@ -489,20 +758,20 @@
       <section id="view-sync" class="view">
         <div class="card">
           <h2>☁️ همگام‌سازی پیشرفت بین لپ‌تاپ و گوشی</h2>
-          <p style="font-size:0.88rem;color:var(--muted);margin:8px 0 14px;">فایل <code>LF1_SkWil_Backup.json</code> و کد Base64 قبلیت ۱۰۰٪ با نسخه V4.5 سازگاره و هیچی از پیشرفتت پاک نمیشه!</p>
+          <p style="font-size:0.9rem;color:var(--muted);margin:10px 0 16px;">فایل <code>LF1_SkWil_Backup.json</code> و کد Base64 قبلیت ۱۰۰٪ با نسخه V4.6 سازگاره و هیچی از پیشرفتت پاک نمیشه.</p>
           <div class="block-box">
             <h4>۱. انتقال ۱-کلیکی با کد همگام‌سازی</h4>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
               <button class="btn btn-ok" onclick="generateSyncCode()">📋 ساخت و کپی کد پیشرفت من</button>
             </div>
             <textarea class="sync-textarea" id="syncCodeBox" placeholder="کد پیشرفت رو اینجا پیست کن..."></textarea>
-            <div style="margin-top:8px;">
+            <div style="margin-top:10px;">
               <button class="btn" onclick="applySyncCode()">📥 بازیابی پیشرفت از این کد</button>
             </div>
           </div>
           <div class="block-box">
             <h4>۲. ذخیره / بازیابی فایل بکاپ (.json)</h4>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:10px;">
               <button class="btn btn-outline" onclick="exportJson()">⬇️ دانلود بکاپ جدید</button>
               <button class="btn btn-outline" onclick="document.getElementById('fileImp').click()">⬆️ بارگذاری LF1_SkWil_Backup.json</button>
               <input type="file" id="fileImp" accept=".json" style="display:none" onchange="importJson(event)" />
@@ -561,11 +830,23 @@ function randInt(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
 function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
 function fmtEur(n){return n.toLocaleString("de-DE")+" €";}
 
+// Smoothly scroll right to the top of the active question card (below sticky topbar)
+function scrollToQuestionTop(selector) {
+  requestAnimationFrame(() => {
+    const el = selector ? document.querySelector(selector) : null;
+    if (!el) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    const topbar = document.querySelector(".topbar");
+    const offset = (topbar ? topbar.offsetHeight : 58) + 14;
+    const y = el.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+  });
+}
+
 function renderDeTable(tbl) {
   if (!tbl || !Array.isArray(tbl.headers) || !Array.isArray(tbl.rows)) return "";
   return `
-    <div style="overflow-x:auto;margin:10px 0 12px;">
-      <table class="cheat-table ltr" style="margin-top:0;">
+    <div class="table-wrap">
+      <table class="cheat-table ltr">
         <tr>${tbl.headers.map(h => `<th style="text-align:left;">${esc(h)}</th>`).join("")}</tr>
         ${tbl.rows.map(r => `<tr>${r.map((cell, ci) => `<td style="text-align:left;${ci===0?'font-weight:800;color:var(--primary);':''}">${esc(cell)}</td>`).join("")}</tr>`).join("")}
       </table>
@@ -695,6 +976,7 @@ let currentTab = "courses", mcFilter = "all", mcTopic = "all", mistAllCourses = 
 let matchDeckIdx = 0, matchSelLeft = null, matchMatched = [], matchErrors = 0;
 let flashHardOnly = false, simState = null, simTimerId = null, mistSession = null;
 let infBatch = [], infIdx = 0, infAns = {};
+let navDepth = 0;
 
 function getCourse() {
   if (!window.COURSES || !window.COURSES.length) return null;
@@ -794,18 +1076,101 @@ function renderNavs() {
   document.getElementById("mobileNav").innerHTML = build();
 }
 
-function switchTab(id) {
+// ===================== HISTORY API BACK NAVIGATION =====================
+function pushAppHistory(tab, sub = null) {
+  try {
+    navDepth++;
+    const hash = sub ? `#${tab}-${sub}` : `#${tab}`;
+    history.pushState({ tab, courseId: state.activeCourseId, sub, depth: navDepth }, "", hash);
+  } catch (e) {}
+  updateBackButton();
+}
+
+function updateBackButton() {
+  const btn = document.getElementById("btnBackTop");
+  if (!btn) return;
+  const show = currentTab !== "courses" || !!mistSession || !!simState;
+  btn.style.display = show ? "inline-flex" : "none";
+}
+
+function goBackStep() {
+  if (navDepth > 0) {
+    history.back();
+  } else if (currentTab !== "courses") {
+    switchTab(currentTab === "dashboard" ? "courses" : "dashboard");
+  }
+}
+
+window.addEventListener("popstate", (ev) => {
+  const st = ev.state;
+  if (!st) {
+    if (currentTab !== "courses") {
+      stopSimSafely();
+      mistSession = null;
+      navDepth = 0;
+      switchTab("courses", { fromPop: true });
+    }
+    return;
+  }
+  navDepth = typeof st.depth === "number" ? st.depth : Math.max(0, navDepth - 1);
+
+  if (st.courseId && window.COURSES.some(c => c.id === st.courseId) && state.activeCourseId !== st.courseId) {
+    state.activeCourseId = st.courseId;
+    saveState();
+  }
+
+  // Handle stepping back out of active exam simulator
+  if (currentTab === "sim" && simState && st.sub !== "simRunning") {
+    stopSimSafely();
+    if (st.tab === "sim") { updateBackButton(); return; }
+  }
+
+  // Handle stepping back out of active mistakes practice session
+  if (currentTab === "mistakes" && mistSession && st.sub !== "mistakeSession") {
+    mistSession = null;
+    const box = document.getElementById("mistakesSessionBox");
+    if (box) box.style.display = "none";
+    if (st.tab === "mistakes") { renderMistakes(); updateBackButton(); return; }
+  }
+
+  switchTab(st.tab || "courses", { fromPop: true });
+});
+
+function switchTab(id, opts = {}) {
+  const fromPop = !!opts.fromPop;
   if (currentTab === "sim" && id !== "sim" && simState) {
-    if (!confirm("وسط شبیه‌ساز امتحان هستی! اگر خارج بشی تایمر و این آزمون متوقف میشه. مطمئنی؟")) return;
+    if (!fromPop && !confirm("وسط شبیه‌ساز امتحان هستی! اگر خارج بشی تایمر و این آزمون متوقف میشه. مطمئنی؟")) return;
     stopSimSafely();
   }
+
+  const changed = (id !== currentTab) || !!opts.forcePush;
   currentTab = id;
+  if (!fromPop && changed) {
+    pushAppHistory(id, null);
+  }
+
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
   const t = document.getElementById("view-" + id);
   if (t) t.classList.add("active");
   const c = getCourse();
-  const titles = {courses:"🗂️ انتخاب درس و باکس امتحان",dashboard:"📊 داشبورد: "+(c?.shortTitle||""),nplab:"🕸️ آزمایشگاه ۴-حالته Netzplan (خالی / نصفه / ایراددار / تأخیر)",learn:"📚 آموزش خودمونی (۳ سطحی)",cheat:"📋 خلاصه تک‌صفحه‌ای شب امتحان",mc:"🎯 تست هوشمند استاندارد",infinite:"♾️ مولد نامحدود: "+(c?.shortTitle||""),sim:"⏱️ شبیه‌ساز امتحان واقعی",match:"🧩 جفت‌کردن کارت‌ها",cloze:"✍️ جای خالی امتحانی",open:"📝 سوالات تشریحی Klassenarbeit",flash:"🃏 فلش‌کارت هوشمند",mistakes:"🚨 بانک هوشمند اشتباهات",sync:"☁️ همگام‌سازی لپ‌تاپ و گوشی"};
-  document.getElementById("topbarTitle").textContent = titles[id] || "Azubi Studio V4.5";
+  const titles = {
+    courses:"🗂️ انتخاب درس و باکس امتحان",
+    dashboard:"📊 داشبورد: "+(c?.shortTitle||""),
+    nplab:"🕸️ آزمایشگاه ۴-حالته Netzplan",
+    learn:"📚 آموزش خودمونی (۳ سطحی)",
+    cheat:"📋 خلاصه تک‌صفحه‌ای شب امتحان",
+    mc:"🎯 تست هوشمند استاندارد",
+    infinite:"♾️ مولد نامحدود: "+(c?.shortTitle||""),
+    sim:"⏱️ شبیه‌ساز امتحان واقعی",
+    match:"🧩 جفت‌کردن کارت‌ها",
+    cloze:"✍️ جای خالی امتحانی",
+    open:"📝 سوالات تشریحی Klassenarbeit",
+    flash:"🃏 فلش‌کارت هوشمند",
+    mistakes:"🚨 بانک هوشمند اشتباهات",
+    sync:"☁️ همگام‌سازی لپ‌تاپ و گوشی"
+  };
+  document.getElementById("topbarTitle").textContent = titles[id] || "Azubi Studio V4.6";
+  updateBackButton();
   renderNavs();
   if (id === "courses") renderCoursesHome();
   if (id === "dashboard") renderDashboard();
@@ -814,7 +1179,7 @@ function switchTab(id) {
   if (id === "cheat") renderCheatSheet();
   if (id === "mc") renderMc();
   if (id === "infinite") {
-    document.getElementById("infSubtitle").textContent = `سوال‌های تازه و محاسباتی دقیقاً از: ${c?.shortTitle || ""}`;
+    document.getElementById("infSubtitle").textContent = `سوال‌های تازه و پرونده‌ای دقیقاً از: ${c?.shortTitle || ""}`;
     if (!infBatch.length) generateInfiniteBatch(20, "course"); else renderInfinite();
   }
   if (id === "match") renderMatch();
@@ -833,7 +1198,7 @@ function selectCourse(courseId) {
   mcFilter = "all"; mcTopic = "all"; matchDeckIdx = 0; infBatch = []; infAns = {}; infIdx = 0;
   saveState();
   showToast(`درس فعال شد: ${getCourse().shortTitle} ✅`);
-  switchTab("dashboard");
+  switchTab("dashboard", { forcePush: true });
 }
 
 function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); saveState(); }
@@ -850,9 +1215,9 @@ function applyLang() {
   else { b.textContent = "🇩🇪 فقط آلمانی"; b.classList.remove("active"); }
 }
 function tierTag(t) {
-  if (t === 1) return `<span class="tag tag-t1">🔴 سطح ۱ • حیاتی</span>`;
-  if (t === 2) return `<span class="tag tag-t2">🟡 سطح ۲ • پرتکرار</span>`;
-  return `<span class="tag tag-t3">🔵 سطح ۳ • تکمیلی</span>`;
+  if (t === 1) return `<span class="tag tag-t1">🔴 حیاتی</span>`;
+  if (t === 2) return `<span class="tag tag-t2">🟡 پرتکرار</span>`;
+  return `<span class="tag tag-t3">🔵 تکمیلی</span>`;
 }
 function revealFaLocal(btn) {
   const p = btn.closest(".card") || document;
@@ -875,19 +1240,19 @@ function buildCourseCardHtml(c) {
   return `
     <div class="course-card ${cardCls} ${isSel?'selected':''}" onclick="selectCourse('${c.id}')">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span style="font-size:1.65rem;">${c.icon}</span>
+        <span style="font-size:1.7rem;">${c.icon}</span>
         <span class="tag ${tagCls}">${esc(c.badge)}</span>
       </div>
       <h3>${esc(c.title)}</h3>
-      <p class="fa-hideable" style="font-size:0.85rem;color:var(--muted);">${esc(c.desc)}</p>
-      <div style="font-size:0.79rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;">
+      <p class="fa-hideable" style="font-size:0.88rem;color:var(--muted);">${esc(c.desc)}</p>
+      <div style="font-size:0.81rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;">
         <span>🎯 ${c.MC_QUESTIONS.length} تست</span>
         <span>✍️ ${c.CLOZE_QUESTIONS.length} جای خالی</span>
         <span>📝 ${c.OPEN_QUESTIONS.length} تشریحی</span>
         <span>🃏 ${c.FLASHCARDS.length} فلش‌کارت</span>
       </div>
       <div>
-        <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;margin-bottom:4px;">
+        <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;margin-bottom:5px;">
           <span>پیشرفت این درس</span><span>${ok}/${total} (${pct}%)</span>
         </div>
         <div class="progress-outer"><div class="progress-inner" style="width:${pct}%"></div></div>
@@ -904,9 +1269,9 @@ function renderCoursesHome() {
   const arch = window.COURSES.filter(c => !c.isPriority && !c.isExtended);
 
   let html = "";
-  if (prio.length) html += `<div class="hub-section-title">🔥 اولویت اول — امتحان‌های پنج‌شنبه (حالت ۱: دقیقاً مطابق جزوه‌های معلم)</div><div class="grid-2">${prio.map(buildCourseCardHtml).join("")}</div>`;
-  if (ext.length) html += `<div class="hub-section-title">📚 حالت ۲ — بسته‌های جامع ۵ تا ۶ ماه اول (پوشش کامل سرفصل + IHK WiSo / AP1)</div><div class="grid-2">${ext.map(buildCourseCardHtml).join("")}</div>`;
-  if (arch.length) html += `<div class="hub-section-title">📦 آرشیو امتحان‌های قبلی (پیشرفت و بکاپ قبلیت ۱۰۰٪ حفظ شده)</div><div class="grid-2">${arch.map(buildCourseCardHtml).join("")}</div>`;
+  if (prio.length) html += `<div class="hub-section-title">🔥 اولویت اول — امتحان‌های پیشِ‌رو (دقیقاً مطابق جزوه‌های معلم)</div><div class="grid-2">${prio.map(buildCourseCardHtml).join("")}</div>`;
+  if (ext.length) html += `<div class="hub-section-title">📚 بسته‌های جامع ۵ تا ۶ ماه اول (سرفصل کامل + IHK WiSo / AP1)</div><div class="grid-2">${ext.map(buildCourseCardHtml).join("")}</div>`;
+  if (arch.length) html += `<div class="hub-section-title">📦 آرشیو امتحان‌های قبلی (پیشرفت و بکاپت ۱۰۰٪ حفظ شده)</div><div class="grid-2">${arch.map(buildCourseCardHtml).join("")}</div>`;
   cont.innerHTML = html;
 }
 
@@ -955,9 +1320,9 @@ function renderLearn() {
           <span>${done?'✅ ':''}${m.title}</span><span>▼</span>
         </button>
         <div class="learn-body">
-          ${m.blocks.map(b => `<div class="block-box"><h4>💡 ${b.h}</h4><div style="line-height:1.95;">${b.p}</div></div>`).join("")}
+          ${m.blocks.map(b => `<div class="block-box"><h4>💡 ${b.h}</h4><div>${b.p}</div></div>`).join("")}
 
-          <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:9px;align-items:center;">
             <button class="btn ${done?'btn-outline':'btn-ok'}" onclick="state.learnDone['${m.id}']=!state.learnDone['${m.id}'];saveState();renderLearn()">
               ${done ? '✅ فهمیدم (لغو تیک)' : '✅ کاملاً فهمیدم!'}
             </button>
@@ -967,14 +1332,14 @@ function renderLearn() {
           </div>
 
           <div class="alt-explain" id="alt-${m.id}">
-            <h4 style="margin-bottom:6px;">🗣️ توضیح خیلی خودمونی با مثال روزمره:</h4>
-            <div>${m.simpleAlt || "بیایید این بخش را با یک مثال خیلی ساده مرور کنیم..."}</div>
+            <h4 style="margin-bottom:8px;">🗣️ توضیح خیلی خودمونی با مثال روزمره:</h4>
+            <div>${m.simpleAlt || "بیایید این بخش را با یک مثال ساده مرور کنیم..."}</div>
             ${m.storyAlt ? `
-              <button class="pill" style="margin-top:11px;" onclick="document.getElementById('story-${m.id}').classList.toggle('show')">
-                🧩 بازم شک دارم! داستان واقعی + تله امتحان رو نشون بده
+              <button class="pill" style="margin-top:12px;" onclick="document.getElementById('story-${m.id}').classList.toggle('show')">
+                🧩 بازم شک دارم! داستان واقعی + تله امتحان
               </button>
               <div class="story-explain" id="story-${m.id}">
-                <h4 style="margin-bottom:6px;">🎬 داستان واقعی + نکته طلایی سر جلسه:</h4>
+                <h4 style="margin-bottom:8px;">🎬 داستان واقعی + نکته طلایی سر جلسه:</h4>
                 <div>${m.storyAlt}</div>
               </div>
             ` : ""}
@@ -990,50 +1355,50 @@ function renderCheatSheet() {
   document.getElementById("cheatContainer").innerHTML = c.CHEAT_SHEET_HTML || `<h2>📋 خلاصه سریع</h2><p>برای این درس جدول خلاصه آماده است.</p>`;
 }
 
-// ===================== UNIVERSAL DEEP MISTAKE COACH (USED EVERYWHERE!) =====================
+// ===================== UNIVERSAL DEEP MISTAKE COACH =====================
 function buildCoachHtml(q, pickedOrigIdx, isOk) {
   const pickedOpt = (pickedOrigIdx !== undefined && pickedOrigIdx !== null) ? q.options[pickedOrigIdx] : null;
   const rightOpt = q.options[q.ans];
   if (isOk) {
     return `
-      <div style="font-weight:800;font-size:1rem;margin-bottom:8px;">✅ ایول! دقیقاً درست زدی! (+10 XP)</div>
-      <div class="de-box ltr" lang="de" style="font-size:0.88rem;margin:8px 0;"><span>🇩🇪 ${esc(q.deExp)}</span></div>
+      <div class="coach-head">✅ درست زدی! (+10 XP)</div>
+      <div class="coach-de-note ltr" lang="de">🇩🇪 ${esc(q.deExp)}</div>
       <div class="coach-step right fa-hideable">
-        <span class="coach-title">💬 توضیح خودمونی برای جا افتادن کامل:</span>
+        <span class="coach-title">💬 توضیح خودمونی برای تثبیت کامل:</span>
         <div>${q.faExp}</div>
       </div>
-      ${q.hook ? `<div class="coach-step hook fa-hideable"><span class="coach-title">🧠 رمز طلایی حفظ کردن سر جلسه (Eselsbrücke):</span><div>${q.hook}</div></div>` : ""}
+      ${q.hook ? `<div class="coach-step hook fa-hideable"><span class="coach-title">🧠 رمز طلایی حفظ کردن سر جلسه:</span><div>${q.hook}</div></div>` : ""}
     `;
   }
   return `
-    <div style="font-weight:800;font-size:1rem;margin-bottom:8px;">❌ اشتباه شد! اصلاً اشکال نداره — بیا دقیق بفهمیم چرا (رفت تو بانک اشتباهات 🚨)</div>
+    <div class="coach-head">❌ اشتباه شد — بیا دقیق بفهمیم چرا (رفت تو بانک اشتباهات 🚨)</div>
 
     <div class="coach-step trap">
-      <span class="coach-title">⚠️ ۱. چرا گزینه‌ای که انتخاب کردی اشتباه بود؟</span>
+      <span class="coach-title">⚠️ ۱. چرا انتخاب تو اشتباه بود؟</span>
       ${pickedOpt ? `
-        <div class="ltr" style="font-weight:700;padding:7px 10px;background:var(--bg-elev);border-radius:8px;margin:6px 0;">„${esc(pickedOpt.de)}“</div>
-        ${pickedOpt.fa ? `<div class="fa-hideable" style="font-size:0.84rem;color:var(--muted);margin-bottom:6px;">(${esc(pickedOpt.fa)})</div>` : ""}
-      ` : `<div style="margin:4px 0;color:var(--muted);">هیچ گزینه‌ای برای این سوال انتخاب نشده بود.</div>`}
-      <div class="fa-hideable">${q.trapNote ? q.trapNote : "این گزینه یکی از تله‌های رایج امتحانه — دقیقاً با تفاوت کلیدیِ جواب درست پایین مقایسه‌ش کن تا دیگه گولشو نخوری!"}</div>
+        <div class="coach-quote ltr">„${esc(pickedOpt.de)}“</div>
+        ${pickedOpt.fa ? `<div class="fa-hideable" style="font-size:0.86rem;color:var(--muted);margin-bottom:8px;">(${esc(pickedOpt.fa)})</div>` : ""}
+      ` : `<div style="margin:6px 0;color:var(--muted);">هیچ گزینه‌ای برای این سوال انتخاب نشده بود.</div>`}
+      <div class="fa-hideable">${q.trapNote ? q.trapNote : "این گزینه یک تله واقعی امتحانه — تفاوت کلیدیش با جواب درست پایین رو دقیق ببین."}</div>
     </div>
 
     <div class="coach-step right">
       <span class="coach-title">✅ ۲. جواب درست دقیقاً چیه و چرا؟</span>
-      <div class="ltr" style="font-weight:800;color:var(--ok);padding:7px 10px;background:var(--bg-elev);border-radius:8px;margin:6px 0;">${esc(rightOpt.de)}</div>
-      ${rightOpt.fa ? `<div class="fa-hideable" style="font-size:0.86rem;color:var(--ok);margin-bottom:6px;">🇮🇷 ${esc(rightOpt.fa)}</div>` : ""}
-      <div class="ltr" style="font-size:0.85rem;color:var(--muted);margin:6px 0;padding:6px 9px;border-left:3px solid var(--primary);background:var(--bg-elev);border-radius:6px;">🇩🇪 ${esc(q.deExp)}</div>
-      <div class="fa-hideable" style="margin-top:6px;">💬 ${q.faExp}</div>
+      <div class="coach-quote ltr" style="color:var(--ok);">${esc(rightOpt.de)}</div>
+      ${rightOpt.fa ? `<div class="fa-hideable" style="font-size:0.89rem;color:var(--ok);margin-bottom:8px;">🇮🇷 ${esc(rightOpt.fa)}</div>` : ""}
+      <div class="coach-de-note ltr" lang="de">🇩🇪 ${esc(q.deExp)}</div>
+      <div class="fa-hideable" style="margin-top:8px;">💬 ${q.faExp}</div>
     </div>
 
     ${q.hook ? `
       <div class="coach-step hook fa-hideable">
-        <span class="coach-title">🧠 ۳. رمز طلایی حفظ کردن سر جلسه (Eselsbrücke):</span>
+        <span class="coach-title">🧠 ۳. رمز طلایی حفظ کردن سر جلسه:</span>
         <div>${q.hook}</div>
       </div>` : ""}
   `;
 }
 
-// ===================== 4. MULTIPLE CHOICE (WITH TOPIC FILTER + TABLE SUPPORT) =====================
+// ===================== 4. MULTIPLE CHOICE =====================
 function getMcList() {
   const c = getCourse(); if (!c) return [];
   let list = c.MC_QUESTIONS;
@@ -1045,8 +1410,8 @@ function getMcList() {
   if (mcFilter !== "all") list = list.filter(q => String(q.tier) === mcFilter);
   return list;
 }
-function setMcFilter(f) { mcFilter = f; state.mcIdx = 0; saveState(); renderMc(); }
-function setMcTopic(tp) { mcTopic = tp; state.mcIdx = 0; saveState(); renderMc(); }
+function setMcFilter(f) { mcFilter = f; state.mcIdx = 0; saveState(); renderMc(); scrollToQuestionTop("#mcArea"); }
+function setMcTopic(tp) { mcTopic = tp; state.mcIdx = 0; saveState(); renderMc(); scrollToQuestionTop("#mcArea"); }
 
 function renderMc() {
   const c = getCourse(); if (!c) return;
@@ -1061,7 +1426,7 @@ function renderMc() {
   if (!list.length) {
     document.getElementById("mcCounter").textContent = "۰ سوال";
     document.getElementById("mcPalette").innerHTML = "";
-    document.getElementById("mcArea").innerHTML = `<div class="block-box" style="text-align:center;">برای این ترکیب فیلتر سوالی نیست — فیلتر رو روی «همه» بذار!</div>`;
+    document.getElementById("mcArea").innerHTML = `<div class="block-box" style="text-align:center;">برای این فیلتر سوالی نیست — فیلتر رو روی «همه» بذار.</div>`;
     return;
   }
   if (state.mcIdx >= list.length) state.mcIdx = 0;
@@ -1075,16 +1440,19 @@ function renderMc() {
   }).join("");
 
   document.getElementById("mcArea").innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-      <div>${tierTag(q.tier)} <span class="tag" style="background:var(--bg-elev);border:1px solid var(--border);color:var(--muted);">${esc(q.topic)}</span></div>
-      <div style="display:flex;gap:6px;">
-        ${!saved && q.hook ? `<button class="pill" onclick="document.getElementById('mcHintBox').style.display='block';this.remove()">💡 سرنخ قبل از جواب</button>` : ""}
+    <div class="q-meta-row">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        ${tierTag(q.tier)}
+        <span class="tag" style="background:var(--bg-elev);border:1px solid var(--border);color:var(--muted);">${esc(q.topic)}</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        ${!saved && q.hook ? `<button class="pill" onclick="document.getElementById('mcHintBox').style.display='block';this.remove()">💡 سرنخ</button>` : ""}
         ${state.lang==="de-only"?`<button class="pill" onclick="revealFaLocal(this)">👁️ ترجمه فارسی</button>`:""}
       </div>
     </div>
-    <div id="mcHintBox" class="coach-step hook fa-hideable" style="display:none;margin-bottom:10px;">💡 <strong>سرنخ:</strong> ${q.hook||""}</div>
+    <div id="mcHintBox" class="coach-step hook fa-hideable" style="display:none;margin-bottom:12px;">💡 <strong>سرنخ:</strong> ${q.hook||""}</div>
     <div class="de-box ltr" lang="de">
-      <span>${esc(q.deQ)}</span>
+      <div class="de-box-inner"><span class="box-eyebrow">🇩🇪 Prüfungsfrage</span>${esc(q.deQ)}</div>
       <button class="speak-btn" title="تلفظ آلمانی (S)" onclick="speakDE(getMcList()[state.mcIdx].deQ)">🔊</button>
     </div>
     ${renderDeTable(q.deTable)}
@@ -1109,14 +1477,20 @@ function renderMc() {
     </div>
     <div class="q-footer">
       <button class="btn btn-outline" onclick="jumpMc(${state.mcIdx-1})" ${state.mcIdx===0?"disabled":""}>➡️ قبلی</button>
-      <div style="display:flex;gap:8px;">
-        ${saved ? `<button class="btn btn-outline" onclick="delete state.mcAns['${q.id}'];saveState();renderMc()">🔄 پاسخ مجدد</button>` : ""}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${saved ? `<button class="btn btn-outline" onclick="delete state.mcAns['${q.id}'];saveState();renderMc();scrollToQuestionTop('#mcArea')">🔄 پاسخ مجدد</button>` : ""}
         <button class="btn" onclick="jumpMc(${state.mcIdx+1})" ${state.mcIdx===list.length-1?"disabled":""}>بعدی ⬅️</button>
       </div>
     </div>`;
 }
 
-function jumpMc(i) { const l=getMcList(); if(!l.length) return; state.mcIdx=Math.max(0,Math.min(l.length-1,i)); saveState(); renderMc(); }
+function jumpMc(i) {
+  const l = getMcList(); if (!l.length) return;
+  state.mcIdx = Math.max(0, Math.min(l.length - 1, i));
+  saveState(); renderMc();
+  scrollToQuestionTop("#mcArea");
+}
+
 function pickMc(id, origIdx) {
   const c = getCourse(), q = c.MC_QUESTIONS.find(x=>x.id===id);
   const ok = origIdx === q.ans;
@@ -1126,31 +1500,44 @@ function pickMc(id, origIdx) {
     if (clearMistake(id)) showToast("عالی! این اشتباه برطرف شد و پاک شد 🎉");
     else if (state.combo >= 3) showToast(`🔥 ${state.combo} جواب درست پشت سر هم!`);
   } else {
-    state.combo = 0; addMistake(id); showToast("رفت تو بانک اشتباهات 🚨 توضیح دقیق پایین رو بخون!");
+    state.combo = 0; addMistake(id); showToast("رفت تو بانک اشتباهات 🚨 توضیح پایین رو بخون!");
   }
   saveState(); renderMc();
 }
 
-// ===================== 5. INFINITE GENERATOR (COURSE-AWARE + KEYBOARD + TABLE!) =====================
+// ===================== 5. INFINITE GENERATOR =====================
 function generateInfiniteBatch(count, mode) {
   infBatch = []; infAns = {}; infIdx = 0;
   for (let i = 0; i < count; i++) infBatch.push(buildInfiniteQuestion(mode));
   showToast(`🎲 ${count} سوال تازه از «${getCourse()?.shortTitle||""}» ساخته شد!`);
   renderInfinite();
+  scrollToQuestionTop("#infArea");
+}
+function jumpInf(i) {
+  if (!infBatch.length) return;
+  infIdx = Math.max(0, Math.min(infBatch.length - 1, i));
+  renderInfinite();
+  scrollToQuestionTop("#infArea");
 }
 function renderInfinite() {
   if (!infBatch.length) return;
   const q = infBatch[infIdx], saved = infAns[q.id], letters = ["A","B","C","D"];
   document.getElementById("infPalette").innerHTML = infBatch.map((it, i) => {
     const a = infAns[it.id];
-    return `<button class="pal-dot ${(i===infIdx?'current ':'')+(a?(a.ok?'ok':'bad'):'')}" onclick="infIdx=${i};renderInfinite()">${i+1}</button>`;
+    return `<button class="pal-dot ${(i===infIdx?'current ':'')+(a?(a.ok?'ok':'bad'):'')}" onclick="jumpInf(${i})">${i+1}</button>`;
   }).join("");
   document.getElementById("infArea").innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-      <div><span class="tag tag-inf">♾️ سوال تولیدی #${infIdx+1}</span> <span class="tag" style="background:var(--bg-elev);border:1px solid var(--border);color:var(--muted);">${esc(q.topic)}</span></div>
+    <div class="q-meta-row">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        <span class="tag tag-inf">♾️ سوال تولیدی #${infIdx+1}</span>
+        <span class="tag" style="background:var(--bg-elev);border:1px solid var(--border);color:var(--muted);">${esc(q.topic)}</span>
+      </div>
       ${state.lang==="de-only"?`<button class="pill" onclick="revealFaLocal(this)">👁️ ترجمه فارسی</button>`:""}
     </div>
-    <div class="de-box ltr" lang="de"><span>${esc(q.deQ)}</span><button class="speak-btn" title="تلفظ آلمانی (S)" onclick="speakDE(infBatch[infIdx].deQ)">🔊</button></div>
+    <div class="de-box ltr" lang="de">
+      <div class="de-box-inner"><span class="box-eyebrow">🇩🇪 Prüfungsfall</span>${esc(q.deQ)}</div>
+      <button class="speak-btn" title="تلفظ آلمانی (S)" onclick="speakDE(infBatch[infIdx].deQ)">🔊</button>
+    </div>
     ${renderDeTable(q.deTable)}
     <div class="fa-box rtl fa-hideable" lang="fa">🇮🇷 ${esc(q.faQ)}</div>
     <div class="options-list">
@@ -1164,8 +1551,8 @@ function renderInfinite() {
       ${saved ? buildCoachHtml(q, saved.sel, saved.ok) : ""}
     </div>
     <div class="q-footer">
-      <button class="btn btn-outline" onclick="infIdx--;renderInfinite()" ${infIdx===0?"disabled":""}>➡️ قبلی</button>
-      ${infIdx===infBatch.length-1 ? `<button class="btn btn-accent" onclick="generateInfiniteBatch(20,'course')">🎲 ساخت ۲۰ سوال جدیدتر!</button>` : `<button class="btn" onclick="infIdx++;renderInfinite()">بعدی ⬅️</button>`}
+      <button class="btn btn-outline" onclick="jumpInf(${infIdx-1})" ${infIdx===0?"disabled":""}>➡️ قبلی</button>
+      ${infIdx===infBatch.length-1 ? `<button class="btn btn-accent" onclick="generateInfiniteBatch(20,'course')">🎲 ساخت ۲۰ سوال جدیدتر!</button>` : `<button class="btn" onclick="jumpInf(${infIdx+1})">بعدی ⬅️</button>`}
     </div>`;
 }
 function pickInf(idx) {
@@ -1176,13 +1563,14 @@ function pickInf(idx) {
   saveState(); renderInfinite();
 }
 
-// ===================== 6. TIMED EXAM SIMULATOR (FULL MISTAKE COACH IN REPORT!) =====================
+// ===================== 6. TIMED EXAM SIMULATOR =====================
 function startSim(deOnly) {
   const c = getCourse(); if (!c) return;
   stopSimSafely();
   const pickStat = shuffle(c.MC_QUESTIONS).slice(0, Math.min(15, c.MC_QUESTIONS.length));
   const inf5 = Array.from({length: 5}, () => buildInfiniteQuestion("course"));
   simState = { qs: shuffle([...pickStat, ...inf5]), idx: 0, answers: {}, deOnly, secLeft: 20*60 };
+  pushAppHistory("sim", "simRunning");
   document.getElementById("simIntro").style.display = "none";
   document.getElementById("simResult").style.display = "none";
   document.getElementById("simRunning").style.display = "block";
@@ -1194,6 +1582,13 @@ function startSim(deOnly) {
     if (simState.secLeft <= 0) finishSim();
   }, 1000);
   renderSim();
+  scrollToQuestionTop("#simQuestionAnchor");
+}
+function jumpSim(i) {
+  if (!simState) return;
+  simState.idx = Math.max(0, Math.min(simState.qs.length - 1, i));
+  renderSim();
+  scrollToQuestionTop("#simQuestionAnchor");
 }
 function renderSim() {
   const q = simState.qs[simState.idx], sel = simState.answers[q.id], letters = ["A","B","C","D"], order = getOptionOrder(q.id, q.options.length);
@@ -1204,16 +1599,21 @@ function renderSim() {
       <span class="timer-badge" id="simTimer">⏱️ ${m}:${s}</span>
       <button class="btn btn-bad" onclick="if(confirm('امتحان تموم بشه و نمره محاسبه بشه؟')) finishSim()">پایان و تصحیح 🏁</button>
     </div>
-    <div class="palette">${simState.qs.map((it,i)=>`<button class="pal-dot ${(i===simState.idx?'current ':'')+(simState.answers[it.id]!==undefined?'ok':'')}" onclick="simState.idx=${i};renderSim()">${i+1}</button>`).join("")}</div>
-    <div class="de-box ltr" lang="de"><span>${esc(q.deQ)}</span><button class="speak-btn" onclick="speakDE(simState.qs[simState.idx].deQ)">🔊</button></div>
-    ${renderDeTable(q.deTable)}
-    ${!simState.deOnly?`<div class="fa-box rtl" lang="fa">🇮🇷 ${esc(q.faQ)}</div>`:""}
-    <div class="options-list">
-      ${order.map((origIdx, dispIdx) => `<button class="opt-btn" style="${sel===origIdx?'border-color:var(--primary);background:rgba(59,130,246,0.18);':''}" onclick="simState.answers['${q.id}']=${origIdx};renderSim()"><div class="opt-de ltr" lang="de"><span class="opt-letter">${letters[dispIdx]}</span><span>${esc(q.options[origIdx].de)}</span></div>${!simState.deOnly?`<div class="opt-fa rtl" lang="fa">${esc(q.options[origIdx].fa)}</div>`:""}</button>`).join("")}
-    </div>
-    <div class="q-footer">
-      <button class="btn btn-outline" onclick="simState.idx--;renderSim()" ${simState.idx===0?'disabled':''}>➡️ قبلی</button>
-      ${simState.idx<simState.qs.length-1?`<button class="btn" onclick="simState.idx++;renderSim()">بعدی ⬅️</button>`:`<button class="btn btn-ok" onclick="finishSim()">تحویل برگه و کارنامه 🏁</button>`}
+    <div class="palette">${simState.qs.map((it,i)=>`<button class="pal-dot ${(i===simState.idx?'current ':'')+(simState.answers[it.id]!==undefined?'ok':'')}" onclick="jumpSim(${i})">${i+1}</button>`).join("")}</div>
+    <div id="simQuestionAnchor" class="q-stage">
+      <div class="de-box ltr" lang="de">
+        <div class="de-box-inner"><span class="box-eyebrow">🇩🇪 Aufgabe ${simState.idx+1}</span>${esc(q.deQ)}</div>
+        <button class="speak-btn" onclick="speakDE(simState.qs[simState.idx].deQ)">🔊</button>
+      </div>
+      ${renderDeTable(q.deTable)}
+      ${!simState.deOnly?`<div class="fa-box rtl" lang="fa">🇮🇷 ${esc(q.faQ)}</div>`:""}
+      <div class="options-list">
+        ${order.map((origIdx, dispIdx) => `<button class="opt-btn" style="${sel===origIdx?'border-color:var(--primary);background:rgba(59,130,246,0.18);':''}" onclick="simState.answers['${q.id}']=${origIdx};renderSim()"><div class="opt-de ltr" lang="de"><span class="opt-letter">${letters[dispIdx]}</span><span>${esc(q.options[origIdx].de)}</span></div>${!simState.deOnly?`<div class="opt-fa rtl" lang="fa">${esc(q.options[origIdx].fa)}</div>`:""}</button>`).join("")}
+      </div>
+      <div class="q-footer">
+        <button class="btn btn-outline" onclick="jumpSim(${simState.idx-1})" ${simState.idx===0?'disabled':''}>➡️ قبلی</button>
+        ${simState.idx<simState.qs.length-1?`<button class="btn" onclick="jumpSim(${simState.idx+1})">بعدی ⬅️</button>`:`<button class="btn btn-ok" onclick="finishSim()">تحویل برگه و کارنامه 🏁</button>`}
+      </div>
     </div>`;
 }
 function finishSim() {
@@ -1229,17 +1629,19 @@ function finishSim() {
   document.getElementById("simRunning").style.display = "none";
   document.getElementById("simResult").style.display = "block";
   document.getElementById("simResult").innerHTML = `
-    <div style="text-align:center;padding:12px 0;">
+    <div style="text-align:center;padding:14px 0;">
       <h2>🏁 کارنامه امتحان شبیه‌سازی‌شده (${esc(getCourse()?.shortTitle||"")})</h2>
-      <div style="font-size:2.3rem;font-weight:800;color:${g.c};margin:8px 0;">Note: ${g.n}</div>
-      <div style="font-size:1.05rem;font-weight:700;">امتیاز: ${correct} از ${simState.qs.length} (${pct} از ۱۰۰)</div>
-      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px;">
+      <div style="font-size:2.4rem;font-weight:800;color:${g.c};margin:10px 0;">Note: ${g.n}</div>
+      <div style="font-size:1.08rem;font-weight:700;">امتیاز: ${correct} از ${simState.qs.length} (${pct} از ۱۰۰)</div>
+      <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px;">
         <button class="btn" onclick="document.getElementById('simResult').style.display='none';document.getElementById('simIntro').style.display='block';">🔄 امتحان جدید</button>
         <button class="btn btn-bad" onclick="switchTab('mistakes')">🚨 مرور اشتباهات</button>
       </div>
     </div>
-    ${wrongs.length?`<hr style="border-color:var(--border);margin:16px 0;"/><h3 style="margin-bottom:10px;">❌ تحلیل دقیق تک‌تک اشتباهاتت در این امتحان:</h3>${wrongs.map(({q, sel})=>`<div class="card" style="background:var(--bg-elev);margin-bottom:14px;"><div class="de-box ltr" lang="de" style="margin-top:0;"><span>${esc(q.deQ)}</span></div>${renderDeTable(q.deTable)}<div class="explain-box show is-bad" style="margin-top:8px;">${buildCoachHtml(q, sel, false)}</div></div>`).join("")}`:`<div style="text-align:center;color:var(--ok);font-weight:800;margin-top:10px;">🎉 نمره کامل بدون هیچ اشتباهی!</div>`}`;
+    ${wrongs.length?`<hr style="border-color:var(--border);margin:18px 0;"/><h3 style="margin-bottom:12px;">❌ تحلیل دقیق اشتباهاتت در این امتحان:</h3>${wrongs.map(({q, sel})=>`<div class="card" style="background:var(--bg-elev);margin-bottom:16px;"><div class="de-box ltr" lang="de" style="margin-top:0;"><div class="de-box-inner">${esc(q.deQ)}</div></div>${renderDeTable(q.deTable)}<div class="explain-box show is-bad" style="margin-top:10px;">${buildCoachHtml(q, sel, false)}</div></div>`).join("")}`:`<div style="text-align:center;color:var(--ok);font-weight:800;margin-top:12px;">🎉 نمره کامل بدون هیچ اشتباهی!</div>`}`;
   simState = null;
+  updateBackButton();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 // ===================== 7. MATCHING =====================
@@ -1273,7 +1675,13 @@ function tapMatch(side, id, el) {
   }
 }
 
-// ===================== 8. CLOZE (WITH ENTER SUPPORT + RICH COACH!) =====================
+// ===================== 8. CLOZE =====================
+function jumpCloze(i) {
+  const c = getCourse(); if (!c || !c.CLOZE_QUESTIONS.length) return;
+  state.clozeIdx = Math.max(0, Math.min(c.CLOZE_QUESTIONS.length - 1, i));
+  saveState(); renderCloze();
+  scrollToQuestionTop("#clozeArea");
+}
 function renderCloze() {
   const c = getCourse(); if (!c || !c.CLOZE_QUESTIONS.length) return;
   if (state.clozeIdx >= c.CLOZE_QUESTIONS.length) state.clozeIdx = 0;
@@ -1281,34 +1689,37 @@ function renderCloze() {
   document.getElementById("clozeCounter").textContent = `سوال ${state.clozeIdx+1} از ${c.CLOZE_QUESTIONS.length}`;
   document.getElementById("clozePalette").innerHTML = c.CLOZE_QUESTIONS.map((it,i)=>{
     const a = state.clozeAns[it.id];
-    return `<button class="pal-dot ${(i===state.clozeIdx?'current ':'')+(a?(a.ok?'ok':'bad'):'')}" onclick="state.clozeIdx=${i};saveState();renderCloze()">${i+1}</button>`;
+    return `<button class="pal-dot ${(i===state.clozeIdx?'current ':'')+(a?(a.ok?'ok':'bad'):'')}" onclick="jumpCloze(${i})">${i+1}</button>`;
   }).join("");
   const bankOrd = getOptionOrder(q.id, q.bank.length).map(i=>q.bank[i]);
   document.getElementById("clozeArea").innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-      <div>${tierTag(q.tier)} <span class="tag" style="background:var(--bg-elev);border:1px solid var(--border);color:var(--muted);">${esc(q.topic)}</span></div>
+    <div class="q-meta-row">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+        ${tierTag(q.tier)}
+        <span class="tag" style="background:var(--bg-elev);border:1px solid var(--border);color:var(--muted);">${esc(q.topic)}</span>
+      </div>
       ${state.lang==="de-only"?`<button class="pill" onclick="revealFaLocal(this)">👁️ راهنمای فارسی</button>`:""}
     </div>
     <div class="de-box ltr" lang="de">
-      <span>${esc(q.deBefore)}<span style="color:var(--warn);border-bottom:2px dashed var(--warn);padding:0 8px;">${saved?esc(saved.val):'________'}</span>${esc(q.deAfter)}</span>
+      <div class="de-box-inner"><span class="box-eyebrow">🇩🇪 Lückentext</span>${esc(q.deBefore)}<span style="color:var(--warn);border-bottom:2px dashed var(--warn);padding:0 8px;">${saved?esc(saved.val):'________'}</span>${esc(q.deAfter)}</div>
       <button class="speak-btn" onclick="speakDE(getCourse().CLOZE_QUESTIONS[state.clozeIdx].deBefore+' '+getCourse().CLOZE_QUESTIONS[state.clozeIdx].answer+' '+getCourse().CLOZE_QUESTIONS[state.clozeIdx].deAfter)">🔊</button>
     </div>
     <div class="fa-box rtl fa-hideable" lang="fa">💡 راهنما: ${esc(q.faHint)}</div>
-    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+    <div style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;">
       <input type="text" class="text-input" id="clozeInp" placeholder="کلمه آلمانی یا کلیک از زیر (Enter = بررسی)..." value="${saved?esc(saved.val):''}" ${saved?'disabled':''} onkeydown="if(event.key==='Enter'){event.preventDefault();submitCloze('${q.id}');}" />
       ${!saved?`<button class="btn btn-ok" onclick="submitCloze('${q.id}')">بررسی ✔️</button>`:`<button class="btn btn-outline" onclick="delete state.clozeAns['${q.id}'];saveState();renderCloze()">🔄 تلاش مجدد</button>`}
     </div>
-    ${!saved?`<div style="margin-top:8px;font-size:0.8rem;color:var(--muted);">بانک کلمات (کلیک کن):</div><div class="word-bank">${bankOrd.map(w=>`<button class="word-chip" data-w="${esc(w)}" onclick="document.getElementById('clozeInp').value=this.dataset.w">${esc(w)}</button>`).join("")}</div>`:""}
+    ${!saved?`<div style="margin-top:10px;font-size:0.83rem;color:var(--muted);">بانک کلمات (کلیک کن):</div><div class="word-bank">${bankOrd.map(w=>`<button class="word-chip" data-w="${esc(w)}" onclick="document.getElementById('clozeInp').value=this.dataset.w">${esc(w)}</button>`).join("")}</div>`:""}
     <div class="explain-box ${saved?'show '+(saved.ok?'is-ok':'is-bad'):''}">
       ${saved ? (saved.ok
-        ? `<div style="font-weight:800;margin-bottom:6px;">✅ آفرین! کاملاً درسته! (+10 XP)</div><div class="coach-step right fa-hideable"><span class="coach-title">💬 چرا این کلمه درسته؟</span><div>${q.faExp}</div></div>`
-        : `<div style="font-weight:800;margin-bottom:6px;">❌ اشتباه شد! رفت تو بانک اشتباهات 🚨</div>
+        ? `<div class="coach-head">✅ درست بود! (+10 XP)</div><div class="coach-step right fa-hideable"><span class="coach-title">💬 توضیح:</span><div>${q.faExp}</div></div>`
+        : `<div class="coach-head">❌ اشتباه شد — رفت تو بانک اشتباهات 🚨</div>
            <div class="coach-step trap"><span class="coach-title">⚠️ مقایسه پاسخ تو با جواب درست:</span>تو نوشتی: <span class="chip">${esc(saved.val)}</span> ← جواب درست: <span class="chip" style="border-color:var(--ok);color:var(--ok);">${esc(q.answer)}</span></div>
-           <div class="coach-step right fa-hideable"><span class="coach-title">💬 توضیح خودمونی:</span><div>${q.faExp}</div></div>`) : ""}
+           <div class="coach-step right fa-hideable"><span class="coach-title">💬 توضیح:</span><div>${q.faExp}</div></div>`) : ""}
     </div>
     <div class="q-footer">
-      <button class="btn btn-outline" onclick="state.clozeIdx--;saveState();renderCloze()" ${state.clozeIdx===0?'disabled':''}>➡️ قبلی</button>
-      <button class="btn" onclick="state.clozeIdx++;saveState();renderCloze()" ${state.clozeIdx===c.CLOZE_QUESTIONS.length-1?'disabled':''}>بعدی ⬅️</button>
+      <button class="btn btn-outline" onclick="jumpCloze(${state.clozeIdx-1})" ${state.clozeIdx===0?'disabled':''}>➡️ قبلی</button>
+      <button class="btn" onclick="jumpCloze(${state.clozeIdx+1})" ${state.clozeIdx===c.CLOZE_QUESTIONS.length-1?'disabled':''}>بعدی ⬅️</button>
     </div>`;
 }
 function submitCloze(id) {
@@ -1322,6 +1733,12 @@ function submitCloze(id) {
 }
 
 // ===================== 9. OPEN EXAM =====================
+function jumpOpen(i) {
+  const c = getCourse(); if (!c || !c.OPEN_QUESTIONS.length) return;
+  state.openIdx = Math.max(0, Math.min(c.OPEN_QUESTIONS.length - 1, i));
+  saveState(); renderOpen();
+  scrollToQuestionTop("#openArea");
+}
 function renderOpen() {
   const c = getCourse(); if (!c || !c.OPEN_QUESTIONS.length) return;
   if (state.openIdx >= c.OPEN_QUESTIONS.length) state.openIdx = 0;
@@ -1329,27 +1746,36 @@ function renderOpen() {
   document.getElementById("openCounter").textContent = `سوال ${state.openIdx+1} از ${c.OPEN_QUESTIONS.length}`;
   document.getElementById("openPalette").innerHTML = c.OPEN_QUESTIONS.map((it,i)=>{
     const a = state.openAns[it.id];
-    return `<button class="pal-dot ${(i===state.openIdx?'current ':'')+(a?(a.ok?'ok':'bad'):'')}" onclick="state.openIdx=${i};saveState();renderOpen()">${i+1}</button>`;
+    return `<button class="pal-dot ${(i===state.openIdx?'current ':'')+(a?(a.ok?'ok':'bad'):'')}" onclick="jumpOpen(${i})">${i+1}</button>`;
   }).join("");
   const boxCls = saved ? (saved.ok ? "show is-ok" : "show is-bad") : "is-neutral";
   document.getElementById("openArea").innerHTML = `
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">${tierTag(q.tier)}<span class="tag" style="background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok);">بارم: ${q.pts} Punkte</span></div>
-    <div class="de-box ltr" lang="de"><span>${esc(q.deQ)}</span><button class="speak-btn" onclick="speakDE(getCourse().OPEN_QUESTIONS[state.openIdx].deQ)">🔊</button></div>
+    <div class="q-meta-row">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        ${tierTag(q.tier)}
+        <span class="tag" style="background:var(--ok-bg);color:var(--ok);border:1px solid var(--ok);">بارم: ${q.pts} Punkte</span>
+        <span class="tag" style="background:var(--bg-elev);border:1px solid var(--border);color:var(--muted);">${esc(q.topic)}</span>
+      </div>
+    </div>
+    <div class="de-box ltr" lang="de">
+      <div class="de-box-inner"><span class="box-eyebrow">🇩🇪 Offene Aufgabe (Reproduktion / Anwendung)</span>${esc(q.deQ)}</div>
+      <button class="speak-btn" onclick="speakDE(getCourse().OPEN_QUESTIONS[state.openIdx].deQ)">🔊</button>
+    </div>
     <div class="fa-box rtl fa-hideable" lang="fa">🇮🇷 ${esc(q.faQ)}</div>
     <textarea class="open-area" id="openTxt" placeholder="جواب خودت رو اینجا بنویس (آلمانی یا فارسی)...">${saved?esc(saved.txt):''}</textarea>
-    <div style="margin-top:10px;"><button class="btn" onclick="document.getElementById('openMod').classList.add('show')">👁️ نمایش پاسخ نمونه و بارم معلم</button></div>
+    <div style="margin-top:12px;"><button class="btn" onclick="document.getElementById('openMod').classList.add('show')">👁️ نمایش پاسخ نمونه و بارم معلم</button></div>
     <div class="explain-box ${boxCls}" id="openMod">
-      <div style="font-weight:800;margin-bottom:6px;">📌 پاسخ نمونه آلمانی (Musterlösung):</div>
-      <div class="de-box ltr" lang="de" style="white-space:pre-line;font-size:0.9rem;"><span>${esc(q.deModel)}</span></div>
-      <div class="fa-box rtl fa-hideable" lang="fa" style="white-space:pre-line;">💬 <strong>توضیح خیلی ساده:</strong><br>${esc(q.faModel)}</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+      <div style="font-weight:800;margin-bottom:8px;">📌 پاسخ نمونه آلمانی (Musterlösung):</div>
+      <div class="de-box ltr" lang="de" style="font-size:0.93rem;"><div class="de-box-inner">${esc(q.deModel)}</div></div>
+      <div class="fa-box rtl fa-hideable" lang="fa">💬 <strong>توضیح خودمونی:</strong><br>${esc(q.faModel)}</div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px;">
         <button class="btn btn-ok" onclick="saveOpen('${q.id}',true)">✅ بلد بودم</button>
         <button class="btn btn-bad" onclick="saveOpen('${q.id}',false)">🚨 ناقص بود / بفرست بانک اشتباهات</button>
       </div>
     </div>
     <div class="q-footer">
-      <button class="btn btn-outline" onclick="state.openIdx--;saveState();renderOpen()" ${state.openIdx===0?'disabled':''}>➡️ قبلی</button>
-      <button class="btn" onclick="state.openIdx++;saveState();renderOpen()" ${state.openIdx===c.OPEN_QUESTIONS.length-1?'disabled':''}>بعدی ⬅️</button>
+      <button class="btn btn-outline" onclick="jumpOpen(${state.openIdx-1})" ${state.openIdx===0?'disabled':''}>➡️ قبلی</button>
+      <button class="btn" onclick="jumpOpen(${state.openIdx+1})" ${state.openIdx===c.OPEN_QUESTIONS.length-1?'disabled':''}>بعدی ⬅️</button>
     </div>`;
 }
 function saveOpen(id, ok) {
@@ -1373,12 +1799,12 @@ function renderFlash() {
   const f = list[state.flashIdx], known = !!state.flashDone[f.id];
   document.getElementById("flashCounter").textContent = `کارت ${state.flashIdx+1} از ${list.length}`+(known?" ✅":"");
   document.getElementById("flashCard").classList.remove("flipped");
-  document.getElementById("flashFront").innerHTML = `<div style="margin-bottom:12px;">${tierTag(f.tier)}</div><div class="ltr" lang="de" style="font-size:1.3rem;font-weight:800;text-align:center!important;">${esc(f.de)}</div><button class="speak-btn" style="margin-top:14px;" onclick="event.stopPropagation();speakDE(getFlashList()[state.flashIdx].de)">🔊</button><div style="margin-top:12px;font-size:0.8rem;color:var(--muted);">👆 کلیک یا دکمه Space برای برگرداندن</div>`;
-  document.getElementById("flashBack").innerHTML = `<div style="font-size:1.18rem;font-weight:800;color:var(--primary);margin-bottom:10px;">🇮🇷 ${esc(f.fa)}</div><div class="block-box" style="max-width:95%;">💡 <strong>نکته طلایی امتحان:</strong><br>${esc(f.tip)}</div>`;
+  document.getElementById("flashFront").innerHTML = `<div style="margin-bottom:14px;">${tierTag(f.tier)}</div><div class="ltr" lang="de" style="font-size:1.3rem;font-weight:800;text-align:center!important;">${esc(f.de)}</div><button class="speak-btn" style="margin-top:16px;" onclick="event.stopPropagation();speakDE(getFlashList()[state.flashIdx].de)">🔊</button><div style="margin-top:14px;font-size:0.83rem;color:var(--muted);">👆 کلیک یا دکمه Space برای برگرداندن</div>`;
+  document.getElementById("flashBack").innerHTML = `<div style="font-size:1.18rem;font-weight:800;color:var(--primary);margin-bottom:12px;">🇮🇷 ${esc(f.fa)}</div><div class="block-box" style="max-width:95%;text-align:right;">💡 <strong>نکته طلایی امتحان:</strong><br>${esc(f.tip)}</div>`;
 }
 function flipFlash() { document.getElementById("flashCard").classList.toggle("flipped"); }
 function rateFlash(known) { const f=getFlashList()[state.flashIdx]; state.flashDone[f.id]=known; if(known)state.xp=(state.xp||0)+5; saveState(); showToast(known?"بلدم ✅":"میمونه تو سخت‌ها 🔁"); stepFlash(1); }
-function stepFlash(d) { const l=getFlashList(); state.flashIdx=(state.flashIdx+d+l.length)%l.length; saveState(); renderFlash(); }
+function stepFlash(d) { const l=getFlashList(); state.flashIdx=(state.flashIdx+d+l.length)%l.length; saveState(); renderFlash(); scrollToQuestionTop("#view-flash .card"); }
 
 // ===================== 11. MISTAKES BANK =====================
 function lookupAny(id) {
@@ -1396,7 +1822,7 @@ function renderMistakes() {
   const ids = getCourseMistakeIds(), listEl = document.getElementById("mistakesList"), btn = document.getElementById("btnRunMistakes");
   if (!ids.length) {
     btn.disabled = true; document.getElementById("mistakesSessionBox").style.display = "none";
-    listEl.innerHTML = `<div style="text-align:center;padding:30px;color:var(--muted);"><div style="font-size:2.4rem;">🎉</div><h3 style="color:var(--ok);margin:6px 0;">در این بخش هیچ اشتباهی نداری!</h3><p>اگه دنبال اشتباهات درس‌های دیگه هستی، دکمه «نمایش: همه درس‌ها» بالا رو بزن.</p></div>`;
+    listEl.innerHTML = `<div style="text-align:center;padding:34px;color:var(--muted);"><div style="font-size:2.5rem;">🎉</div><h3 style="color:var(--ok);margin:8px 0;">در این بخش هیچ اشتباهی نداری!</h3><p>اگه دنبال اشتباهات درس‌های دیگه هستی، دکمه «نمایش: همه درس‌ها» بالا رو بزن.</p></div>`;
     return;
   }
   btn.disabled = false;
@@ -1404,8 +1830,8 @@ function renderMistakes() {
     const it = lookupAny(id); if (!it) return "";
     const kind = it.type==="mc"?"چهارگزینه‌ای":(it.type==="cl"?"جای خالی":(it.type==="op"?"تشریحی":"♾️ مولد"));
     const txt = it.type==="cl" ? `${it.q.deBefore} _____ ${it.q.deAfter}` : it.q.deQ;
-    return `<div class="block-box" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-      <div style="flex:1;min-width:220px;"><div style="margin-bottom:5px;"><span class="tag tag-t1">خطا #${i+1}</span> <span class="tag" style="background:var(--card);border:1px solid var(--border);color:var(--muted);">${kind}</span></div><div class="ltr" style="font-size:0.9rem;font-weight:700;">${esc(txt)}</div></div>
+    return `<div class="block-box" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:220px;"><div style="margin-bottom:6px;"><span class="tag tag-t1">خطا #${i+1}</span> <span class="tag" style="background:var(--card);border:1px solid var(--border);color:var(--muted);">${kind}</span></div><div class="ltr" style="font-size:0.93rem;font-weight:700;">${esc(txt)}</div></div>
       <button class="btn btn-outline" onclick="startMistakesSession(['${id}'])">تمرین این سوال 🎯</button>
     </div>`;
   }).join("");
@@ -1414,27 +1840,43 @@ function renderMistakes() {
 function startMistakesSession(custom) {
   const arr = custom || getCourseMistakeIds(); if (!arr.length) return;
   mistSession = { list: arr, idx: 0 };
+  pushAppHistory("mistakes", "mistakeSession");
   const box = document.getElementById("mistakesSessionBox");
-  box.style.display = "block"; renderMistakeStep(); box.scrollIntoView({behavior:"smooth"});
+  box.style.display = "block"; renderMistakeStep();
+  scrollToQuestionTop("#mistakesSessionBox");
+}
+function closeMistakeSession() {
+  mistSession = null;
+  document.getElementById("mistakesSessionBox").style.display = "none";
+  updateBackButton();
+  renderMistakes();
+}
+function nextMistakeStep() {
+  if (!mistSession) return;
+  mistSession.idx++;
+  renderMistakeStep();
+  scrollToQuestionTop("#mistakesSessionBox");
 }
 function renderMistakeStep() {
   const box = document.getElementById("mistakesSessionBox");
   if (!mistSession || mistSession.idx >= mistSession.list.length) {
-    box.innerHTML = `<div style="text-align:center;padding:12px;"><h3>🎉 تمرین اشتباهات تموم شد!</h3><button class="btn" style="margin-top:8px;" onclick="document.getElementById('mistakesSessionBox').style.display='none';renderMistakes()">بستن</button></div>`;
+    mistSession = null;
+    updateBackButton();
+    box.innerHTML = `<div style="text-align:center;padding:14px;"><h3>🎉 تمرین اشتباهات تموم شد!</h3><button class="btn" style="margin-top:10px;" onclick="closeMistakeSession()">بستن</button></div>`;
     return;
   }
   const id = mistSession.list[mistSession.idx], it = lookupAny(id);
   if (!it) { mistSession.idx++; renderMistakeStep(); return; }
-  const head = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong>🔥 تمرین اشتباه ${mistSession.idx+1} از ${mistSession.list.length}</strong><button class="pill" onclick="document.getElementById('mistakesSessionBox').style.display='none';renderMistakes()">بستن ✕</button></div>`;
+  const head = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><strong>🔥 تمرین اشتباه ${mistSession.idx+1} از ${mistSession.list.length}</strong><button class="pill" onclick="closeMistakeSession()">بستن ✕</button></div>`;
   if (it.type === "mc" || it.type === "inf") {
     const q = it.q, letters = ["A","B","C","D"], order = getOptionOrder(q.id, q.options.length);
-    box.innerHTML = head + `<div class="de-box ltr" lang="de"><span>${esc(q.deQ)}</span><button class="speak-btn" onclick="speakDE(lookupAny('${q.id}').q.deQ)">🔊</button></div>${renderDeTable(q.deTable)}<div class="fa-box rtl fa-hideable">🇮🇷 ${esc(q.faQ)}</div><div class="options-list">${order.map((origIdx,dispIdx)=>`<button class="opt-btn" data-orig="${origIdx}" onclick="checkMistMc('${q.id}',${origIdx},'${it.type}')"><div class="opt-de ltr"><span class="opt-letter">${letters[dispIdx]}</span><span>${esc(q.options[origIdx].de)}</span></div><div class="opt-fa rtl fa-hideable">${esc(q.options[origIdx].fa)}</div></button>`).join("")}</div><div class="explain-box" id="mistExp"></div>`;
+    box.innerHTML = head + `<div class="de-box ltr" lang="de"><div class="de-box-inner"><span class="box-eyebrow">🇩🇪 Fehler-Training</span>${esc(q.deQ)}</div><button class="speak-btn" onclick="speakDE(lookupAny('${q.id}').q.deQ)">🔊</button></div>${renderDeTable(q.deTable)}<div class="fa-box rtl fa-hideable">🇮🇷 ${esc(q.faQ)}</div><div class="options-list">${order.map((origIdx,dispIdx)=>`<button class="opt-btn" data-orig="${origIdx}" onclick="checkMistMc('${q.id}',${origIdx},'${it.type}')"><div class="opt-de ltr"><span class="opt-letter">${letters[dispIdx]}</span><span>${esc(q.options[origIdx].de)}</span></div><div class="opt-fa rtl fa-hideable">${esc(q.options[origIdx].fa)}</div></button>`).join("")}</div><div class="explain-box" id="mistExp"></div>`;
   } else if (it.type === "cl") {
     const q = it.q;
-    box.innerHTML = head + `<div class="de-box ltr"><span>${esc(q.deBefore)} _____ ${esc(q.deAfter)}</span></div><div class="fa-box rtl fa-hideable">💡 ${esc(q.faHint)}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;"><input type="text" class="text-input" id="mistClInp" placeholder="جواب آلمانی..." onkeydown="if(event.key==='Enter'){event.preventDefault();checkMistCl('${q.id}');}" /><button class="btn btn-ok" onclick="checkMistCl('${q.id}')">بررسی ✔️</button></div><div class="word-bank">${q.bank.map(w=>`<button class="word-chip" data-w="${esc(w)}" onclick="document.getElementById('mistClInp').value=this.dataset.w">${esc(w)}</button>`).join("")}</div><div class="explain-box" id="mistExp"></div>`;
+    box.innerHTML = head + `<div class="de-box ltr"><div class="de-box-inner">${esc(q.deBefore)} _____ ${esc(q.deAfter)}</div></div><div class="fa-box rtl fa-hideable">💡 ${esc(q.faHint)}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;"><input type="text" class="text-input" id="mistClInp" placeholder="جواب آلمانی..." onkeydown="if(event.key==='Enter'){event.preventDefault();checkMistCl('${q.id}');}" /><button class="btn btn-ok" onclick="checkMistCl('${q.id}')">بررسی ✔️</button></div><div class="word-bank">${q.bank.map(w=>`<button class="word-chip" data-w="${esc(w)}" onclick="document.getElementById('mistClInp').value=this.dataset.w">${esc(w)}</button>`).join("")}</div><div class="explain-box" id="mistExp"></div>`;
   } else {
     const q = it.q;
-    box.innerHTML = head + `<div class="de-box ltr"><span>${esc(q.deQ)}</span></div><div class="fa-box rtl fa-hideable">🇮🇷 ${esc(q.faQ)}</div><div class="de-box ltr" style="white-space:pre-line;font-size:0.88rem;"><span>${esc(q.deModel)}</span></div><div class="fa-box rtl fa-hideable" style="white-space:pre-line;">${esc(q.faModel)}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;"><button class="btn btn-ok" onclick="resolveMistOp('${q.id}',true)">✅ الان بلدم (پاکش کن)</button><button class="btn btn-outline" onclick="resolveMistOp('${q.id}',false)">🔁 بمونه تو خطاها</button></div>`;
+    box.innerHTML = head + `<div class="de-box ltr"><div class="de-box-inner">${esc(q.deQ)}</div></div><div class="fa-box rtl fa-hideable">🇮🇷 ${esc(q.faQ)}</div><div class="de-box ltr" style="font-size:0.9rem;"><div class="de-box-inner">${esc(q.deModel)}</div></div><div class="fa-box rtl fa-hideable">${esc(q.faModel)}</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;"><button class="btn btn-ok" onclick="resolveMistOp('${q.id}',true)">✅ الان بلدم (پاکش کن)</button><button class="btn btn-outline" onclick="resolveMistOp('${q.id}',false)">🔁 بمونه تو خطاها</button></div>`;
   }
 }
 function checkMistMc(id, origIdx, type) {
@@ -1447,7 +1889,7 @@ function checkMistMc(id, origIdx, type) {
   exp.className = "explain-box show " + (ok ? "is-ok" : "is-bad");
   if (ok) { if (type==="mc"){state.mcAns[id]={sel:origIdx,ok:true};clearMistake(id);} else {state.infMistakes=state.infMistakes.filter(x=>x.id!==id);} state.xp=(state.xp||0)+15; }
   saveState();
-  exp.innerHTML = buildCoachHtml(q, origIdx, ok) + `<button class="btn" style="margin-top:12px;" onclick="mistSession.idx++;renderMistakeStep()">بعدی ⬅️</button>`;
+  exp.innerHTML = buildCoachHtml(q, origIdx, ok) + `<button class="btn" style="margin-top:14px;" onclick="nextMistakeStep()">سوال بعدی ⬅️</button>`;
 }
 function checkMistCl(id) {
   const it = lookupAny(id), q = it.q, val = (document.getElementById("mistClInp").value||"").trim(), ok = q.accept.includes(val.toLowerCase());
@@ -1456,13 +1898,13 @@ function checkMistCl(id) {
   if (ok) { state.clozeAns[id]={val,ok:true}; clearMistake(id); }
   saveState();
   exp.innerHTML = `
-    <div style="font-weight:800;margin-bottom:6px;">${ok?"🎉 درست بود و از بانک اشتباهات پاک شد!":`❌ اشتباه شد! جواب درست: <span class="chip">${esc(q.answer)}</span>`}</div>
+    <div class="coach-head">${ok?"🎉 درست بود و از بانک اشتباهات پاک شد!":`❌ اشتباه شد! جواب درست: <span class="chip">${esc(q.answer)}</span>`}</div>
     <div class="coach-step right fa-hideable">💬 ${q.faExp}</div>
-    <button class="btn" style="margin-top:12px;" onclick="mistSession.idx++;renderMistakeStep()">بعدی ⬅️</button>`;
+    <button class="btn" style="margin-top:14px;" onclick="nextMistakeStep()">سوال بعدی ⬅️</button>`;
 }
 function resolveMistOp(id, ok) {
   if (ok) { state.openAns[id]={txt:state.openAns[id]?.txt||"",ok:true}; clearMistake(id); showToast("پاک شد 🎉"); }
-  saveState(); mistSession.idx++; renderMistakeStep();
+  saveState(); nextMistakeStep();
 }
 
 // ===================== 12. SYNC & KEYBOARD SHORTCUTS =====================
@@ -1493,7 +1935,7 @@ function importJson(ev) {
 }
 function wipeAll() { if (!confirm("کل پیشرفت، نمره‌ها و اشتباهاتت پاک بشه؟")) return; localStorage.removeItem(STORE_KEY); location.reload(); }
 
-// Keyboard shortcuts (MC + Infinite Generator + Flashcards!)
+// Keyboard shortcuts (MC + Infinite Generator + Flashcards)
 document.addEventListener("keydown", e => {
   if (["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) return;
   if (currentTab === "mc") {
@@ -1506,7 +1948,7 @@ document.addEventListener("keydown", e => {
     if (["1","2","3","4"].includes(e.key)) {
       const btn = document.querySelector(`#infArea .opt-btn[data-disp="${Number(e.key)-1}"]:not(:disabled)`);
       if (btn) btn.click();
-    } else if (e.key === "Enter" && infIdx < infBatch.length - 1) { infIdx++; renderInfinite(); }
+    } else if (e.key === "Enter" && infIdx < infBatch.length - 1) { jumpInf(infIdx + 1); }
     else if (e.key.toLowerCase() === "s") { if(infBatch[infIdx]) speakDE(infBatch[infIdx].deQ); }
   } else if (currentTab === "flash" && e.code === "Space") {
     e.preventDefault(); flipFlash();
@@ -1520,10 +1962,14 @@ if (!window.COURSES || !window.COURSES.length) {
 } else {
   if (!window.COURSES.some(c => c.id === state.activeCourseId)) state.activeCourseId = window.COURSES[0].id;
 }
+try {
+  history.replaceState({ tab: "courses", courseId: state.activeCourseId, sub: null, depth: 0 }, "", "#courses");
+} catch (e) {}
+updateBackButton();
 updateSidebarStats();
 renderNavs();
 renderCoursesHome();
 </script>
 </body>
 </html>
-<!-- END OF index.html V4.5 (100% COMPLETE) -->
+<!-- END OF index.html V4.6 (100% COMPLETE) -->

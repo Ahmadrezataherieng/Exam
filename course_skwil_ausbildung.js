@@ -1,651 +1,986 @@
-// Course: SK WiL BS G V2 — Duale Ausbildung, Berufsausbildungsvertrag & Arbeitsvertrag (Herr Gent / BBS GuT Trier)
-// 100% Audited: Balanced Serious Exam Options, Bug-Free Infinite Generator, Padlets 1.1–1.3 + Übersicht + DIHK/IAB/iwd/OECD + Caricatures
+// Course: SK WiL BS G V3 Pro — Ausbildung, Ausbildungsvertrag, Arbeitsvertrag & Gesetzeszuordnung (Herr Gent / BBS GuT Trier)
+// 100% Backward Compatible with LF1_SkWil_Backup.json (sk1..sk36 preserved) + 12 New KA Questions (sk37..sk48)
+// Verified against 2026 German Law: BBiG (BVaDiG 2024), NachwG (BEG IV 2025), ArbZG, BUrlG, EFZG, JArbSchG, BGB, KSchG, TVG, BetrVG/LPersVG
 window.COURSES = window.COURSES || [];
 window.COURSES.push({
   id: "skwil_ausbildung",
   shortTitle: "🔥 SK WiL: Ausbildung & Arbeitsvertrag",
-  title: "🔥 امتحان پنج‌شنبه — SK WiL: سیستم دوگانه، قرارداد آوسبیلدونگ و قرارداد کار",
+  title: "🔥 SK WiL (Herr Gent) — Ausbildung, Ausbildungsvertrag, Arbeitsvertrag & Gesetze",
   icon: "⚖️",
-  badge: "🔴 اولویت اول — امتحان پنج‌شنبه (SK WiL)",
+  badge: "🔴 اولویت اول — قفل‌شده روی محدوده KA",
   isPriority: true,
-  desc: "پوشش خط‌به‌خط ۴ جزوه Herr Gent (1.1 آموزش یا کار ساده، 1.2 سیستم دوگانه و قرارداد آوسبیلدونگ BBiG، 1.3 قرارداد کار، هرم قوانین، آمارهای DIHK/IAB/iwd و هر دو کاریکاتور) + مولد نامحدود اختصاصی!",
+  desc: "نسخه V3 Pro دقیقاً مطابق پیام Herr Gent و جزوه‌های 1.1 تا 1.3: الزامات کارآموز (Anforderungen)، حقوق و وظایف هر دو قرارداد، بندهای اجباری، جدول کامل تطبیق قوانین (Welche Gesetze regeln was genau?)، ۴۸ تست واقعی بدون گزینه‌های تابلو و ۱۶ سوال تشریحی (بازتولید + کیس کاربردی).",
 
   CHEAT_SHEET_HTML: `
-    <h2>📋 خلاصه تک‌صفحه‌ای شب امتحان — SK WiL (جزوه‌های 1.1 تا 1.3 Herr Gent)</h2>
-    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:10px;">تمام اعداد، قوانین BBiG/ArbZG/BUrlG، جدول‌های مقایسه و تله‌های امتحانی یکجا!</p>
+    <h2>📋 خلاصه منظم و تک‌صفحه‌ای شب امتحان — SK WiL (Herr Gent)</h2>
+    <p style="font-size:0.89rem;color:var(--muted);margin:6px 0 16px;">تمام محورهای پیام Herr Gent در ۵ جدول شفاف و بدون شلوغی.</p>
 
-    <h3 style="margin-top:12px;color:var(--primary);">۱. چرا آوسبیلدونگ به جای کار ساده (1.1 Berufsausbildung oder Jobben?)</h3>
-    <table class="cheat-table">
-      <tr><th>موضوع / نمودار</th><th>عددها و نکات کلیدی سر جلسه امتحان</th></tr>
-      <tr><td><strong>۵ مزیت طلایی آوسبیلدونگ</strong></td><td>۱) پایه محکم و <strong>Schlüsselqualifikationen</strong> (فرصت پیشرفت شغلی / Aufstieg)<br>۲) تحرک شغلی بالاتر (<strong>berufliche Mobilität</strong> — راحت‌تر کار عوض می‌کنی)<br>۳) ریسک کمتر بیکاری | ۴) ریسک کمتر بیکاری طولانی‌مدت | ۵) <strong>ریسک فقر (Armutsrisiko)</strong> خیلی کمتر.</td></tr>
-      <tr><td><strong>آمارها (جزوه 1.1)</strong></td><td>• <strong>بیکاری (IAB 2018):</strong> بدون آوسبیلدونگ <strong>17,4 %</strong> در برابر با آوسبیلدونگ فقط <strong>3,0 %</strong> (تقریباً ۶ برابر کمتر!).<br>• <strong>درآمد ناخالص (2019):</strong> دانشگاهی 5.235 € | با آوسبیلدونگ 3.280 € | بدون آوسبیلدونگ 2.513 €.<br>• <strong>نظرسنجی DIHK (ضعف دانش‌آموزان):</strong> رتبه ۱: <strong>انگیزه و تلاش (63 %)</strong>، رتبه ۲: Belastbarkeit (58 %)، رتبه ۳: زبان گفتاری/نوشتاری (57 %) — کمترین مشکل: <strong>Teamfähigkeit (10 %)</strong>!<br>• <strong>فقر نسبی (iwd 2023):</strong> درآمد کمتر از <strong>60 % Median</strong>؛ بیکاران <strong>50,7 %</strong>، تک‌والدها 41,0 %، غیراتباع آلمان 35,5 %.</td></tr>
-      <tr><td><strong>کیس Ralf (۲۸ ساله)</strong></td><td>انعام (Trinkgeld) تو رستوران لوکزامبورگ کوتاه‌مدت خوبه، ولی برای <strong>بازنشستگی (Rente)</strong> و Krankengeld حساب نمیشه، مدرک رسمی نداره، کارش فرسایشیه و با بالا رفتن سن ریسک بیکاری و فقرش میره بالا!</td></tr>
-    </table>
+    <h3 style="margin-top:16px;color:var(--primary);">۱. چرا آوسبیلدونگ + الزامات کارآموز (1.1 &amp; Anforderungen an Azubis)</h3>
+    <div class="table-wrap">
+      <table class="cheat-table">
+        <tr><th style="width:26%;">موضوع</th><th>نکات و عددهای قطعی سر جلسه امتحان</th></tr>
+        <tr>
+          <td><strong>۵ مزیت آوسبیلدونگ</strong></td>
+          <td>
+            <ul class="clean-list">
+              <li>پایه مطمئن و <strong>Schlüsselqualifikationen</strong> (فرصت پیشرفت شغلی / Aufstieg)</li>
+              <li>تحرک شغلی بالاتر (<strong>berufliche Mobilität</strong> — راحت‌تر کار عوض می‌کنی)</li>
+              <li>ریسک کمتر بیکاری | ریسک کمتر بیکاری طولانی‌مدت | ریسک بسیار کمتر فقر (<strong>Armutsrisiko</strong>)</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>الزامات کارآموز (Anforderungen)</strong></td>
+          <td>
+            <ul class="clean-list">
+              <li><strong>از نمودار DIHK (ضعف دانش‌آموزان، ۱۲.۴۶۷ شرکت):</strong> ۱) <strong>انگیزه و تلاش (63 %)</strong> ۲) تاب‌آوری / Belastbarkeit (58 %) ۳) بیان گفتاری/نوشتاری (57 %) ۴) انضباط / Disziplin (52 %) ۵) حساب پایه (46 %) ۶) آداب معاشرت (38 %) ۷) علاقه (32 %) — کمترین مشکل: <strong>کار تیمی / Teamfähigkeit (10 %)</strong>.</li>
+              <li><strong>۴ ستون Schlüsselqualifikationen:</strong> تخصصی (<em>Fach-</em>)، روشی (<em>Methoden-</em>)، اجتماعی (<em>Sozial-</em> مثل کار تیمی و ارتباط تلفنی در Helpdesk) و فردی (<em>Selbstkompetenz</em> مثل وقت‌شناسی، قابلیت اعتماد و یادگیری‌پذیری).</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>آمارهای کلیدی 1.1</strong></td>
+          <td>
+            <ul class="clean-list">
+              <li><strong>بیکاری (IAB 2018):</strong> بی‌مدرک <strong>17,4 %</strong> | کل جامعه <strong>5,3 %</strong> | با آوسبیلدونگ فقط <strong>3,0 %</strong> (تقریباً ۶ برابر کمتر).</li>
+              <li><strong>درآمد ناخالص (2019):</strong> دانشگاهی 5.235 € &gt; با آوسبیلدونگ 3.280 € &gt; بی‌مدرک 2.513 €.</li>
+              <li><strong>فقر نسبی (iwd 2023):</strong> درآمد کمتر از <strong>60 % Median</strong>؛ بیشترین ریسک: بیکاران <strong>50,7 %</strong>، تک‌والدها <strong>41,0 %</strong>، غیراتباع آلمان <strong>35,5 %</strong>.</li>
+            </ul>
+          </td>
+        </tr>
+      </table>
+    </div>
 
-    <h3 style="margin-top:16px;color:var(--primary);">۲. سیستم دوگانه و قرارداد آوسبیلدونگ (1.2 Duales System &amp; BBiG)</h3>
-    <table class="cheat-table">
-      <tr><th>مفهوم</th><th>نکته دقیق امتحانی</th></tr>
-      <tr><td><strong>دو مکان یادگیری (2 Lernorte)</strong></td><td>• <strong>Berufsschule:</strong> تئوری تخصصی و آموزش عمومی (Fachtheorie &amp; Allgemeinbildung)<br>• <strong>Ausbildungsbetrieb:</strong> آموزش عملی تخصصی (Praxis)<br>• <strong>Kammern (IHK / HWK):</strong> نظارت بر آموزش، ثبت قرارداد (در Handwerk: <em>Lehrlingsrolle</em>)، آموزش فراشرکتی و برگزاری امتحانات!</td></tr>
-      <tr><td><strong>قانون و طرفین قرارداد</strong></td><td>• قانون اصلی: <strong>BBiG</strong> (در صنایع دستی همچنین HwO و غالباً Meisterprüfung).<br>• طرفین: <strong>Ausbildender</strong> (شرکت/شهرداری) + <strong>Auszubildender</strong> (زیر ۱۸ سال حتماً با امضای والدین!). <em>تله: Ausbilder شخصی است که مدرک AEVO دارد!</em><br>• <strong>شکل قرارداد:</strong> در جزوه Herr Gent: <strong>Schriftform zwingend</strong> (آپدیت قانونی برای IHK: طبق اصلاحیه § 11 BBiG، نسخه قرارداد در <em>Textform</em> هم مجاز شده، ولی <strong>فسخ / Kündigung</strong> همچنان <strong>Schriftform کاغذی</strong> اجباری است!).</td></tr>
-      <tr><td><strong>۹ مورد اجباری (§ 11 BBiG)</strong></td><td>۱) نوع، تقسیم‌بندی موضوعی/زمانی و هدف | ۲) شروع و مدت | ۳) آموزش خارج از محل کار | ۴) ساعت کاری روزانه | ۵) مدت Probezeit | ۶) مبلغ و زمان Vergütung | ۷) مدت مرخصی | ۸) شرایط فسخ | ۹) اشاره به Tarifvertrag / Betriebs- یا Dienstvereinbarung.</td></tr>
-      <tr><td><strong>Probezeit &amp; Kündigung (§§ 20–22 BBiG)</strong></td><td>• <strong>دوره آزمایشی:</strong> حداقل <strong>1 Monat</strong>، حداکثر <strong>4 Monate</strong> ➔ هر دو طرف، کتبی، <u>بدون دلیل و بدون مهلت (fristlos)</u>.<br>• <strong>بعد از Probezeit:</strong><br>  - <strong>شرکت (Ausbildender):</strong> <u>فقط و فقط</u> فوری با دلیل موجه سنگین (wichtiger Grund مثل دزدی/کتک‌کاری)!<br>  - <strong>کارآموز (Azubi):</strong> فوری با دلیل سنگین، <u>یا</u> با مهلت <strong>4 Wochen</strong> فقط برای <strong>انصراف از آموزش یا تغییر شغل</strong> (نه صرفاً عوض کردن شرکت در همان رشته!).<br>  - هر فسخ بعد از Probezeit باید <strong>کتبی و با ذکر دلیل (schriftlich &amp; begründet)</strong> باشد!</td></tr>
-      <tr><td><strong>پایان و تکرار امتحان</strong></td><td>با قبولی در امتحان نهایی زودتر هم تموم میشه! در صورت مردودی، به درخواست کارآموز تمدید میشه و امتحان <strong>حداکثر ۲ بار قابل تکراره</strong> (جمعاً ۳ شانس).</td></tr>
-    </table>
+    <h3 style="margin-top:20px;color:var(--primary);">۲. کدام قانون دقیقاً چه چیزی را تنظیم می‌کند؟ (سوال حتمی KA!)</h3>
+    <div class="table-wrap">
+      <table class="cheat-table">
+        <tr><th style="width:24%;">قانون (Gesetz)</th><th>دقیقاً چه چیزی را تنظیم می‌کند؟</th></tr>
+        <tr><td class="ltr"><strong>BBiG</strong><br><small>Berufsbildungsgesetz</small></td><td>قانون مادر آوسبیلدونگ: قرارداد (§ 11)، حقوق و وظایف دو طرف (§§ 13–14)، دوره آزمایشی ۱–۴ ماه (§ 20)، فسخ (§ 22)، پایان و تکرار امتحان (§§ 21, 37)، Freistellung مدرسه (§ 15)، گواهی پایان دوره (§ 16).</td></tr>
+        <tr><td class="ltr"><strong>HwO</strong><br><small>Handwerksordnung</small></td><td>مقررات تکمیلی آموزش در صنایع دستی (Handwerk)، ثبت در <strong>Lehrlingsrolle</strong> و شرط Meisterprüfung در حرفه‌های دارای مجوز.</td></tr>
+        <tr><td class="ltr"><strong>JArbSchG</strong><br><small>Jugendarbeitsschutzgesetz</small></td><td>حمایت از نوجوانان ۱۵ تا زیر ۱۸ سال: حداکثر ۸ ساعت/روز و ۴۰ ساعت/هفته، استراحت بالای ۶ ساعت = ۶۰ دقیقه، ممنوعیت شب (۲۰ تا ۶)، مرخصی ۳۰/۲۷/۲۵ Werktag، گواهی پزشکی <strong>Erstuntersuchung</strong>.</td></tr>
+        <tr><td class="ltr"><strong>BGB</strong><br><small>§§ 611a, 613, 622, 623</small></td><td>تعریف قرارداد کار و وظایف اصلی (§ 611a)، انجام شخصی کار (§ 613)، مهلت‌های پایه فسخ قرارداد کار (۲ هفته در Probezeit؛ ۴ هفته به ۱۵ام یا آخر ماه در § 622) و الزام <strong>Schriftform کاغذی</strong> برای هر فسخ (§ 623).</td></tr>
+        <tr><td class="ltr"><strong>NachwG</strong><br><small>Nachweisgesetz (§ 2)</small></td><td>الزام کارفرما به مستندسازی و تحویل کتبی/متنی شروط اصلی قرارداد کار (مخصوصاً وقتی قرارداد شفاهی بسته شده؛ از ۲۰۲۵ Textform هم مجاز است، مگر کارمند Schriftform بخواهد).</td></tr>
+        <tr><td class="ltr"><strong>ArbZG</strong><br><small>Arbeitszeitgesetz</small></td><td>ساعت کار بزرگسالان: حداکثر <strong>48 Std./Woche</strong>، روزانه <strong>8 Std.</strong> (با جبران تا <strong>10 Std.</strong>)؛ استراحت پس از بیش از ۶ ساعت = <strong>30 Min.</strong>، پس از بیش از ۹ ساعت = <strong>45 Min.</strong></td></tr>
+        <tr><td class="ltr"><strong>BUrlG</strong><br><small>Bundesurlaubsgesetz</small></td><td>حداقل مرخصی سالانه بزرگسالان: <strong>24 Werktage</strong> (هفته ۶ روزه = <strong>20 Arbeitstage</strong> در هفته ۵ روزه).</td></tr>
+        <tr><td class="ltr"><strong>EFZG</strong><br><small>Entgeltfortzahlungsgesetz</small></td><td>پرداخت کامل حقوق هنگام بیماری (<strong>Lohnfortzahlung</strong>) توسط کارفرما تا <strong>6 Wochen</strong> (پس از ۴ هفته سابقه کار).</td></tr>
+        <tr><td class="ltr"><strong>KSchG</strong><br><small>Kündigungsschutzgesetz</small></td><td>حمایت عمومی در برابر اخراج عادی (شرکت بالای ۱۰ کارمند تمام‌وقت + بیش از ۶ ماه سابقه)؛ اخراج فقط با دلیل موجه (<em>personen-, verhaltens-, betriebsbedingt</em>)؛ مهلت شکایت فقط <strong>3 Wochen</strong>.</td></tr>
+        <tr><td class="ltr"><strong>TVG / BetrVG / LPersVG</strong></td><td><strong>TVG:</strong> قرارداد تعرفه‌ای (اتحادیه + کارفرما، مثل TVöD) | <strong>BetrVG:</strong> Betriebsrat بخش خصوصی | <strong>LPersVG RLP:</strong> Personalrat بخش دولتی (مثل <strong>Stadtverwaltung Trier</strong>).</td></tr>
+        <tr><td class="ltr"><strong>§ 109 GewO</strong></td><td>حق قانونی کارمند برای دریافت <strong>Arbeitszeugnis</strong> مکتوب (ساده یا qualifiziert) در پایان قرارداد کار (برای کارآموز: § 16 BBiG).</td></tr>
+      </table>
+    </div>
 
-    <h3 style="margin-top:16px;color:var(--primary);">۳. مقایسه قرارداد آوسبیلدونگ در برابر قرارداد کار (1.3 Der Arbeitsvertrag)</h3>
-    <table class="cheat-table">
-      <tr><th>معیار</th><th>Berufsausbildungsvertrag</th><th>Arbeitsvertrag</th></tr>
-      <tr><td><strong>آزادی قرارداد (Vertragsfreiheit)</strong></td><td>به‌شدت محدود (تحت BBiG)</td><td>بسیار زیاد (البته محدود به قوانین، تعرفه و توافق‌نامه)</td></tr>
-      <tr><td><strong>شکل (Form)</strong></td><td>طبق جزوه: Schriftform اجباری (قانون جدید: Textform)</td><td>مکتوب یا حتی <strong>شفاهی (mündlich)</strong> ممکن است (کتبی توصیه می‌شود)</td></tr>
-      <tr><td><strong>نام دستمزد</strong></td><td><strong>Ausbildungsvergütung</strong></td><td><strong>Lohn / Gehalt</strong></td></tr>
-      <tr><td><strong>مدارک شروع کار</strong></td><td>گواهی معاینه اولیه پزشک (Erstuntersuchung برای زیر ۱۸) + مدارک تحصیلی</td><td>Arbeitszeugnis، Steuer-ID، Sozialversicherungsnachweis، Urlaubsnachweis</td></tr>
-      <tr><td><strong>حداقل‌های قانونی کار</strong></td><td colspan="2">• <strong>ساعت کار (ArbZG):</strong> حداکثر <strong>48 Std./Woche</strong>، روزانه حداکثر <strong>8 Std.</strong> (در استثنا با جبران تا <strong>10 Std.</strong>).<br>• <strong>استراحت (Pause):</strong> بعد از بیش از <strong>6 Stunden</strong> کار، حداقل <strong>30 Minuten</strong> استراحت.<br>• <strong>مرخصی (BUrlG):</strong> حداقل <strong>24 Werktage</strong> (در هفته ۶ روزه = ۲۰ روز کاری در هفته ۵ روزه).<br>• <strong>بیماری (EFZG):</strong> پرداخت کامل حقوق تا <strong>6 Wochen</strong> (Lohnfortzahlung).</td></tr>
-      <tr><td><strong>هرم قوانین (Günstigkeitsprinzip)</strong></td><td colspan="2"><strong>۱. Gesetze</strong> (دولت) ➔ <strong>۲. Tarifverträge</strong> (اتحادیه و کارفرما مثل TVöD) ➔ <strong>۳. Betriebs-/Dienstvereinbarung</strong> ➔ <strong>۴. Einzelarbeitsvertrag</strong>.<br>قانون طلایی: <u>فقط بهتر شدن به نفع کارمند مجاز است، نه بدتر شدن (nur Verbesserungen, keine Verschlechterungen)!</u></td></tr>
-    </table>
+    <h3 style="margin-top:20px;color:var(--primary);">۳. مقایسه مستقیم دو قرارداد (محتوا، شکل، Probezeit و فسخ)</h3>
+    <div class="table-wrap">
+      <table class="cheat-table">
+        <tr><th style="width:22%;">معیار</th><th style="width:39%;">Berufsausbildungsvertrag (BBiG)</th><th style="width:39%;">Arbeitsvertrag (BGB / NachwG)</th></tr>
+        <tr><td><strong>آزادی و شکل</strong></td><td>آزادی به‌شدت محدود. در جزوه Herr Gent: <strong>Schriftform zwingend</strong> <em>(آپدیت قانونی § 11 BBiG از اوت ۲۰۲۴: Textform هم مجاز شده؛ ولی فسخ همیشه Schriftform کاغذی است!)</em>.</td><td>آزادی بسیار زیاد (در چارچوب قانون و تعرفه). حتی <strong>شفاهی (mündlich)</strong> هم معتبر است (توصیه: کتبی + الزام مستندسازی کارفرما طبق § 2 NachwG).</td></tr>
+        <tr><td><strong>موارد اجباری (Was muss drin stehen?)</strong></td><td><strong>۹ بند اصلی (§ 11 BBiG):</strong> نوع/هدف/برنامه زمانی، شروع و مدت، آموزش بیرون از شرکت، ساعت کار روزانه، Probezeit، مبلغ/زمان Vergütung، مرخصی، شرایط فسخ، اشاره به Tarif-/Betriebs-/Dienstvereinbarung.</td><td><strong>۸ بند اصلی (جزوه 1.3 &amp; NachwG):</strong> نوع فعالیت، تاریخ شروع، Probezeit، نوع و مبلغ حقوق (Lohn/Gehalt)، ساعت کاری، مرخصی، مهلت‌های فسخ، مزایای جانبی (و محل کار/تعرفه).</td></tr>
+        <tr><td><strong>Probezeit</strong></td><td><strong>اجباری:</strong> حداقل <strong>1 Monat</strong>، حداکثر <strong>4 Monate</strong> (§ 20 BBiG).</td><td><strong>اختیاری:</strong> حداکثر <strong>6 Monate</strong> (§ 622 Abs. 3 BGB).</td></tr>
+        <tr><td><strong>فسخ در Probezeit</strong></td><td>هر دو طرف، <strong>کتبی، بدون دلیل و فوری (fristlos)</strong>.</td><td>هر دو طرف، کتبی، بدون دلیل اما با مهلت <strong>2 Wochen</strong>.</td></tr>
+        <tr><td><strong>فسخ بعد از Probezeit</strong></td><td>• شرکت: <strong>فقط فوری با دلیل سنگین</strong> (wichtiger Grund).<br>• کارآموز: فوری با دلیل سنگین، یا <strong>4 Wochen</strong> فقط برای <strong>ترک آموزش یا تغییر رشته</strong> (نه عوض کردن شرکت در همون رشته!).<br>• همیشه <strong>کتبی و با ذکر دلیل</strong>.</td><td>• هر دو طرف: عادی با مهلت پایه <strong>4 Wochen zum 15. oder Monatsende</strong> (§ 622 BGB؛ با سابقه بیشتر برای کارفرما طولانی‌تر) یا فوری با دلیل سنگین (§ 626 BGB).<br>• در شرکت‌های بزرگ محدود به <strong>KSchG</strong>.</td></tr>
+        <tr><td><strong>هرم قوانین کار</strong></td><td colspan="2"><strong>۱. Gesetze</strong> (دولت) ➔ <strong>۲. Tarifverträge</strong> (اتحادیه و کارفرما مثل TVöD) ➔ <strong>۳. Betriebs-/Dienstvereinbarung</strong> ➔ <strong>۴. Einzelarbeitsvertrag</strong>.<br>اصل طلایی (<strong>Günstigkeitsprinzip</strong>): <u>فقط بهتر شدن به نفع کارمند مجاز است، نه بدتر شدن!</u></td></tr>
+      </table>
+    </div>
   `,
 
   LEARN_MODULES: [
     {
       id: "sk_l1",
-      title: "۱. آوسبیلدونگ یا کار ساده؟ (1.1 Berufsausbildung oder Jobben?) 🔴",
+      title: "۱. آوسبیلدونگ یا کار ساده؟ (1.1) + آمارها و کیس Ralf 🔴",
       blocks: [
-        { h: "چرا آوسبیلدونگ در بلندمدت برنده‌ست؟", p: "توی جزوه 1.1 دقیقاً ۵ دلیل اصلی برای <strong>Ausbildung lohnt sich!</strong> اومده:<br>• یادگیری <span class='chip'>Schlüsselqualifikationen</span> (مهارت‌های کلیدی و فرصت ارتقا)<br>• <span class='chip'>berufliche Mobilität</span> (راحت‌تر تغییر شغل دادن)<br>• ریسک خیلی کمتر بیکاری، بیکاری طولانی‌مدت و فقر (<span class='chip'>Armutsrisiko</span>).<br>• <strong>اعداد مهم نمودارها:</strong> بیکاری IAB (۲۰۱۸): بدون آوسبیلدونگ <strong>17,4 %</strong> در برابر با آوسبیلدونگ فقط <strong>3,0 %</strong>! متوسط درآمد ناخالص (۲۰۱۹): بی‌مدرک 2.513 € در برابر با آوسبیلدونگ 3.280 € و دانشگاهی 5.235 €." },
-        { h: "نظرسنجی DIHK (ضعف دانش‌آموزان) و فقر نسبی", p: "• طبق نظرسنجی DIHK (۱۲.۴۶۷ شرکت)، بیشترین کمبود متقاضیان اول <strong>انگیزه و تلاش (Leistungsbereitschaft und Motivation — 63 %)</strong>، دوم تاب‌آوری (Belastbarkeit — 58 %) و سوم بیان گفتاری/نوشتاری (57 %) هست. کمترین مشکل مربوط به <strong>کار تیمی (Teamfähigkeit — 10 %)</strong> هست!<br>• <strong>فقر نسبی (relative Einkommensarmut):</strong> درآمد کمتر از <strong>60 % درآمد میانه (Median)</strong>. پرریسک‌ترین گروه: بیکاران (<strong>50,7 %</strong>)، بعد تک‌والدها (41,0 %)." }
+        {
+          h: "۵ دلیل طلایی برای «Ausbildung lohnt sich!»",
+          p: `<ul class="clean-list">
+            <li>ساختن پایه مطمئن و یادگیری <span class="chip">Schlüsselqualifikationen</span> (مهارت‌های کلیدی برای پیشرفت و ارتقای شغلی).</li>
+            <li>تحرک شغلی بالاتر (<span class="chip">berufliche Mobilität</span>): راحت‌تر می‌توانی محل کار عوض کنی.</li>
+            <li>ریسک بسیار کمتر بیکاری، بیکاری طولانی‌مدت و فقر (<span class="chip">Armutsrisiko</span>).</li>
+            <li><strong>آمار بیکاری IAB (۲۰۱۸):</strong> بدون آوسبیلدونگ <strong>17,4 %</strong>، کل جامعه <strong>5,3 %</strong>، با آوسبیلدونگ فقط <strong>3,0 %</strong> (تقریباً ۶ برابر کمتر!).</li>
+            <li><strong>درآمد ناخالص (۲۰۱۹):</strong> دانشگاهی 5.235 € &gt; با آوسبیلدونگ 3.280 € &gt; بدون آوسبیلدونگ 2.513 €.</li>
+          </ul>`
+        },
+        {
+          h: "فقر نسبی (iwd 2023) و نمودار OECD",
+          p: `<ul class="clean-list">
+            <li><strong>فقر نسبی (<span class="chip">relative Einkommensarmut</span>):</strong> زمانی است که درآمد فرد کمتر از <strong>60 % درآمد میانه (Median)</strong> جامعه باشد.</li>
+            <li><strong>گروه‌های پرریسک (iwd 2023):</strong> بیکاران <strong>50,7 %</strong>، تک‌والدها <strong>41,0 %</strong>، افراد بدون تابعیت آلمان <strong>35,5 %</strong>.</li>
+            <li><strong>نمودار OECD (صفحه ۴ جزوه 1.1):</strong> آلمان در بار مالیات و بیمه‌ها روی کار کارمندی یک <span class="chip">Hochsteuerland</span> است و سهم خالص (Netto) آن در مقایسه با سوئیس و هلند پایین‌تر است.</li>
+          </ul>`
+        }
       ],
-      simpleAlt: "ماجرای <strong>Ralf (۲۸ ساله)</strong> رو یادت بیاد که بدون مدرک تو رستوران لوکزامبورگ با انعام ۲.۵۰۰ یورو می‌گیره! اولش وسوسه‌کننده‌ست، ولی اگه زانوش درد بگیره یا رستوران بسته بشه، نه مدرکی داره، نه انعام‌هاش تو بیمه بازنشستگی (Rente) ثبت شده و نه شرکت دیگه‌ای با اون حقوق استخدامش می‌کنه. آوسبیلدونگ مثل ساختن فونداسیون بتنی برای آینده‌ت هست!",
-      storyAlt: "تله امتحان روی ضرب‌المثل <strong>„Lehrjahre sind keine Herrenjahre“</strong>: بهترین جواب نمره ۱ دوطرفه‌ست: بله، کارآموز باید از پایه یاد بگیره و کارهای ساده هم انجام بده، <u>اما</u> کارها باید محترمانه و مرتبط با هدف آموزشی (<span class='chip'>Ausbildungszweck</span>) باشن؛ نه اینکه کارآموز رو فقط بفرستن قهوه بیاره و زمین بشوره!"
+      simpleAlt: `<p>کیس <strong>Ralf (۲۸ ساله)</strong> بهترین مثال برای درک این فصله: رالف بدون مدرک تو رستوران لوکزامبورگ با انعام ماهی ۲.۵۰۰ یورو می‌گیره. اولش پول نقدش وسوسه‌کننده‌ست، ولی:</p>
+      <ul class="clean-list">
+        <li>انعام (Trinkgeld) تو بیمه بازنشستگی (Rente) و Krankengeld ثبت نمیشه.</li>
+        <li>کارش فیزیکی و فرسایشیه و با بالا رفتن سن دوام نمیاره.</li>
+        <li>مدرک رسمی نداره؛ پس اگر رستوران بسته شه، هیچ شرکت دیگه‌ای با اون حقوق استخدامش نمی‌کنه.</li>
+      </ul>`,
+      storyAlt: `<p><strong>تله امتحان روی ضرب‌المثل «Lehrjahre sind keine Herrenjahre»:</strong></p>
+      <p>نه بگو ۱۰۰٪ درسته، نه بگو ۱۰۰٪ غلطه! جواب نمره ۱ دوطرفه‌ست: بله، کارآموز باید از پایه یاد بگیره و کارهای ساده هم انجام بده، <u>اما</u> کارها باید با احترام و دقیقاً مرتبط با هدف آموزشی (<span class="chip">Ausbildungszweck</span>) باشن؛ نه بیگاری و قهوه‌آوردن!</p>`
     },
     {
       id: "sk_l2",
       title: "۲. سیستم دوگانه (Duales System) و نقش اتاق‌ها (IHK / HWK) 🔴",
       blocks: [
-        { h: "دو مکان یادگیری + ناظر سوم", p: "• به آموزش حرفه‌ای آلمان میگن <span class='chip'>Duales System</span> چون در <strong>۲ مکان یادگیری (zwei Lernorte)</strong> انجام میشه:<br>  ۱) <span class='chip'>Ausbildungsbetrieb</span> (مثلاً <strong>Stadtverwaltung Trier</strong>): آموزش عملی تخصصی (<span class='chip'>fachpraktische Ausbildung</span>).<br>  ۲) <span class='chip'>Berufsschule</span> (مثلاً <strong>BBS GuT Trier</strong>): تئوری تخصصی و دروس عمومی (<span class='chip'>Fachtheorie &amp; Allgemeinbildung</span>).<br>• <strong>نقش اتاق‌ها (<span class='chip'>Kammern</span> مثل IHK Trier یا HWK):</strong> ۱) نظارت بر آموزش ۲) ثبت قرارداد در فهرست رسمی (در صنایع دستی: <span class='chip'>Lehrlingsrolle</span>) ۳) سازماندهی آموزش فراشرکتی ۴) برگزاری امتحانات میان‌دوره و پایانی!" }
+        {
+          h: "دو مکان یادگیری + نقش نظارتی اتاق‌ها",
+          p: `<ul class="clean-list">
+            <li><span class="chip">Ausbildungsbetrieb</span> (مثلاً <strong>Stadtverwaltung Trier</strong>): آموزش عملی تخصصی در محیط کار واقعی (<span class="chip">fachpraktische Ausbildung</span>).</li>
+            <li><span class="chip">Berufsschule</span> (مثلاً <strong>BBS GuT Trier</strong>): تئوری تخصصی و آموزش عمومی (<span class="chip">Fachtheorie &amp; Allgemeinbildung</span>).</li>
+            <li><span class="chip">Kammern (IHK / HWK)</span>: ۱) نظارت بر آموزش و ثبت قراردادها (در صنایع دستی: <span class="chip">Lehrlingsrolle</span>)، ۲) سازماندهی آموزش فراشرکتی، ۳) برگزاری امتحانات میان‌دوره و پایانی.</li>
+          </ul>`
+        },
+        {
+          h: "تفکیک ۳ اسم شبیه هم (تله پرتکرار!)",
+          p: `<ul class="clean-list">
+            <li><span class="chip">Ausbildender</span>: خود شرکت یا شهرداری که طرف قرارداد است (مثلاً Stadtverwaltung Trier).</li>
+            <li><span class="chip">Ausbilder</span>: شخص واجد صلاحیت فنی و فردی که مدرک <span class="chip">AEVO</span> (در صنایع دستی غالباً Meisterprüfung) دارد و عملاً آموزش می‌دهد.</li>
+            <li><span class="chip">Auszubildender</span>: خود کارآموز (برای زیر ۱۸ سال حتماً امضای والدین لازم است).</li>
+          </ul>`
+        }
       ],
-      simpleAlt: "سیستم دوگانه مثل یادگیری رانندگیه: تو <strong>مدرسه (BBS GuT)</strong> قانون و علائم و تئوری رو می‌خونی، تو <strong>محل کار (شهرداری تریر)</strong> واقعاً می‌شینی پشت فرمون و تمرین می‌کنی، و <strong>IHK</strong> همون افسر ممتحن و پلیس راهوره که چک می‌کنه آموزش استاندارد باشه و آخرش ازت امتحان می‌گیره و گواهینامه میده!",
-      storyAlt: "تله خیلی مهم بین <strong>Ausbildender</strong> و <strong>Ausbilder</strong>:<br>• <strong>Ausbildender</strong> = خود شرکت یا شهرداری (طرف قرارداد تو، مثل Stadtverwaltung Trier).<br>• <strong>Ausbilder</strong> = اون آدم واقعی که بهت آموزش میده و مدرک <strong>Ausbildereignungsprüfung (AEVO)</strong> داره (در صنایع دستی اغلب مدرک Meister لازمه)!"
+      simpleAlt: `<p>سیستم دوگانه مثل گرفتن گواهینامه رانندگیه: تو <strong>مدرسه (BBS GuT)</strong> قانون و تئوری رو می‌خونی، تو <strong>محل کار (شهرداری تریر)</strong> واقعاً می‌شینی پشت فرمون، و <strong>IHK</strong> افسر ممتحن و ناظره که مطمئن میشه استاندارد رعایت شه و آخرش امتحان می‌گیره.</p>`,
+      storyAlt: `<p><strong>تله IHK:</strong> حقوق کارآموز (Vergütung) رو همیشه خود شرکت می‌ده نه IHK؛ و امتحان نهایی رو IHK برگزار می‌کنه نه شرکت یا مدرسه!</p>`
     },
     {
       id: "sk_l3",
       title: "۳. قرارداد آوسبیلدونگ (§ 11 BBiG) + حقوق و وظایف دو طرف 🔴",
       blocks: [
-        { h: "۹ مورد اجباری + مقررات آموزشی (Ausbildungsordnung)", p: "• قانون مادر آوسبیلدونگ: <span class='chip'>BBiG</span> (Berufsbildungsgesetz). آزادی قرارداد خیلی کمه تا از کارآموز محافظت بشه.<br>• <strong>موارد اجباری قرارداد (§ 11 BBiG):</strong> نوع و هدف و برنامه زمانی، شروع و مدت، آموزش خارج از محل کار، ساعت کار روزانه، مدت Probezeit، مبلغ و زمان Vergütung، مرخصی، شرایط فسخ و اشاره به Tarifvertrag / Betriebs- یا Dienstvereinbarung.<br>• <strong>Ausbildungsordnung</strong> شامل ۳ چیزه: ۱) Berufsbild (مهارت‌ها) ۲) Ausbildungsrahmenplan (برنامه محتوایی و زمانی) ۳) شرایط امتحانات.<br>• <em>نکته کلیدی جزوه Herr Gent:</em> <strong>حقوق کارآموز (Rechte des Azubis) دقیقاً همان وظایف شرکت (Pflichten des Ausbildenden) هست!</strong>" },
-        { h: "وظایف دو طرف (از دو باکس آبی و سبز جزوه 1.2)", p: "• <strong>وظایف کارآموز:</strong> انجام دقیق کارها (Lernpflicht)، شرکت در مدرسه و دوره‌ها، پیروی از دستورات، رعایت نظم محیط کار (Betriebsordnung)، مراقبت از ابزار و سیستم‌ها، <strong>رازداری (Schweigepflicht)</strong>، نوشتن دفترچه گزارش (<strong>Berichtsheft / Ausbildungsnachweis</strong>).<br>• <strong>وظایف شرکت:</strong> آموزش دانش و مهارت، استخدام Ausbilder واجد شرایط، <strong>تامین رایگان وسایل آموزشی (Ausbildungsmittel kostenlos)</strong>، فرستادن به مدرسه و آزاد کردن برای امتحان (Freistellung)، مراقبت اخلاقی و جسمی، سپردن فقط کارهای مرتبط با هدف آموزش، صدور <strong>گواهی پایان دوره (Zeugnis)</strong> و پرداخت Vergütung." }
+        {
+          h: "۹ بند اجباری قرارداد (§ 11 BBiG) و Ausbildungsordnung",
+          p: `<ul class="clean-list">
+            <li><strong>۹ مورد اجباری (جزوه 1.2):</strong> ۱) نوع، تقسیم‌بندی موضوعی/زمانی و هدف ۲) شروع و مدت ۳) آموزش خارج از محل کار ۴) ساعت کار روزانه ۵) مدت Probezeit ۶) مبلغ و زمان Vergütung ۷) مدت مرخصی ۸) شرایط فسخ ۹) اشاره به Tarifvertrag / Betriebs- یا Dienstvereinbarung.</li>
+            <li><strong>۳ بخش <span class="chip">Ausbildungsordnung</span>:</strong> ۱) Berufsbild (دانش و مهارت‌ها) ۲) Ausbildungsrahmenplan (روند محتوایی و زمانی) ۳) شرایط امتحانات.</li>
+            <li><strong>نکته شکل قرارداد (جزوه در برابر قانون ۲۰۲۶):</strong> در جزوه Herr Gent آمده <span class="chip">Schriftform zwingend</span>. برای اطلاع دقیق IHK بدان که از اوت ۲۰۲۴ (§ 11 BBiG اصلاح‌شده با BVaDiG) نسخه دیجیتال قابل ذخیره و چاپ (<span class="chip">Textform</span>) هم برای قرارداد مجاز شده؛ ولی <strong>فسخ (Kündigung)</strong> همچنان ۱۰۰٪ کاغذی است!</li>
+          </ul>`
+        },
+        {
+          h: "قاعده آینه‌ای: حقوق کارآموز = وظایف شرکت!",
+          p: `<ul class="clean-list">
+            <li><strong>وظایف کارآموز (§ 13 BBiG):</strong> انجام دقیق وظایف (Lernpflicht)، شرکت در مدرسه و دوره‌ها، پیروی از دستورات، رعایت نظم محیط کار، مراقبت از ابزار و سیستم‌ها، <strong>رازداری (<span class="chip">Schweigepflicht</span>)</strong>، نوشتن دفترچه گزارش (<span class="chip">Berichtsheft</span>).</li>
+            <li><strong>وظایف شرکت (§ 14 BBiG):</strong> انتقال مهارت‌ها، تعیین Ausbilder واجد شرایط، <strong>تامین رایگان وسایل آموزشی (<span class="chip">Ausbildungsmittel kostenlos</span>)</strong>، آزاد کردن برای مدرسه و امتحان (<span class="chip">Freistellung</span>)، سپردن فقط کارهای مرتبط با <span class="chip">Ausbildungszweck</span>، پرداخت Vergütung و صدور گواهی پایان دوره (<span class="chip">Zeugnis</span>).</li>
+          </ul>`
+        }
       ],
-      simpleAlt: "یادت باشه کاریکاتور صفحه ۴ جزوه 1.2 چی بود! اونجا کارآموز (Stift) داشت زیر روشویی زمین رو می‌شست و به استادکار (Meister) دستور می‌داد «تو برو شوفاژ رو درست کن و برای مشتری قهوه ببر!» — این کاریکاتور با وارونه کردن نقش‌ها مسخره می‌کنه که خیلی شرکت‌ها به جای آموزش تخصصی، از کارآموز کارهای بی‌ربط (مثل نظافت و قهوه‌آوردن) می‌کشن که طبق قانون BBiG ممنوعه!",
-      storyAlt: "نکته آپدیت قانونی هوشمند: تو برگه <strong>Herr Gent</strong> نوشته برای Ausbildungsvertrag شکل مکتوب (<strong>Schriftform zwingend</strong>) لازمه — سر کلاس خودش همینو بنویس! اما برای اطلاع حرفه‌ای خودت و IHK بدون که از اصلاحیه § 11 BBiG (۲۰۲۴/۲۰۲۵)، نسخه دیجیتالِ قابل ذخیره و چاپ (<strong>Textform</strong>) هم برای قرارداد مجاز شده؛ ولی <strong>فسخ (Kündigung)</strong> همچنان ۱۰۰٪ کاغذی و با امضای دستی (Schriftform) هست!"
+      simpleAlt: `<p>کاریکاتور صفحه ۴ جزوه 1.2 دقیقاً نقض وظیفه شرکت رو مسخره می‌کنه: شاگرد (Stift) زیر روشویی زمین رو می‌شوره و با طنز به استادکار (Meister) دستور میده «برو شوفاژ رو درست کن و قهوه ببر!» — یعنی سوءاستفاده از کارآموز برای کارهای بی‌ربط به آموزش (ausbildungsfremde Tätigkeiten) که طبق § 14 BBiG ممنوعه.</p>`,
+      storyAlt: `<p><strong>مدرک اضافه برای زیر ۱۸ سال:</strong> شرکت هنگام ثبت قرارداد کارآموز زیر ۱۸ سال در IHK، باید گواهی معاینه پزشکی اولیه (<span class="chip">Erstuntersuchung</span> طبق JArbSchG) را هم ضمیمه کند!</p>`
     },
     {
       id: "sk_l4",
-      title: "۴. دوره آزمایشی (Probezeit)، فسخ قرارداد (Kündigung) و پایان آموزش 🔴",
+      title: "۴. دوره آزمایشی (Probezeit)، فسخ (Kündigung) و پایان آموزش 🔴",
       blocks: [
-        { h: "قوانین طلایی §§ 20–22 BBiG (صددرصد سوال امتحان!)", p: "• <strong>Probezeit:</strong> حداقل <strong>1 Monat</strong>، حداکثر <strong>4 Monate</strong>. در این مدت <strong>هر دو طرف</strong> می‌تونن <strong>کتبی، بدون ذکر دلیل و بدون مهلت (fristlos)</strong> فسخ کنن.<br>• <strong>بعد از Probezeit:</strong><br>  - <strong>شرکت (Ausbildender):</strong> فقط و فقط <strong>فوری با دلیل بسیار سنگین (<span class='chip'>wichtiger Grund</span></strong> مثل دزدی یا خشونت)! شرکت حق اخراج عادی نداره!<br>  - <strong>کارآموز (Azubi):</strong> یا فوری با دلیل سنگین، <u>یا</u> با مهلت <strong>4 Wochen</strong> فقط در صورتی که بخواد <strong>آوسبیلدونگ رو کلاً ترک کنه یا بره یه شغل دیگه یاد بگیره</strong>!<br>  - <strong>تله بزرگ:</strong> هر فسخی بعد از Probezeit باید <strong>کتبی و با ذکر دلیل (<span class='chip'>schriftlich und begründet</span>)</strong> باشه!" },
-        { h: "پایان آموزش و تکرار امتحان", p: "• آموزش یا با پایان تاریخ قرارداد تموم میشه، یا <strong>زودتر</strong> به محض اعلام قبولی در امتحان نهایی!<br>• اگه امتحان رو رد شدی، به درخواست تو قرارداد تا امتحان بعدی تمدید میشه و کل امتحان رو می‌تونی <strong>۲ بار تکرار کنی</strong> (جمعاً ۳ بار امتحان!).<br>• اعضای شورای جوانان (<span class='chip'>Jugendvertreter / JAV</span>) در صورت درخواست باید بعد از آموزش استخدام بشن." }
+        {
+          h: "قواعد دقیق §§ 20–22 BBiG (صددرصد سوال امتحان!)",
+          p: `<ul class="clean-list">
+            <li><strong>دوره آزمایشی (<span class="chip">Probezeit</span>):</strong> اجباری، حداقل <strong>1 Monat</strong> و حداکثر <strong>4 Monate</strong>. در این مدت هر دو طرف می‌توانند <strong>کتبی، فوری (fristlos) و بدون ذکر دلیل</strong> فسخ کنند.</li>
+            <li><strong>بعد از Probezeit — شرکت (Ausbildender):</strong> <u>حق اخراج عادی ندارد!</u> فقط و فقط فوری با دلیل موجه سنگین (<span class="chip">wichtiger Grund</span> مثل سرقت یا خشونت).</li>
+            <li><strong>بعد از Probezeit — کارآموز (Azubi):</strong> یا فوری با دلیل سنگین، یا با مهلت <strong>4 Wochen</strong> <u>فقط</u> برای <strong>ترک آموزش (Aufgabe)</strong> یا <strong>تغییر به یک رشته شغلی دیگر</strong> (نه عوض کردن شرکت در همان رشته!).</li>
+            <li><strong>فرم اجباری فسخ:</strong> بعد از Probezeit هر فسخی باید <strong>کتبی روی کاغذ با امضای دستی و با ذکر دلیل (<span class="chip">schriftlich und begründet</span>)</strong> باشد.</li>
+          </ul>`
+        },
+        {
+          h: "پایان، ورود به امتحان، تکرار و ادامه همکاری (Übernahme)",
+          p: `<ul class="clean-list">
+            <li>با اعلام قبولی در امتحان نهایی، آوسبیلدونگ <strong>فوراً تمام می‌شود</strong> (حتی زودتر از تاریخ قرارداد).</li>
+            <li><strong>۳ شرط ورود به امتحان نهایی (§ 43 BBiG):</strong> طی کردن دوره آموزش، شرکت در میان‌دوره/AP1، نوشتن <span class="chip">Berichtsheft</span>.</li>
+            <li>در صورت مردودی، به درخواست کارآموز تمدید می‌شود و امتحان حداکثر <strong>۲ بار قابل تکرار</strong> است (جمعاً ۳ شانس).</li>
+            <li><strong>نکته دقیق قانونی درباره ادامه همکاری (Übernahme):</strong> در جزوه Herr Gent آمده در «۳ ماه آخر» (این مهلت دقیقاً مربوط به درخواست کتبی اعضای <strong>JAV</strong> طبق § 78a BetrVG است)؛ برای کارآموزان عادی طبق قانون فعلی § 12 Abs. 1 BBiG در <strong>۶ ماه آخر</strong> می‌توان قرارداد ادامه کار بست (قبل از آن، شروط الزامیِ ماندن در شرکت باطل‌اند!).</li>
+          </ul>`
+        }
       ],
-      simpleAlt: "چرا بعد از دوره آزمایشی شرکت دیگه نمی‌تونه راحت کارآموز رو اخراج کنه؟ چون آلمان می‌خواد مطمئن بشه نوجوان وسط راه بی‌مدرک و آواره نمونه! ولی به همین ترتیب، کارآموز هم نمی‌تونه وسط سال دوم بگه «این شرکت رو ول می‌کنم میرم همون رشته FiSi رو یه شرکت دیگه با ۲۰۰ یورو پول بیشتر می‌خونم!» — مهلت ۴ هفته‌ای فقط برای انصراف یا عوض کردن رشته شغلیه (البته با توافق دوطرفه Aufhebungsvertrag میشه).",
-      storyAlt: "مقایسه دو عدد Probezeit رو قاطی نکن:<br>• در <strong>Ausbildungsvertrag</strong>: بین <strong>۱ تا ۴ ماه</strong> (اجباری!).<br>• در <strong>Arbeitsvertrag</strong> عادی: تا حداکثر <strong>۶ ماه</strong> (اختیاری!)."
+      simpleAlt: `<p>حواست به مقایسه Probezeit دو قرارداد باشه:</p>
+      <ul class="clean-list">
+        <li><strong>Ausbildungsvertrag:</strong> اجباری ۱ تا ۴ ماه ➔ فسخ فوری بدون مهلت (fristlos).</li>
+        <li><strong>Arbeitsvertrag:</strong> اختیاری تا ۶ ماه ➔ فسخ با مهلت ۲ هفته (2 Wochen).</li>
+      </ul>`,
+      storyAlt: `<p><strong>تله طلایی IHK:</strong> اگر کارآموز سال دوم بخواهد فقط شرکتش را عوض کند و همان رشته FiSi را جای دیگر بخواند، فسخ ۴ هفته‌ای <u>مجاز نیست</u>! تنها راه قانونی، توافق دوطرفه (<span class="chip">Aufhebungsvertrag</span>) است.</p>`
     },
     {
       id: "sk_l5",
-      title: "۵. قرارداد کار (1.3 Arbeitsvertrag)، حداقل‌های قانونی و هرم قوانین کار 🔴",
+      title: "۵. قرارداد کار (1.3)، حداقل‌های قانونی و هرم قوانین کار 🔴",
       blocks: [
-        { h: "فرق با قرارداد آوسبیلدونگ + حداقل‌های قانونی", p: "• در <span class='chip'>Arbeitsvertrag</span> اصل بر <strong>آزادی قرارداد (<span class='chip'>Vertragsfreiheit</span>)</strong> هست: حتی می‌تونه <strong>شفاهی (mündlich)</strong> بسته بشه (هرچند کتبی شدیداً توصیه میشه)، دستمزدش <strong>Lohn یا Gehalt</strong> هست.<br>• <strong>حداقل‌های قانونی (حتی با قرارداد هم نمیشه بدترش کرد!):</strong><br>  - <strong>ساعت کار (<span class='chip'>ArbZG</span>):</strong> برای بزرگسالان حداکثر <strong>48 Std./Woche</strong>، روزانه حداکثر <strong>8 Std.</strong> (با جبران تا <strong>10 Std.</strong>).<br>  - <strong>استراحت (Pause):</strong> بعد از بیش از <strong>6 Stunden</strong> کار، حداقل <strong>30 Minuten</strong> استراحت.<br>  - <strong>مرخصی (<span class='chip'>BUrlG</span>):</strong> حداقل <strong>24 Werktage</strong> (مبنای هفته ۶ روزه = ۲۰ روز کاری در هفته ۵ روزه).<br>  - <strong>بیماری:</strong> پرداخت کامل حقوق تا <strong>6 Wochen</strong> (<span class='chip'>Lohnfortzahlung</span>)." },
-        { h: "هرم قوانین کار و Günstigkeitsprinzip (نمودار صفحه ۲ جزوه 1.3)", p: "از بالا به پایین (از عام به خاص):<br>۱) <strong>Gesetze</strong> (دولت) ➔ ۲) <strong>Tarifverträge</strong> (اتحادیه‌ها و کارفرمایان، مثل <strong>TVöD</strong> در شهرداری تریر) ➔ ۳) <strong>Betriebs- / Dienstvereinbarung</strong> (شورای کارمندان و مدیریت) ➔ ۴) <strong>Einzelarbeitsvertrag</strong> (کارمند و کارفرما).<br>• قانون طلایی فلش بنفش زیر نمودار: <strong>„nur Verbesserungen, keine Verschlechterungen“</strong> (فقط بهتر شدن به نفع کارمند مجازه، بدتر شدن ممنوع!)." }
+        {
+          h: "آزادی قرارداد، بندهای اصلی و حداقل‌های اجباری",
+          p: `<ul class="clean-list">
+            <li>در <span class="chip">Arbeitsvertrag</span> اصل بر <strong>آزادی قرارداد (<span class="chip">Vertragsfreiheit</span>)</strong> است: حتی می‌تواند <strong>شفاهی (mündlich)</strong> بسته شود، ولی طبق <strong>Nachweisgesetz (§ 2 NachwG)</strong> کارفرما موظف است شروط اصلی را مستند تحویل دهد (از ۲۰۲۵ در Textform هم مجاز، به درخواست کارمند Schriftform).</li>
+            <li><strong>۸ بند اصلی (جزوه 1.3):</strong> نوع فعالیت، تاریخ شروع، Probezeit، نوع و مبلغ حقوق (Lohn/Gehalt)، ساعت کاری، مرخصی، مهلت‌های فسخ، مزایای جانبی.</li>
+            <li><strong>ساعت کار و استراحت (<span class="chip">ArbZG</span>):</strong> حداکثر <strong>48 Std./Woche</strong>، روزانه <strong>8 Std.</strong> (با جبران تا <strong>10 Std.</strong>)؛ پس از بیش از ۶ ساعت کار ➔ حداقل <strong>30 Min. Pause</strong> (بیش از ۹ ساعت ➔ ۴۵ دقیقه).</li>
+            <li><strong>مرخصی (<span class="chip">BUrlG</span>) و بیماری (<span class="chip">EFZG</span>):</strong> حداقل <strong>24 Werktage</strong> (هفته ۶ روزه = ۲۰ روز در هفته ۵ روزه) | پرداخت کامل حقوق در بیماری تا <strong>6 Wochen</strong>.</li>
+          </ul>`
+        },
+        {
+          h: "هرم قوانین کار و اصل Günstigkeitsprinzip",
+          p: `<p>ترتیب از بالا به پایین (قوی‌تر به جزئی‌تر):</p>
+          <ul class="clean-list">
+            <li><strong>۱. Gesetze</strong> (دولت) ➔ <strong>۲. Tarifverträge</strong> (اتحادیه + کارفرما مثل <strong>TVöD</strong> در شهرداری تریر) ➔ <strong>۳. Betriebs-/Dienstvereinbarung</strong> ➔ <strong>۴. Einzelarbeitsvertrag</strong>.</li>
+            <li><strong>قانون فلش بنفش جزوه 1.3:</strong> فقط بهتر شدن به نفع کارمند مجاز است، نه بدتر شدن (<span class="chip">nur Verbesserungen, keine Verschlechterungen</span>).</li>
+          </ul>`
+        }
       ],
-      simpleAlt: "هرم قوانین کار مثل یک پلکانه که فقط می‌تونی ازش <strong>بری بالا (به نفع کارمند)</strong> و اجازه نداری بری پایین! مثلاً قانون میگه حداقل ۲۰ روز مرخصی (در هفته ۵ روزه). حالا توی TVöD شهرداری تریر میگن ۳۰ روز مرخصی ➔ چون بهتره، کاملاً قبوله! اما اگه یک رئیس تو قرارداد شخصی بنویسه «تو فقط ۱۵ روز مرخصی داری» ➔ اون بند باطله چون بدتر از قانونه!",
-      storyAlt: "۴ مدرکی که کارمند قبل از شروع کار باید تحویل بده (صفحه ۱ جزوه 1.3): ۱) <strong>Arbeitszeugnis</strong> (گواهی کار قبلی) ۲) <strong>Steuer-ID</strong> ۳) <strong>Sozialversicherungsnachweis</strong> ۴) <strong>Urlaubsnachweis</strong> کارفرمای قبلی (تا وسط سال دو بار مرخصی سالانه نگیره!)."
+      simpleAlt: `<p>۴ مدرکی که کارمند قبل از شروع کار باید تحویل دهد (صفحه ۱ جزوه 1.3): ۱) <strong>Arbeitszeugnis</strong> ۲) <strong>Steuer-ID</strong> ۳) <strong>Sozialversicherungsnachweis</strong> ۴) <strong>Urlaubsnachweis</strong> کارفرمای قبلی (برای اینکه وسط سال دو بار مرخصی سالانه نگیرد).</p>`,
+      storyAlt: `<p>اگر در قرارداد فردی بنویسند ۱۸ روز مرخصی (در هفته ۵ روزه)، در حالی که قانون ۲۰ روز و TVöD سی روز تعیین کرده: <strong>کل قرارداد باطل نمی‌شود!</strong> فقط همان بندِ بدتر کنار می‌رود و بهترین عدد (۳۰ روزِ TVöD) جایش می‌نشیند.</p>`
     },
     {
       id: "sk_l6",
-      title: "۶. وظیفه مراقبت کارفرما (Fürsorgepflicht)، وفاداری کارمند (Treuepflicht) و کاریکاتور Arbeitsrecht 🟡",
+      title: "۶. وظایف کارفرما و کارمند (Haupt-/Nebenpflichten) و کاریکاتور Arbeitsrecht 🟡",
       blocks: [
-        { h: "دو کلمه کلیدی در قرارداد کار", p: "• <strong><span class='chip'>Fürsorgepflicht</span> (وظیفه مراقبت کارفرما):</strong> ایمنی محیط کار، اتاق استراحت مناسب، ثبت‌نام کارمند در بیمه‌های اجتماعی، حفظ سلامت و صدور Arbeitszeugnis در پایان کار.<br>• <strong><span class='chip'>Treuepflicht</span> (وظیفه وفاداری کارمند):</strong> انجام ندادن کار سیاه (<strong>keine Schwarzarbeit</strong>)، حفظ اسرار داخلی شرکت (<strong>Verschwiegenheit</strong>)، و انجام ندادن کارهایی که به شرکت ضرر می‌زنه یا باهاش رقابت می‌کنه (<strong>Wettbewerbsverbot</strong>). همچنین کارمند بابت خسارت عمدی (vorsätzlich) یا از روی سهل‌انگاری (fahrlässig) مسئوله." },
-        { h: "تحلیل کاریکاتور Götz Wiedenroth (صفحه ۲ جزوه 1.3)", p: "توی کاریکاتور یه مرد با ذره‌بین داره به یه گلدون با برچسب <strong>ARBEITSRECHT</strong> نگاه می‌کنه که شاخ‌وبرگ‌های درهم‌پیچیده (<em>Kündigungsrecht، Tarifrecht، Urlaubsrecht، Betriebsverfassungsrecht، Kündigungsschutz، Arbeitsvertragsrecht</em>) ازش زده بیرون.<br>• <strong>تفسیر (Interpretation):</strong> در آلمان یک کتاب قانون واحد به اسم «Arbeitsgesetzbuch» وجود نداره! قوانین کار در ده‌ها قانون جداگانه پخش شدن و یک «جنگل قوانین / Paragrafendschungel» پیچیده ساختن که بدون ذره‌بین یا وکیل سخت میشه سر ازش درآورد." }
+        {
+          h: "تفکیک وظایف اصلی و فرعی در قرارداد کار",
+          p: `<ul class="clean-list">
+            <li><strong>وظایف اصلی (<span class="chip">Hauptpflichten</span>، § 611a BGB):</strong> کارمند = انجام دقیق و <strong>شخصی</strong> کار (§ 613 BGB) | کارفرما = پرداخت حقوق توافق‌شده (Lohn/Gehalt).</li>
+            <li><strong><span class="chip">Fürsorgepflicht</span> (وظیفه مراقبت کارفرما):</strong> ایمنی و سلامت محیط کار، اتاق استراحت مناسب، رعایت قوانین کار، ثبت‌نام در بیمه‌های اجتماعی و صدور <span class="chip">Arbeitszeugnis</span> (§ 109 GewO).</li>
+            <li><strong><span class="chip">Treuepflicht</span> (وظیفه وفاداری کارمند):</strong> نداشتن کار سیاه (<em>keine Schwarzarbeit</em>)، رازداری (<em>Verschwiegenheit</em>) و پرهیز از رقابت و آسیب به شرکت (<em>Wettbewerbsverbot</em>). کارمند بابت خسارت عمدی (<em>vorsätzlich</em>) یا سهل‌انگاری (<em>fahrlässig</em>) مسئول است.</li>
+          </ul>`
+        },
+        {
+          h: "تحلیل کاریکاتور گوتس ویدنروت (صفحه ۲ جزوه 1.3)",
+          p: `<ul class="clean-list">
+            <li><strong>توصیف (Beschreibung):</strong> مردی با ذره‌بین مات‌ومبهوت به گلدانی با برچسب <strong>ARBEITSRECHT</strong> نگاه می‌کند که شاخه‌های درهم‌پیچیده (<em>Tarifrecht، Kündigungsrecht، Kündigungsschutz، Urlaubsrecht، Arbeitsvertragsrecht، Betriebsverfassungsrecht</em>) از آن بیرون زده است.</li>
+            <li><strong>تفسیر (Interpretation):</strong> نقد پراکندگی و پیچیدگی شدید حقوق کار آلمان — چون یک کتاب قانون کار واحد («Arbeitsgesetzbuch») وجود ندارد و به جای آن یک «جنگل قوانین / Paragrafendschungel» ساخته شده است.</li>
+          </ul>`
+        }
       ],
-      simpleAlt: "خیلی ساده: <strong>Fürsorgepflicht</strong> یعنی کارفرما هوای سلامت، امنیت و بیمه تو رو داشته باشه؛ در عوض <strong>Treuepflicht</strong> یعنی تو هم پشت شرکت رو خالی نکنی، اطلاعات مشتری‌ها رو لو ندی و بعد از ظهرها نری برای رقیب کار سیاه کنی!",
-      storyAlt: "اگه فردا کاریکاتور گلدون Arbeitsrecht اومد، جواب دو مرحله‌ای بده: ۱) <strong>Beschreibung</strong> (توصیف عینی: مرد با ذره‌بین، گلدون، شاخه‌های درهم‌پیچیده با اسم قانون‌ها) ۲) <strong>Interpretation</strong> (نقد پراکندگی و پیچیدگی بیش‌ازحد قوانین کار در آلمان و نبود یک قانون کار یکپارچه)."
+      simpleAlt: `<p>خیلی ساده: <strong>Fürsorgepflicht</strong> یعنی کارفرما مراقب سلامت، ایمنی و بیمه تو باشد؛ در مقابل <strong>Treuepflicht</strong> یعنی تو هم پشت شرکت را خالی نکنی، اسرار را لو ندهی و کار سیاه/رقابتی نکنی.</p>`,
+      storyAlt: `<p><strong>تله رایج:</strong> کارمند نمی‌تواند وقتی خسته است برادرش را بفرستد سر کار! چون طبق <strong>§ 613 BGB</strong> وظیفه انجام کار (Arbeitspflicht) یک وظیفه <strong>کاملاً شخصی</strong> (höchstpersönlich) است.</p>`
+    },
+    {
+      id: "sk_l7",
+      title: "۷. نقشه کامل «Anforderungen an Azubis» و «کدام قانون چی رو تنظیم می‌کنه؟» 🔴",
+      blocks: [
+        {
+          h: "۴ دسته شایستگی‌های کلیدی (Schlüsselqualifikationen) برای Azubiها",
+          p: `<ul class="clean-list">
+            <li><strong>Fachkompetenz (تخصصی):</strong> دانش پایه شغلی (مثلاً شبکه و سخت‌افزار در FiSi، ریاضی پایه و زبان آلمانی شغلی).</li>
+            <li><strong>Methodenkompetenz (روشی):</strong> برنامه‌ریزی کار، حل مسئله ساختاریافته، جستجوی هدفمند اطلاعات و مستندسازی دقیق (Berichtsheft).</li>
+            <li><strong>Sozialkompetenz (اجتماعی):</strong> کار تیمی (Teamfähigkeit)، ارتباط محترمانه و شفاف (مثلاً پاسخ‌گویی به بیش از ۵۰ تماس روزانه در Helpdesk شهرداری تریر)، آداب معاشرت (Umgangsformen) و حل تعارض.</li>
+            <li><strong>Selbstkompetenz / Personalkompetenz (فردی):</strong> انگیزه و تلاش (Motivation)، قابلیت اعتماد (Zuverlässigkeit)، وقت‌شناسی، انضباط (Disziplin)، تاب‌آوری (Belastbarkeit) و یادگیری‌پذیری (Lernbereitschaft).</li>
+          </ul>`
+        },
+        {
+          h: "نقشه سریع تشخیص قوانین در تست‌های Ankreuzaufgaben",
+          p: `<ul class="clean-list">
+            <li>هر چیز درباره <strong>آوسبیلدونگ، Probezeit ۱–۴ ماه، Berichtsheft، وسایل رایگان</strong> ➔ <span class="chip">BBiG</span> (در صنایع دستی + <span class="chip">HwO</span>).</li>
+            <li>هر چیز درباره <strong>زیر ۱۸ سال، ۶۰ دقیقه استراحت، ۴۰ ساعت، Erstuntersuchung</strong> ➔ <span class="chip">JArbSchG</span>.</li>
+            <li><strong>۴۸ ساعت/هفته، ۸–۱۰ ساعت/روز، ۳۰/۴۵ دقیقه Pause بزرگسال</strong> ➔ <span class="chip">ArbZG</span>.</li>
+            <li><strong>۲۴ Werktag مرخصی</strong> ➔ <span class="chip">BUrlG</span> | <strong>۶ هفته حقوق بیماری</strong> ➔ <span class="chip">EFZG</span>.</li>
+            <li><strong>شکل کتبی فسخ قرارداد کار (§ 623) و مهلت پایه ۴ هفته (§ 622)</strong> ➔ <span class="chip">BGB</span> | <strong>حمایت بالای ۱۰ نفر و ۶ ماه + ۳ هفته شکایت</strong> ➔ <span class="chip">KSchG</span>.</li>
+            <li><strong>تحویل کتبی/متنی شروط قرارداد کار</strong> ➔ <span class="chip">NachwG</span> | <strong>گواهی کار کارمند</strong> ➔ <span class="chip">§ 109 GewO</span>.</li>
+            <li><strong>شورای بخش خصوصی</strong> ➔ <span class="chip">BetrVG</span> | <strong>شورای شهرداری تریر (Personalrat)</strong> ➔ <span class="chip">LPersVG RLP</span>.</li>
+          </ul>`
+        }
+      ],
+      simpleAlt: `<p>توی امتحان Herr Gent ممکنه ۸ جمله بده و بگه جلوی هر کدوم تیک بزن کدوم قانونه! فقط دنبال <strong>کلیدواژه طلایی</strong> بگرد: «17-jährig» دیدی ➔ JArbSchG | «6 Wochen krank» ➔ EFZG | «24 Werktage» ➔ BUrlG | «30 Min. Pause nach 6 Std.» ➔ ArbZG | «Berichtsheft / 4 Monate Probezeit» ➔ BBiG!</p>`,
+      storyAlt: `<p><strong>تله مقایسه دو قانون:</strong> حق دریافت گواهی پایان دوره برای کارآموز در <strong>§ 16 BBiG</strong> است، ولی برای کارمند رسمی در <strong>§ 109 GewO</strong>! و ممنوعیت فسخ با ایمیل/واتساپ برای کارآموز در <strong>§ 22 Abs. 3 BBiG</strong> و برای کارمند در <strong>§ 623 BGB</strong> آمده است.</p>`
     }
   ],
 
   MC_QUESTIONS: [
     // --- 1.1 BERUFSAUSBILDUNG ODER JOBBEN? (sk1..sk8) ---
-    { id:"sk1", tier:1, topic:"1.1 Ausbildung vs. Jobben",
-      deQ:"Welches Defizit bei Schulabgängern nannten die befragten Unternehmen in der DIHK-Umfrage (2019, 12.467 Betriebe) am HÄUFIGSTEN – und welches am SELTENSTEN?",
+    { id:"sk1", tier:1, topic:"1.1 Ausbildung & Anforderungen",
+      deQ:"Welches Defizit bei Schulabgängern nannten die Betriebe in der DIHK-Umfrage (2019, 12.467 Unternehmen) am HÄUFIGSTEN – und welches am SELTENSTEN?",
       faQ:"در نظرسنجی DIHK (۲۰۱۹ از ۱۲.۴۶۷ شرکت)، بیشترین کمبود دانش‌آموزان کدام مورد بود و کمترین کمبود کدام مورد؟",
       options:[
         {de:"Am häufigsten: Leistungsbereitschaft und Motivation (63 %) | Am seltensten: Teamfähigkeit (10 %).", fa:"بیشترین: انگیزه و آمادگی عملکرد (۶۳٪) | کمترین: کار تیمی (۱۰٪)."},
-        {de:"Am häufigsten: Teamfähigkeit (63 %) | Am seltensten: Belastbarkeit (10 %).", fa:"بیشترین: کار تیمی (۶۳٪) | کمترین: تاب‌آوری (۱۰٪)."},
-        {de:"Am häufigsten: elementare Rechenfertigkeiten (63 %) | Am seltensten: Disziplin (10 %).", fa:"بیشترین: مهارت محاسبه پایه (۶۳٪) | کمترین: انضباط (۱۰٪)."},
-        {de:"Am häufigsten: Umgangsformen (63 %) | Am seltensten: mündliches und schriftliches Ausdrucksvermögen (10 %).", fa:"بیشترین: آداب معاشرت (۶۳٪) | کمترین: بیان گفتاری و نوشتاری (۱۰٪)."}
+        {de:"Am häufigsten: Belastbarkeit (63 %) | Am seltensten: Interesse und Aufgeschlossenheit (10 %).", fa:"بیشترین: تاب‌آوری (۶۳٪) | کمترین: علاقه و گشودگی (۱۰٪)."},
+        {de:"Am häufigsten: mündliches und schriftliches Ausdrucksvermögen (63 %) | Am seltensten: Umgangsformen (10 %).", fa:"بیشترین: بیان گفتاری و نوشتاری (۶۳٪) | کمترین: آداب معاشرت (۱۰٪)."},
+        {de:"Am häufigsten: Disziplin (63 %) | Am seltensten: elementare Rechenfertigkeiten (10 %).", fa:"بیشترین: انضباط (۶۳٪) | کمترین: مهارت‌های پایه محاسبه (۱۰٪)."}
       ], ans:0,
-      deExp:"DIHK-Umfrage 2019: Platz 1 = Leistungsbereitschaft & Motivation (63 %), Platz 2 = Belastbarkeit (58 %), Platz 3 = Ausdrucksvermögen (57 %); Schlusslicht = Teamfähigkeit (10 %).",
-      faExp:"تو نمودار مدادهای DIHK، بلندترین میله مال <strong>انگیزه و تلاش (۶۳٪)</strong> بود و کوتاه‌ترینش مال <strong>کار تیمی (۱۰٪)</strong>!",
-      trapNote:"خیلی‌ها حدس می‌زنن ریاضی یا کار تیمی اول باشه، اما انگیزه (۶۳٪) رتبه اول و کار تیمی (۱۰٪) رتبه آخره!",
-      hook:"DIHK: اول = Motivation (63%) | آخر = Teamfähigkeit (10%)!" },
+      deExp:"DIHK-Umfrage 2019: Platz 1 = Leistungsbereitschaft & Motivation (63 %), Platz 2 = Belastbarkeit (58 %), Platz 3 = Ausdrucksvermögen (57 %), Platz 4 = Disziplin (52 %); Schlusslicht = Teamfähigkeit (10 %).",
+      faExp:"تو نمودار مدادهای DIHK، بلندترین میله مال <strong>انگیزه و تلاش (۶۳٪)</strong> و کوتاه‌ترینش مال <strong>کار تیمی (۱۰٪)</strong> بود.",
+      trapNote:"همه این ۸ مورد واقعی توی نمودار DIHK هستند! تله این سوال جابه‌جایی رتبه‌هاست: تاب‌آوری دوم (۵۸٪)، بیان سوم (۵۷٪) و کار تیمی آخر (۱۰٪) است.",
+      hook:"DIHK: اول = Motivation (63%) | دوم = Belastbarkeit (58%) | آخر = Teamfähigkeit (10%)!" },
 
-    { id:"sk2", tier:1, topic:"1.1 Ausbildung vs. Jobben",
-      deQ:"Welche langfristigen Vorteile sprechen laut Unterrichtsmaterial 1.1 eindeutig für eine abgeschlossene Berufsausbildung statt bloßem Jobben?",
-      faQ:"طبق جزوه 1.1، کدام مزایای بلندمدت به نفع گذراندن آوسبیلدونگ به جای کار ساده (Jobben) هستن؟",
+    { id:"sk2", tier:1, topic:"1.1 Ausbildung & Anforderungen",
+      deQ:"Welche langfristigen Vorteile sprechen laut Unterrichtsübersicht 1.1 konkret für eine abgeschlossene Facharbeiterausbildung statt bloßem Jobben?",
+      faQ:"طبق برگه خلاصه 1.1، کدام مجموعه دقیقاً مزایای بلندمدت آوسبیلدونگ به جای کار ساده (Jobben) را نشان می‌دهد؟",
       options:[
-        {de:"Schlüsselqualifikationen und Aufstiegsmöglichkeiten, größere berufliche Mobilität sowie geringeres Risiko für Arbeitslosigkeit, Langzeitarbeitslosigkeit und Armut.", fa:"مهارت‌های کلیدی و فرصت ارتقا، تحرک شغلی بالاتر و ریسک کمتر بیکاری، بیکاری طولانی‌مدت و فقر."},
-        {de:"Garantiertes Einstiegsgehalt auf Akademiker-Niveau bereits ab dem ersten Lehrjahr sowie gesetzliche Befreiung von der Einkommensteuer.", fa:"حقوق تضمینی در حد دانشگاهیان از سال اول آوسبیلدونگ و معافیت کامل از مالیات."},
-        {de:"Vollständige Unkündbarkeit in jedem späteren Arbeitsverhältnis sowie gesetzlicher Anspruch auf doppelt so viel Mindesturlaub.", fa:"عدم امکان اخراج برای همیشه در هر شغلی و حق دو برابر مرخصی قانونی."},
-        {de:"Sofortiger Wegfall der Berufsschulpflicht sowie freier Verzicht auf die Beiträge zur gesetzlichen Renten- und Krankenversicherung.", fa:"حذف اجبار مدرسه حرفه‌ای و معافیت از پرداخت بیمه‌های بازنشستگی و درمان."}
+        {de:"Schlüsselqualifikationen mit Aufstiegsmöglichkeiten, höhere berufliche Mobilität sowie geringeres Risiko für Arbeitslosigkeit, Langzeitarbeitslosigkeit und Armut.", fa:"مهارت‌های کلیدی با فرصت ارتقا، تحرک شغلی بالاتر و ریسک کمتر بیکاری، بیکاری طولانی‌مدت و فقر."},
+        {de:"Höhere Einstiegsvergütung als ungelernte Vollzeitjobs bereits im 1. Lehrjahr sowie tariflicher Anspruch auf unbefristete Übernahme im Betrieb.", fa:"درآمد بیشتر از کار تمام‌وقت ساده از همان سال اول و حق تعرفه‌ای برای استخدام دائمی در شرکت."},
+        {de:"Automatische Gleichstellung mit einem Hochschulabschluss beim Durchschnittsverdienst sowie Befreiung von der Probezeit im späteren Arbeitsvertrag.", fa:"برابری خودکار حقوق با دانشگاهیان و معافیت از دوره آزمایشی در قراردادهای کار بعدی."},
+        {de:"Gesetzlicher Schutz vor jeder betriebsbedingten Kündigung sowie Anspruch auf mindestens 30 Werktage Mindesturlaub nach dem BUrlG.", fa:"حمایت قانونی در برابر هرگونه اخراج اقتصادی و حداقل ۳۰ روز مرخصی طبق BUrlG."}
       ], ans:0,
-      deExp:"Ausbildung lohnt sich: Schlüsselqualifikationen (Aufstieg), berufliche Mobilität, geringeres Risiko für Arbeitslosigkeit, Langzeitarbeitslosigkeit und Armut.",
-      faExp:"دقیقاً همین ۵ نکته در کادر «Ausbildung lohnt sich!» و برگه Übersicht معلمت اومده!",
-      trapNote:"آوسبیلدونگ نه معافیت مالیاتی میاره نه عدم اخراج مطلق؛ ارزشش در امنیت شغلی، تحرک و درآمد پایداره.",
-      hook:"۵ سود آوسبیلدونگ: ارتقا + موبیلیتی + بیکاری کمتر + بیکاری طولانی کمتر + فقر کمتر!" },
+      deExp:"Ausbildung lohnt sich (Padlet 1.1): 1. Schlüsselqualifikationen & Aufstieg, 2. berufliche Mobilität, 3. geringeres Arbeitslosigkeitsrisiko, 4. geringeres Risiko langer Arbeitslosigkeit, 5. geringeres Armutsrisiko.",
+      faExp:"آوسبیلدونگ در سال اول درآمدش کمتر از کار ساده‌ست و تضمین استخدام دائمی یا عدم اخراج هم نداره؛ ارزشش در مهارت کلیدی، تحرک شغلی و امنیت بلندمدته.",
+      trapNote:"گزینه ۲ (درآمد بیشتر در سال اول و استخدام تضمینی) و گزینه ۴ (۳۰ روز در BUrlG) تله‌های رایجند؛ BUrlG فقط ۲۴ Werktag دارد و درآمد سال اول آوسبیلدونگ معمولاً کمتر از کار تمام‌وقت ساده است.",
+      hook:"۵ مزیت آوسبیلدونگ: ارتقا + تحرک شغلی + بیکاری کمتر + بیکاری طولانی کمتر + فقر کمتر!" },
 
-    { id:"sk3", tier:1, topic:"1.1 Ausbildung vs. Jobben",
-      deQ:"Welche Aussage gibt die Entwicklung im Liniendiagramm „Bildung schützt vor Arbeitslosigkeit“ (IAB, 2008–2018) korrekt wieder?",
-      faQ:"کدام جمله نتیجه نمودار خطی «آموزش در برابر بیکاری محافظت می‌کند» (IAB، ۲۰۰۸ تا ۲۰۱۸) رو درست نشون میده؟",
+    { id:"sk3", tier:1, topic:"1.1 Ausbildung & Anforderungen",
+      deQ:"Welche Aussage gibt die Zahlen im IAB-Liniendiagramm „Bildung schützt vor Arbeitslosigkeit“ (2008–2018, Padlet 1.1) korrekt wieder?",
+      faQ:"کدام جمله آمار نمودار خطی «آموزش از بیکاری محافظت می‌کند» (IAB، ۲۰۰۸ تا ۲۰۱۸) را دقیق بیان می‌کند؟",
       options:[
-        {de:"Die Arbeitslosenquote von Personen ohne abgeschlossene Ausbildung lag 2018 bei 17,4 % und damit fast sechsmal so hoch wie bei Personen mit Ausbildung (3,0 %).", fa:"نرخ بیکاری افراد بدون آوسبیلدونگ در ۲۰۱۸ برابر ۱۷.۴٪ بود که تقریباً ۶ برابر افراد دارای آوسبیلدونگ (۳.۰٪) است."},
-        {de:"Personen mit abgeschlossener Ausbildung waren zwischen 2008 und 2018 durchgehend häufiger arbeitslos als Personen ohne beruflichen Abschluss.", fa:"افراد با آوسبیلدونگ در این ۱۰ سال همیشه بیشتر از افراد بی‌مدرک بیکار بودند."},
-        {de:"Beide Gruppen näherten sich bis 2018 fast vollständig an und lagen gemeinsam auf dem Gesamtdurchschnitt von rund 5,3 %.", fa:"هر دو گروه تا ۲۰۱۸ کاملاً به هم نزدیک شدند و هر دو روی میانگین ۵.۳٪ قرار گرفتند."},
-        {de:"Die Arbeitslosenquote ohne Ausbildung sank bis 2018 auf 3,0 %, während sie bei Personen mit Ausbildung auf 17,4 % anstieg.", fa:"نرخ بیکاری بدون آوسبیلدونگ به ۳.۰٪ کاهش یافت و با آوسبیلدونگ به ۱۷.۴٪ رسید."}
+        {de:"2018 lag die Arbeitslosenquote ohne Ausbildung bei 17,4 %, insgesamt bei 5,3 % und mit abgeschlossener Ausbildung bei nur 3,0 % (fast sechsmal niedriger).", fa:"در ۲۰۱۸ نرخ بیکاری بدون آوسبیلدونگ ۱۷.۴٪، کل جامعه ۵.۳٪ و با آوسبیلدونگ فقط ۳.۰٪ بود (تقریباً ۶ برابر کمتر)."},
+        {de:"2018 lag die Arbeitslosenquote ohne Ausbildung bei 20,1 %, insgesamt bei 7,7 % und mit abgeschlossener Ausbildung bei 5,2 %.", fa:"در ۲۰۱۸ بدون آوسبیلدونگ ۲۰.۱٪، کل جامعه ۷.۷٪ و با آوسبیلدونگ ۵.۲٪ بود."},
+        {de:"Zwischen 2008 und 2018 sank die Arbeitslosenquote ohne Ausbildung auf 5,3 %, während der Gesamtdurchschnitt auf 3,0 % fiel.", fa:"بین ۲۰۰۸ تا ۲۰۱۸ بیکاری بدون آوسبیلدونگ به ۵.۳٪ و کل جامعه به ۳.۰٪ رسید."},
+        {de:"Im Jahr 2009 erreichte die Quote ohne Ausbildung 17,4 % und stieg bis 2018 kontinuierlich auf 21,9 % an.", fa:"در ۲۰۰۹ بیکاری بی‌مدرک ۱۷.۴٪ بود و تا ۲۰۱۸ به ۲۱.۹٪ افزایش یافت."}
       ], ans:0,
-      deExp:"IAB-Graph (2018): ohne Ausbildung = 17,4 % | insgesamt = 5,3 % | mit abgeschlossener Ausbildung = 3,0 %.",
-      faExp:"خط قرمز بالا (بدون آوسبیلدونگ: 17,4%) خیلی بالاتر از خط سبز پایین (با آوسبیلدونگ: 3,0%) قرار داره؛ ۵.۳٪ فقط میانگین کل جامعه (insgesamt) هست!",
-      trapNote:"عدد 5,3 % مال میانگین کل (insgesamt) هست نه برای هر دو گروه! و گزینه ۴ عددها رو برعکس کرده!",
-      hook:"IAB 2018: بی‌مدرک 17,4% | کل 5,3% | با آوسبیلدونگ 3,0%!" },
+      deExp:"IAB-Graph: 2008 = 20,1 % / 7,7 % / 5,2 % (Höchststand 2009: 21,9 %) → 2018 = 17,4 % (ohne) / 5,3 % (insgesamt) / 3,0 % (mit Ausbildung).",
+      faExp:"تو سال ۲۰۱۸: بی‌مدرک <strong>17,4 %</strong>، کل جامعه <strong>5,3 %</strong> و با آوسبیلدونگ <strong>3,0 %</strong> بود.",
+      trapNote:"تله خیلی دقیق گزینه ۲: عددهای ۲۰.۱٪، ۷.۷٪ و ۵.۲٪ واقعی‌اند، اما مال سال <strong>۲۰۰۸</strong> هستند نه سال <strong>۲۰۱۸</strong>! و ۲۱.۹٪ اوج سال ۲۰۰۹ بود.",
+      hook:"IAB 2008: 20,1 / 7,7 / 5,2 ➔ IAB 2018: 17,4 / 5,3 / 3,0!" },
 
-    { id:"sk4", tier:2, topic:"1.1 Ausbildung vs. Jobben",
-      deQ:"Ralf (28, ohne Ausbildung) verdient in der Gastronomie in Luxemburg mit Trinkgeld zeitweise 2.500 €. Welches Gegenargument entkräftet seine Haltung „Warum soll ich das aufgeben?“ am treffendsten?",
-      faQ:"رالف ۲۸ ساله بدون مدرک تو رستوران لوکزامبورگ با انعام گاهی ۲.۵۰۰ یورو می‌گیره. قوی‌ترین استدلال در رد حرفش چیه؟",
+    { id:"sk4", tier:2, topic:"1.1 Ausbildung & Anforderungen",
+      deQ:"Ralf (28, ohne Abschluss) verdient in der Gastronomie in Luxemburg mit Trinkgeld zeitweise 2.500 €. Welches sachliche Gegenargument wiegt in einer Pro-/Contra-Diskussion am schwersten?",
+      faQ:"رالف ۲۸ ساله بدون مدرک تو رستوران لوکزامبورگ با انعام گاهی ۲.۵۰۰ یورو می‌گیرد. قوی‌ترین استدلال منطقی علیه تصمیمش چیست؟",
       options:[
-        {de:"Trinkgeld ist unsicher und zählt nicht für Rente oder Krankengeld; ohne anerkannten Abschluss bleiben Aufstieg, Mobilität und langfristige Absicherung riskant.", fa:"انعام ناپایدار است و در بازنشستگی/بیماری حساب نمی‌شود؛ بدون مدرک رسمی، ارتقا، تغییر شغل و امنیت آینده به‌شدت در خطر است."},
-        {de:"Ein Auszubildender erhält bereits im ersten Lehrjahr gesetzlich eine höhere Nettovergütung als 2.500 € pro Monat.", fa:"یک کارآموز از همان سال اول قانوناً خالص بیشتری از ۲.۵۰۰ یورو دریافت می‌کند."},
-        {de:"Grenzpendeln und Arbeiten in der Gastronomie in Luxemburg sind für deutsche Staatsbürger ohne Ausbildung rechtlich unzulässig.", fa:"کار مرزی در رستوران لوکزامبورگ بدون مدرک برای اتباع آلمان غیرقانونی است."},
-        {de:"Ab dem vollendeten 28. Lebensjahr darf in Deutschland gemäß BBiG grundsätzlich keine duale Berufsausbildung mehr begonnen werden.", fa:"از ۲۸ سالگی به بعد طبق قانون BBiG اصلاً نمی‌توان آوسبیلدونگ شروع کرد."}
+        {de:"Trinkgeld ist schwankend und zählt nicht für Rente oder Krankengeld; ohne Abschluss bleiben Aufstieg, Mobilität und Absicherung bei Krankheit oder Jobverlust schwach.", fa:"انعام ناپایدار است و در بازنشستگی/بیماری حساب نمی‌شود؛ بدون مدرک رسمی، ارتقا، تحرک شغلی و امنیت هنگام بیماری یا بیکاری ضعیف است."},
+        {de:"Ein Auszubildender im dualen System verdient ab dem 2. Lehrjahr tariflich mehr als 2.500 € netto und sammelt zusätzlich steuerfreies Trinkgeld.", fa:"کارآموز از سال دوم تعرفه‌ای بیش از ۲.۵۰۰ یورو خالص می‌گیرد."},
+        {de:"Ohne abgeschlossene Ausbildung darf man in Deutschland ab dem 30. Lebensjahr keinen unbefristeten Arbeitsvertrag mehr abschließen.", fa:"بدون مدرک رسمی از ۳۰ سالگی به بعد نمی‌توان قرارداد کار دائمی در آلمان بست."},
+        {de:"Die Tätigkeit als Grenzpendler in Luxemburg schließt Ansprüche auf gesetzliche Renten- oder Krankenversicherung vollständig aus.", fa:"کار مرزی در لوکزامبورگ به‌طور کامل بیمه بازنشستگی و درمان را از بین می‌برد."}
       ], ans:0,
-      deExp:"Fall Ralf (Padlet 1.1): Kurzfristig attraktiv, langfristig hohes Risiko (keine Rentenpunkte durch Trinkgeld, körperliche Belastung, keine Qualifikation, hohes Arbeitslosigkeits-/Armutsrisiko).",
-      faExp:"دقیقاً بحث کلاس Herr Gent روی کیس Ralf: کوتاه‌مدت پول نقد داره، ولی بلندمدت فاجعه‌ست! در ضمن در آلمان هیچ سقف سنی قانونی برای شروع آوسبیلدونگ وجود نداره.",
-      trapNote:"تله گزینه ۴: هیچ محدودیت سنی برای شروع آوسبیلدونگ در آلمان نیست!",
-      hook:"کیس Ralf = کوتاه‌مدت وسوسه‌کننده، بلندمدت بی‌بازنشستگی و پرریسک!" },
+      deExp:"Fall Ralf (Padlet 1.1): Kurzfristig ordentliches Geld, aber langfristig riskant (Trinkgeld nicht rentenwirksam, körperliche Belastung, fehlender Abschluss → hohes Arbeitslosigkeits- und Armutsrisiko).",
+      faExp:"کار مرزی در لوکزامبورگ قانونی است و بیمه پایه خودش را دارد، اما انعام تو بیمه حساب نمی‌شود و نبود مدرک رسمی در بلندمدت ریسک بیکاری و فقر را بالا می‌برد.",
+      trapNote:"گزینه‌های ۳ و ۴ اطلاعات حقوقی غلط می‌دهند؛ کار بدون مدرک بالای ۳۰ سال و کار مرزی لوکزامبورگ هر دو قانونی‌اند، ولی مشکل اصلی رالف ناامنی بلندمدت و بی‌مدرکی است.",
+      hook:"کیس Ralf = کوتاه‌مدت پول نقد خوب، بلندمدت بی‌بازنشستگی روی انعام + بی‌مدرک و پرریسک!" },
 
-    { id:"sk5", tier:2, topic:"1.1 Ausbildung vs. Jobben",
-      deQ:"Wie ist „relative Einkommensarmut“ (Armutsrisiko) in den Statistiken des Padlets 1.1 definiert, und welche Gruppe ist laut iwd (2023) am stärksten betroffen?",
-      faQ:"«فقر درآمدی نسبی» در نمودارهای جزوه 1.1 چطور تعریف شده و طبق آمار iwd (۲۰۲۳) کدام گروه بیشترین ریسک فقر رو داره؟",
+    { id:"sk5", tier:2, topic:"1.1 Ausbildung & Anforderungen",
+      deQ:"Wie ist „relative Einkommensarmut“ im Padlet 1.1 (iwd 2023 / Katapult) definiert, und welche Reihenfolge der gefährdeten Gruppen stimmt?",
+      faQ:"«فقر درآمدی نسبی» در جزوه 1.1 چطور تعریف شده و ترتیب گروه‌های پرریسک طبق آمار iwd (۲۰۲۳) کدام است؟",
       options:[
-        {de:"Weniger als 60 % des mittleren Äquivalenzeinkommens (Median); am stärksten gefährdet sind Erwerbslose mit 50,7 % (vor Alleinerziehenden mit 41,0 %).", fa:"کمتر از ۶۰٪ درآمد میانه (Median)؛ بیشترین خطر برای بیکاران با ۵۰.۷٪ است (بعد تک‌والدها با ۴۱.۰٪)."},
-        {de:"Weniger als 40 % des gesetzlichen Mindestlohns; am stärksten gefährdet sind Vollzeit-Facharbeiter mit 50,7 % (vor Akademikern mit 41,0 %).", fa:"کمتر از ۴۰٪ حداقل دستمزد؛ بیشترین خطر برای متخصصان تمام‌وقت است."},
-        {de:"Weniger als 75 % des Durchschnittsgehalts von Akademikern; am stärksten gefährdet sind Alleinerziehende mit 50,7 % (vor Erwerbslosen mit 41,0 %).", fa:"کمتر از ۷۵٪ حقوق دانشگاهیان؛ بیشترین خطر برای تک‌والدهاست."},
-        {de:"Weniger als 50 % des Bruttoinlandsprodukts pro Kopf; am stärksten gefährdet sind Personen ohne deutsche Staatsangehörigkeit mit 50,7 %.", fa:"کمتر از ۵۰٪ تولید ناخالص سرانه؛ بیشترین خطر برای غیراتباع آلمان است."}
+        {de:"Weniger als 60 % des mittleren Äquivalenzeinkommens (Median); Reihenfolge: 1. Erwerbslose (50,7 %), 2. Alleinerziehende (41,0 %), 3. ohne dt. Staatsangehörigkeit (35,5 %).", fa:"کمتر از ۶۰٪ درآمد میانه (Median)؛ ترتیب: ۱) بیکاران (۵۰.۷٪)، ۲) تک‌والدها (۴۱.۰٪)، ۳) غیراتباع آلمان (۳۵.۵٪)."},
+        {de:"Weniger als 50 % des durchschnittlichen Bruttoeinkommens; Reihenfolge: 1. Alleinerziehende (50,7 %), 2. Erwerbslose (41,0 %), 3. ohne dt. Staatsangehörigkeit (35,5 %).", fa:"کمتر از ۵۰٪ میانگین ناخالص؛ رتبه ۱ تک‌والدها و رتبه ۲ بیکاران."},
+        {de:"Weniger als 60 % des mittleren Äquivalenzeinkommens (Median); Reihenfolge: 1. Alleinerziehende (50,7 %), 2. ohne dt. Staatsangehörigkeit (41,0 %), 3. Erwerbslose (35,5 %).", fa:"کمتر از ۶۰٪ میانه، اما با جابه‌جایی رتبه‌ها (تک‌والدها اول و بیکاران سوم)."},
+        {de:"Weniger als 60 % des gesetzlichen Mindestlohns; Reihenfolge: 1. Erwerbslose (50,7 %), 2. ohne dt. Staatsangehörigkeit (41,0 %), 3. Alleinerziehende (35,5 %).", fa:"کمتر از ۶۰٪ حداقل دستمزد قانونی با جابه‌جایی رتبه ۲ و ۳."}
       ], ans:0,
-      deExp:"iwd / Stat. Bundesamt 2023: Relative Armut = < 60 % des Medians. Gefährdete Gruppen: Erwerbslos 50,7 %, Alleinerziehend 41,0 %, ohne dt. Staatsangehörigkeit 35,5 %.",
-      faExp:"این عدد <strong>60 % Median</strong> هم تو نمودار iwd اومده هم تو نمودار Katapult! و بیشترین ریسک فقر مال <strong>بیکاران (50,7%)</strong> هست.",
-      trapNote:"حواست باشه ۶۰٪ِ <u>میانه (Median)</u> هست و رتبه ۱ بیکاران (۵۰.۷٪) هستن نه تک‌والدها!",
-      hook:"فقر نسبی = کمتر از 60% Median | پرریسک‌ترین گروه = بیکاران (50,7%)!" },
+      deExp:"iwd / Stat. Bundesamt 2023: Relative Armut = < 60 % des Medians. Gefährdete Gruppen: Erwerbslose 50,7 % > Alleinerziehende 41,0 % > ohne deutsche Staatsangehörigkeit 35,5 %.",
+      faExp:"آستانه فقر نسبی دقیقاً کمتر از <strong>60 % Median</strong> است و ترتیب ریسک: ۱) بیکاران ۵۰.۷٪، ۲) تک‌والدها ۴۱.۰٪، ۳) غیراتباع ۳۵.۵٪.",
+      trapNote:"حواست به دو تله هم‌زمان باشد: اول معیار (۶۰٪ِ <u>Median</u> نه میانگین و نه Mindestlohn)، دوم ترتیب (بیکاران اولند با ۵۰.۷٪، نه تک‌والدها!).",
+      hook:"فقر نسبی = < 60 % Median | ترتیب iwd: بیکار (50,7%) > تک‌والد (41,0%) > غیراتباع (35,5%)!" },
 
-    { id:"sk6", tier:2, topic:"1.1 Ausbildung vs. Jobben",
-      deQ:"Welche Aussage zum Durchschnittsverdienst 2019 (Text „Eine gute Ausbildung ist wichtig“, Padlet 1.1) ist richtig?",
-      faQ:"طبق متن «یک آموزش خوب مهم است» در جزوه 1.1، مقایسه درآمد ناخالص سال ۲۰۱۹ چطور بود؟",
+    { id:"sk6", tier:2, topic:"1.1 Ausbildung & Anforderungen",
+      deQ:"Welche Aussage zum monatlichen Durchschnittsverdienst 2019 (Text „Eine gute Ausbildung ist wichtig“, Padlet 1.1) ist korrekt?",
+      faQ:"طبق متن «یک آموزش خوب مهم است» در جزوه 1.1، آمار درآمد ناخالص ماهانه در سال ۲۰۱۹ کدام است؟",
       options:[
-        {de:"Akademiker lagen bei 5.235 € brutto, Vollzeitbeschäftigte mit Berufsausbildung (unterhalb Abitur) bei 3.280 € und Personen ohne Ausbildung bei 2.513 €.", fa:"دانشگاهیان ۵.۲۳۵ €، شاغلان تمام‌وقت با آوسبیلدونگ ۳.۲۸۰ € و افراد بدون آوسبیلدونگ ۲.۵۱۳ € ناخالص."},
-        {de:"Personen mit Berufsausbildung verdienten im Schnitt 2.513 € brutto und lagen damit deutlich unter Personen ohne Berufsausbildung (3.280 €).", fa:"افراد با آوسبیلدونگ ۲.۵۱۳ € و کمتر از افراد بدون آوسبیلدونگ (۳.۲۸۰ €) درآمد داشتند."},
-        {de:"Vollzeitbeschäftigte mit Berufsausbildung lagen bei 5.235 € brutto, während Akademiker und Ungelernte gemeinsam bei rund 3.280 € lagen.", fa:"افراد با آوسبیلدونگ ۵.۲۳۵ € و دانشگاهیان ۳.۲۸۰ € درآمد داشتند."},
-        {de:"Zwischen Personen ohne Abschluss und Personen mit abgeschlossener Berufsausbildung bestand 2019 ein Unterschied von weniger als 100 € brutto.", fa:"تفاوت درآمدی افراد بی‌مدرک و با آوسبیلدونگ کمتر از ۱۰۰ یورو در ماه بود."}
+        {de:"Akademiker: 5.235 € brutto | Vollzeitbeschäftigte mit Berufsausbildung (unterhalb Abitur): 3.280 € brutto | ohne Berufsausbildung: 2.513 € brutto.", fa:"دانشگاهیان ۵.۲۳۵ € | شاغلان تمام‌وقت با آوسبیلدونگ ۳.۲۸۰ € | بدون آوسبیلدونگ ۲.۵۱۳ € ناخالص."},
+        {de:"Akademiker: 5.235 € netto | Vollzeitbeschäftigte mit Berufsausbildung: 3.280 € netto | ohne Berufsausbildung: 2.513 € netto.", fa:"همان سه عدد اما به صورت خالص (Netto) به جای ناخالص (Brutto)."},
+        {de:"Akademiker: 4.235 € brutto | Vollzeitbeschäftigte mit Berufsausbildung: 2.980 € brutto | ohne Berufsausbildung: 2.513 € brutto.", fa:"دانشگاهیان ۴.۲۳۵ € و با آوسبیلدونگ ۲.۹۸۰ € ناخالص."},
+        {de:"Akademiker: 5.235 € brutto | Vollzeitbeschäftigte mit Berufsausbildung: 2.513 € brutto | ohne Berufsausbildung: 3.280 € brutto.", fa:"جابه‌جا کردن عدد افراد با آوسبیلدونگ و بی‌مدرک."}
       ], ans:0,
-      deExp:"Padlet 1.1 (2019 brutto): Akademiker 5.235 € > Berufsausbildung 3.280 € > ohne Ausbildung 2.513 € (+767 € Unterschied pro Monat!).",
-      faExp:"فقط داشتن یک مدرک آوسبیلدونگ به‌طور میانگین ماهی حدود <strong>۷۶۷ یورو</strong> بیشتر از کار ساده بدون مدرک درآمد میاره!",
-      trapNote:"گزینه ۲ عددهای ۳.۲۸۰ و ۲.۵۱۳ رو جابه‌جا کرده و گزینه ۴ تفاوت واقعی ۷۶۷ یورویی رو کوچک نشون داده!",
-      hook:"2019 brutto: بی‌مدرک 2.513 € < آوسبیلدونگ 3.280 € < دانشگاهی 5.235 €!" },
+      deExp:"Padlet 1.1 S. 2 (2019, BRUTTO!): Akademiker 5.235 € > Berufsausbildung 3.280 € > ohne Ausbildung 2.513 € (Differenz Ausbildung vs. ungelernt = +767 €/Monat).",
+      faExp:"دقت کن هر سه عدد <strong>Brutto (ناخالص)</strong> هستند! داشتن آوسبیلدونگ به طور میانگین ماهی ۷۶۷ یورو بیشتر از بی‌مدرکی درآمد دارد.",
+      trapNote:"گزینه ۲ دقیقاً همان اعداد درست را گذاشته اما کلمه <strong>netto</strong> را جایگزین <strong>brutto</strong> کرده است — تله بسیار ظریف!",
+      hook:"2019 BRUTTO: بی‌مدرک 2.513 € < آوسبیلدونگ 3.280 € < دانشگاهی 5.235 €!" },
 
-    { id:"sk7", tier:2, topic:"1.1 Ausbildung vs. Jobben",
-      deQ:"Wie ist der Spruch „Lehrjahre sind keine Herrenjahre“ im modernen deutschen Ausbildungsrecht (BBiG) kritisch zu bewerten?",
-      faQ:"ضرب‌المثل «سال‌های شاگردی، سال‌های اربابی نیست» از دید حقوق آموزش مدرن آلمان (BBiG) چطور ارزیابی میشه؟",
+    { id:"sk7", tier:2, topic:"1.1 Ausbildung & Anforderungen",
+      deQ:"Wie ist der Sinnspruch „Lehrjahre sind keine Herrenjahre“ im Lichte des heutigen Berufsbildungsgesetzes (§ 14 BBiG) differenziert zu bewerten?",
+      faQ:"ضرب‌المثل «سال‌های شاگردی، سال‌های اربابی نیست» از نگاه قانون فعلی آموزش حرفه‌ای (§ 14 BBiG) چطور ارزیابی می‌شود؟",
       options:[
-        {de:"Azubis müssen von Grund auf lernen und auch einfache Aufgaben übernehmen, haben aber Anspruch auf Respekt und nur ausbildungszweckdienliche Aufgaben.", fa:"کارآموز باید از پایه یاد بگیرد و کارهای ساده هم انجام دهد، اما حق برخورد محترمانه دارد و فقط باید کارهای مرتبط با هدف آموزشی بگیرد."},
-        {de:"Der Spruch gilt rechtlich uneingeschränkt: Auszubildende müssen jede betriebsfremde Hilfsarbeit (z. B. private Botengänge des Chefs) widerspruchslos ausführen.", fa:"این ضرب‌المثل بی‌قیدوشرط است و کارآموز باید هر کار شخصی و بی‌ربط رئیس را بدون اعتراض انجام دهد."},
-        {de:"Der Spruch bedeutet im BBiG, dass Auszubildende im ersten Lehrjahr gesetzlich keinen Anspruch auf Vergütung oder bezahlten Urlaub besitzen.", fa:"به این معنی است که کارآموز در سال اول قانوناً حق دریافت حقوق و مرخصی ندارد."},
-        {de:"Der Spruch gilt laut Handwerksordnung nur in Handwerksbetrieben, während einfache Übungsaufgaben in IT-Berufen gesetzlich verboten sind.", fa:"فقط در صنایع دستی کاربرد دارد و کارهای ساده تمرینی در رشته‌های IT ممنوع است."}
+        {de:"Azubis müssen von Grund auf lernen und auch einfache Übungsaufgaben übernehmen, haben aber Anspruch auf respektvollen Umgang und ausschließlich ausbildungszweckdienliche Tätigkeiten.", fa:"کارآموز باید از پایه یاد بگیرد و کارهای ساده تمرینی را بپذیرد، اما حق برخورد محترمانه دارد و فقط باید کارهای مرتبط با هدف آموزشی بگیرد."},
+        {de:"Azubis müssen im 1. Lehrjahr zunächst allgemeine betriebsfremde Hilfsdienste (z. B. Reinigung, Kaffeekochen) leisten und erst ab dem 2. Lehrjahr Fachaufgaben übernehmen.", fa:"کارآموز در سال اول باید کارهای عمومی بی‌ربط به رشته (نظافت، قهوه) انجام دهد و از سال دوم وارد کار تخصصی شود."},
+        {de:"Der Spruch ist rechtlich vollständig überholt, da Auszubildende ab dem ersten Tag genau dieselben Entscheidungsbefugnisse und Arbeitsaufgaben wie Fachkräfte besitzen.", fa:"ضرب‌المثل کاملاً منسوخ است چون کارآموز از روز اول دقیقاً همان اختیارات و وظایف متخصصان را دارد."},
+        {de:"Nach § 14 BBiG dürfen Auszubildenden grundsätzlich keinerlei einfache oder wiederholende Routinetätigkeiten übertragen werden.", fa:"طبق § 14 BBiG سپردن هرگونه کار ساده یا روتین به کارآموز ممنوع است."}
       ], ans:0,
-      deExp:"§ 14 Abs. 3 BBiG: Auszubildenden dürfen nur Aufgaben übertragen werden, die dem Ausbildungszweck dienen und ihren körperlichen Kräften angemessen sind.",
-      faExp:"دقیقاً همون حرف درستی که تو خلاصه خودت هم نوشتی! آموزش و کار پایه آره، ولی بی‌احترامی و بیگاری بی‌ربط به شغل نه!",
-      trapNote:"انجام کارهای شخصی رئیس یا فقط قهوه‌آوردن نقض مستقیم § 14 BBiG هست!",
-      hook:"کار پایه برای یادگیری ✅ | کار بی‌ربط به Ausbildungszweck ❌!" },
+      deExp:"§ 14 Abs. 3 BBiG: Nur Aufgaben übertragen, die dem Ausbildungszweck dienen und den körperlichen Kräften angemessen sind. Einfache fachliche Routine (z. B. Tickets erfassen, Patchkabel verlegen) ist zulässig, sachfremdes Ausnutzen nicht!",
+      faExp:"جواب حرفه‌ای دوطرفه است: کارهای سادهِ <u>مرتبط با شغل</u> (مثل ثبت تیکت یا مرتب‌سازی کابل شبکه) کاملاً مجاز و بخشی از یادگیری است، ولی کارهای بی‌ربط به شغل (مثل نظافت عمومی یا کار شخصی رئیس) ممنوع!",
+      trapNote:"گزینه ۴ هم اشتباه است چون کارهای ساده روتین اگر مرتبط با رشته باشند کاملاً مجازند!",
+      hook:"کار ساده مرتبط با Ausbildungszweck ✅ | کار بی‌ربط به شغل ❌!" },
 
-    { id:"sk8", tier:3, topic:"1.1 Ausbildung vs. Jobben",
-      deQ:"Welche Kernaussage zeigt das mehrdimensionale OECD-Diagramm „Was vom Bruttoeinkommen übrig bleibt“ (t-online, Padlet 1.1 Seite 4)?",
-      faQ:"نمودار OECD در صفحه ۴ جزوه 1.1 («چقدر از درآمد ناخالص باقی می‌ماند») چه پیام اصلی‌ای درباره آلمان میده؟",
+    { id:"sk8", tier:3, topic:"1.1 Ausbildung & Anforderungen",
+      deQ:"Welche Kernaussage lässt sich aus dem OECD-Diagramm „Was vom Bruttoeinkommen übrig bleibt“ (Padlet 1.1 Seite 4) für alleinstehende Arbeitnehmer in Deutschland ableiten?",
+      faQ:"از نمودار OECD صفحه ۴ جزوه 1.1 («چقدر از درآمد ناخالص می‌ماند») چه نتیجه‌ای برای کارمندان مجرد در آلمان می‌گیریم؟",
       options:[
-        {de:"Deutschland gehört bei der Belastung von Arbeit und abhängiger Beschäftigung zu den Hochsteuer- und Hochabgabenländern mit vergleichsweise niedrigem Nettoanteil.", fa:"آلمان در زمینه مالیات و کسورات روی کار و شغل‌های کارمندی جزو کشورهای با بار مالیاتی بالا و سهم خالص (Netto) نسبتاً پایین است."},
-        {de:"In Deutschland bleibt alleinstehenden Arbeitnehmern im OECD-Vergleich der höchste prozentuale Nettoanteil in ganz Europa übrig.", fa:"در آلمان بیشترین درصد حقوق خالص در کل اروپا برای کارمندان مجرد باقی می‌ماند."},
-        {de:"Die Schweiz und die Niederlande weisen eine deutlich höhere Steuer- und Abgabenbelastung auf Arbeit auf als Deutschland.", fa:"سوئیس و هلند بار مالیاتی بسیار بالاتری نسبت به آلمان روی دستمزد دارند."},
-        {de:"In Deutschland bleibt bei doppeltem Durchschnittslohn ein höherer prozentualer Nettoanteil übrig als bei halbem Durchschnittslohn.", fa:"در آلمان با دو برابر میانگین حقوق، درصد بیشتری خالص می‌ماند تا با نصف میانگین (برعکس مالیات تصاعدی!)."}
+        {de:"Deutschland weist bei Arbeitseinkommen eine sehr hohe Steuer- und Abgabenlast auf; der prozentuale Nettoanteil liegt im OECD-Vergleich ganz unten (um ca. 50–55 %).", fa:"آلمان بار مالیات و بیمه بسیار بالایی روی دستمزد کار دارد و سهم خالص (Netto) در مقایسه OECD در پایین‌ترین رده‌ها (حدود ۵۰ تا ۵۵٪) قرار دارد."},
+        {de:"Deutschland liegt beim prozentualen Nettoanteil im oberen Mittelfeld direkt hinter der Schweiz und den Niederlanden (rund 70–75 %).", fa:"آلمان از نظر درصد حقوق خالص در نیمه بالایی جدول دقیقاً پشت سوئیس و هلند قرار دارد."},
+        {de:"In Deutschland steigt der prozentuale Nettoanteil bei doppeltem Durchschnittslohn deutlich über den Anteil bei halbem Durchschnittslohn.", fa:"در آلمان با دو برابر شدن میانگین حقوق، درصد سهم خالص بیشتر از نصف میانگین می‌شود."},
+        {de:"Das Diagramm vergleicht ausschließlich die Unternehmenssteuern (Körperschaft- und Gewerbesteuer) von Kapitalgesellschaften.", fa:"این نمودار فقط مالیات شرکت‌های سرمایه‌ای را مقایسه می‌کند."}
       ], ans:0,
-      deExp:"OECD-Infografik (Padlet 1.1 S. 4): Schweiz liegt ganz oben (~75–80 % Nettoanteil), Deutschland ganz unten (~50–55 % bei Durchschnitts-/Doppelverdienst für Alleinstehende).",
-      faExp:"تو اون نمودار نقطه‌ای، سوئیس بالا بود و آلمان تقریباً ته جدول کنار بلژیک و اسلوونی — یعنی مالیات و بیمه‌ها روی دستمزد در آلمان خیلی بالاست.",
-      trapNote:"در تیتر خود جزوه Herr Gent هم دقیقاً نوشته: «Deutschland ist Hochsteuerland – auf Arbeit und abhängige Beschäftigung»!",
-      hook:"نمودار OECD = آلمان پایین جدول (Hochsteuerland روی کار)!" },
+      deExp:"OECD-Grafik (Padlet 1.1 S. 4): Deutschland = Hochsteuerland auf Arbeit und abhängige Beschäftigung (Schweiz ganz oben ~75–80 %, Deutschland unten ~50–55 %; wegen Steuerprogression sinkt der prozentuale Nettoanteil bei höherem Lohn).",
+      faExp:"تو نمودار نقطه‌ای، آلمان نزدیک ته جدول بود (در برابر سوئیس در صدر) و به خاطر مالیات تصاعدی، با دو برابر شدن حقوق درصد خالصِ باقی‌مانده کمتر هم می‌شود (نه بیشتر!).",
+      trapNote:"تله گزینه ۳: در مالیات تصاعدی (Steuerprogression) وقتی حقوق دو برابر می‌شود، درصد مالیات بیشتر می‌شود پس <u>درصد</u> خالصِ باقی‌مانده پایین‌تر می‌آید!",
+      hook:"OECD = آلمان ته جدول (Hochsteuerland روی کارمندی) + مالیات تصاعدی!" },
 
     // --- 1.2 DUALES SYSTEM & BERUFSAUSBILDUNGSVERTRAG (sk9..sk22) ---
     { id:"sk9", tier:1, topic:"1.2 Duales System & BBiG",
-      deQ:"Was versteht man unter dem „Dualen System der Berufsausbildung“ in Deutschland und welche Aufgaben haben die Kammern (z. B. IHK Trier)?",
-      faQ:"منظور از «سیستم دوگانه آوسبیلدونگ» در آلمان چیه و وظیفه اتاق‌ها (مثل IHK Trier) چیه؟",
+      deQ:"Wie sind im „Dualen System der Berufsausbildung“ die Aufgaben zwischen Ausbildungsbetrieb, Berufsschule und Kammern (IHK/HWK) verteilt?",
+      faQ:"در سیستم دوگانه آوسبیلدونگ آلمان، تقسیم وظایف بین شرکت، مدرسه حرفه‌ای و اتاق‌ها (IHK/HWK) دقیقاً چطور است؟",
       options:[
-        {de:"Ausbildung an zwei Lernorten (Betrieb = Praxis, Berufsschule = Fachtheorie/Allgemeinbildung); Kammern überwachen die Ausbildung, führen das Verzeichnis und nehmen Prüfungen ab.", fa:"آموزش در دو مکان (محل کار = عملی، مدرسه = تئوری و عمومی)؛ اتاق‌ها بر آموزش نظارت می‌کنند، قراردادها را ثبت می‌کنند و امتحان می‌گیرند."},
-        {de:"Ausbildung gleichzeitig in zwei verschiedenen Ausbildungsbetrieben ohne Besuch einer Berufsschule; Kammern zahlen die monatliche Ausbildungsvergütung.", fa:"آموزش همزمان در دو شرکت بدون مدرسه حرفه‌ای؛ اتاق‌ها حقوق ماهانه کارآموز را می‌دهند."},
-        {de:"Ein zweigeteiltes Hochschulstudium mit zwei Pflichtfächern; Kammern legen den Lehrplan der Berufsschule und die Ferien fest.", fa:"تحصیل دانشگاهی دو رشته‌ای؛ اتاق‌ها برنامه درسی مدرسه و تعطیلات را تعیین می‌کنند."},
-        {de:"Der Ausbildungsbetrieb nimmt die Abschlussprüfung allein ab; die Berufsschule überwacht den Betrieb rechtlich und führt die Lehrlingsrolle.", fa:"شرکت امتحان نهایی را می‌گیرد و مدرسه بر شرکت نظارت حقوقی دارد و فهرست کارآموزان را ثبت می‌کند."}
+        {de:"Betrieb: fachpraktische Ausbildung | Berufsschule: Fachtheorie & Allgemeinbildung | Kammern: Überwachung, Vertragseintragung, überbetriebliche Ausbildung & Prüfungen.", fa:"محل کار: آموزش عملی تخصصی | مدرسه: تئوری تخصصی و عمومی | اتاق‌ها: نظارت، ثبت قرارداد، آموزش فراشرکتی و برگزاری امتحانات."},
+        {de:"Betrieb: fachpraktische Ausbildung & Abschlussprüfung | Berufsschule: Fachtheorie & Vertragsregistrierung | Kammern: Zahlung der Ausbildungsvergütung.", fa:"محل کار: عملی و امتحان نهایی | مدرسه: ثبت قرارداد | اتاق‌ها: پرداخت حقوق کارآموز."},
+        {de:"Betrieb: Fachtheorie & Allgemeinbildung | Berufsschule: fachpraktische Ausbildung & Prüfungsabnahme | Kammern: Erstellung des schulischen Stundenplans.", fa:"جابه‌جا کردن نقش شرکت و مدرسه، و تعیین برنامه کلاسی توسط اتاق‌ها."},
+        {de:"Betrieb & Berufsschule überwachen sich gegenseitig ohne externe Instanz; Kammern treten nur bei Rechtsstreitigkeiten vor dem Arbeitsgericht auf.", fa:"نظارت متقابل بدون نقش اتاق‌ها در ثبت قرارداد و امتحان."}
       ], ans:0,
-      deExp:"Duales System = 2 Lernorte (Betrieb + Berufsschule) + Kammern (IHK/HWK: Überwachung, Verzeichnis/Lehrlingsrolle, überbetriebliche Ausbildung, Prüfungen).",
-      faExp:"دقیقاً مطابق نمودار صفحه ۱ جزوه 1.2: دو مکان یادگیری + نقش نظارتی و امتحانی IHK/HWK!",
-      trapNote:"حقوق کارآموز (Vergütung) رو خود شرکت میده نه IHK، و امتحان نهایی رو IHK برگزار می‌کنه نه شرکت!",
-      hook:"Duales System = ۲ مکان (Betrieb + Berufsschule) + ناظر و ممتحن (IHK/HWK)!" },
+      deExp:"Duales System (Padlet 1.2 S. 1): 2 Lernorte (Betrieb = Praxis, Berufsschule = Fachtheorie & Allgemeinbildung) + Kammern (IHK/HWK: Überwachung, Verzeichnis/Lehrlingsrolle, überbetriebliche Ausbildung, Prüfungen).",
+      faExp:"دقیقاً ساختار نمودار صفحه ۱ جزوه 1.2: دو مکان یادگیری (محل کار + مدرسه) به همراه نظارت، ثبت قرارداد و امتحانات توسط IHK/HWK.",
+      trapNote:"مراقب گزینه ۲ باش: ثبت قرارداد و برگزاری امتحان نهایی هر دو کار <strong>IHK/HWK</strong> است، و پرداخت حقوق کارآموز وظیفه <strong>شرکت</strong> است!",
+      hook:"Betrieb=عملی | Berufsschule=تئوری و عمومی | IHK/HWK=نظارت + ثبت + امتحان!" },
 
     { id:"sk10", tier:1, topic:"1.2 Duales System & BBiG",
-      deQ:"Welches Bundesgesetz bildet die zentrale rechtliche Grundlage für die betriebliche Berufsausbildung in Deutschland (z. B. zum Fachinformatiker)?",
-      faQ:"کدام قانون فدرال پایه حقوقی اصلی آوسبیلدونگ در آلمان (مثلاً برای FiSi) هست؟",
+      deQ:"Welche Gesetze bilden die zentrale bundeseinheitliche Rechtsgrundlage für die duale Berufsausbildung in Deutschland?",
+      faQ:"کدام قوانین پایه حقوقی اصلی و سراسری آوسبیلدونگ دوگانه در آلمان هستند؟",
       options:[
-        {de:"Das Berufsbildungsgesetz (BBiG) – im Handwerk zusätzlich ergänzt durch die Handwerksordnung (HwO).", fa:"قانون آموزش حرفه‌ای (BBiG) — و در صنایع دستی به همراه قانون اصناف (HwO)."},
-        {de:"Das Handelsgesetzbuch (HGB) – im Handwerk zusätzlich ergänzt durch das Bürgerliche Gesetzbuch (BGB).", fa:"قانون تجارت (HGB) به همراه قانون مدنی (BGB)."},
-        {de:"Das Kündigungsschutzgesetz (KSchG) – ergänzt durch das Betriebsverfassungsgesetz (BetrVG) als alleinige Basis.", fa:"قانون حمایت در برابر اخراج (KSchG) به عنوان تنها پایه آموزش."},
-        {de:"Das Arbeitszeitgesetz (ArbZG) – das alle Details zu Ausbildungsrahmenplan, Probezeit und Abschlussprüfung festlegt.", fa:"قانون ساعات کاری (ArbZG) که کل برنامه آموزشی و امتحانات را تعیین می‌کند."}
+        {de:"Das Berufsbildungsgesetz (BBiG) – sowie für Ausbildungsberufe im Handwerk ergänzend die Handwerksordnung (HwO).", fa:"قانون آموزش حرفه‌ای (BBiG) — و برای مشاغل صنایع دستی به‌طور تکمیلی قانون اصناف (HwO)."},
+        {de:"Das Bürgerliche Gesetzbuch (BGB §§ 611a ff.) als Hauptgesetz – ergänzt durch das Handelsgesetzbuch (HGB) im Handwerk.", fa:"قانون مدنی (BGB) به عنوان قانون اصلی و قانون تجارت (HGB) در صنایع دستی."},
+        {de:"Das Kündigungsschutzgesetz (KSchG) – sowie für jugendliche Auszubildende ausschließlich das Arbeitszeitgesetz (ArbZG).", fa:"قانون حمایت از اخراج (KSchG) و برای جوانان فقط قانون ساعات کار بزرگسالان (ArbZG)."},
+        {de:"Das Betriebsverfassungsgesetz (BetrVG) – sowie im öffentlichen Dienst ausschließlich das Tarifvertragsgesetz (TVG).", fa:"قانون شورای کارمندان (BetrVG) و در بخش دولتی فقط قانون تعرفه‌ها (TVG)."}
       ], ans:0,
-      deExp:"BBiG regelt die duale Berufsausbildung einheitlich bundesweit; im Handwerk gilt zusätzlich die Handwerksordnung (HwO).",
-      faExp:"همه‌چیز درباره آوسبیلدونگ (قرارداد، حقوق، وظایف، Probezeit، فسخ، امتحان) تو <strong>BBiG</strong> اومده!",
-      trapNote:"توی صنایع دستی (Handwerk) علاوه بر BBiG، قانون HwO و شرط Meisterprüfung هم مطرحه.",
-      hook:"قانون مادر آوسبیلدونگ = BBiG (+ HwO برای Handwerk)!" },
+      deExp:"Padlet 1.2 S. 3: BBiG gilt bundeseinheitlich für die Berufsausbildung; im Handwerk gelten zusätzlich die Bestimmungen der Handwerksordnung (HwO).",
+      faExp:"برای هر رشته آوسبیلدونگ در کل آلمان قانون مادر <strong>BBiG</strong> است (و برای رشته‌های صنایع دستی مثل برق‌کار ساختمان یا نانوا، <strong>HwO</strong> هم کنارش اعمال می‌شود).",
+      trapNote:"BGB قانون پایه <u>قرارداد کار عادی</u> است نه قانون اصلی آوسبیلدونگ؛ و برای جوانان زیر ۱۸ سال JArbSchG حاکم است نه ArbZG.",
+      hook:"قانون مادر آوسبیلدونگ = BBiG (+ HwO برای صنایع دستی)!" },
 
     { id:"sk11", tier:1, topic:"1.2 Duales System & BBiG",
-      deQ:"Wer sind die rechtlichen Vertragspartner eines Berufsausbildungsvertrages – und worin liegt der Unterschied zwischen „Ausbildendem“ und „Ausbilder“?",
-      faQ:"طرفین قانونی قرارداد آوسبیلدونگ چه کسانی هستند و فرق «Ausbildender» با «Ausbilder» چیه؟",
+      deQ:"Wer schließt den Berufsausbildungsvertrag rechtlich ab – und wodurch unterscheidet sich der „Ausbildende“ vom „Ausbilder“?",
+      faQ:"چه کسانی طرفین قانونی قرارداد آوسبیلدونگ هستند و تفاوت دقیق «Ausbildender» با «Ausbilder» چیست؟",
       options:[
-        {de:"Vertragspartner sind der Ausbildende (Betrieb) und der Auszubildende (bei Minderjährigen + Eltern); der Ausbilder ist die qualifizierte Person (mit AEVO), die praktisch ausbildet.", fa:"طرفین قرارداد «Ausbildender» (شرکت/شهرداری) و کارآموز (زیر ۱۸ + والدین) هستند؛ اما «Ausbilder» فرد واجد صلاحیت (با مدرک AEVO) است که آموزش می‌دهد."},
-        {de:"Vertragspartner sind die zuständige IHK und die Berufsschule; der Ausbildende ist der minderjährige Schüler und der Ausbilder der Klassenlehrer.", fa:"طرفین قرارداد IHK و مدرسه هستند و Ausbildender همان دانش‌آموز است."},
-        {de:"Ausbildender und Auszubildender bezeichnen rechtlich dieselbe Person (den Lehrling), während Ausbilder die juristische Person des Betriebs bezeichnet.", fa:"Ausbildender و Auszubildender هر دو به معنی کارآموز هستند و Ausbilder یعنی خود شرکت."},
-        {de:"Vertragspartner sind Ausbilder und IHK; jeder beliebige Mitarbeiter des Betriebs darf ohne Ausbildereignungsprüfung offiziell als Ausbilder benannt werden.", fa:"طرفین قرارداد مربی و IHK هستند و هر کارمندی بدون مدرک AEVO می‌تواند Ausbilder شود."}
+        {de:"Vertragspartner sind Ausbildender (Betrieb) und Auszubildender (bei Minderjährigen + gesetzliche Vertreter); der Ausbilder ist die persönlich/fachlich geeignete Person (mit AEVO), die ausbildet.", fa:"طرفین قرارداد «Ausbildender» (شرکت/شهرداری) و کارآموز (زیر ۱۸ + والدین) هستند؛ «Ausbilder» فرد واجد صلاحیت (دارای AEVO) است که آموزش می‌دهد."},
+        {de:"Vertragspartner sind Ausbilder (Abteilungsleiter) und Auszubildender; der Ausbildende ist der zuständige Ausbildungsberater der IHK.", fa:"طرفین قرارداد مربی و کارآموز هستند و Ausbildender مشاور IHK است."},
+        {de:"Ausbildender bezeichnet den minderjährigen Auszubildenden im 1. Lehrjahr, während Ausbilder den Ausbildungsbetrieb als juristische Person bezeichnet.", fa:"Ausbildender یعنی کارآموز سال اول و Ausbilder یعنی خود شرکت."},
+        {de:"Vertragspartner sind Ausbildender und IHK; jeder Facharbeiter mit mindestens 3 Jahren Berufserfahrung ist automatisch ohne Prüfung Ausbilder.", fa:"طرفین قرارداد شرکت و IHK هستند و هر متخصص با ۳ سال سابقه بدون امتحان Ausbilder می‌شود."}
       ], ans:0,
-      deExp:"Vertragspartner = Ausbildender (Betrieb, z. B. Stadtverwaltung Trier) + Auszubildender (+ Eltern unter 18). Ausbilder braucht fachliche/persönliche Eignung (AEVO / im Handwerk Meister).",
-      faExp:"این فرق ظریف آلمانی خیلی تو امتحان میاد: <strong>Ausbildender</strong> = شرکت/شهرداری | <strong>Ausbilder</strong> = مربی با مدرک AEVO | <strong>Auszubildender</strong> = خودت (کارآموز)!",
-      trapNote:"حواست به پسوندها باشه: Ausbild<strong>ender</strong> (آموزش‌دهنده/شرکت) در برابر Auszu<strong>bildender</strong> (آموزش‌گیرنده/کارآموز)!",
-      hook:"Ausbildender=شرکت | Ausbilder=مربی با AEVO | Auszubildender=کارآموز!" },
+      deExp:"Vertragspartner = Ausbildender (Betrieb, z. B. Stadtverwaltung Trier) + Auszubildender (+ Eltern unter 18). Ausbilder braucht fachliche & persönliche Eignung (AEVO; im zulassungspflichtigen Handwerk i. d. R. Meisterprüfung).",
+      faExp:"این سه کلمه خیلی شبیه هم‌اند ولی کاملاً فرق دارند: <strong>Ausbildender</strong> = شرکت/شهرداری | <strong>Ausbilder</strong> = مربی با مدرک AEVO | <strong>Auszubildender</strong> = کارآموز.",
+      trapNote:"حتی یک متخصص با ۱۰ سال سابقه هم بدون مدرک صلاحیت آموزشی (<strong>AEVO</strong>) نمی‌تواند رسمی Ausbilder شود (گزینه ۴ غلط است)!",
+      hook:"Ausbildender = شرکت | Ausbilder = مربی با AEVO | Auszubildender = کارآموز!" },
 
     { id:"sk12", tier:1, topic:"1.2 Duales System & BBiG",
-      deQ:"Welche Angaben gehören zwingend zu den gesetzlichen Mindestangaben eines Berufsausbildungsvertrages nach § 11 BBiG?",
-      faQ:"کدام موارد اجباراً جزو اطلاعات پایه (Mindestangaben) قرارداد آوسبیلدونگ طبق § 11 BBiG هستن؟",
+      deQ:"Welche Angaben gehören gemäß § 11 BBiG (Padlet 1.2) zwingend zu den gesetzlichen Mindestangaben eines Berufsausbildungsvertrages?",
+      faQ:"طبق § 11 BBiG (جزوه 1.2)، کدام مجموعه اجباراً جزو بندهای پایه قرارداد آوسبیلدونگ است؟",
       options:[
-        {de:"Art/Gliederung/Ziel der Ausbildung, Beginn & Dauer, tägliche Ausbildungszeit, Probezeit, Zahlung & Höhe der Vergütung, Urlaubsdauer sowie Kündigungsvoraussetzungen.", fa:"نوع/برنامه/هدف آموزش، شروع و مدت، ساعت کار روزانه، دوره آزمایشی، مبلغ و زمان حقوق، مرخصی و شرایط فسخ."},
-        {de:"Steuer-Identifikationsnummer, Sozialversicherungsnummer, genaue Kontoverbindung der Eltern sowie die Religionszugehörigkeit des Auszubildenden.", fa:"شماره مالیاتی، شماره بیمه اجتماعی، شماره حساب والدین و مذهب کارآموز."},
-        {de:"Eine verbindliche unbefristete Übernahmegarantie nach der Abschlussprüfung sowie die genaue künftige Tarifgruppe als Facharbeiter.", fa:"تضمین استخدام دائمی پس از امتحان نهایی و گروه حقوقی آینده پس از پایان آموزش."},
-        {de:"Ausschließlich Name des Betriebs, Name des Auszubildenden und Beginn der Ausbildung; Probezeit, Urlaub und Vergütung werden mündlich vereinbart.", fa:"فقط اسم شرکت، اسم کارآموز و تاریخ شروع؛ دوره آزمایشی، مرخصی و حقوق شفاهی توافق می‌شوند."}
+        {de:"Art/Gliederung/Ziel der Ausbildung, Beginn & Dauer, Maßnahmen außerhalb, tägliche Zeit, Probezeit, Vergütung, Urlaub, Kündigungsvoraussetzungen und Tarif-/Betriebsvereinbarungshinweis.", fa:"نوع/برنامه/هدف آموزش، شروع و مدت، آموزش خارج از محل کار، ساعت کار روزانه، Probezeit، حقوق Vergütung، مرخصی، شرایط فسخ و اشاره به تعرفه/توافق‌نامه."},
+        {de:"Art/Ziel der Ausbildung, Beginn & Dauer, Probezeit, Vergütung sowie eine verbindliche unbefristete Übernahmegarantie nach der Abschlussprüfung.", fa:"نوع و هدف، شروع و مدت، Probezeit، حقوق و یک تضمین اجباری استخدام دائمی پس از امتحان نهایی."},
+        {de:"Ausbildungsberuf, tägliche Ausbildungszeit, Steuer-Identifikationsnummer, Sozialversicherungsnachweis sowie Urlaubsnachweis der bisherigen Schule.", fa:"رشته، ساعت روزانه، شماره مالیاتی، مدرک بیمه اجتماعی و گواهی مرخصی مدرسه قبلی."},
+        {de:"Beginn & Dauer, Vergütung und Urlaub; Probezeit und Kündigungsvoraussetzungen werden im Ausbildungsvertrag erst nach dem 1. Lehrjahr schriftlich ergänzt.", fa:"شروع، حقوق و مرخصی؛ اما Probezeit و شرایط فسخ بعد از سال اول اضافه می‌شوند."}
       ], ans:0,
-      deExp:"§ 11 BBiG (9 Punkte im Padlet 1.2): Art/Ziel/Gliederung, Beginn/Dauer, Maßnahmen außerhalb, tägliche Zeit, Probezeit, Vergütung, Urlaub, Kündigungsvoraussetzungen, Hinweis auf Tarif-/Betriebs-/Dienstvereinbarungen.",
-      faExp:"تو جزوه 1.2 دقیقاً ۹ مورد لیست شده. یادت باشه هیچ شرکتی مجبور نیست از روز اول «تضمین استخدام (Übernahmegarantie)» تو قرارداد بنویسه (فقط در ۳ ماه آخر میشه توافق کرد).",
-      trapNote:"گزینه ۲ مدارکی هست که جداگانه تحویل منابع انسانی می‌دی نه بندهای قرارداد؛ گزینه ۳ هم تله معروف Übernahmegarantie هست!",
-      hook:"§ 11 BBiG = هدف + مدت + ساعت + Probezeit + پول + مرخصی + فسخ + تعرفه!" },
+      deExp:"§ 11 BBiG (9 Punkte im Padlet 1.2): Art/Gliederung/Ziel, Beginn/Dauer, Maßnahmen außerhalb, tägliche Ausbildungszeit, Probezeit, Zahlung/Höhe Vergütung, Urlaub, Kündigungsvoraussetzungen, Hinweis auf Tarif-/Betriebs-/Dienstvereinbarungen.",
+      faExp:"دقیقاً ۹ بند قانونی صفحه ۳ جزوه 1.2! تضمین استخدام دائمی (گزینه ۲) در شروع آموزش ممنوع/غیرالزامی است و Steuer-ID هم جزو مدارک جداگانه منابع انسانی است نه بند قرارداد.",
+      trapNote:"تله گزینه ۲ خیلی رایج است: توافق الزام‌آور برای ماندن/ادامه کار اصلاً در شروع قرارداد آوسبیلدونگ نوشته نمی‌شود (طبق § 12 BBiG فقط در ۶ ماه آخر معتبر است)!",
+      hook:"§ 11 BBiG = هدف + مدت + مکان خارجی + ساعت + Probezeit + Vergütung + مرخصی + فسخ + تعرفه!" },
 
     { id:"sk13", tier:1, topic:"1.2 Duales System & BBiG",
-      deQ:"Welche drei Kernbestandteile sind für jeden staatlich anerkannten Ausbildungsberuf in der „Ausbildungsordnung“ festgelegt (Padlet 1.2)?",
-      faQ:"طبق جزوه 1.2، کدام سه بخش اصلی برای هر رشته رسمی در «مقررات آموزشی» (Ausbildungsordnung) مشخص شده؟",
+      deQ:"Welche drei Kernbestandteile legt die staatliche „Ausbildungsordnung“ für jeden anerkannten Ausbildungsberuf verbindlich fest (Padlet 1.2)?",
+      faQ:"طبق جزوه 1.2، «مقررات آموزشی» (Ausbildungsordnung) برای هر رشته رسمی کدام ۳ بخش را در سراسر آلمان یکسان تعیین می‌کند؟",
       options:[
-        {de:"Das Berufsbild (Kenntnisse & Fertigkeiten), der Ausbildungsrahmenplan (sachlicher/inhaltlicher Ablauf) und die Prüfungsanforderungen (Zwischen- und Abschlussprüfung).", fa:"تصویر شغلی (دانش و مهارت‌ها)، برنامه چارچوب آموزشی (روند محتوایی) و الزامات امتحانات میان‌دوره و پایانی."},
-        {de:"Die genaue monatliche Ausbildungsvergütung, die tägliche Pausenregelung sowie die verbindliche Anzahl der jährlichen Urlaubstage.", fa:"مبلغ دقیق حقوق ماهانه کارآموزی، زمان استراحت روزانه و تعداد روزهای مرخصی سالانه."},
-        {de:"Der individuelle Stundenplan der Berufsschule, die Schulordnung sowie die Zusammensetzung des örtlichen Betriebsrats bzw. Personalrats.", fa:"برنامه کلاسی مدرسه، مقررات مدرسه و ترکیب شورای کارمندان."},
-        {de:"Die Rechtsform des Ausbildungsbetriebs, das Mindeststammkapital sowie die Namen der betrieblichen Ausbilder mit AEVO.", fa:"شکل حقوقی شرکت، حداقل سرمایه و اسامی مربیان شرکت."}
+        {de:"Das Berufsbild (Kenntnisse & Fertigkeiten), den Ausbildungsrahmenplan (sachliche/zeitliche Gliederung) und die Prüfungsanforderungen (Zwischen- und Abschlussprüfung).", fa:"تصویر شغلی (دانش و مهارت‌ها)، برنامه چارچوب آموزشی (روند محتوایی/زمانی) و الزامات امتحانات میان‌دوره و پایانی."},
+        {de:"Die Höhe der monatlichen Ausbildungsvergütung, die Anzahl der jährlichen Urlaubstage sowie die Länge der Probezeit im Betrieb.", fa:"مبلغ حقوق ماهانه کارآموزی، تعداد روزهای مرخصی سالانه و مدت دوره آزمایشی در شرکت."},
+        {de:"Den individuellen Stundenplan der Berufsschule, die Schulferien des Bundeslandes sowie die Sitzverteilung im Personalrat.", fa:"برنامه کلاسی مدرسه حرفه‌ای، تعطیلات ایالت و ترکیب شورای کارمندان."},
+        {de:"Die fachliche Eignung des Ausbilders (AEVO), die Kammergebühren der IHK sowie die betriebliche Kündigungsfrist nach der Probezeit.", fa:"صلاحیت مربی (AEVO)، هزینه‌های اتاق IHK و مهلت فسخ بعد از دوره آزمایشی."}
       ], ans:0,
-      deExp:"Padlet 1.2 S. 3: Ausbildungsordnung legt fest: 1. Berufsbild, 2. Ausbildungsrahmenplan, 3. Prüfung (Zwischen- & Abschlussprüfung).",
-      faExp:"مقررات آموزشی (Ausbildungsordnung) سراسری برای کل آلمانه تا همه FiSiها یک استاندارد واحد یاد بگیرن: Berufsbild + Ausbildungsrahmenplan + Prüfung!",
-      trapNote:"مبلغ حقوق (Vergütung) و مرخصی در Ausbildungsordnung نیست بلکه در قرارداد یا Tarifvertrag (مثل TVAöD) مشخص میشه!",
+      deExp:"Padlet 1.2 S. 3: Ausbildungsordnung umfasst: 1. Berufsbild, 2. Ausbildungsrahmenplan, 3. Prüfungsanforderungen (Zwischen- und Abschlussprüfung).",
+      faExp:"Ausbildungsordnung استاندارد ملی یک رشته (مثلاً FiSi) در کل آلمان است تا همه یک مهارت واحد یاد بگیرند؛ اما پول (Vergütung) و مرخصی در قرارداد یا Tarifvertrag (مثل TVAöD) تعیین می‌شوند.",
+      trapNote:"گزینه ۲ تله کلاسیک است: حقوق کارآموزی و روزهای مرخصی هرگز در Ausbildungsordnung نیستند!",
       hook:"Ausbildungsordnung = Berufsbild + Ausbildungsrahmenplan + Prüfung!" },
 
     { id:"sk14", tier:1, topic:"1.2 Duales System & BBiG",
-      deQ:"Welche der folgenden Kombinationen zählt ausschließlich zu den gesetzlichen PFLICHTEN des Ausbildenden (Betriebs) – und damit zu den RECHTEN des Azubis?",
-      faQ:"کدام گزینه فقط شامل وظایف قانونی شرکت (Ausbildender) و در نتیجه حقوق قانونی کارآموز هست؟",
+      deQ:"Welche der folgenden Kombinationen umfasst AUSSCHLIESSLICH gesetzliche Pflichten des Ausbildenden (Betriebs) – also Rechte des Azubis?",
+      faQ:"کدام مجموعه فقط و فقط شامل وظایف قانونی شرکت (Ausbildender) — یعنی حقوق کارآموز — است؟",
       options:[
-        {de:"Ausbildungsmittel kostenlos stellen, für Berufsschule und Prüfungen freistellen, nur ausbildungszweckdienliche Aufgaben übertragen und ein Zeugnis ausstellen.", fa:"تامین رایگان وسایل آموزشی، آزاد کردن برای مدرسه و امتحانات، سپردن فقط کارهای مرتبط با هدف آموزش و صدور گواهی پایان دوره."},
-        {de:"Den Ausbildungsnachweis (Berichtsheft) wöchentlich anstelle des Auszubildenden schreiben und vollständig selbst bei der IHK einreichen.", fa:"نوشتن دفترچه گزارش (Berichtsheft) هر هفته به جای کارآموز و ارسال آن به IHK."},
-        {de:"Die privaten Fahrtkosten zur Berufsschule, die Verpflegung sowie die Wohnungsmiete des Auszubildenden gesetzlich vollständig erstatten.", fa:"پرداخت کامل هزینه رفت‌وآمد مدرسه، غذا و اجاره خانه کارآموز به صورت قانونی."},
-        {de:"Über Betriebs- und Geschäftsgeheimnisse Stillschweigen bewahren, Weisungen folgen und Werkzeuge pfleglich behandeln.", fa:"حفظ اسرار شرکت، پیروی از دستورات و مراقبت از ابزارها."}
+        {de:"Ausbildungsmittel kostenlos bereitstellen, für Berufsschule und Prüfungen freistellen, nur ausbildungszweckdienliche Aufgaben übertragen und ein Zeugnis ausstellen.", fa:"تامین رایگان وسایل آموزشی، آزاد کردن برای مدرسه و امتحانات، سپردن فقط کارهای مرتبط با هدف آموزش و صدور گواهی پایان دوره."},
+        {de:"Ausbildungsmittel kostenlos bereitstellen, den Ausbildungsnachweis (Berichtsheft) wöchentlich selbst führen und die Berufsschulnoten festlegen.", fa:"تامین رایگان وسایل، نوشتن هفتگی دفترچه گزارش توسط خود شرکت و تعیین نمرات مدرسه."},
+        {de:"Kenntnisse vermitteln, für Prüfungen freistellen, über Betriebsgeheimnisse Stillschweigen bewahren und Werkzeuge pfleglich behandeln.", fa:"آموزش دادن، آزاد کردن برای امتحان، رازداری درباره اسرار شرکت و مراقبت از ابزارها."},
+        {de:"Vergütung zahlen, geeigneten Ausbilder stellen und die privaten Wohnungs- sowie Fahrtkosten des Auszubildenden zur Berufsschule vollständig erstatten.", fa:"پرداخت حقوق، تعیین مربی و پرداخت قانونی کل هزینه اجاره خانه و رفت‌وآمد مدرسه."}
       ], ans:0,
-      deExp:"Pflichten des Ausbildenden (= Rechte des Azubis): Kenntnisse vermitteln, Ausbilder stellen, Ausbildungsmittel kostenlos, Freistellung für Schule/Prüfung, Fürsorge, nur Ausbildungszweck-Aufgaben, Zeugnis, Vergütung.",
-      faExp:"یادت باشه: نوشتن Berichtsheft (گزینه ۲) و رازداری و مراقبت از ابزار (گزینه ۴) وظیفه خود کارآموزه، ولی تامین رایگان ابزار آموزشی (Ausbildungsmittel kostenlos) وظیفه شرکته!",
-      trapNote:"گزینه ۴ دقیقاً لیست وظایف کارآموز (Auszubildender) رو به جای شرکت گذاشته!",
-      hook:"حق کارآموز = وظیفه شرکت: آموزش + وسایل رایگان + Freistellung + کار مرتبط + Zeugnis!" },
+      deExp:"Pflichten des Ausbildenden (§ 14 BBiG = Rechte des Azubis): Kenntnisse vermitteln, Ausbilder stellen, Ausbildungsmittel kostenlos, Freistellung, charakterliche/gesundheitliche Fürsorge, nur Ausbildungszweck-Aufgaben, Vergütung, Zeugnis.",
+      faExp:"خیلی دقت کن: تو گزینه ۳ «رازداری و مراقبت از ابزار» وظیفه کارآموز است نه شرکت؛ تو گزینه ۲ نوشتن Berichtsheft وظیفه کارآموز است (شرکت فقط کنترل و امضا می‌کند).",
+      trapNote:"اینجا گزینه‌های ۲ و ۳ دو تا وظیفه درست شرکت را با یک وظیفه کارآموز قاطی کرده‌اند تا حواست پرت شود!",
+      hook:"وظیفه شرکت = آموزش + مربی + وسایل رایگان + Freistellung + کار مرتبط + حقوق + Zeugnis!" },
 
     { id:"sk15", tier:1, topic:"1.2 Duales System & BBiG",
-      deQ:"Welche Kombination gehört eindeutig zu den gesetzlichen PFLICHTEN des Auszubildenden (und NICHT des Ausbildungsbetriebs)?",
-      faQ:"کدام مجموعه دقیقاً بر عهده خود کارآموز (Auszubildender) هست و نه شرکت؟",
+      deQ:"Welche Kombination enthält AUSSCHLIESSLICH gesetzliche Pflichten des Auszubildenden nach § 13 BBiG (blaue Box, Padlet 1.2)?",
+      faQ:"کدام مجموعه فقط و فقط شامل وظایف قانونی کارآموز (§ 13 BBiG — کادر آبی جزوه 1.2) است؟",
       options:[
-        {de:"Aufgaben sorgfältig ausführen, Werkzeug und Einrichtungen pfleglich behandeln, Schweigepflicht wahren und den Ausbildungsnachweis (Berichtsheft) führen.", fa:"انجام دقیق وظایف، مراقبت از ابزار و سیستم‌ها، رازداری درباره اسرار شرکت و نوشتن دفترچه گزارش (Berichtsheft)."},
-        {de:"Die erforderlichen Fachbücher, Werkzeuge und Arbeitsmittel für die Ausbildung und die IHK-Prüfungen auf eigene Kosten anschaffen.", fa:"خرید کتاب‌های تخصصی، ابزار و وسایل کارآموزی و امتحان با هزینه شخصی خودش."},
-        {de:"Die Eintragung des Berufsausbildungsvertrages im Verzeichnis der IHK beantragen und die anfallenden Kammer- und Prüfungsgebühren zahlen.", fa:"ثبت قرارداد در فهرست IHK و پرداخت هزینه‌های اتاق و امتحان."},
-        {de:"Einen geeigneten Ausbilder mit AEVO-Qualifikation benennen und bei Ausbildungsende das eigene qualifizierte Zeugnis ausstellen.", fa:"تعیین مربی واجد شرایط و صدور گواهی پایان کار."}
+        {de:"Aufgaben sorgfältig ausführen, an Berufsschule/Maßnahmen teilnehmen, Weisungen folgen, Betriebsordnung beachten, Werkzeuge pfleglich behandeln, Schweigepflicht und Berichtsheft führen.", fa:"انجام دقیق وظایف، شرکت در مدرسه و دوره‌ها، پیروی از دستورات، رعایت نظم محیط کار، مراقبت از ابزارها، رازداری و نوشتن Berichtsheft."},
+        {de:"Aufgaben sorgfältig ausführen, Weisungen folgen, Schweigepflicht wahren und die erforderlichen Fachbücher/Werkzeuge für die Prüfung auf eigene Kosten beschaffen.", fa:"انجام دقیق وظایف، پیروی از دستورات، رازداری و خرید ابزار و کتاب‌های آزمون با هزینه شخصی."},
+        {de:"Berufsschule besuchen, Berichtsheft führen, den Ausbildungsvertrag selbst bei der IHK eintragen lassen und die Prüfungsgebühren zahlen.", fa:"شرکت در مدرسه، نوشتن گزارش، ثبت قرارداد در IHK و پرداخت هزینه‌های امتحان توسط کارآموز."},
+        {de:"Werkzeuge pfleglich behandeln, Betriebsordnung beachten, ein Abschlusszeugnis selbst entwerfen und die ärztliche Erstuntersuchung der IHK einreichen.", fa:"مراقبت از ابزار، رعایت مقررات، نوشتن گواهی پایان دوره و ارسال قرارداد به IHK."}
       ], ans:0,
-      deExp:"Pflichten des Azubis (blaue Box, Padlet 1.2): Lern-/Sorgfaltspflicht, Berufsschulbesuch, Weisungen folgen, Betriebsordnung, Werkzeuge pfleglich behandeln, Schweigepflicht, Berichtsheft führen.",
-      faExp:"مثلاً تو هلپ‌دسک شهرداری تریر، حفظ اطلاعات محرمانه کارمندان و شهروندان جزو <strong>Schweigepflicht</strong> توئه، و نوشتن Berichtsheft هم وظیفه خودته (شرط ورود به امتحان نهایی IHK!).",
-      trapNote:"ثبت قرارداد و پرداخت هزینه امتحان IHK (گزینه ۳) و دادن ابزار رایگان (گزینه ۲) وظیفه شرکته نه کارآموز!",
-      hook:"وظایف کارآموز = یادگیری + مدرسه + پیروی + مراقبت از ابزار + رازداری + Berichtsheft!" },
+      deExp:"§ 13 BBiG (blaue Box Padlet 1.2): Lern-/Sorgfaltspflicht, Berufsschulbesuch, Weisungsgebundenheit, Betriebsordnung, pflegliche Behandlung von Arbeitsmitteln, Schweigepflicht, Berichtsheft.",
+      faExp:"تو گزینه‌های ۲ و ۳ تله‌های واقعی IHK قایم شده: خرید ابزار آزمون (Ausbildungsmittel kostenlos) و ثبت قرارداد و پرداخت هزینه امتحان IHK هر دو بر عهده <strong>شرکت</strong> هستند نه کارآموز!",
+      trapNote:"کارآموز فقط <u>Berichtsheft</u> را می‌نویسد، ولی ثبت قرارداد و هزینه امتحان و ابزار رایگان وظیفه Ausbildender است.",
+      hook:"وظیفه کارآموز = یادگیری + مدرسه + دستور + نظم + مراقبت ابزار + رازداری + Berichtsheft!" },
 
     { id:"sk16", tier:1, topic:"1.2 Duales System & BBiG",
       deQ:"Welche gesetzlichen Regeln gelten für Dauer und Kündigung während der Probezeit im Berufsausbildungsverhältnis (§§ 20, 22 BBiG)?",
-      faQ:"قانون دقیق درباره مدت دوره آزمایشی (Probezeit) و فسخ در طول آن در قرارداد آوسبیلدونگ چیه؟",
+      faQ:"قانون دقیق درباره مدت دوره آزمایشی (Probezeit) و نحوه فسخ در طول آن در قرارداد آوسبیلدونگ چیست؟",
       options:[
-        {de:"Mindestens 1 Monat und höchstens 4 Monate; beide Vertragspartner können schriftlich, jederzeit ohne Frist und ohne Angabe von Gründen kündigen.", fa:"حداقل ۱ ماه و حداکثر ۴ ماه؛ هر دو طرف می‌توانند کتبی، هر زمان بدون مهلت و بدون ذکر دلیل فسخ کنند."},
-        {de:"Mindestens 2 Monate und höchstens 6 Monate; beide Vertragspartner müssen eine Kündigungsfrist von mindestens 2 Wochen einhalten.", fa:"حداقل ۲ و حداکثر ۶ ماه؛ هر دو طرف باید مهلت ۲ هفته‌ای فسخ را رعایت کنند."},
-        {de:"Mindestens 1 Monat und höchstens 4 Monate; eine fristlose Kündigung ohne Grund steht jedoch ausschließlich dem Auszubildenden zu.", fa:"۱ تا ۴ ماه؛ اما فسخ فوری و بی‌دلیل فقط حق کارآموز است و شرکت دلیل می‌خواهد."},
-        {de:"Höchstens 6 Monate auf freiwilliger Basis wie im Arbeitsvertrag; jede Kündigung muss schriftlich begründet und von der IHK genehmigt werden.", fa:"حداکثر ۶ ماه اختیاری مثل قرارداد کار و نیازمند دلیل کتبی و تایید IHK."}
+        {de:"Zwingend mindestens 1 Monat und höchstens 4 Monate; beide Vertragspartner können schriftlich, jederzeit fristlos und ohne Angabe von Gründen kündigen.", fa:"اجباراً حداقل ۱ ماه و حداکثر ۴ ماه؛ هر دو طرف می‌توانند کتبی، هر زمان فوری (بدون مهلت) و بدون ذکر دلیل فسخ کنند."},
+        {de:"Mindestens 1 Monat und höchstens 4 Monate; beide Vertragspartner müssen dabei jedoch eine Kündigungsfrist von 2 Wochen einhalten.", fa:"۱ تا ۴ ماه؛ اما هر دو طرف باید مهلت ۲ هفته‌ای فسخ را رعایت کنند."},
+        {de:"Freiwillig vereinbar bis höchstens 6 Monate; während dieser Zeit gilt eine beiderseitige Kündigungsfrist von 2 Wochen ohne Grund.", fa:"اختیاری تا حداکثر ۶ ماه با مهلت فسخ ۲ هفته‌ای (این قانون قرارداد کار عادی است!)."},
+        {de:"Mindestens 1 Monat und höchstens 4 Monate; der Betrieb braucht zur Kündigung einen wichtigen Grund, während der Azubi ohne Grund fristlos kündigen darf.", fa:"۱ تا ۴ ماه؛ ولی شرکت دلیل سنگین می‌خواهد و فقط کارآموز می‌تواند بی‌دلیل فسخ کند."}
       ], ans:0,
-      deExp:"§§ 20, 22 Abs. 1 BBiG: Probezeit zwingend mind. 1, höchstens 4 Monate! Kündigung durch beide Seiten schriftlich, fristlos und ohne Grund.",
-      faExp:"دقت کن: «۶ ماه و مهلت ۲ هفته» (گزینه ۲) تله قرارداد کار عادیه! توی آوسبیلدونگ Probezeit اجباریه و دقیقاً بین <strong>۱ تا ۴ ماه</strong> هست؛ و توش هر دو طرف کتبی، فوری و بی‌دلیل می‌تونن فسخ کنن.",
-      trapNote:"هر وقت برای آوسبیلدونگ دیدی «6 Monate Probezeit» یا «2 Wochen Frist» بدون صددرصد تله قرارداد کار عادیه و غلطه!",
-      hook:"Probezeit آوسبیلدونگ = ۱ تا ۴ ماه | کتبی + فوری + بی‌دلیل برای هر دو طرف!" },
+      deExp:"§§ 20, 22 Abs. 1 BBiG: Probezeit zwingend 1–4 Monate! Beidseitige Kündigung jederzeit fristlos, ohne Angabe von Gründen, aber zwingend schriftlich (§ 22 Abs. 3).",
+      faExp:"خیلی‌ها گزینه ۲ و ۳ را اشتباه می‌زنند چون مهلت «۲ هفته» و «۶ ماه» مال <strong>قرارداد کار عادی (§ 622 Abs. 3 BGB)</strong> است! در آوسبیلدونگ Probezeit اجباری (۱ تا ۴ ماه) و فسخش <strong>بدون مهلت (fristlos)</strong> برای هر دو طرف است.",
+      trapNote:"تله گزینه ۲: در Probezeit آوسبیلدونگ اصلاً مهلت ۲ هفته‌ای وجود ندارد (فوری = fristlos)!",
+      hook:"Probezeit آوسبیلدونگ = ۱–۴ ماه اجباری + کتبی + فوری + بی‌دلیل برای هر دو طرف!" },
 
     { id:"sk17", tier:1, topic:"1.2 Duales System & BBiG",
-      deQ:"[IHK-Klassiker!] Ein Auszubildender im 2. Lehrjahr (nach der Probezeit) möchte den Ausbildungsbetrieb wechseln, um denselben Beruf (FiSi) woanders fortzusetzen. Darf er ordentlich mit 4 Wochen Frist kündigen?",
-      faQ:"[تله معروف IHK!] کارآموزی در سال دوم (بعد از Probezeit) می‌خواد فقط شرکتش رو عوض کنه و همون رشته FiSi رو جای دیگه ادامه بده. آیا حق داره با مهلت ۴ هفته فسخ عادی بده؟",
+      deQ:"[IHK-Klassiker] Ein FiSi-Azubi im 2. Lehrjahr (nach der Probezeit) möchte den Ausbildungsbetrieb wechseln, um genau denselben Beruf (FiSi) woanders fortzusetzen. Darf er ordentlich mit 4 Wochen Frist kündigen?",
+      faQ:"[تله معروف IHK] کارآموز FiSi در سال دوم (بعد از Probezeit) می‌خواهد شرکتش را عوض کند و همان رشته FiSi را در شرکت دیگری ادامه دهد. آیا می‌تواند با ۴ هفته مهلت فسخ عادی بدهد؟",
       options:[
-        {de:"Nein – eine ordentliche Kündigung mit 4 Wochen Frist (§ 22 Abs. 2 Nr. 2 BBiG) ist nur zulässig bei Aufgabe der Ausbildung oder Wechsel in einen ANDEREN Beruf.", fa:"خیر — فسخ با مهلت ۴ هفته برای کارآموز فقط زمانی مجاز است که آموزش را کلاً رها کند یا بخواهد رشته شغلی دیگری یاد بگیرد."},
-        {de:"Ja – nach der Probezeit darf ein Auszubildender jederzeit ohne Angabe von Gründen mit 4 Wochen Frist zu einem anderen Betrieb im selben Beruf wechseln.", fa:"بله — بعد از Probezeit هر زمان می‌تواند بدون دلیل با ۴ هفته مهلت به شرکت دیگری در همان رشته برود."},
-        {de:"Nein – nach Ablauf der Probezeit darf ein Auszubildender das Ausbildungsverhältnis unter gar keinen Umständen mehr selbst kündigen.", fa:"خیر — کارآموز بعد از دوره آزمایشی تحت هیچ شرایطی حق فسخ ندارد."},
-        {de:"Ja – sofern er den Wechsel mindestens 2 Wochen vorher mündlich ankündigt und die zuständige IHK den neuen Vertrag registriert.", fa:"بله — به شرط اطلاع شفاهی ۲ هفته قبل و ثبت قرارداد جدید در IHK."}
+        {de:"Nein – die 4-Wochen-Frist (§ 22 Abs. 2 Nr. 2 BBiG) gilt nur bei Aufgabe der Berufsausbildung oder Wechsel in einen ANDEREN Beruf; für einen reinen Betriebswechsel braucht er einen Aufhebungsvertrag.", fa:"خیر — مهلت ۴ هفته فقط برای ترک کامل آموزش یا تغییر به یک رشته شغلی دیگر است؛ برای صرفاً عوض کردن شرکت در همان رشته باید توافق دوطرفه (Aufhebungsvertrag) بگیرد."},
+        {de:"Ja – nach Ablauf der Probezeit darf ein Auszubildender jederzeit schriftlich und begründet mit 4 Wochen Frist zu einem anderen Betrieb im selben Beruf wechseln.", fa:"بله — بعد از Probezeit می‌تواند کتبی و با دلیل و ۴ هفته مهلت به شرکت دیگری در همان رشته برود."},
+        {de:"Nein – nach der Probezeit kann auch der Auszubildende ausschließlich fristlos aus einem wichtigen Grund kündigen; eine 4-Wochen-Frist existiert im BBiG nicht.", fa:"خیر — کارآموز هم بعد از Probezeit فقط با دلیل سنگین می‌تواند فسخ کند و مهلت ۴ هفته در BBiG وجود ندارد."},
+        {de:"Ja – sofern die zuständige IHK dem Betriebswechsel zustimmt und der neue Ausbildungsbetrieb bereits einen Vertrag vorgelegt hat.", fa:"بله — به شرطی که IHK موافقت کند و شرکت جدید قرارداد داده باشد."}
       ], ans:0,
-      deExp:"§ 22 Abs. 2 BBiG: Ordentliche Kündigung (4 Wochen Frist, schriftlich & begründet) nur bei Berufsaufgabe oder Berufswechsel! Für reinen Betriebswechsel im selben Beruf braucht man einen Aufhebungsvertrag (oder wichtigen Grund).",
-      faExp:"این یکی از بهترین تله‌های امتحان IHK هست! مهلت ۴ هفته فقط برای <strong>ترک آموزش (Aufgabe)</strong> یا <strong>تغییر رشته شغلی (anderer Beruf)</strong> هست! برای عوض کردن شرکت در همان رشته باید توافق دوطرفه (Aufhebungsvertrag) گرفت.",
-      trapNote:"حواست باشه بعد از Probezeit هر فسخی حتماً باید <strong>کتبی و با دلیل (schriftlich & begründet)</strong> باشه!",
-      hook:"فسخ ۴ هفته‌ای Azubi = فقط ترک آموزش یا تغییر رشته (نه عوض کردن شرکت در همون رشته)!" },
+      deExp:"§ 22 Abs. 2 Nr. 2 BBiG: Ordentliche Kündigung mit 4 Wochen Frist (schriftlich & begründet) NUR bei Berufsaufgabe oder Wechsel in eine ANDERE Berufstätigkeit! Reiner Betriebswechsel im selben Beruf → Aufhebungsvertrag.",
+      faExp:"یکی از مهم‌ترین تله‌های امتحان! مهلت ۴ هفته کارآموز <strong>فقط</strong> برای انصراف یا عوض کردن <u>رشته شغلی</u> است، نه عوض کردن شرکت در همان رشته FiSi.",
+      trapNote:"حواست به گزینه ۲ باشد — دقیقاً همان دامی که در بکاپ قبلی توش افتادی! IHK هم نمی‌تواند به جای شرکت رضایت بدهد (گزینه ۴ غلط است).",
+      hook:"۴ هفته کارآموز = فقط ترک آموزش یا رشته جدید | تعویض شرکت در همان رشته = Aufhebungsvertrag!" },
 
     { id:"sk18", tier:1, topic:"1.2 Duales System & BBiG",
-      deQ:"Unter welcher Voraussetzung darf der Ausbildungsbetrieb (Ausbildender) einem Auszubildenden NACH Ablauf der Probezeit kündigen?",
-      faQ:"شرکت یا شهرداری (Ausbildender) بعد از پایان Probezeit تحت چه شرطی حق اخراج کارآموز رو داره؟",
+      deQ:"Unter welcher gesetzlichen Voraussetzung darf der Ausbildungsbetrieb (Ausbildender) einem Auszubildenden NACH Ablauf der Probezeit kündigen?",
+      faQ:"شرکت یا شهرداری (Ausbildender) پس از پایان دوره آزمایشی تحت چه شرط قانونی می‌تواند کارآموز را اخراج کند؟",
       options:[
-        {de:"Ausschließlich fristlos aus einem wichtigen Grund (z. B. Diebstahl, Tätlichkeit, schwerer Vertrauensbruch) – schriftlich und mit Angabe der Gründe.", fa:"فقط و فقط به‌طور فوری با دلیل موجه سنگین (مثل دزدی یا درگیری فیزیکی) — به‌صورت کتبی و با ذکر دلیل."},
-        {de:"Ordentlich mit einer Frist von 4 Wochen zum Monatsende, sobald sich die wirtschaftliche Auftragslage des Betriebs spürbar verschlechtert.", fa:"به‌طور عادی با مهلت ۴ هفته تا آخر ماه در صورت کاهش سفارش‌های شرکت."},
-        {de:"Ordentlich mit einer Frist von 4 Wochen nach einer schriftlichen Abmahnung, wenn der Auszubildende in der Berufsschule eine Note 4 erhält.", fa:"با مهلت ۴ هفته پس از تذکر کتبی اگر کارآموز در مدرسه نمره ۴ بگیرد."},
-        {de:"Jederzeit fristlos ohne Angabe von Gründen, sofern der Betriebsrat bzw. Personalrat zuvor telefonisch über die Entscheidung informiert wurde.", fa:"هر زمان فوری و بی‌دلیل به شرط اطلاع تلفنی به شورای کارمندان."}
+        {de:"Ausschließlich fristlos aus einem wichtigen Grund (z. B. Diebstahl, Tätlichkeit, schwerer Vertrauensbruch) – zwingend schriftlich und mit Angabe der Gründe.", fa:"فقط و فقط به‌طور فوری با دلیل موجه سنگین (مثل سرقت، خشونت یا خیانت شدید) — اجباراً کتبی و با ذکر دلیل."},
+        {de:"Ordentlich mit einer Frist von 4 Wochen zum Monatsende, sofern zuvor mindestens zwei schriftliche Abmahnungen ausgesprochen wurden.", fa:"به‌طور عادی با مهلت ۴ هفته تا پایان ماه، پس از دادن حداقل دو تذکر کتبی (Abmahnung)."},
+        {de:"Betriebsbedingt mit 4 Wochen Frist nach § 622 BGB, wenn die Auftragslage im Ausbildungsbetrieb stark zurückgeht.", fa:"به دلیل اقتصادی با مهلت ۴ هفته طبق § 622 BGB در صورت کاهش شدید سفارش‌های شرکت."},
+        {de:"Entweder fristlos aus wichtigem Grund oder ordentlich mit 4 Wochen Frist bei dauerhaft mangelhaften Leistungen in der Berufsschule.", fa:"یا فوری با دلیل سنگین، یا عادی با ۴ هفته مهلت در صورت نمرات ضعیف مداوم در مدرسه."}
       ], ans:0,
-      deExp:"§ 22 Abs. 2 Nr. 1 BBiG: Nach der Probezeit hat der Betrieb KEIN ordentliches Kündigungsrecht mehr – nur fristlos aus wichtigem Grund (schriftlich & begründet)!",
-      faExp:"بعد از دوره آزمایشی، کارآموز حمایت فوق‌العاده قوی داره: شرکت دیگه اصلاً نمی‌تونه «اخراج عادی» بکنه؛ فقط با <strong>دلیل بسیار سنگین (wichtiger Grund)</strong> مثل سرقت یا خشونت!",
-      trapNote:"مهلت ۴ هفته (گزینه‌های ۲ و ۳) بعد از Probezeit فقط مال کارآموز (برای تغییر رشته/انصراف) هست، نه مال شرکت!",
-      hook:"اخراج توسط شرکت بعد از Probezeit = فقط fristlos aus wichtigem Grund!" },
+      deExp:"§ 22 Abs. 2 Nr. 1 BBiG: Nach der Probezeit besitzt der Betrieb KEIN ordentliches Kündigungsrecht mehr – ausschließlich fristlos aus wichtigem Grund (schriftlich & begründet)!",
+      faExp:"بعد از Probezeit، کارآموز عملاً اخراج عادی نمی‌شود؛ شرکت <strong>حتی با ۴ هفته مهلت یا کمبود سفارش یا نمره بد مدرسه</strong> هم حق اخراج عادی ندارد — فقط و فقط <strong>فوری با دلیل بسیار سنگین (wichtiger Grund)</strong>!",
+      trapNote:"گزینه‌های ۲، ۳ و ۴ هر سه تلاش می‌کنند «اخراج عادی ۴ هفته‌ای» را به شرکت نسبت دهند؛ در حالی که مهلت ۴ هفته بعد از Probezeit فقط مال کارآموز (برای تغییر رشته/انصراف) است!",
+      hook:"اخراج توسط شرکت بعد از Probezeit = فقط fristlos aus wichtigem Grund (کتبی + با دلیل)!" },
 
     { id:"sk19", tier:1, topic:"1.2 Duales System & BBiG",
-      deQ:"Wann endet das Berufsausbildungsverhältnis, und was passiert, wenn der Auszubildende die Abschlussprüfung nicht besteht (Padlet 1.2)?",
-      faQ:"قرارداد آوسبیلدونگ کی تموم میشه و اگر کارآموز امتحان نهایی رو قبول نشه چی میشه؟",
+      deQ:"Wann endet das Berufsausbildungsverhältnis, und welche Regelung gilt bei Nichtbestehen der Abschlussprüfung (§§ 21, 37 BBiG)?",
+      faQ:"قرارداد آوسبیلدونگ چه زمانی تمام می‌شود و در صورت مردودی در امتحان نهایی چه قانونی حاکم است؟",
       options:[
-        {de:"Ende mit Ablauf der Zeit oder früher mit Mitteilung der bestandenen Prüfung; bei Nichtbestehen Verlängerung auf Verlangen des Azubis (Prüfung höchstens 2× wiederholbar).", fa:"پایان با اتمام تاریخ یا زودتر با اعلام قبولی امتحان نهایی؛ در صورت مردودی تمدید به درخواست کارآموز (امتحان حداکثر ۲ بار قابل تکرار است)."},
-        {de:"Es läuft trotz bestandener Prüfung stets bis zum vertraglichen Enddatum weiter; bei Nichtbestehen ist maximal 1 Wiederholungsprüfung zulässig.", fa:"حتی بعد از قبولی تا تاریخ قرارداد ادامه می‌یابد و حداکثر ۱ بار تکرار ممکن است."},
-        {de:"Es endet bei Nichtbestehen automatisch ohne Verlängerungsmöglichkeit; die Abschlussprüfung darf jedoch unbegrenzt oft extern wiederholt werden.", fa:"در صورت مردودی بدون امکان تمدید تمام می‌شود اما امتحان بی‌نهایت بار قابل تکرار است."},
-        {de:"Bei Nichtbestehen verlängert sich das Ausbildungsverhältnis automatisch ohne Antrag um ein volles weiteres Jahr (Prüfung 3× wiederholbar).", fa:"در صورت مردودی خودکار یک سال کامل تمدید می‌شود و ۳ بار قابل تکرار است."}
+        {de:"Mit Ablauf der Ausbildungszeit oder früher mit Bekanntgabe der bestandenen Prüfung; bei Nichtbestehen Verlängerung auf Verlangen des Azubis (Prüfung max. 2× wiederholbar).", fa:"با پایان تاریخ قرارداد یا زودتر با اعلام قبولی امتحان نهایی؛ در صورت مردودی تمدید به درخواست کارآموز (امتحان حداکثر ۲ بار قابل تکرار است)."},
+        {de:"Immer erst mit Ablauf des vertraglich vereinbarten Enddatums (auch bei früherem Bestehen); bei Nichtbestehen verlängert sich der Vertrag automatisch ohne Antrag.", fa:"همیشه تا تاریخ پایان قرارداد ادامه دارد (حتی پس از قبولی زودتر)؛ در مردودی هم خودکار بدون درخواست تمدید می‌شود."},
+        {de:"Mit Bestehen der Prüfung oder Ablauf der Zeit; bei Nichtbestehen kann die Prüfung höchstens 1× wiederholt werden, danach endet das Verhältnis zwingend.", fa:"با قبولی یا پایان تاریخ؛ در مردودی حداکثر ۱ بار تکرار ممکن است."},
+        {de:"Bei Nichtbestehen verlängert sich der Vertrag auf Verlangen des Betriebs um genau 6 Monate; die Prüfung ist höchstens 3× wiederholbar.", fa:"در مردودی به درخواست شرکت ۶ ماه تمدید می‌شود و ۳ بار قابل تکرار است."}
       ], ans:0,
-      deExp:"§ 21 & § 37 BBiG (Padlet 1.2 S. 3): Ende mit Bestehen (auch vor Vertragsdatum); bei Nichtbestehen Verlängerung auf Verlangen des Azubis (max. 1 Jahr); Prüfung kann 2× wiederholt werden (= max. 3 Versuche).",
-      faExp:"اگه امتحان نهاییت رو تو ژوئن قبول بشی، حتی اگه قراردادت تا ۳۱ آگوست بوده، همون روز اعلام قبولی آوسبیلدونگت تمومه! و اگه رد بشی، به درخواست خودت تمدید میشه و <strong>۲ بار حق تکرار</strong> (جمعاً ۳ شانس) داری.",
-      trapNote:"تمدید خودکار نیست بلکه «به درخواست کارآموز (auf Verlangen)» هست و امتحان دقیقاً ۲ بار قابل تکراره!",
-      hook:"قبولی = پایان فوری | مردودی = تمدید به درخواست Azubi + ۲ بار تکرار (۳ شانس)!" },
+      deExp:"§ 21 & § 37 BBiG (Padlet 1.2 S. 3): Früheres Ende mit Mitteilung des Bestehens; bei Nichtbestehen Verlängerung auf Verlangen des Azubis (bis zur nächsten Wiederholungsprüfung, höchstens 1 Jahr); Prüfung 2× wiederholbar (= 3 Versuche insgesamt).",
+      faExp:"سه نکته دقیق این سوال: ۱) با اعلام قبولی، قرارداد همان روز تمام است (زودتر از تاریخ). ۲) در مردودی تمدید <strong>به درخواست کارآموز</strong> است نه خودکار! ۳) حداکثر <strong>۲ بار تکرار</strong> (جمعاً ۳ شانس).",
+      trapNote:"تله گزینه ۲ و ۴: تمدید نه خودکار است و نه به درخواست شرکت — دقیقاً «auf Verlangen des Auszubildenden» است و ۲ بار تکرار (نه ۳ بار تکرار!).",
+      hook:"قبولی = پایان فوری | مردودی = تمدید به درخواست Azubi + max 2× تکرار (۳ شانس)!" },
 
     { id:"sk20", tier:2, topic:"1.2 Duales System & BBiG",
-      deQ:"Welche Unterlagen muss der Ausbildungsbetrieb bei einem minderjährigen Auszubildenden (unter 18 Jahren) zusammen mit dem Vertrag der Kammer (IHK) vorlegen?",
-      faQ:"برای یک کارآموز زیر ۱۸ سال، شرکت علاوه بر قرارداد باید چه مدرک مهمی رو تحویل IHK بده (جزوه 1.2)؟",
+      deQ:"Welche Unterlage muss der Ausbildungsbetrieb bei einem MINDERJÄHRIGEN Auszubildenden (unter 18 Jahren) zusätzlich zum Vertrag bei der Kammer vorlegen (Padlet 1.2)?",
+      faQ:"برای یک کارآموز زیر ۱۸ سال، شرکت علاوه بر قرارداد باید چه مدرک اجباری دیگری را تحویل اتاق (IHK/HWK) بدهد؟",
       options:[
-        {de:"Die ärztliche Bescheinigung über die Erstuntersuchung (nach JArbSchG) sowie ggf. Nachweise über die Vorbildung (bei Verkürzung der Ausbildungsdauer).", fa:"گواهی پزشکی معاینه اولیه (Erstuntersuchung طبق قانون حمایت از جوانان) و در صورت نیاز مدارک تحصیلی برای کوتاه کردن دوره."},
-        {de:"Den Urlaubsnachweis der bisherigen Schule, die Steuer-Identifikationsnummer sowie eine aktuelle Schufa-Auskunft der gesetzlichen Vertreter.", fa:"گواهی مرخصی مدرسه، شماره مالیاتی و گزارش اعتباری Schufa والدین."},
-        {de:"Ein erweitertes polizeiliches Führungszeugnis des Berufsschullehrers sowie die Mitgliedsbescheinigung einer Gewerkschaft.", fa:"گواهی سوءپیشینه معلم و کارت عضویت اتحادیه کارگری."},
-        {de:"Ausschließlich die mündliche Bestätigung des Ausbilders; schriftliche Nachweise sind erst zur Anmeldung der Abschlussprüfung nötig.", fa:"فقط تایید شفاهی مربی و هیچ مدرک کتبی تا امتحان نهایی لازم نیست."}
+        {de:"Die ärztliche Bescheinigung über die Erstuntersuchung (gemäß JArbSchG) sowie ggf. Nachweise über die Vorbildung bei Verkürzung der Ausbildungsdauer.", fa:"گواهی پزشکی معاینه اولیه (Erstuntersuchung طبق JArbSchG) و در صورت کوتاه کردن دوره، مدارک تحصیلی پیشین."},
+        {de:"Den Urlaubsnachweis der zuletzt besuchten Schule sowie die Steuer-Identifikationsnummer und den Sozialversicherungsnachweis.", fa:"گواهی مرخصی مدرسه قبلی، شماره مالیاتی و مدرک بیمه اجتماعی."},
+        {de:"Ein polizeiliches Führungszeugnis des Auszubildenden sowie eine schriftliche Genehmigung des örtlichen Arbeitsgerichts.", fa:"گواهی سوءپیشینه کارآموز و تاییدیه کتبی دادگاه کار."},
+        {de:"Den vollständigen betrieblichen Urlaubsplan für das gesamte 1. Lehrjahr sowie eine schriftliche Stellungnahme der Berufsschule.", fa:"برنامه مرخصی کل سال اول و نظر کتبی مدرسه حرفه‌ای."}
       ], ans:0,
-      deExp:"Padlet 1.2 S. 3: Vorlage bei der Kammer inkl. ärztlicher Bescheinigung über die Erstuntersuchung (bei Jugendlichen) und ggf. Nachweisen über Vorbildung.",
-      faExp:"طبق قانون حمایت از کار جوانان (JArbSchG)، زیر ۱۸ سال بدون گواهی سلامت اولیه پزشک (<strong>Erstuntersuchung</strong>) اصلاً اجازه شروع کارآموزی نداره!",
-      trapNote:"این نکته دقیقاً تو پاراگراف سوم صفحه ۳ جزوه 1.2 اومده!",
-      hook:"زیر ۱۸ سال + IHK = گواهی پزشک Erstuntersuchung!" },
+      deExp:"Padlet 1.2 S. 3 & § 32 JArbSchG: Vorlage bei der Kammer inkl. ärztlicher Bescheinigung über die Erstuntersuchung (bei Jugendlichen unter 18) und ggf. Nachweisen über Vorbildung.",
+      faExp:"برای زیر ۱۸ سال بدون گواهی سلامت اولیه پزشک (<strong>Erstuntersuchung</strong>) اصلاً اجازه شروع کارآموزی وجود ندارد و باید تحویل IHK داده شود.",
+      trapNote:"تله گزینه ۲: Steuer-ID و Sozialversicherungsnachweis مدارک شروع کارِ کارمند در جزوه 1.3 هستند، نه مدارک ثبت قرارداد زیر ۱۸ سال در IHK!",
+      hook:"کارآموز زیر ۱۸ + IHK = گواهی پزشک Erstuntersuchung (JArbSchG)!" },
 
     { id:"sk21", tier:2, topic:"1.2 Duales System & BBiG",
-      deQ:"Welche Aussage zur Formvorschrift des Berufsausbildungsvertrages im Vergleich zum Arbeitsvertrag trifft laut Padlet-Übersicht (und aktuellem BBiG) zu?",
-      faQ:"درباره شکل قرارداد آوسبیلدونگ در مقایسه با قرارداد کار (طبق جزوه Herr Gent و قانون جدید) کدام گزینه درسته؟",
+      deQ:"Welche Aussage vergleicht Vertragsfreiheit und Formvorschrift von Berufsausbildungsvertrag und Arbeitsvertrag korrekt (Unterrichtsübersicht + aktuelle Rechtslage)?",
+      faQ:"کدام گزینه آزادی قرارداد و شکل قانونی قرارداد آوسبیلدونگ را با قرارداد کار دقیق مقایسه می‌کند؟",
       options:[
-        {de:"Ausbildungsvertrag: stark reduzierte Vertragsfreiheit & Formzwang (Padlet: Schriftform zwingend; BBiG neu erlaubt auch Textform, Kündigung aber stets Schriftform) | Arbeitsvertrag: große Vertragsfreiheit, auch mündlich möglich.", fa:"قرارداد آوسبیلدونگ: آزادی محدود و الزام شکل رسمی (جزوه: Schriftform؛ قانون جدید: Textform برای قرارداد، ولی فسخ همیشه Schriftform کاغذی!) | قرارداد کار: آزادی زیاد، حتی شفاهی ممکن است."},
-        {de:"Ausbildungsvertrag: sehr große Vertragsfreiheit und dauerhaft mündlich gültig | Arbeitsvertrag: stark reduzierte Vertragsfreiheit und notarielle Beurkundung zwingend.", fa:"آوسبیلدونگ آزادی زیاد و شفاهی است؛ قرارداد کار محدود و محضری است."},
-        {de:"Beide Verträge erfordern nach dem BGB zwingend eine notarielle Beurkundung sowie eine Eintragung im Handelsregister beim Amtsgericht.", fa:"هر دو قرارداد نیاز به محضر و ثبت در دفتر تجاری دارند."},
-        {de:"Arbeitsverträge dürfen nach dem BGB niemals schriftlich abgefasst werden, während Ausbildungsverträge ausschließlich über die Berufsschule geschlossen werden.", fa:"قرارداد کار نباید کتبی باشد و آوسبیلدونگ فقط از طریق مدرسه بسته می‌شود."}
+        {de:"Ausbildungsvertrag: stark reduzierte Vertragsfreiheit & Formzwang (Padlet: Schriftform zwingend; § 11 BBiG neu erlaubt für Vertragsabfassung auch Textform, Kündigung aber stets Schriftform) | Arbeitsvertrag: große Vertragsfreiheit, auch mündlich möglich.", fa:"آوسبیلدونگ: آزادی به‌شدت محدود و الزام شکل (جزوه: Schriftform؛ قانون جدید § 11: Textform هم مجاز، ولی فسخ همیشه Schriftform کاغذی) | قرارداد کار: آزادی زیاد، حتی شفاهی معتبر است."},
+        {de:"Ausbildungsvertrag: große Vertragsfreiheit, auch mündlich wirksam | Arbeitsvertrag: stark reduzierte Vertragsfreiheit und zwingende notarielle Beurkundung.", fa:"آوسبیلدونگ آزادی زیاد و شفاهی | قرارداد کار محدود و محضری."},
+        {de:"Beide Vertragsarten unterliegen demselben strengen Formzwang: Sowohl Abschluss als auch Änderung sind ohne eigenhändige Papier-Unterschrift stets nichtig.", fa:"هر دو قرارداد برای انعقاد و تغییر بدون امضای کاغذی همیشه باطل هستند."},
+        {de:"Arbeitsverträge sind nur in Textform per E-Mail wirksam, während Ausbildungsverträge formlos mündlich abgeschlossen und erst zur Prüfung verschriftlicht werden.", fa:"قرارداد کار فقط با ایمیل معتبر است و آوسبیلدونگ شفاهی است."}
       ], ans:0,
-      deExp:"Padlet Übersicht: Ausbildungsvertrag = stark reduzierte Vertragsfreiheit, Schriftform zwingend (Hinweis: § 11 BBiG erlaubt seit Reform 2024/25 Textform für Vertragsabfassung; Kündigung nach § 22 BBiG bleibt strikt Schriftform!). Arbeitsvertrag = große Vertragsfreiheit, nicht zwingend schriftlich.",
-      faExp:"با این جواب هم نمره ۱۰۰٪ برگه Herr Gent رو می‌گیری و هم آپدیت جدید قانون آلمان (Textform برای نسخه قرارداد، Schriftform برای فسخ) رو دقیق بلدی!",
-      trapNote:"نه قرارداد کار و نه قرارداد آوسبیلدونگ هیچ‌کدوم محضر (Notar) نمی‌خوان!",
-      hook:"آوسبیلدونگ = آزادی کم + الزام شکل | قرارداد کار = آزادی زیاد (حتی شفاهی ممکنه)!" },
+      deExp:"Übersicht Herr Gent: Ausbildungsvertrag = stark reduzierte Vertragsfreiheit, Schriftform zwingend (Update BVaDiG 08/2024: § 11 BBiG erlaubt Textform für Vertragsniederschrift; § 22 BBiG Kündigung bleibt zwingend Schriftform!). Arbeitsvertrag = sehr große Vertragsfreiheit, Abschluss auch mündlich möglich (NachwG beachten!).",
+      faExp:"تفاوت کلیدی که سر جلسه باید دقیق بدانی: قرارداد کار حتی شفاهی هم منعقد می‌شود (گرچه کتبی توصیه می‌شود و NachwG دارد)، ولی در آوسبیلدونگ آزادی به‌شدت محدود است و شکل رسمی الزامی است.",
+      trapNote:"گزینه ۳ تله جدی است: قرارداد کار بدون امضای کاغذی باطل <u>نیست</u> (فقط <strong>فسخ</strong> آن طبق § 623 BGB بدون امضای کاغذی باطل است)!",
+      hook:"آوسبیلدونگ = آزادی کم + الزام شکل | قرارداد کار = آزادی زیاد (شفاهی هم معتبر، ولی فسخ فقط کاغذی)!" },
 
     { id:"sk22", tier:2, topic:"1.2 Duales System & BBiG",
-      deQ:"Welche Kritik an Missständen in der betrieblichen Ausbildung stellt die Karikatur „He Meister, steh nicht dumm rum… / Aber ja, Stift!“ (Padlet 1.2 Seite 4) satirisch dar?",
-      faQ:"کاریکاتور صفحه ۴ جزوه 1.2 (که شاگرد حین شستن زمین به استادکار دستور میده قهوه ببره!) به چه مشکلی کنایه می‌زنه؟",
+      deQ:"Welche Kritik drückt die Karikatur „He Meister, steh nicht dumm rum… / Aber ja, Stift!“ (Padlet 1.2 Seite 4) durch die satirische Rollenumkehr aus?",
+      faQ:"کاریکاتور صفحه ۴ جزوه 1.2 (که شاگرد حین تی‌کشیدن زمین به استادکار دستور می‌دهد!) با وارونه‌سازی نقش‌ها دقیقاً چه نقدی را مطرح می‌کند؟",
       options:[
-        {de:"Durch die ironische Rollenumkehr kritisiert sie Betriebe, die Azubis für ausbildungsfremde Hilfstätigkeiten (Putzen, Kaffee holen) ausnutzen, statt sie fachlich auszubilden.", fa:"با وارونه کردن طنزآمیز نقش‌ها، شرکت‌هایی را نقد می‌کند که به جای آموزش تخصصی، از کارآموز برای کارهای بی‌ربط (نظافت، قهوه‌آوردن) سوءاستفاده می‌کنند."},
-        {de:"Sie verdeutlicht die gesetzliche Regelung des BBiG, wonach Auszubildende im letzten Lehrjahr die volle fachliche Weisungsbefugnis gegenüber dem Meister erhalten.", fa:"قانون BBiG را نشان می‌دهد که طبق آن کارآموز سال آخر حق دستور به استادکار دارد."},
-        {de:"Sie plädiert für die Abschaffung der praktischen Ausbildung im Handwerk zugunsten einer rein schulischen Ausbildung an der Berufsschule.", fa:"خواهان حذف آموزش عملی در شرکت و تبدیل آن به آموزش صرفاً مدرسه‌ای است."},
-        {de:"Sie stellt das Konfliktpotenzial der Matrixorganisation dar, bei der ein Auszubildender gleichzeitig Anweisungen vom Projektleiter und vom Abteilungsleiter erhält.", fa:"تضاد قدرت در ساختار سازمانی ماتریسی را به تصویر می‌کشد."}
+        {de:"Sie kritisiert Betriebe, die Auszubildende entgegen dem BBiG für ausbildungsfremde Hilfstätigkeiten (Putzen, Kaffee holen) ausnutzen, statt sie fachlich auszubilden.", fa:"شرکت‌هایی را نقد می‌کند که برخلاف قانون BBiG به جای آموزش تخصصی، از کارآموز برای کارهای بی‌ربط (نظافت، قهوه‌آوردن) سوءاستفاده می‌کنند."},
+        {de:"Sie kritisiert das gesetzliche Weisungsrecht im BBiG, weil Auszubildende danach überhaupt keinen Anweisungen des Meisters folgen müssten.", fa:"حق دستور در BBiG را نقد می‌کند چون گویا کارآموز نباید از استادکار دستور بگیرد."},
+        {de:"Sie stellt das mangelnde Interesse von Betrieben an der Berufsschule dar und fordert die Abschaffung des dualen Systems.", fa:"بی‌علاقگی شرکت‌ها به مدرسه و درخواست حذف سیستم دوگانه را نشان می‌دهد."},
+        {de:"Sie veranschaulicht den Fachkräftemangel, durch den Auszubildende im 3. Lehrjahr bereits die volle Betriebsleitung übernehmen müssen.", fa:"کمبود نیروی متخصص را نشان می‌دهد که باعث شده کارآموز سال سوم مدیریت کل کارگاه را بگیرد."}
       ], ans:0,
-      deExp:"Karikatur-Analyse (Padlet 1.2 S. 4): Satirische Rollenumkehr weist auf das Verbot ausbildungsfremder Tätigkeiten hin (Pflicht des Betriebs: nur Verrichtungen, die dem Ausbildungszweck dienen!).",
-      faExp:"قشنگ یادت بمونه برای تشریحی کاریکاتور: طنز قضیه تو <strong>وارونگی نقش‌ها (Rollenumkehr)</strong> هست که نقض وظیفه آموزش و سوءاستفاده از Azubi رو نشون میده!",
-      trapNote:"کارآموز هرگز حق دستور به استادکار نداره — این فقط طنز کاریکاتوره!",
-      hook:"کاریکاتور Stift/Meister = نقد کارهای بی‌ربط به آموزش (ausbildungsfremde Tätigkeiten)!" },
+      deExp:"Karikatur-Analyse (Padlet 1.2 S. 4): Satirische Rollenumkehr (Stift putzt, kommandiert aber den Meister) → Kritik an ausbildungsfremden Tätigkeiten und Verletzung der Ausbildungspflicht (§ 14 BBiG).",
+      faExp:"نکته کلیدی تحلیل کاریکاتور: شاگرد زیر روشویی زمین می‌شوید (نشانه بیگاری واقعی!) ولی به طنز به استادکار دستور می‌دهد «تو شوفاژ را درست کن و قهوه ببر» — نقد مستقیم سپردن کارهای بی‌ربط به آموزش!",
+      trapNote:"گزینه ۴ وسوسه‌کننده است اما کل طنز تصویر روی سطل تی و زمین‌شستن شاگرد (کار بی‌ربط به آموزش) می‌چرخد نه مدیریت کارگاه!",
+      hook:"کاریکاتور Stift/Meister = وارونگی نقش طنزآمیز ➔ نقد کارهای بی‌ربط به Ausbildungszweck!" },
 
     // --- 1.3 DER ARBEITSVERTRAG (sk23..sk36) ---
     { id:"sk23", tier:1, topic:"1.3 Der Arbeitsvertrag",
-      deQ:"Worin liegen die wesentlichen Unterschiede zwischen einem Berufsausbildungsvertrag und einem regulären Arbeitsvertrag (Padlet 1.3)?",
-      faQ:"تفاوت‌های اصلی قرارداد آوسبیلدونگ با قرارداد کار عادی (جزوه 1.3) کدامند؟",
+      deQ:"Worin liegen die wesentlichen rechtlichen Unterschiede zwischen einem Berufsausbildungsvertrag und einem Arbeitsvertrag (Padlet 1.3)?",
+      faQ:"تفاوت‌های اصلی حقوقی بین قرارداد آوسبیلدونگ و قرارداد کار عادی (جزوه 1.3) کدامند؟",
       options:[
-        {de:"Ausbildungsvertrag: Berufsausbildung (BBiG), stark reduzierte Vertragsfreiheit, Vergütung | Arbeitsvertrag: Arbeitsleistung, große Vertragsfreiheit (auch mündlich), Lohn/Gehalt.", fa:"آوسبیلدونگ: آموزش شغلی (BBiG)، آزادی محدود، پرداختی Vergütung | قرارداد کار: انجام کار، آزادی زیاد (حتی شفاهی)، پرداختی Lohn/Gehalt."},
-        {de:"Ausbildungsvertrag: keine Probezeit und formlos mündlich gültig | Arbeitsvertrag: zwingend 1–4 Monate Probezeit und Anmeldung bei der IHK.", fa:"آوسبیلدونگ بدون دوره آزمایشی و شفاهی | قرارداد کار اجباراً ۱ تا ۴ ماه Probezeit و ثبت در IHK."},
-        {de:"Ausbildungsvertrag: Arbeitnehmer erhalten Gehalt und haben volle Vertragsfreiheit | Arbeitsvertrag: unterliegt streng dem BBiG und zahlt Vergütung.", fa:"جابه‌جا کردن ویژگی‌های دو قرارداد با هم."},
-        {de:"Beide Vertragsarten sind rechtlich identisch, unterliegen ausschließlich dem BBiG und unterscheiden sich lediglich in der Höhe der Bezahlung.", fa:"هر دو از نظر حقوقی کاملاً یکی هستند و فقط مبلغ حقوقشان فرق دارد."}
+        {de:"Ausbildungsvertrag: Ziel Berufsausbildung (BBiG), stark reduzierte Vertragsfreiheit, Probezeit 1–4 Mon., Vergütung | Arbeitsvertrag: Arbeitsleistung gegen Lohn/Gehalt (BGB), große Vertragsfreiheit (auch mündlich), Probezeit bis 6 Mon.", fa:"آوسبیلدونگ: هدف آموزش (BBiG)، آزادی محدود، Probezeit ۱–۴ ماه، Vergütung | قرارداد کار: کار در برابر Lohn/Gehalt (BGB)، آزادی زیاد (حتی شفاهی)، Probezeit تا ۶ ماه."},
+        {de:"Ausbildungsvertrag: Ziel Arbeitsleistung gegen Gehalt, Probezeit bis 6 Monate | Arbeitsvertrag: Ziel Berufsausbildung (BBiG), Probezeit 1–4 Monate und Vergütung.", fa:"جابه‌جا کردن ویژگی‌های دو قرارداد با هم."},
+        {de:"Ausbildungsvertrag: große Vertragsfreiheit, auch mündlich wirksam, kein Zeugnisanspruch | Arbeitsvertrag: stark reduzierte Vertragsfreiheit, Schriftform zwingend, Zeugnisanspruch.", fa:"نسبت دادن آزادی زیاد به آوسبیلدونگ و محدودیت به قرارداد کار."},
+        {de:"Beide Verträge unterliegen dem BBiG und derselben Probezeit von 1–4 Monaten, unterscheiden sich aber darin, dass Arbeitnehmer Lohn/Gehalt statt Vergütung erhalten.", fa:"هر دو تحت BBiG و با Probezeit ۱–۴ ماهه هستند و فقط اسم دستمزدشان فرق دارد."}
       ], ans:0,
-      deExp:"Padlet 1.3 S. 1: Ausbildungsvertrag (BBiG, Ausbildung, Vergütung, reduzierte Vertragsfreiheit) vs. Arbeitsvertrag (Arbeitsleistung, Lohn/Gehalt, große Vertragsfreiheit, auch mündlich möglich).",
-      faExp:"یکی از سوالات حتمی فردا («Erläutern Sie die wesentlichen Unterschiede...»)! روی ۴ محور مقایسه کن: هدف، قانون، آزادی/شکل قرارداد و اسم دستمزد (Vergütung در برابر Lohn/Gehalt).",
-      trapNote:"حواست به اسم دستمزد باشه: برای Azubi ننویس Lohn — دقیقش میشه <strong>Ausbildungsvergütung</strong>!",
-      hook:"Azubi = BBiG + Vergütung | Arbeitnehmer = Arbeitsleistung + Lohn/Gehalt!" },
+      deExp:"Padlet 1.3 S. 1: Ausbildungsvertrag (BBiG, Ausbildung, Vergütung, reduzierte Vertragsfreiheit, 1–4 Mon. Probezeit) vs. Arbeitsvertrag (BGB, Arbeitsleistung, Lohn/Gehalt, große Vertragsfreiheit, auch mündlich, max. 6 Mon. Probezeit).",
+      faExp:"۴ محور مقایسه را همیشه کنار هم داشته باش: ۱) هدف و قانون (آموزش/BBiG در برابر کار/BGB) ۲) آزادی و شکل ۳) اسم پول (Vergütung در برابر Lohn/Gehalt) ۴) Probezeit و فسخ.",
+      trapNote:"گزینه ۴ خیلی شبیه جواب درست شروع می‌شود ولی قرارداد کار عادی نه زیر BBiG است و نه Probezeit ۱–۴ ماهه دارد!",
+      hook:"Azubi = BBiG + Vergütung + ۱–۴ ماه | Arbeitnehmer = BGB + Lohn/Gehalt + تا ۶ ماه!" },
 
     { id:"sk24", tier:1, topic:"1.3 Der Arbeitsvertrag",
-      deQ:"Was bedeutet „Vertragsfreiheit“ beim Abschluss eines Arbeitsvertrages – und wodurch wird sie rechtlich eingeschränkt?",
-      faQ:"«آزادی قرارداد» (Vertragsfreiheit) در قرارداد کار یعنی چی و چه چیزهایی محدودش می‌کنن؟",
+      deQ:"Was bedeutet „Vertragsfreiheit“ beim Abschluss eines Arbeitsvertrages – und wodurch wird sie rechtlich begrenzt (Teste dein Wissen 2a/2b)?",
+      faQ:"«آزادی قرارداد» (Vertragsfreiheit) در قرارداد کار یعنی چه و دقیقاً چه چیزهایی محدودش می‌کنند؟",
       options:[
-        {de:"Inhalte und Form (schriftlich/mündlich) sind grundsätzlich frei vereinbar, müssen aber Gesetze (ArbZG, BUrlG, JArbSchG, KSchG), Tarifverträge und Betriebsvereinbarungen einhalten.", fa:"محتوا و شکل (کتبی/شفاهی) در اصل آزادند، اما باید قوانین اجباری (ArbZG، BUrlG، JArbSchG، KSchG)، تعرفه‌ها و توافق‌نامه‌های سازمانی رعایت شوند."},
-        {de:"Arbeitgeber und Arbeitnehmer dürfen sämtliche Arbeitsbedingungen – auch unterhalb des Mindesturlaubs oder Mindestlohns – frei vereinbaren, solange beide unterschreiben.", fa:"طرفین می‌توانند هر شرطی حتی کمتر از حداقل مرخصی و حداقل دستمزد بنویسند به شرطی که هر دو امضا بزنند."},
-        {de:"Vertragsfreiheit gilt im Arbeitsrecht ausschließlich für die Wahl der Arbeitskleidung, während Gehalt, Arbeitszeit und Urlaub vollständig vom Staat vorgegeben werden.", fa:"آزادی قرارداد فقط برای مسائل فرعی است و حقوق و مرخصی را دولت تعیین می‌کند."},
-        {de:"Vertragsfreiheit bedeutet, dass der Arbeitgeber einseitig alle Vertragsbedingungen nach Arbeitsbeginn ohne Zustimmung des Arbeitnehmers ändern darf.", fa:"یعنی کارفرما می‌تواند بعد از شروع کار همه بندها را یک‌طرفه تغییر دهد."}
+        {de:"Form (schriftlich/mündlich) und Inhalte sind grundsätzlich frei vereinbar, müssen aber zwingende Gesetze (z. B. ArbZG, BUrlG, JArbSchG, KSchG), Tarifverträge und Betriebsvereinbarungen einhalten.", fa:"شکل (کتبی/شفاهی) و محتوا در اصل آزادند، اما باید قوانین اجباری (ArbZG، BUrlG، JArbSchG، KSchG)، تعرفه‌ها و توافق‌نامه‌های سازمانی رعایت شوند."},
+        {de:"Arbeitgeber und Arbeitnehmer dürfen jede gesetzliche Mindestregelung – auch Urlaub und Pausen – einvernehmlich unterschreiten, solange der Vertrag schriftlich unterschrieben ist.", fa:"طرفین با رضایت و امضای کتبی می‌توانند زیر حداقل‌های قانونی (مثل مرخصی و استراحت) هم توافق کنند."},
+        {de:"Vertragsfreiheit bedeutet, dass nur der Abschluss freiwillig ist; Gehalt, Arbeitszeit und Urlaub werden für alle Berufe einheitlich durch Bundesgesetze festgelegt.", fa:"فقط اصل استخدام آزاد است ولی حقوق و مرخصی همه شغل‌ها را دولت یکسان تعیین می‌کند."},
+        {de:"Tarifverträge und Betriebsvereinbarungen gelten nur als unverbindliche Empfehlungen, von denen der Einzelarbeitsvertrag jederzeit auch zu Ungunsten des Arbeitnehmers abweichen darf.", fa:"تعرفه‌ها و توافق‌نامه‌ها فقط توصیه‌اند و قرارداد فردی می‌تواند به ضرر کارمند از آن‌ها عدول کند."}
       ], ans:0,
-      deExp:"Vertragsfreiheit im Arbeitsvertrag gilt nur im Rahmen der Gesetze (ArbZG, BUrlG, JArbSchG, KSchG, MiLoG), Tarifverträge und Betriebs-/Dienstvereinbarungen!",
-      faExp:"آزادی قرارداد یعنی هر چی می‌خواید توافق کنید، ولی هرگز حق ندارید زیر کف قوانین کار و تعرفه (Tarifvertrag) برید!",
-      trapNote:"حتی اگر کارمند خودش امضا کنه که «هیچ مرخصی نمی‌خوام» (گزینه ۲)، اون بند قانوناً باطله!",
-      hook:"Vertragsfreiheit = آزاد ✅، ولی محدود به Gesetze + Tarifvertrag + Betriebsvereinbarung!" },
+      deExp:"Padlet 1.3 S. 1: Vertragsfreiheit heißt freie Wahl von Form & Inhalt, aber begrenzt durch gesetzliche Mindestregelungen, Tarifverträge und Betriebs-/Dienstvereinbarungen!",
+      faExp:"آزادی قرارداد یعنی هر توافقی که به نفع یا در چارچوب قانون است آزاد است، ولی حتی با امضای خود کارمند هم نمی‌توان زیر کف قانون یا Tarifvertrag رفت.",
+      trapNote:"تله گزینه ۲ و ۴: رضایت کتبی کارمند هرگز اجازه نقض کف قانون (مثل ۲۰ روز مرخصی) یا Tarifvertrag را نمی‌دهد!",
+      hook:"Vertragsfreiheit = آزاد در چارچوب Gesetze + Tarifverträge + Betriebsvereinbarungen!" },
 
     { id:"sk25", tier:1, topic:"1.3 Der Arbeitsvertrag",
-      deQ:"Wie lautet die korrekte Reihenfolge der Rechtsquellen im Schaubild „Vom Kollektivvertrag zum Arbeitsvertrag“ (Padlet 1.3 Seite 2) – und welche Regel gilt dabei?",
-      faQ:"ترتیب درست هرم قوانین در نمودار صفحه ۲ جزوه 1.3 چیه و چه قانونی روش حاکمه؟",
+      deQ:"Wie lautet die korrekte Hierarchie im Schaubild „Vom Kollektivvertrag zum Arbeitsvertrag“ (Padlet 1.3 Seite 2) – und welche Grundregel gilt dabei?",
+      faQ:"ترتیب درست هرم قوانین در نمودار صفحه ۲ جزوه 1.3 چیست و چه قانونی بر آن حاکم است؟",
       options:[
         {de:"Gesetze → Tarifverträge → Betriebs-/Dienstvereinbarung → Einzelarbeitsvertrag | Regel: „nur Verbesserungen, keine Verschlechterungen“ (Günstigkeitsprinzip).", fa:"قوانین دولت ← تعرفه‌ها ← توافق‌نامه سازمانی ← قرارداد فردی | قانون: فقط بهتر شدن به نفع کارمند، نه بدتر شدن."},
-        {de:"Einzelarbeitsvertrag → Betriebsvereinbarung → Tarifverträge → Gesetze | Regel: der individuelle Einzelvertrag hat stets Vorrang, auch bei Verschlechterungen.", fa:"قرارداد فردی بالاتر از قانون است و حتی در صورت بدتر شدن اولویت دارد."},
-        {de:"Tarifverträge → Gesetze → Einzelarbeitsvertrag → Betriebsvereinbarung | Regel: bei Widersprüchen gilt jeweils der rechnerische Durchschnittswert.", fa:"تعرفه بالاتر از قانون است و در تضاد، میانگین حساب می‌شود."},
-        {de:"Gesetze → Betriebsvereinbarung → Einzelarbeitsvertrag → Tarifverträge | Regel: nur Verschlechterungen sind zulässig, Verbesserungen bedürfen der IHK-Zustimmung.", fa:"جابه‌جایی ترتیب و برعکس کردن اصل Günstigkeitsprinzip."}
+        {de:"Gesetze → Betriebs-/Dienstvereinbarung → Tarifverträge → Einzelarbeitsvertrag | Regel: „nur Verbesserungen, keine Verschlechterungen“.", fa:"قرار دادن توافق‌نامه سازمانی بالاتر از تعرفه (جابه‌جایی پله ۲ و ۳!)."},
+        {de:"Tarifverträge → Gesetze → Betriebsvereinbarung → Einzelarbeitsvertrag | Regel: Tarifverträge stehen wegen der Tarifautonomie immer über Bundesgesetzen.", fa:"قرار دادن تعرفه بالاتر از قانون دولت."},
+        {de:"Gesetze → Tarifverträge → Betriebsvereinbarung → Einzelarbeitsvertrag | Regel: der jeweils speziellere Vertrag (Einzelvertrag) verdrängt stets den allgemeineren, auch bei Verschlechterungen.", fa:"ترتیب درست، اما با قانون غلط (برتری قرارداد فردی حتی به ضرر کارمند!)."}
       ], ans:0,
-      deExp:"Normenpyramide (Padlet 1.3 S. 2): Gesetze → Tarifverträge → Betriebsvereinbarung → Einzelarbeitsvertrag. Grundsatz: Günstigkeitsprinzip (nur Verbesserungen, keine Verschlechterungen!).",
-      faExp:"این نمودار ۴ جعبه‌ای و فلش بنفش زیرش («nur Verbesserungen, keine Verschlechterungen») از طلایی‌ترین بخش‌های جزوه 1.3 هست!",
-      trapNote:"هیچ سطح پایین‌تری اجازه نداره شرایط سطح بالاتر رو به ضرر کارمند بدتر کنه!",
-      hook:"Gesetz ➔ Tarif ➔ Betriebsvereinbarung ➔ Einzelvertrag (فقط بهتر شدن ✅)!" },
+      deExp:"Normenpyramide (Padlet 1.3 S. 2): 1. Gesetze (Staat) → 2. Tarifverträge (Gewerkschaften & Arbeitgeberverbände) → 3. Betriebsvereinbarung (Betriebsrat & Geschäftsleitung) → 4. Einzelarbeitsvertrag. Grundsatz: nur Verbesserungen, keine Verschlechterungen!",
+      faExp:"دقت کن هم ترتیب ۴ پله درست باشد (قانون ➔ تعرفه ➔ توافق‌نامه ➔ فردی) و هم اصل <strong>Günstigkeitsprinzip</strong> (فقط بهتر شدن به نفع کارمند).",
+      trapNote:"گزینه ۲ خیلی زیرکانه فقط جای پله ۲ (Tarifvertrag) و پله ۳ (Betriebsvereinbarung) را عوض کرده؛ گزینه ۴ ترتیب را درست نوشته ولی اصل را برعکس کرده!",
+      hook:"قانون (۱) ➔ تعرفه (۲) ➔ توافق‌نامه (۳) ➔ قرارداد فردی (۴) | فقط بهتر شدن ✅!" },
 
     { id:"sk26", tier:1, topic:"1.3 Der Arbeitsvertrag",
-      deQ:"Welche gesetzlichen Mindestregelungen nennt Padlet 1.3 für Arbeitszeit, Pausen (ArbZG) und Mindesturlaub (BUrlG) eines volljährigen Arbeitnehmers?",
-      faQ:"جزوه 1.3 چه حداقل‌ها/سقف‌های قانونی برای ساعت کار، استراحت و مرخصی کارمند بالغ (بالای ۱۸ سال) گفته؟",
+      deQ:"Welche gesetzlichen Mindestregelungen nennt Padlet 1.3 für Arbeitszeit, Pausen (ArbZG) und Mindesturlaub (BUrlG) eines VOLLJÄHRIGEN Arbeitnehmers?",
+      faQ:"جزوه 1.3 چه حداقل‌ها و سقف‌های قانونی برای ساعت کار، استراحت و مرخصی کارمند بالغ (۱۸ سال به بالا) ذکر کرده است؟",
       options:[
-        {de:"Max. 48 Std./Woche und max. 10 Std./Tag (mit Ausgleich); nach > 6 Std. mind. 30 Min. Pause; Mindesturlaub 24 Werktage (bei 6-Tage-Woche = 20 Arbeitstage).", fa:"حداکثر ۴۸ ساعت/هفته، حداکثر ۱۰ ساعت/روز؛ پس از بیش از ۶ ساعت حداقل ۳۰ دقیقه استراحت؛ حداقل ۲۴ Werktag مرخصی (= ۲۰ روز کاری)."},
-        {de:"Max. 40 Std./Woche und max. 8 Std./Tag ohne Ausnahmen; nach > 4,5 Std. mind. 60 Min. Pause; Mindesturlaub 30 Werktage nach BUrlG.", fa:"حداکثر ۴۰ ساعت/هفته، ۸ ساعت/روز، ۶۰ دقیقه استراحت و ۳۰ روز مرخصی (تله مخلوط کردن با JArbSchG!)."},
-        {de:"Max. 60 Std./Woche und max. 12 Std./Tag; nach > 8 Std. mind. 15 Min. Pause; Mindesturlaub 18 Werktage unabhängig von der Wochenarbeitszeit.", fa:"حداکثر ۶۰ ساعت/هفته، ۱۲ ساعت/روز، ۱۵ دقیقه استراحت و ۱۸ روز مرخصی."},
-        {de:"Max. 48 Std./Woche und max. 10 Std./Tag; nach > 6 Std. mind. 45 Min. Pause; Mindesturlaub 24 Arbeitstage (bei 5-Tage-Woche = 30 Werktage).", fa:"۴۵ دقیقه بعد ۶ ساعت و ۲۴ Arbeitstag به جای ۲۴ Werktag!"}
+        {de:"Max. 48 Std./Woche und max. 10 Std./Tag (mit Ausgleich); nach mehr als 6 Std. mind. 30 Min. Pause; Mindesturlaub 24 Werktage (bei 6-Tage-Woche = 20 Arbeitstage).", fa:"حداکثر ۴۸ ساعت/هفته و ۱۰ ساعت/روز (با جبران)؛ پس از بیش از ۶ ساعت حداقل ۳۰ دقیقه استراحت؛ حداقل ۲۴ Werktag مرخصی (= ۲۰ روز کاری در هفته ۵ روزه)."},
+        {de:"Max. 40 Std./Woche und max. 8 Std./Tag; nach mehr als 6 Std. mind. 60 Min. Pause; Mindesturlaub 25 Werktage.", fa:"حداکثر ۴۰ ساعت/هفته، ۸ ساعت/روز، ۶۰ دقیقه استراحت و ۲۵ Werktag مرخصی (تله قانون زیر ۱۸ سال JArbSchG!)."},
+        {de:"Max. 48 Std./Woche und max. 10 Std./Tag; nach mehr als 6 Std. mind. 45 Min. Pause; Mindesturlaub 24 Arbeitstage (bei 5-Tage-Woche).", fa:"۴۵ دقیقه استراحت پس از ۶ ساعت و ۲۴ Arbeitstag به جای ۲۴ Werktag!"},
+        {de:"Max. 48 Std./Woche und max. 8 Std./Tag ohne Ausnahmen; nach mehr als 4,5 Std. mind. 30 Min. Pause; Mindesturlaub 20 Werktage.", fa:"حداکثر ۸ ساعت بی‌استثنا، استراحت بعد از ۴.۵ ساعت و ۲۰ Werktag."}
       ], ans:0,
-      deExp:"Padlet 1.3 S. 1: ArbZG = max. 48 Std./Woche, max. 10 Std./Tag; nach > 6 Std. mind. 30 Min. Pause; BUrlG = mind. 24 Werktage (Mo–Sa → entspricht 20 Tagen bei 5-Tage-Woche).",
-      faExp:"دقت کن رو عدد <strong>24 Werktage</strong>! چون قانون تقویم دوشنبه تا شنبه (۶ روزه) رو ملاک می‌گیره، ۲۴ Werktag میشه ۴ هفته کامل (که تو هفته ۵ روزه مثل شهرداری تریر میشه حداقل ۲۰ روز؛ البته TVöD سی روز میده!).",
-      trapNote:"تله گزینه ۴ خیلی زیرکانه‌ست: ۲۴ <strong>Werktage</strong> (۶ روزه) درسته نه ۲۴ Arbeitstage! و بعد ۶ ساعت ۳۰ دقیقه استراحته نه ۴۵ دقیقه!",
-      hook:"48h/Woche • max 10h/Tag • >6h ➔ 30 Min Pause • 24 Werktage Urlaub!" },
+      deExp:"Padlet 1.3 S. 1: ArbZG (Volljährige) = max. 48 Std./Woche, max. 10 Std./Tag; nach > 6 Std. mind. 30 Min. Pause (> 9 Std. = 45 Min.). BUrlG = mind. 24 Werktage (Mo–Sa = 4 Wochen = 20 Arbeitstage bei 5-Tage-Woche).",
+      faExp:"دقیقاً به ۲ کلمه حساس دقت کن: بعد از ۶ ساعت <strong>۳۰ دقیقه</strong> استراحت (۴۵ دقیقه از بالای ۹ ساعت است) و مرخصی <strong>24 Werktage</strong> (تقویم ۶ روزه = ۲۰ روز در هفته ۵ روزه).",
+      trapNote:"اینجا هر سه گزینه غلط تله‌های واقعی امتحانند: گزینه ۲ مال زیر ۱۸ سال (JArbSchG) است؛ گزینه ۳ کلمه <u>Arbeitstage</u> را جای <u>Werktage</u> گذاشته؛ گزینه ۴ مرز ۴.۵ ساعت جوانان را با بزرگسال قاطی کرده!",
+      hook:"بزرگسال (ArbZG/BUrlG): 48h/Woche • max 10h/Tag • >6h=30 Min • 24 Werktage (=20 AT)!" },
 
     { id:"sk27", tier:1, topic:"1.3 Der Arbeitsvertrag",
-      deQ:"Wie lange hat ein Arbeitnehmer im Krankheitsfall gesetzlich Anspruch auf Lohnfortzahlung durch den Arbeitgeber?",
-      faQ:"کارمند در صورت بیماری قانوناً تا چند هفته حق دریافت کامل حقوق از کارفرما (Lohnfortzahlung) رو داره؟",
+      deQ:"Wie lange hat ein Arbeitnehmer im Krankheitsfall gesetzlich Anspruch auf Lohnfortzahlung durch den Arbeitgeber (§ 3 EFZG / Padlet 1.3)?",
+      faQ:"طبق § 3 EFZG و جزوه 1.3، کارمند در صورت بیماری قانوناً تا چه مدت حق دریافت کامل حقوق از کارفرما (Lohnfortzahlung) دارد؟",
       options:[
-        {de:"Für die Dauer von sechs Wochen (6 Wochen, danach zahlt bei fortdauernder Arbeitsunfähigkeit ggf. die Krankenkasse Krankengeld).", fa:"به مدت ۶ هفته (بعد از آن در صورت ادامه بیماری، بیمه درمان Krankengeld می‌پردازد)."},
-        {de:"Für die Dauer von genau vier Wochen (4 Wochen, danach übernimmt die Berufsgenossenschaft die volle Gehaltszahlung).", fa:"به مدت ۴ هفته و بعد بیمه حوادث کل حقوق را می‌دهد."},
-        {de:"Für die Dauer von zwölf Wochen (12 Wochen, unabhängig davon, wie lange das Arbeitsverhältnis bereits besteht).", fa:"به مدت ۱۲ هفته مستقیم توسط کارفرما."},
-        {de:"Für die Dauer von drei Tagen; ab dem vierten Krankheitstag entfällt die Zahlungspflicht des Arbeitgebers vollständig.", fa:"فقط ۳ روز و از روز چهارم پرداخت حقوق قطع می‌شود."}
+        {de:"Für die Dauer von bis zu sechs Wochen (6 Wochen, danach zahlt bei fortbestehender Arbeitsunfähigkeit i. d. R. die Krankenkasse Krankengeld).", fa:"تا مدت ۶ هفته کامل توسط کارفرما (پس از آن در صورت ادامه بیماری معمولاً بیمه درمان Krankengeld می‌پردازد)."},
+        {de:"Für die Dauer von vier Wochen (4 Wochen durch den Arbeitgeber; ab der 5. Woche übernimmt die gesetzliche Krankenkasse).", fa:"به مدت ۴ هفته توسط کارفرما و از هفته پنجم توسط بیمه درمان."},
+        {de:"Für die Dauer von sechs Wochen, allerdings nur zu 70 % des Bruttogehalts; die vollen 100 % zahlt erst die Krankenkasse.", fa:"به مدت ۶ هفته اما فقط ۷۰٪ حقوق ناخالص (برعکس قانون واقعی!)."},
+        {de:"Für die Dauer von zwölf Wochen pro Kalenderjahr durch den Arbeitgeber, unabhängig von der Art der Erkrankung.", fa:"به مدت ۱۲ هفته در سال تقویمی مستقیم توسط کارفرما."}
       ], ans:0,
-      deExp:"Entgeltfortzahlungsgesetz (Padlet 1.3 S. 1): 6 Wochen Lohnfortzahlung durch den Arbeitgeber (nach 4-wöchiger Betriebszugehörigkeit).",
-      faExp:"عدد طلایی حقوق کار آلمان: <strong>۶ هفته</strong> کامل حقوق از طرف کارفرما (Lohnfortzahlung im Krankheitsfall)!",
-      trapNote:"از هفته هفتم به بعد بیمه درمان (Krankenkasse) مبلغ Krankengeld رو می‌پردازه نه کارفرما.",
-      hook:"بیماری = ۶ هفته کامل حقوق از کارفرما!" },
+      deExp:"§ 3 EFZG (Padlet 1.3 S. 1): 100 % Entgeltfortzahlung durch den Arbeitgeber für bis zu 6 Wochen (nach 4-wöchiger Wartezeit); danach Krankengeld (ca. 70 % Brutto) von der Krankenkasse.",
+      faExp:"تا <strong>۶ هفته</strong> اول ۱۰۰٪ حقوق را خود کارفرما می‌دهد؛ از هفته هفتم به بعد بیمه درمان (Krankenkasse) مبلغ Krankengeld (حدود ۷۰٪ ناخالص) را می‌پردازد.",
+      trapNote:"گزینه ۳ عدد ۷۰٪ِ Krankengeld را به ۶ هفته اول نسبت داده، و گزینه ۲ مدت ۴ هفته انتظار اولیه (Wartezeit) را با ۶ هفته پرداخت حقوق قاطی کرده!",
+      hook:"بیماری = ۶ هفته اول ۱۰۰٪ از کارفرما (EFZG) ➔ از هفته ۷ Krankengeld از بیمه!" },
 
     { id:"sk28", tier:1, topic:"1.3 Der Arbeitsvertrag",
       deQ:"Was versteht man im Arbeitsverhältnis unter der „Fürsorgepflicht“ des Arbeitgebers (Teste dein Wissen Frage 5b, Padlet 1.3)?",
-      faQ:"منظور از «وظیفه مراقبت کارفرما» (Fürsorgepflicht — دقیقاً سوال 5b جزوه 1.3!) چیه؟",
+      faQ:"منظور از «وظیفه مراقبت کارفرما» (Fürsorgepflicht — سوال 5b جزوه 1.3) دقیقاً چیست؟",
       options:[
-        {de:"Die Pflicht des Arbeitgebers, für Sicherheit und Gesundheit am Arbeitsplatz, geeignete Aufenthaltsräume, Arbeitsschutzgesetze und die Anmeldung bei Sozialversicherungen zu sorgen.", fa:"وظیفه کارفرما برای تامین ایمنی و سلامت محیط کار، اتاق استراحت مناسب، رعایت قوانین حفاظت کار و ثبت‌نام کارمند در بیمه‌های اجتماعی."},
-        {de:"Die Pflicht des Arbeitnehmers, keine Schwarzarbeit zu verrichten, innerbetriebliche Geheimnisse zu wahren und dem Betrieb keine Konkurrenz zu machen.", fa:"وظیفه کارمند برای عدم انجام کار سیاه، رازداری و عدم رقابت (این Treuepflicht هست!)."},
-        {de:"Die Pflicht des Arbeitgebers, jedem Arbeitnehmer nach der Ausbildung eine unbefristete Übernahme sowie jährliche Gehaltserhöhungen zu garantieren.", fa:"تضمین استخدام دائمی و افزایش حقوق سالانه برای هر کارمند."},
-        {de:"Die Pflicht der Krankenkasse, bei Arbeitsunfällen die gesamten Umbaukosten für ergonomische Arbeitsplätze im Betrieb zu übernehmen.", fa:"وظیفه بیمه درمان برای پرداخت هزینه تجهیزات ارگونومیک شرکت."}
+        {de:"Die Pflicht des Arbeitgebers, für Sicherheit und Gesundheit am Arbeitsplatz, geeignete Aufenthaltsräume, Arbeitsschutz und die Anmeldung bei den Sozialversicherungen zu sorgen.", fa:"وظیفه کارفرما برای تامین ایمنی و سلامت محیط کار، اتاق استراحت مناسب، رعایت حفاظت کار و ثبت‌نام کارمند در بیمه‌های اجتماعی."},
+        {de:"Die Pflicht des Arbeitnehmers, keine Schwarzarbeit zu verrichten, innerbetriebliche Verschwiegenheit zu wahren und dem Betrieb keine Konkurrenz zu machen.", fa:"وظیفه کارمند برای نداشتن کار سیاه، رازداری و عدم رقابت با شرکت (این Treuepflicht است!)."},
+        {de:"Die ausschließliche Hauptpflicht des Arbeitgebers, den vereinbarten Lohn pünktlich zu zahlen und im Krankheitsfall Lohnfortzahlung zu leisten.", fa:"تنها وظیفه اصلی کارفرما یعنی پرداخت به موقع حقوق و حقوق ایام بیماری."},
+        {de:"Die Pflicht des Arbeitgebers, jedem Mitarbeiter nach der Probezeit einen unbefristeten Arbeitsvertrag und regelmäßige Lohnerhöhungen zu garantieren.", fa:"وظیفه کارفرما برای تضمین قرارداد دائمی و افزایش حقوق منظم پس از دوره آزمایشی."}
       ], ans:0,
-      deExp:"Padlet 1.3 S. 1: Fürsorgepflicht (Arbeitgeber) = Arbeitssicherheit, Gesundheitsschutz, geeignete Aufenthaltsräume, Sozialversicherungsanmeldung. Gegenstück auf Arbeitnehmerseite = Treuepflicht!",
-      faExp:"حواست باشه <strong>Fürsorgepflicht</strong> (وظیفه کارفرما) رو با <strong>Treuepflicht</strong> (وظیفه کارمند — گزینه ۲!) قاطی نکنی!",
-      trapNote:"گزینه ۲ دقیقاً تعریف Treuepflicht (مال کارمند) هست، نه Fürsorgepflicht (مال کارفرما)!",
-      hook:"کارفرما = Fürsorgepflicht (ایمنی/سلامت/بیمه) | کارمند = Treuepflicht (وفاداری/رازداری)!" },
+      deExp:"Padlet 1.3 S. 1: Fürsorgepflicht (Nebenpflicht des Arbeitgebers) = Arbeitssicherheit, Gesundheitsschutz, geeignete Aufenthaltsräume, Sozialversicherungsanmeldung. Gegenstück beim Arbeitnehmer = Treuepflicht!",
+      faExp:"حواست باشد Fürsorgepflicht (مراقبت <strong>کارفرما</strong>) را نه با Treuepflicht (وفاداری <strong>کارمند</strong> — گزینه ۲) قاطی کنی و نه با وظیفه اصلی پرداخت حقوق (گزینه ۳)!",
+      trapNote:"در بکاپ قبلی دقیقاً گزینه ۲ (Treuepflicht) را زدی! همیشه صاحب وظیفه را چک کن: Fürsorge = کارفرما | Treue = کارمند.",
+      hook:"کارفرما = Fürsorgepflicht (ایمنی/سلامت/اتاق استراحت/بیمه) | کارمند = Treuepflicht!" },
 
     { id:"sk29", tier:1, topic:"1.3 Der Arbeitsvertrag",
-      deQ:"Welche Pflichten gehören konkret zur „Treuepflicht“ des Arbeitnehmers (Padlet 1.3)?",
-      faQ:"کدام موارد دقیقاً جزو «وظیفه وفاداری کارمند» (Treuepflicht) در جزوه 1.3 هستن؟",
+      deQ:"Welche Pflichten gehören konkret zur „Treuepflicht“ des Arbeitnehmers (Padlet 1.3 Seite 1)?",
+      faQ:"کدام موارد دقیقاً جزو «وظیفه وفاداری کارمند» (Treuepflicht) در جزوه 1.3 هستند؟",
       options:[
-        {de:"Keine Schwarzarbeit zu verrichten, Verschwiegenheit über innerbetriebliche Vorgänge zu wahren sowie betriebsschädigende oder konkurrierende Handlungen zu unterlassen.", fa:"انجام ندادن کار سیاه، رازداری درباره امور داخلی شرکت و پرهیز از هر کاری که به شرکت ضرر بزند یا با آن رقابت کند."},
-        {de:"Geeignete Aufenthaltsräume bereitzustellen, Arbeitssicherheit zu gewährleisten und die Anmeldung bei den Sozialversicherungsträgern vorzunehmen.", fa:"تامین اتاق استراحت، ایمنی محیط کار و ثبت‌نام بیمه‌های اجتماعی (این Fürsorgepflicht کارفرماست!)."},
-        {de:"Auch bei ärztlich bescheinigter Arbeitsunfähigkeit im Betrieb zu erscheinen und auf den gesetzlichen Mindesturlaub freiwillig zu verzichten.", fa:"حاضر شدن در محل کار هنگام بیماری و صرف‌نظر از مرخصی قانونی."},
-        {de:"Jederzeit unbezahlte Überstunden über 10 Stunden täglich hinaus zu leisten sowie betriebliche Arbeitsmittel auf eigene Kosten zu ersetzen.", fa:"انجام اضافه‌کاری رایگان بالای ۱۰ ساعت و خرید ابزار کار با پول شخصی."}
+        {de:"Keine Schwarzarbeit zu verrichten, Verschwiegenheit über innerbetriebliche Vorgänge zu wahren sowie betriebsschädigende oder konkurrierende Handlungen zu unterlassen.", fa:"انجام ندادن کار سیاه، رازداری درباره امور داخلی شرکت و پرهیز از هر کار زیان‌آور یا رقابتی علیه شرکت."},
+        {de:"Arbeitssicherheit einzuhalten, geeignete Aufenthaltsräume bereitzustellen und die rechtzeitige Anmeldung bei den Sozialversicherungsträgern vorzunehmen.", fa:"تامین ایمنی کار، فراهم کردن اتاق استراحت و ثبت‌نام در بیمه‌های اجتماعی."},
+        {de:"Ausschließlich die pünktliche Erbringung der vertraglich vereinbarten Arbeitsstunden; alles Verhalten außerhalb der Arbeitszeit fällt nicht unter die Treuepflicht.", fa:"فقط انجام به موقع ساعت کاری؛ هیچ رفتاری بیرون از ساعت کار شامل Treuepflicht نیست."},
+        {de:"Den Ausbildungsnachweis (Berichtsheft) wöchentlich zu führen, die Berufsschule zu besuchen und die Erstuntersuchung nach dem JArbSchG vorzulegen.", fa:"نوشتن Berichtsheft، رفتن به مدرسه و ارائه گواهی Erstuntersuchung."}
       ], ans:0,
-      deExp:"Padlet 1.3 S. 1: Treuepflicht = keine Schwarzarbeit, Verschwiegenheit, keine betriebsschädigenden/konkurrierenden Handlungen.",
-      faExp:"۳ مصداق دقیق جزوه: ۱) نه به کار سیاه (Schwarzarbeit) ۲) رازداری (Verschwiegenheit) ۳) عدم رقابت و آسیب به شرکت!",
-      trapNote:"گزینه ۲ وظایف کارفرما (Fürsorgepflicht) رو به جای Treuepflicht کارمند گذاشته!",
-      hook:"Treuepflicht = بی‌کار سیاه + رازداری + بی‌رقابت و ضرر به شرکت!" },
+      deExp:"Padlet 1.3 S. 1: Treuepflicht (Arbeitnehmer) = 1. keine Schwarzarbeit, 2. Verschwiegenheit über innerbetriebliche Vorgänge, 3. keine betriebsschädigenden/konkurrierenden Handlungen.",
+      faExp:"حتی بعد از ساعت کاری هم کارمند نمی‌تواند کار سیاه کند، اسرار شرکت را لو بدهد یا با کارفرما رقابت کند (بنابراین گزینه ۳ غلط است!).",
+      trapNote:"گزینه ۲ مال کارفرما (Fürsorgepflicht) و گزینه ۴ مال کارآموز (BBiG/JArbSchG) است.",
+      hook:"Treuepflicht کارمند = بی‌کار سیاه + رازداری + بی‌رقابت و آسیب به شرکت!" },
 
     { id:"sk30", tier:1, topic:"1.3 Der Arbeitsvertrag",
-      deQ:"Worin besteht der Unterschied zwischen einem Einzelarbeitsvertrag und einem Kollektivarbeitsvertrag (Tarifvertrag)?",
-      faQ:"تفاوت قرارداد کار فردی (Einzelarbeitsvertrag) و قرارداد کار جمعی / تعرفه‌ای (Kollektivarbeitsvertrag / Tarifvertrag) چیه؟",
+      deQ:"Worin besteht der Unterschied zwischen einem Einzelarbeitsvertrag und einem Kollektivarbeitsvertrag / Tarifvertrag (Teste dein Wissen 2c)?",
+      faQ:"تفاوت قرارداد کار فردی (Einzelarbeitsvertrag) و قرارداد کار جمعی / تعرفه‌ای (Kollektivarbeitsvertrag / Tarifvertrag) چیست؟",
       options:[
-        {de:"Einzelarbeitsvertrag: individuell zwischen Arbeitnehmer und Arbeitgeber | Kollektivarbeitsvertrag (Tarifvertrag): zwischen Gewerkschaften und Arbeitgeberverbänden/Arbeitgebern als gemeinsame Basis.", fa:"فردی: بین یک کارمند و یک کارفرما | جمعی (Tarifvertrag): بین اتحادیه‌های کارگری و انجمن‌های کارفرمایی (یا یک کارفرما) به عنوان پایه مشترک."},
-        {de:"Einzelarbeitsvertrag: gilt ausschließlich für Einzelunternehmen (e.K.) | Kollektivarbeitsvertrag: gilt ausschließlich für große Kapitalgesellschaften (GmbH, AG).", fa:"فردی فقط برای شرکت انفرادی و جمعی فقط برای شرکت‌های سرمایه‌ای (GmbH/AG) است."},
-        {de:"Einzelarbeitsvertrag: wird zwischen Gewerkschaft und Betriebsrat geschlossen | Kollektivarbeitsvertrag: wird einseitig vom Bundesarbeitsministerium per Gesetz erlassen.", fa:"فردی بین اتحادیه و شورا است و جمعی یک‌طرفه توسط دولت تصویب می‌شود."},
-        {de:"Bei Geltung eines Tarifvertrages (z. B. TVöD) ist kein individueller Einzelarbeitsvertrag mehr erforderlich, da alle Inhalte bereits kollektiv feststehen.", fa:"با وجود Tarifvertrag دیگر نیازی به قرارداد کار فردی نیست."}
+        {de:"Einzelarbeitsvertrag: individuell zwischen Arbeitnehmer und Arbeitgeber | Tarifvertrag (Kollektivvertrag): zwischen Gewerkschaften und Arbeitgeberverbänden/Arbeitgebern als gemeinsame Grundlage.", fa:"فردی: میان یک کارمند و یک کارفرما | تعرفه‌ای (جمعی): میان اتحادیه‌های کارگری و انجمن‌های کارفرمایی (یا یک کارفرما) به عنوان چارچوب مشترک."},
+        {de:"Einzelarbeitsvertrag: gilt nur in Kleinbetrieben unter 10 Mitarbeitern | Tarifvertrag: wird vom Betriebsrat und der Geschäftsleitung auf Betriebsebene abgeschlossen.", fa:"فردی فقط برای شرکت‌های زیر ۱۰ نفر است؛ تعرفه‌ای بین Betriebsrat و مدیریت بسته می‌شود (این Betriebsvereinbarung است!)."},
+        {de:"Einzelarbeitsvertrag: regelt ausschließlich die Probezeit | Tarifvertrag: wird vom Bundesarbeitsministerium per Gesetz für alle Branchen erlassen.", fa:"فردی فقط برای Probezeit است و تعرفه را وزارت کار با قانون تصویب می‌کند."},
+        {de:"Sobald für einen Betrieb ein Tarifvertrag (z. B. TVöD) gilt, ersetzt er den Einzelarbeitsvertrag vollständig, sodass kein individueller Vertrag mehr geschlossen wird.", fa:"با وجود TVöD دیگر اصلاً قرارداد کار فردی بسته نمی‌شود."}
       ], ans:0,
-      deExp:"Padlet 1.3 S. 1–2: Einzelvertrag (Arbeitnehmer ↔ Arbeitgeber) vs. Kollektivvertrag/Tarifvertrag (Gewerkschaften ↔ Arbeitgeberverbände, z. B. ver.di & VKA → TVöD bei Stadtverwaltung Trier).",
-      faExp:"مثلاً در <strong>Stadtverwaltung Trier</strong> اتحادیه ver.di و کارفرمایان دولتی روی <strong>TVöD</strong> (Kollektivvertrag) توافق می‌کنن و بعد قرارداد شخصی تو (Einzelvertrag) بهش وصل میشه!",
-      trapNote:"تله گزینه ۳: دولت طرف قرارداد Tarifvertrag نیست (Tarifautonomie)! و گزینه ۴ هم غلطه چون همیشه قرارداد فردی هم لازمه!",
+      deExp:"Padlet 1.3 S. 1–2: Einzelvertrag (AN ↔ AG) vs. Kollektivvertrag/Tarifvertrag (Gewerkschaften ↔ Arbeitgeberverbände, z. B. ver.di & VKA → TVöD bei Stadtverwaltung Trier). Betriebsrat + Geschäftsleitung schließen Betriebsvereinbarungen!",
+      faExp:"توجه کن به تله خیلی خوب گزینه ۲: توافق بین Betriebsrat و مدیریت اسمش <strong>Betriebsvereinbarung</strong> است نه Tarifvertrag! و با وجود TVöD همچنان هر کارمند یک Einzelarbeitsvertrag شخصی دارد.",
+      trapNote:"سه سطح را قاطی نکن: دولت = Gesetz | اتحادیه + کارفرمایان = Tarifvertrag | شورا + مدیریت = Betriebsvereinbarung.",
       hook:"Einzel = ۱ کارمند + ۱ کارفرما | Tarifvertrag = اتحادیه + کارفرمایان (مثل TVöD)!" },
 
     { id:"sk31", tier:1, topic:"1.3 Der Arbeitsvertrag",
       deQ:"Welche vier Unterlagen muss der Arbeitnehmer laut Padlet 1.3 vor Beginn des Arbeitsverhältnisses dem Arbeitgeber vorlegen?",
-      faQ:"طبق جزوه 1.3، کارمند قبل از شروع کار باید کدام ۴ مدرک را تحویل کارفرما بده؟",
+      faQ:"طبق صفحه ۱ جزوه 1.3، کارمند قبل از شروع کار باید دقیقاً کدام ۴ مدرک را تحویل کارفرما بدهد؟",
       options:[
         {de:"Arbeitszeugnis, Steuer-Identifikationsnummer, Sozialversicherungsnachweis und Urlaubsnachweis des bisherigen Arbeitgebers.", fa:"گواهی کار قبلی، شماره شناسایی مالیاتی، مدرک بیمه اجتماعی و گواهی مرخصی کارفرمای قبلی."},
-        {de:"Gewerbeanmeldung, Handelsregisterauszug, aktueller Mietvertrag und Nachweis über die Mitgliedschaft in einer Gewerkschaft.", fa:"ثبت کسب‌وکار، برگه دفتر تجاری، اجاره‌نامه و کارت عضویت اتحادیه."},
-        {de:"Ärztliche Erstuntersuchung (JArbSchG), unterschriebenes Berichtsheft, Ausbildungsrahmenplan und Kammerbescheinigung der IHK.", fa:"معاینه اولیه جوانان، دفترچه گزارش، برنامه آوسبیلدونگ و گواهی IHK."},
-        {de:"Bewerbungsfoto, private Kontoauszüge der letzten drei Monate, Schufa-Selbstauskunft und Kopie des alten Arbeitsvertrags.", fa:"عکس، پرینت حساب ۳ ماهه، گزارش Schufa و کپی قرارداد کار قبلی."}
+        {de:"Arbeitszeugnis, Steuer-Identifikationsnummer, ärztliche Erstuntersuchung (JArbSchG) und unterschriebenes Berichtsheft.", fa:"گواهی کار، شماره مالیاتی، معاینه پزشکی جوانان و دفترچه گزارش."},
+        {de:"Lebenslauf, polizeiliches Führungszeugnis, Schufa-Selbstauskunft und Kopie des bisherigen Einzelarbeitsvertrags.", fa:"رزومه، سوءپیشینه، استعلام Schufa و کپی قرارداد کار قبلی."},
+        {de:"Steuer-Identifikationsnummer, Mitgliedsbescheinigung der Gewerkschaft, Prüfungszeugnis der IHK und Meldebescheinigung.", fa:"شماره مالیاتی، کارت عضویت اتحادیه، مدرک IHK و برگه ثبت محل سکونت."}
       ], ans:0,
-      deExp:"Padlet 1.3 S. 1: 1. Arbeitszeugnis, 2. Steuer-ID, 3. Sozialversicherungsnachweis, 4. Urlaubsnachweis des bisherigen Arbeitgebers.",
-      faExp:"خیلی کاربردی برای زندگی واقعی و امتحان! گواهی مرخصی قبلی (Urlaubsnachweis) برای اینه که اگه وسط سال شرکت عوض کردی، کارفرمای جدید بدونه چند روز مرخصی امسال هنوز برات مونده.",
-      trapNote:"گزینه ۳ مدارک مربوط به آوسبیلدونگه نه شروع شغل کارمندی؛ این ۴ مورد رو برای جدول Tafelbild حفظ باش!",
-      hook:"۴ مدرک شروع کار: Zeugnis + Steuer-ID + Sozialversicherung + Urlaubsnachweis!" },
+      deExp:"Padlet 1.3 S. 1: 1. Arbeitszeugnis, 2. Steuer-Identifikationsnummer, 3. Sozialversicherungsnachweis, 4. Urlaubsnachweis des bisherigen Arbeitgebers.",
+      faExp:"این ۴ مدرک دقیقاً به ترتیب تو جزوه 1.3 آمده‌اند. گواهی مرخصی قبلی (Urlaubsnachweis) برای این است که وسط سال دو بار مرخصی سالانه گرفته نشود.",
+      trapNote:"عضویت در اتحادیه کاملاً محرمانه و اختیاری است (گزینه ۴ غلط!) و Erstuntersuchung/Berichtsheft مربوط به آوسبیلدونگ است (گزینه ۲ غلط!).",
+      hook:"۴ مدرک شروع کار: Arbeitszeugnis + Steuer-ID + Sozialversicherungsnachweis + Urlaubsnachweis!" },
 
     { id:"sk32", tier:1, topic:"1.3 Der Arbeitsvertrag",
-      deQ:"Welche Punkte sollten laut Padlet 1.3 in der Regel in einem Arbeitsvertrag festgehalten werden?",
-      faQ:"طبق فهرست ۸ موردی جزوه 1.3، چه نکاتی معمولاً در قرارداد کار نوشته میشن؟",
+      deQ:"Welche acht Punkte sollten laut Padlet 1.3 (Tafelbild / Teste dein Wissen Frage 3) in der Regel in einem Arbeitsvertrag geregelt werden?",
+      faQ:"طبق فهرست ۸ موردی جزوه 1.3 (جدول Tafelbild)، چه مواردی معمولاً باید در قرارداد کار مشخص شوند؟",
       options:[
         {de:"Art der Tätigkeit, Eintrittstermin, Probezeit, Art und Höhe der Entlohnung, Arbeitszeit, Urlaub, Kündigungsfristen und sonstige Leistungen.", fa:"نوع فعالیت، تاریخ شروع، دوره آزمایشی، نوع و مبلغ حقوق، ساعت کاری، مرخصی، مهلت‌های فسخ و مزایای جانبی."},
-        {de:"Ausbildungsrahmenplan, sachliche/zeitliche Gliederung, Berufsschultage, Ausbildungsvergütung und Eintragung bei der zuständigen IHK.", fa:"برنامه چارچوب آوسبیلدونگ، روزهای مدرسه، حقوق کارآموزی و ثبت در IHK."},
-        {de:"Höhe des Stammkapitals, Gesellschafteranteile, Prokura-Regelung, Jahresumsatz sowie die Namen sämtlicher Geschäftskunden.", fa:"سرمایه پایه شرکت، سهم شرکا، اختیار Prokura، فروش سالانه و اسامی مشتریان."},
-        {de:"Ausschließlich die Adresse des Betriebs, die Steuerklasse des Mitarbeiters sowie der Hinweis auf die tägliche Pausenzeit.", fa:"فقط آدرس شرکت، کلاس مالیاتی کارمند و ساعت استراحت روزانه."}
+        {de:"Art/Gliederung/Ziel der Ausbildung, Ausbildungsrahmenplan, Berufsschultage, Ausbildungsvergütung, Probezeit und Eintragung bei der IHK.", fa:"نوع/برنامه/هدف آموزش، برنامه چارچوب، روزهای مدرسه، حقوق کارآموزی و ثبت در IHK (این قرارداد آوسبیلدونگ است!)."},
+        {de:"Art der Tätigkeit, Eintrittstermin, Steuer-Identifikationsnummer, Sozialversicherungsnachweis, Arbeitszeugnis und Urlaubsnachweis.", fa:"مخلوط کردن بندهای قرارداد با ۴ مدرکی که کارمند جداگانه تحویل می‌دهد!"},
+        {de:"Art der Tätigkeit, Höhe des gesetzlichen Mindestlohns, Zusammensetzung des Betriebsrats, Tarifautonomie und Friedenspflicht.", fa:"نوع کار به همراه مفاهیم حقوق کار جمعی که در قرارداد فردی نوشته نمی‌شوند."}
       ], ans:0,
-      deExp:"Padlet 1.3 S. 1 (8 Inhalte): Tätigkeit, Eintrittstermin, Probezeit, Entlohnung, Arbeitszeit, Urlaub, Kündigungsfristen, sonstige Leistungen.",
-      faExp:"دقیقاً همون ۸ خط وسط جدول Tafelbild صفحه ۲ جزوه 1.3!",
-      trapNote:"گزینه ۲ محتوای قرارداد آوسبیلدونگه (BBiG)، نه قرارداد کار عادی!",
+      deExp:"Padlet 1.3 S. 1 (8 Inhalte): 1. Art der Tätigkeit, 2. Eintrittstermin, 3. Probezeit, 4. Art & Höhe der Entlohnung, 5. Arbeitszeit, 6. Urlaub, 7. Kündigungsfristen, 8. Sonstige Leistungen.",
+      faExp:"در بکاپ قبلی اینجا گزینه ۲ (بندهای Ausbildungsvertrag) را زده بودی! همیشه اول چک کن سوال درباره <strong>Arbeitsvertrag</strong> است یا <strong>Ausbildungsvertrag</strong>.",
+      trapNote:"گزینه ۲ محتوای قرارداد آوسبیلدونگ (§ 11 BBiG) است و گزینه ۳ مدارک تحویلی قبل از شروع کار!",
       hook:"۸ بند Arbeitsvertrag: شغل + شروع + Probezeit + حقوق + ساعت + مرخصی + فسخ + مزایا!" },
 
     { id:"sk33", tier:2, topic:"1.3 Der Arbeitsvertrag",
-      deQ:"Ein Einzelarbeitsvertrag sieht 18 Arbeitstage Urlaub (bei einer 5-Tage-Woche) vor, obwohl das BUrlG mindestens 20 Arbeitstage (= 24 Werktage) und der geltende Tarifvertrag 30 Arbeitstage festlegen. Was gilt rechtlich?",
-      faQ:"در یک قرارداد فردی (هفته ۵ روزه) ۱۸ روز مرخصی نوشته شده، در حالی که قانون حداقل ۲۰ روز و تعرفه شرکت (Tarifvertrag) ۳۰ روز تعیین کرده. کدام اجرا میشه؟",
+      deQ:"Ein Einzelarbeitsvertrag (5-Tage-Woche) sieht 18 Arbeitstage Urlaub vor, obwohl das BUrlG 20 Arbeitstage (= 24 Werktage) und der geltende Tarifvertrag 30 Arbeitstage vorsehen. Was gilt rechtlich?",
+      faQ:"در یک قرارداد فردی (هفته ۵ روزه) ۱۸ روز مرخصی نوشته شده، در حالی که قانون ۲۰ روز و Tarifvertrag ۳۰ روز مقرر کرده است. کدام اجرا می‌شود؟",
       options:[
-        {de:"Die 18-Tage-Klausel ist unwirksam (Verstoß gegen Gesetz, Tarifvertrag und Günstigkeitsprinzip); dem Arbeitnehmer stehen die 30 Tage aus dem Tarifvertrag zu.", fa:"بند ۱۸ روز باطل است (خلاف قانون، تعرفه و اصل به نفع کارمند)؛ کارمند حق دریافت ۳۰ روز مرخصی بهترِ تعرفه را دارد."},
-        {de:"Es gelten die vereinbarten 18 Arbeitstage, weil im Arbeitsvertrag volle Vertragsfreiheit herrscht und der Arbeitnehmer freiwillig unterschrieben hat.", fa:"همان ۱۸ روز اجرا می‌شود چون آزادی قرارداد وجود دارد و کارمند خودش امضا زده."},
-        {de:"Die 18-Tage-Klausel wird durch das gesetzliche Minimum (20 Arbeitstage) ersetzt, während der Tarifvertrag im Einzelvertrag wirksam abbedungen wurde.", fa:"بند ۱۸ روز فقط به حداقل قانون (۲۰ روز) اصلاح می‌شود و تعرفه ۳۰ روزه کنار می‌رود."},
-        {de:"Durch den Gesetzesverstoß wird automatisch der gesamte Arbeitsvertrag von Anfang an nichtig und das Arbeitsverhältnis endet sofort.", fa:"کل قرارداد کار از اساس باطل می‌شود و رابطه کاری فوراً قطع می‌گردد."}
+        {de:"Die 18-Tage-Klausel ist wegen Verstoßes gegen Gesetz, Tarifvertrag und Günstigkeitsprinzip unwirksam; dem Arbeitnehmer stehen die 30 Tage aus dem Tarifvertrag zu.", fa:"بند ۱۸ روز به دلیل نقض قانون، تعرفه و اصل Günstigkeitsprinzip باطل است و کارمند حق دریافت ۳۰ روز مرخصی تعرفه را دارد."},
+        {de:"Die 18-Tage-Klausel wird lediglich auf das gesetzliche Minimum von 20 Arbeitstagen nach BUrlG angehoben, da der Einzelvertrag den Tarifvertrag abbedungen hat.", fa:"فقط به حداقل قانون (۲۰ روز) اصلاح می‌شود و تعرفه ۳۰ روزه کنار می‌رود."},
+        {de:"Durch den Gesetzesverstoß wird der gesamte Einzelarbeitsvertrag nach § 134 BGB von Anfang an nichtig und muss komplett neu abgeschlossen werden.", fa:"به دلیل تخلف قانونی، کل قرارداد کار از اساس باطل می‌شود و باید از نو بسته شود."},
+        {de:"Es gelten die 18 Arbeitstage, sofern der Arbeitnehmer den Vertrag freiwillig unterschrieben hat (Grundsatz der Vertragsfreiheit).", fa:"همان ۱۸ روز معتبر است چون کارمند با رضایت خودش قرارداد را امضا کرده است."}
       ], ans:0,
-      deExp:"Normenpyramide & Günstigkeitsprinzip: Keine Verschlechterung gegenüber Gesetz/Tarifvertrag! Ungünstige Einzelklausel ist unwirksam, stattdessen gilt die tarifliche Regelung (30 Tage).",
-      faExp:"ببین چطور Günstigkeitsprinzip در عمل کار می‌کنه: بند بدتر خودکار کنار میره و شرط بهترِ Tarifvertrag (۳۰ روز) جاش می‌شینه!",
-      trapNote:"تله گزینه ۳: چون Tarifvertrag برای طرفین معتبره، نمیشه به حداقل قانون (۲۰) بسنده کرد — ۳۰ روزِ تعرفه اجرا میشه! و کل قرارداد هم باطل نمیشه (گزینه ۴ غلطه)!",
-      hook:"بدتر از قانون/تعرفه = فقط همون بند باطل ❌ | شرط بهترِ بالاتر جاش میاد ✅!" },
+      deExp:"Normenpyramide & Günstigkeitsprinzip: Ungünstige Einzelklausel ist teilunwirksam (der restliche Vertrag bleibt gültig!); stattdessen greift die günstigere tarifliche Regelung (30 Arbeitstage).",
+      faExp:"دو نکته خیلی مهم در این کیس: ۱) کل قرارداد باطل نمی‌شود، فقط همان بند بدتر کنار می‌رود. ۲) چون Tarifvertrag بر قرارداد حاکم است، نمی‌شود به ۲۰ روز قانون بسنده کرد — بهترین عدد یعنی <strong>۳۰ روز</strong> اجرا می‌شود.",
+      trapNote:"گزینه ۲ (۲۰ روز) و گزینه ۳ (بطلان کل قرارداد) دو تا از قوی‌ترین تله‌های IHK هستند!",
+      hook:"بند بدتر = فقط همان بند باطل ❌ | بهترین شرط بالاتر (۳۰ روز تعرفه) جایش می‌نشیند ✅!" },
 
     { id:"sk34", tier:2, topic:"1.3 Der Arbeitsvertrag",
-      deQ:"Wann haftet ein Arbeitnehmer gegenüber seinem Arbeitgeber für entstandene Schäden im Betrieb (Padlet 1.3)?",
-      faQ:"طبق جزوه 1.3، کارمند چه زمانی در برابر کارفرما بابت خسارت‌های ایجادشده در محل کار مسئولیت جبران (Haftung) داره؟",
+      deQ:"Unter welcher Voraussetzung haftet ein Arbeitnehmer gegenüber seinem Arbeitgeber für entstandene Schäden im Betrieb (Padlet 1.3)?",
+      faQ:"طبق جزوه 1.3، کارمند چه زمانی در برابر کارفرما بابت خسارت‌های واردشده در محل کار مسئول جبران (Haftung) است؟",
       options:[
-        {de:"Wenn er den betrieblichen Schaden fahrlässig (je nach Grad der Fahrlässigkeit) oder vorsätzlich verursacht hat.", fa:"وقتی خسارت را از روی سهل‌انگاری (fahrlässig) یا عمدی (vorsätzlich) ایجاد کرده باشد."},
-        {de:"Ausschließlich dann, wenn er neben seiner Anstellung auch als persönlich haftender Gesellschafter am Unternehmen beteiligt ist.", fa:"فقط در صورتی که علاوه بر کارمندی، شریک ضامن شرکت نیز باشد."},
-        {de:"Grundsätzlich niemals – selbst bei vorsätzlicher Zerstörung von Firmeneigentum trägt allein der Arbeitgeber das Betriebsrisiko.", fa:"اصلاً هیچ‌وقت، حتی در صورت تخریب عمدی اموال شرکت."},
-        {de:"Automatisch und in voller Höhe für jeden normalen altersbedingten Verschleiß der zugewiesenen IT-Geräte ohne eigenes Verschulden.", fa:"خودکار و به‌طور کامل برای هر استهلاک عادی دستگاه‌ها حتی بدون تقصیر."}
+        {de:"Wenn er den Schaden im Betrieb fahrlässig (abgestuft nach Grad der Fahrlässigkeit) oder vorsätzlich verursacht hat.", fa:"وقتی خسارت را از روی سهل‌انگاری (fahrlässig، متناسب با شدت آن) یا عمدی (vorsätzlich) ایجاد کرده باشد."},
+        {de:"Ausschließlich bei vorsätzlicher (absichtlicher) Sachbeschädigung; bei grober Fahrlässigkeit haftet ein Arbeitnehmer grundsätzlich nie.", fa:"فقط در صورت تخریب عمدی؛ در سهل‌انگاری شدید (grobe Fahrlässigkeit) هیچ مسئولیتی ندارد."},
+        {de:"Unabhängig vom eigenen Verschulden für jeden Defekt oder normalen Verschleiß der ihm überlassenen betrieblichen IT-Geräte.", fa:"حتی بدون تقصیر برای هر خرابی یا استهلاک عادی تجهیزات IT."},
+        {de:"Grundsätzlich überhaupt nicht, weil im Arbeitsverhältnis jegliches Schadensrisiko gesetzlich durch die Unfallversicherung (UV) abgedeckt ist.", fa:"اصلاً هیچ‌وقت، چون بیمه حوادث (UV) تمام خسارت‌های اموال را می‌پردازد."}
       ], ans:0,
-      deExp:"Padlet 1.3 S. 1: „Der Arbeitnehmer haftet für Schäden, die er fahrlässig oder vorsätzlich verursacht hat.“ (In der Praxis gilt der innerbetriebliche Schadensausgleich: leichteste Fahrlässigkeit meist 0 %, Vorsatz/grobe Fahrlässigkeit voll).",
-      faExp:"توی جزوه دقیقاً نوشته: بابت خسارت‌های ناشی از سهل‌انگاری (fahrlässig) یا عمد (vorsätzlich). البته برای استهلاک عادی دستگاه هیچ کارمندی ضامن نیست!",
-      trapNote:"عمد (vorsätzlich) همیشه ۱۰۰٪ بر عهده کارمنده!",
-      hook:"خسارت کارمند = fahrlässig یا vorsätzlich!" },
+      deExp:"Padlet 1.3 S. 1: „Der Arbeitnehmer haftet für Schäden, die er fahrlässig oder vorsätzlich verursacht hat.“ (Innerbetrieblicher Schadensausgleich: leichteste Fahrlässigkeit meist 0 %, mittlere anteilig, grobe Fahrlässigkeit & Vorsatz i. d. R. voll).",
+      faExp:"تو جزوه صریحاً آمده: کارمند بابت خسارت ناشی از سهل‌انگاری (<strong>fahrlässig</strong>) یا عمد (<strong>vorsätzlich</strong>) مسئول است. بیمه حوادث (UV) هم فقط برای آسیب بدنی انسان است نه خسارت به اموال شرکت!",
+      trapNote:"گزینه ۲ تله است چون در سهل‌انگاری شدید (grobe Fahrlässigkeit) هم کارمند معمولاً کامل یا بخش عمده خسارت را می‌پردازد!",
+      hook:"خسارت کارمند = fahrlässig (متناسب با شدت) یا vorsätzlich (عمد)!" },
 
     { id:"sk35", tier:2, topic:"1.3 Der Arbeitsvertrag",
-      deQ:"Welchen wichtigen gesetzlichen Anspruch hat ein Arbeitnehmer (wie auch ein Auszubildender) bei Beendigung des Arbeitsverhältnisses?",
-      faQ:"کارمند (و همچنین کارآموز) هنگام پایان قرارداد کار چه حق قانونی مهمی نسبت به کارفرما داره؟",
+      deQ:"Welchen gesetzlichen Anspruch hat jeder Arbeitnehmer (wie auch jeder Auszubildende) bei Beendigung des Vertragsverhältnisses?",
+      faQ:"هر کارمند (و همچنین هر کارآموز) هنگام پایان قرارداد چه حق قانونی قطعی نسبت به کارفرما دارد؟",
       options:[
-        {de:"Einen gesetzlichen Anspruch auf die Ausstellung eines schriftlichen Arbeits- bzw. Ausbildungszeugnisses.", fa:"حق قانونی دریافت گواهی کار مکتوب (Arbeitszeugnis / Ausbildungszeugnis)."},
-        {de:"Einen automatischen gesetzlichen Anspruch auf eine steuerfreie Abfindung in Höhe von drei Monatsgehältern bei jeder Kündigung.", fa:"حق خودکار دریافت پاداش پایان کار (Abfindung) معادل ۳ ماه حقوق در هر نوع فسخی."},
-        {de:"Das gesetzliche Recht, sämtliche überlassenen Arbeitsmittel (z. B. Firmen-Laptop und Diensthandy) vergünstigt zu übernehmen.", fa:"حق قانونی مالکیت یا خرید ارزان لپ‌تاپ و گوشی شرکتی."},
-        {de:"Einen gesetzlichen Anspruch auf eine bezahlte Übergangszeit von sechs Wochen nach Vertragsende ohne Arbeitsleistung.", fa:"حق دریافت ۶ هفته حقوق اضافه بدون کار پس از پایان قرارداد."}
+        {de:"Einen gesetzlichen Anspruch auf Ausstellung eines schriftlichen Arbeitszeugnisses (§ 109 GewO) bzw. Ausbildungszeugnisses (§ 16 BBiG).", fa:"حق قانونی دریافت گواهی کار مکتوب (Arbeitszeugnis طبق § 109 GewO یا Ausbildungszeugnis طبق § 16 BBiG)."},
+        {de:"Einen automatischen gesetzlichen Anspruch auf eine Abfindung von einem halben Bruttomonatsgehalt pro Beschäftigungsjahr bei jeder Kündigung.", fa:"حق خودکار دریافت پاداش پایان کار (Abfindung) معادل نصف حقوق هر سال سابقه در هر فسخی."},
+        {de:"Einen gesetzlichen Anspruch auf eine bezahlte Freistellung von zwei Wochen nach Vertragsende zur Arbeitssuche.", fa:"حق دریافت ۲ هفته مرخصی با حقوق پس از پایان قرارداد برای جستجوی کار."},
+        {de:"Einen Anspruch auf Aushändigung eines Zeugnisses nur dann, wenn das Arbeitsverhältnis mindestens sechs Monate bestanden hat und nicht selbst gekündigt wurde.", fa:"حق دریافت گواهی کار فقط در صورتی که بالای ۶ ماه کار کرده باشد و خودش استعفا نداده باشد."}
       ], ans:0,
-      deExp:"§ 109 GewO / § 16 BBiG (Padlet 1.2 & 1.3): Gesetzlicher Anspruch auf ein schriftliches Arbeits- bzw. Ausbildungszeugnis!",
-      faExp:"در آلمان <strong>Arbeitszeugnis</strong> برای پیدا کردن شغل بعدی حیاتی‌ترین مدرکه و کارفرما قانوناً موظفه صادرش کنه!",
-      trapNote:"پاداش پایان کار (Abfindung) حق خودکار در همه فسخ‌ها نیست، اما Arbeitszeugnis همیشه حق قانونیه!",
-      hook:"پایان کار یا آوسبیلدونگ = حق قطعی Arbeitszeugnis!" },
+      deExp:"§ 109 GewO / § 16 BBiG (Padlet 1.2 & 1.3): Uneingeschränkter gesetzlicher Anspruch auf ein schriftliches Zeugnis bei Beendigung – unabhängig von Dauer oder Kündigungsgrund!",
+      faExp:"حتی اگر کارمند خودش استعفا داده باشد یا فقط ۲ ماه کار کرده باشد، حق قانونی دریافت <strong>Arbeitszeugnis</strong> را دارد. اما Abfindung (گزینه ۲) حق خودکار قانونی در همه فسخ‌ها نیست.",
+      trapNote:"گزینه ۴ خیلی شبیه قانون واقعی به نظر می‌رسد، اما حق Arbeitszeugnis هیچ شرط ۶ ماهه یا شرط «عدم استعفا» ندارد!",
+      hook:"پایان کار یا آوسبیلدونگ = حق قطعی و بی‌قیدوشرط Arbeits-/Ausbildungszeugnis!" },
 
     { id:"sk36", tier:2, topic:"1.3 Der Arbeitsvertrag",
-      deQ:"Welche Aussage interpretiert die Karikatur von Götz Wiedenroth (Mann mit Lupe vor verwuchertem Strauch aus Topf „ARBEITSRECHT“, Padlet 1.3 Seite 2) korrekt?",
-      faQ:"کدام گزینه کاریکاتور گوتس ویدنروت (مرد با ذره‌بین جلوی بوته درهم‌پیچیده «ARBEITSRECHT» در جزوه 1.3) رو دقیق تفسیر می‌کنه؟",
+      deQ:"Welche Interpretation der Karikatur „ARBEITSRECHT“ von Götz Wiedenroth (Mann mit Lupe vor verwuchertem Strauch, Padlet 1.3 Seite 2) trifft zu?",
+      faQ:"کدام تفسیر از کاریکاتور «ARBEITSRECHT» گوتس ویدنروت (مرد با ذره‌بین جلوی بوته درهم‌پیچیده در جزوه 1.3) دقیق‌تر است؟",
       options:[
-        {de:"Sie kritisiert, dass das deutsche Arbeitsrecht in viele unübersichtliche Einzelgesetze (Urlaubs-, Tarif-, Kündigungsrecht usw.) zersplittert ist („Paragrafendschungel“).", fa:"نقد می‌کند که حقوق کار آلمان در یک کتاب واحد نیست و در ده‌ها قانون پراکنده و پیچیده پخش شده است («جنگل قوانین»)."},
-        {de:"Sie lobt das klare und leicht verständliche einheitliche Arbeitsgesetzbuch Deutschlands, das Laien ohne juristische Hilfe sofort überblicken können.", fa:"یکپارچگی و سادگی کتاب قانون کار آلمان را تحسین می‌کند."},
-        {de:"Sie kritisiert, dass es in Deutschland keinerlei gesetzlichen Kündigungsschutz oder Urlaubsanspruch gibt und Arbeitnehmer völlig schutzlos sind.", fa:"نقد می‌کند که در آلمان اصلاً قانونی برای حمایت از اخراج یا مرخصی وجود ندارد."},
-        {de:"Sie stellt das starke wirtschaftliche Wachstum der Gewerkschaften im Rahmen der Tarifautonomie positiv als blühende Pflanze dar.", fa:"رشد مثبت اتحادیه‌های کارگری را به شکل گیاهی پرثمر نشان می‌دهد."}
+        {de:"Sie kritisiert, dass es in Deutschland kein einheitliches Arbeitsgesetzbuch gibt, sondern ein unübersichtliches Geflecht aus vielen Einzelgesetzen (Tarif-, Urlaubs-, Kündigungsrecht usw.).", fa:"نقد می‌کند که در آلمان یک کتاب قانون کار واحد وجود ندارد و به جای آن شبکه‌ای پیچیده و گیج‌کننده از قوانین پراکنده شکل گرفته است."},
+        {de:"Sie kritisiert, dass Tarifverträge und Betriebsvereinbarungen die gesetzlichen Schutzrechte der Arbeitnehmer schrittweise überwuchern und außer Kraft setzen.", fa:"نقد می‌کند که تعرفه‌ها و توافق‌نامه‌های سازمانی قوانین حمایتی دولت را از بین می‌برند."},
+        {de:"Sie würdigt die große Vielfalt des deutschen Arbeitsrechts als transparentes und leicht verständliches Schutzsystem für Laien.", fa:"تنوع قوانین کار آلمان را به عنوان سیستمی شفاف و ساده برای افراد عادی تحسین می‌کند."},
+        {de:"Sie zeigt, dass im Arbeitsrecht ausschließlich das Kündigungsschutzgesetz gilt und alle übrigen Rechtsgebiete keine praktische Bedeutung besitzen.", fa:"نشان می‌دهد فقط قانون حمایت از اخراج اهمیت دارد و بقیه قوانین بی‌اثرند."}
       ], ans:0,
-      deExp:"Karikatur Wiedenroth (Padlet 1.3 S. 2): Kein einheitliches Arbeitsgesetzbuch → unübersichtliches Geflecht aus vielen Einzelgesetzen (Kündigungsschutz, Urlaubsrecht, Tarifrecht, BetrVG usw.).",
-      faExp:"ذره‌بین تو دست اون مرد دقیقاً نماد اینه که کارمند یا کارفرمای عادی بدون ذره‌بین (یا وکیل) تو این شاخ‌وبرگ‌های درهم‌پیچیده گم میشه!",
-      trapNote:"اگه فردا این کاریکاتور اومد، حتماً اول توصیف کن (Beschreibung) و بعد تفسیر کن (Interpretation)!",
-      hook:"کاریکاتور گلدون Arbeitsrecht = جنگل قوانین پراکنده (نبود Arbeitsgesetzbuch واحد)!" }
+      deExp:"Karikatur Wiedenroth (Padlet 1.3 S. 2): Blumentopf „ARBEITSRECHT“ + chaotische Ranken (Tarifrecht, Kündigungsrecht, Kündigungsschutz, Urlaubsrecht, Arbeitsvertragsrecht, BetrVG) + Mann mit Lupe → Kritik am „Paragrafendschungel“ durch fehlendes einheitliches Arbeitsgesetzbuch!",
+      faExp:"ذره‌بین تو دست مرد دقیقاً نشان می‌دهد که حتی با ذره‌بین هم به سختی می‌توان در این شاخ‌وبرگ‌های درهم‌پیچیده (جنگل قوانین کار آلمان) راه پیدا کرد.",
+      trapNote:"گزینه ۲ تله هوشمندانه‌ای است؛ اما شاخه‌های روی گلدان اسم <u>قوانین مختلف</u> (Urlaubsrecht، Kündigungsrecht، BetrVG و...) هستند، نه لغو شدن قانون توسط تعرفه!",
+      hook:"کاریکاتور گلدان Arbeitsrecht = نبود Arbeitsgesetzbuch واحد ➔ جنگل قوانین پراکنده!" },
+
+    // --- NEW KA-SPECIFIC QUESTIONS (sk37..sk48): ANFORDERUNGEN, GESETZESZUORDNUNG, NACHWG & ANWENDUNG ---
+    { id:"sk37", tier:1, topic:"1.1 Ausbildung & Anforderungen",
+      deQ:"[Anforderungen an Azubis] Ein FiSi-Azubi der Stadtverwaltung Trier beantwortet im Helpdesk täglich über 50 Anrufe, hört genau zu, fragt gezielt nach und erklärt Lösungen ruhig auf Deutsch. Welche Kompetenzbereiche der Schlüsselqualifikationen stehen dabei im Vordergrund?",
+      faQ:"[الزامات کارآموز] کارآموز FiSi در Helpdesk شهرداری تریر روزانه بیش از ۵۰ تماس را پاسخ می‌دهد، دقیق گوش می‌دهد، هدفمند سوال می‌پرسد و راه‌حل را آرام به آلمانی توضیح می‌دهد. کدام مهارت‌های کلیدی در مرکز این کارند؟",
+      options:[
+        {de:"Ausschließlich reine Fachkompetenz (Hardware- und Netzwerkkenntnisse), da soziale Fähigkeiten im IT-Support keine Rolle spielen.", fa:"فقط مهارت تخصصی (سخت‌افزار و شبکه)، چون مهارت اجتماعی در پشتیبانی IT نقشی ندارد."},
+        {de:"Vor allem Sozialkompetenz (Kommunikationsfähigkeit, Umgangsformen, Empathie) in Verbindung mit Methodenkompetenz (gezielte Fehleranalyse) und Selbstkompetenz (Belastbarkeit, Zuverlässigkeit).", fa:"به‌ویژه مهارت اجتماعی (ارتباط و آداب معاشرت) همراه با مهارت روشی (عیب‌یابی هدفمند) و فردی (تاب‌آوری و قابلیت اعتماد)."},
+        {de:"Ausschließlich Selbstkompetenz (Pünktlichkeit und Disziplin), während Kommunikations- und Problemlösungsfähigkeiten erst nach der Ausbildung gefordert werden.", fa:"فقط مهارت فردی (وقت‌شناسی و انضباط)، در حالی که ارتباط و حل مسئله بعد از آموزش لازم است."},
+        {de:"Vor allem formale Handelsrechtskompetenz und Kenntnis der Handwerksordnung (HwO) für den telefonischen Kontakt.", fa:"به‌ویژه تسلط بر قانون تجارت و قانون اصناف برای مکالمه تلفنی."}
+      ], ans:1,
+      deExp:"Schlüsselqualifikationen für Azubis (Fach-, Methoden-, Sozial- & Selbstkompetenz): Gerade im IT-Helpdesk treffen Kommunikation/Umgangsformen (Sozial-), strukturiertes Nachfragen (Methoden-) und Belastbarkeit/Motivation (Selbstkompetenz) direkt aufeinander!",
+      faExp:"توی پیام Herr Gent دقیقاً پرسیده «Welche Anforderungen an Azubis?»! کارفرما فقط دانش فنی نمی‌خواهد؛ ۴ ستون <strong>Schlüsselqualifikationen</strong> (تخصصی، روشی، اجتماعی، فردی) را با هم می‌خواهد.",
+      trapNote:"هرگز نگو در IT فقط Fachkompetenz مهم است! در نظرسنجی DIHK انگیزه، تاب‌آوری و بیان (Ausdrucksvermögen) هر سه بالای ۵۷٪ کمبود گزارش شدند.",
+      hook:"۴ ستون Anforderungen an Azubis: Fach + Methoden + Sozial + Selbstkompetenz!" },
+
+    { id:"sk38", tier:1, topic:"1.1 Ausbildung & Anforderungen",
+      deQ:"[DIHK-Diagramm Detail] Welche vier Eigenschaften liegen in der DIHK-Umfrage „Wo Schulabgänger Defizite haben“ (Padlet 1.1) alle ÜBER 50 % der Nennungen?",
+      faQ:"[جزئیات نمودار DIHK] کدام ۴ ویژگی در نظرسنجی DIHK جزوه 1.1 همگی بالای ۵۰٪ کمبود گزارش شده‌اند؟",
+      options:[
+        {de:"Leistungsbereitschaft/Motivation (63 %), Belastbarkeit (58 %), mündl./schriftl. Ausdrucksvermögen (57 %) und elementare Rechenfertigkeiten (52 %).", fa:"انگیزه (۶۳٪)، تاب‌آوری (۵۸٪)، بیان (۵۷٪) و مهارت محاسبه پایه (۵۲٪)."},
+        {de:"Leistungsbereitschaft/Motivation (63 %), Belastbarkeit (58 %), Umgangsformen (57 %) und Interesse/Aufgeschlossenheit (52 %).", fa:"انگیزه، تاب‌آوری، آداب معاشرت و علاقه."},
+        {de:"Leistungsbereitschaft/Motivation (63 %), Belastbarkeit (58 %), mündl./schriftl. Ausdrucksvermögen (57 %) und Disziplin (52 %).", fa:"انگیزه و تلاش (۶۳٪)، تاب‌آوری (۵۸٪)، بیان گفتاری و نوشتاری (۵۷٪) و انضباط (۵۲٪)."},
+        {de:"Belastbarkeit (63 %), Disziplin (58 %), elementare Rechenfertigkeiten (57 %) und Teamfähigkeit (52 %).", fa:"تاب‌آوری، انضباط، محاسبه و کار تیمی."}
+      ], ans:2,
+      deExp:"DIHK-Umfrage 2019 (über 50 %): 1. Leistungsbereitschaft & Motivation (63 %), 2. Belastbarkeit (58 %), 3. mündl./schriftl. Ausdrucksvermögen (57 %), 4. Disziplin (52 %). Darunter liegen: Rechnen (46 %), Umgangsformen (38 %), Interesse (32 %), Teamfähigkeit (10 %).",
+      faExp:"خیلی تله دقیقی بود! مهارت محاسبه (Rechnen) روی <strong>46 %</strong> است یعنی زیر ۵۰٪؛ این <strong>Disziplin (52 %)</strong> است که چهارمین مورد بالای ۵۰٪ است.",
+      trapNote:"مراقب گزینه ۱ باش: ۳ تای اولش دقیقاً درست بود ولی به جای Disziplin (52%) کلمه Rechnen (که ۴۶٪ است) را گذاشته بود!",
+      hook:"بالای ۵۰٪ در DIHK: انگیزه (63) + تاب‌آوری (58) + بیان (57) + انضباط (52)!" },
+
+    { id:"sk39", tier:1, topic:"1.4 Gesetze: Was regelt was?",
+      deQ:"[Welche Gesetze regeln was?] Welches Gesetz regelt jeweils a) die Höchstarbeitszeit und Pausen eines 21-jährigen Angestellten und b) die strengeren Arbeitszeit-, Pausen- und Erstuntersuchungsregeln eines 16-jährigen Azubis?",
+      faQ:"[تطبیق قوانین — سوال حتمی KA!] کدام قانون الف) حداکثر ساعت کار و استراحت کارمند ۲۱ ساله و ب) مقررات سخت‌گیرانه‌تر ساعت کار، استراحت و معاینه اولیه کارآموز ۱۶ ساله را تنظیم می‌کند؟",
+      options:[
+        {de:"a) Berufsbildungsgesetz (BBiG) | b) Bundesurlaubsgesetz (BUrlG).", fa:"الف) BBiG | ب) BUrlG."},
+        {de:"a) Arbeitszeitgesetz (ArbZG) | b) Jugendarbeitsschutzgesetz (JArbSchG).", fa:"الف) قانون ساعات کار (ArbZG) | ب) قانون حمایت از کار جوانان (JArbSchG)."},
+        {de:"a) Bürgerliches Gesetzbuch (BGB) | b) Berufsbildungsgesetz (BBiG).", fa:"الف) BGB | ب) BBiG."},
+        {de:"a) Jugendarbeitsschutzgesetz (JArbSchG) | b) Arbeitszeitgesetz (ArbZG).", fa:"جابه‌جا کردن ArbZG و JArbSchG."}
+      ], ans:1,
+      deExp:"Volljährige (≥ 18): Arbeitszeitgesetz (ArbZG: max. 48 Std./Woche, > 6 Std. = 30 Min. Pause). Jugendliche (15 bis < 18): Jugendarbeitsschutzgesetz (JArbSchG: max. 40 Std./Woche, > 6 Std. = 60 Min. Pause, Erstuntersuchung § 32).",
+      faExp:"قانون ساعت کار و استراحت بزرگسالان = <strong>ArbZG</strong> | قانون ساعت کار، استراحت، مرخصی بیشتر و معاینه اولیه زیر ۱۸ سال = <strong>JArbSchG</strong>.",
+      trapNote:"حواست باشد معاینه پزشکی اولیه (Erstuntersuchung) و سقف ۴۰ ساعت زیر ۱۸ سال در JArbSchG است نه در BBiG!",
+      hook:"بالای ۱۸ ساعت/استراحت = ArbZG | زیر ۱۸ ساعت/استراحت/پزشک = JArbSchG!" },
+
+    { id:"sk40", tier:1, topic:"1.4 Gesetze: Was regelt was?",
+      deQ:"[Welche Gesetze regeln was?] Welche Gesetzeszuordnung für a) gesetzlichen Mindesturlaub (24 Werktage), b) 6 Wochen Lohnfortzahlung bei Krankheit und c) schriftliche/textförmliche Dokumentation wesentlicher Arbeitsbedingungen stimmt exakt?",
+      faQ:"[تطبیق قوانین] کدام ترکیب قانون برای الف) حداقل مرخصی (۲۴ Werktag)، ب) ۶ هفته حقوق کامل بیماری و ج) الزام مستندسازی شروط قرارداد کار دقیقاً درست است؟",
+      options:[
+        {de:"a) ArbZG | b) BGB | c) BBiG.", fa:"الف) ArbZG | ب) BGB | ج) BBiG."},
+        {de:"a) BUrlG | b) KSchG | c) TVG.", fa:"الف) BUrlG | ب) KSchG | ج) TVG."},
+        {de:"a) Bundesurlaubsgesetz (BUrlG) | b) Entgeltfortzahlungsgesetz (EFZG) | c) Nachweisgesetz (NachwG).", fa:"الف) قانون مرخصی (BUrlG) | ب) قانون ادامه پرداخت حقوق (EFZG) | ج) قانون اثبات/مستندسازی شروط کار (NachwG)."},
+        {de:"a) Bundesurlaubsgesetz (BUrlG) | b) Arbeitszeitgesetz (ArbZG) | c) Gewerbeordnung (GewO).", fa:"الف) BUrlG | ب) ArbZG | ج) GewO."}
+      ], ans:2,
+      deExp:"Urlaub = BUrlG (§ 3: 24 Werktage) | Krankheit = EFZG (§ 3: 6 Wochen Entgeltfortzahlung) | Dokumentation Arbeitsbedingungen = NachwG (§ 2).",
+      faExp:"این سه مخفف را مثل اسم خودت حفظ باش: مرخصی = <strong>BUrlG</strong> | ۶ هفته بیماری = <strong>EFZG</strong> | مستندسازی شروط کار = <strong>NachwG</strong>!",
+      trapNote:"خیلی‌ها پرداخت ۶ هفته بیماری را اشتباهاً به BGB یا ArbZG نسبت می‌دهند، ولی قانون اختصاصیش <strong>Entgeltfortzahlungsgesetz (EFZG)</strong> است.",
+      hook:"مرخصی = BUrlG | بیماری ۶ هفته = EFZG | مستندسازی قرارداد کار = NachwG!" },
+
+    { id:"sk41", tier:1, topic:"1.4 Gesetze: Was regelt was?",
+      deQ:"[Welche Gesetze regeln was?] Wo sind jeweils a) die Kündigungsregeln für Auszubildende, b) die Grundkündigungsfrist (4 Wochen) & Schriftform für Arbeitsverträge und c) der allgemeine Kündigungsschutz (> 10 MA, > 6 Monate) geregelt?",
+      faQ:"[تطبیق قوانین] هر یک از موارد زیر در کدام قانون آمده: الف) فسخ آوسبیلدونگ، ب) مهلت پایه ۴ هفته و الزام کاغذی فسخ قرارداد کار، ج) حمایت عمومی اخراج (بالای ۱۰ نفر و ۶ ماه)؟",
+      options:[
+        {de:"a) § 22 BBiG | b) §§ 622, 623 BGB | c) Kündigungsschutzgesetz (KSchG).", fa:"الف) § 22 BBiG | ب) §§ 622, 623 BGB | ج) قانون حمایت از اخراج (KSchG)."},
+        {de:"a) § 622 BGB | b) § 22 BBiG | c) Nachweisgesetz (NachwG).", fa:"جابه‌جا کردن BBiG و BGB و گذاشتن NachwG."},
+        {de:"a) KSchG | b) ArbZG | c) BetrVG.", fa:"الف) KSchG | ب) ArbZG | ج) BetrVG."},
+        {de:"a) § 22 BBiG | b) KSchG | c) § 109 GewO.", fa:"الف) BBiG | ب) KSchG | ج) GewO."}
+      ], ans:0,
+      deExp:"Kündigung Azubi = § 22 BBiG | Grundfristen & Schriftform im Arbeitsvertrag = §§ 622, 623 BGB | Allgemeiner Kündigungsschutz (> 10 MA, > 6 Mon., 3 Wochen Klagefrist) = KSchG!",
+      faExp:"تفکیک طلایی ۳ قانون فسخ: کارآموز ➔ <strong>BBiG (§ 22)</strong> | مهلت پایه و شکل کاغذی قرارداد کار ➔ <strong>BGB (§§ 622, 623)</strong> | حمایت اجتماعی از اخراج عادی ➔ <strong>KSchG</strong>.",
+      trapNote:"تله گزینه ۴: شکل کاغذی فسخ و مهلت ۴ هفته در BGB (§§ 622–623) است نه در KSchG!",
+      hook:"فسخ کارآموز = §22 BBiG | مهلت و فرم کاغذی کار = §§622–623 BGB | حمایت اخراج = KSchG!" },
+
+    { id:"sk42", tier:1, topic:"1.4 Gesetze: Was regelt was?",
+      deQ:"[Welche Gesetze regeln was?] Welches Gesetz regelt a) Tarifverträge (z. B. TVöD), b) den Betriebsrat in Privatunternehmen und c) den Personalrat bei der Stadtverwaltung Trier?",
+      faQ:"[تطبیق قوانین] کدام قانون الف) قراردادهای تعرفه‌ای (مثل TVöD)، ب) Betriebsrat در شرکت خصوصی و ج) Personalrat در شهرداری تریر را تنظیم می‌کند؟",
+      options:[
+        {de:"a) BetrVG | b) TVG | c) BBiG.", fa:"الف) BetrVG | ب) TVG | ج) BBiG."},
+        {de:"a) Tarifvertragsgesetz (TVG) | b) Betriebsverfassungsgesetz (BetrVG) | c) Landespersonalvertretungsgesetz RLP (LPersVG).", fa:"الف) قانون قرارداد تعرفه‌ای (TVG) | ب) قانون شوراهای خصوصی (BetrVG) | ج) قانون شورای کارمندان ایالتی راینلاند-فالتس (LPersVG)."},
+        {de:"a) Bürgerliches Gesetzbuch (BGB) | b) Handelsgesetzbuch (HGB) | c) Gewerbeordnung (GewO).", fa:"الف) BGB | ب) HGB | ج) GewO."},
+        {de:"a) Tarifvertragsgesetz (TVG) | b) Kündigungsschutzgesetz (KSchG) | c) Betriebsverfassungsgesetz (BetrVG).", fa:"نسبت دادن Betriebsverfassungsgesetz به شهرداری تریر!"}
+      ], ans:1,
+      deExp:"Tarifverträge = TVG | Betriebsrat (Privatwirtschaft) = BetrVG | Personalrat im öffentlichen Dienst in Trier (RLP) = LPersVG RLP!",
+      faExp:"خیلی کاربردی برای تو که تو <strong>Stadtverwaltung Trier</strong> کار می‌کنی: بخش خصوصی = <strong>BetrVG (Betriebsrat)</strong>، ولی شهرداری تریر = <strong>LPersVG RLP (Personalrat)</strong>!",
+      trapNote:"تله گزینه ۴: BetrVG برای بخش خصوصی است و در ادارات دولتی مثل شهرداری تریر اعمال نمی‌شود!",
+      hook:"تعرفه = TVG | بخش خصوصی = BetrVG (Betriebsrat) | شهرداری تریر = LPersVG (Personalrat)!" },
+
+    { id:"sk43", tier:1, topic:"1.3 Der Arbeitsvertrag",
+      deQ:"[Nachweisgesetz – aktuell 2025/2026!] Ein Arbeitgeber stellt eine IT-Kraft rein mündlich ein; es gibt keinen unterschriebenen Papiervertrag. Welche Rechtsfolge gilt nach BGB und § 2 NachwG?",
+      faQ:"[قانون NachwG به‌روز ۲۰۲۵/۲۰۲۶] کارفرمایی یک نیروی IT را صرفاً شفاهی استخدام می‌کند و قرارداد کاغذی امضا نمی‌شود. وضعیت قانونی طبق BGB و § 2 NachwG چیست؟",
+      options:[
+        {de:"Der mündliche Arbeitsvertrag ist von Anfang an nichtig; die IT-Kraft hat keinerlei Anspruch auf Lohn oder Urlaub.", fa:"قرارداد شفاهی از اساس باطل است و کارمند هیچ حق حقوق یا مرخصی ندارد."},
+        {de:"Der Arbeitsvertrag ist wirksam zustande gekommen; der Arbeitgeber ist jedoch nach § 2 NachwG verpflichtet, die wesentlichen Vertragsbedingungen (seit 2025 auch in Textform, auf Wunsch in Schriftform) auszuhändigen.", fa:"قرارداد کار کاملاً معتبر منعقد شده است؛ اما کارفرما طبق § 2 NachwG موظف است شروط اصلی را مکتوب (از ۲۰۲۵ در Textform هم مجاز، به درخواست کارمند در Schriftform) تحویل دهد."},
+        {de:"Der Vertrag gilt nur für maximal 4 Wochen als Probearbeit und endet danach automatisch, falls kein Papiervertrag folgt.", fa:"فقط ۴ هفته آزمایشی است و بعد خودکار تمام می‌شود."},
+        {de:"Ein mündlicher Arbeitsvertrag ist nur bei Minijobs zulässig; Vollzeitverträge erfordern nach § 611a BGB zwingend die notarielle Beurkundung.", fa:"قرارداد شفاهی فقط برای مینی‌جاب مجاز است و تمام‌وقت محضر می‌خواهد."}
+      ], ans:1,
+      deExp:"Arbeitsvertrag ist formfrei (auch mündlich wirksam!), ABER § 2 NachwG (reformiert durch BEG IV ab 01.01.2025) verpflichtet den Arbeitgeber zur Dokumentation der wesentlichen Bedingungen – in Textform (zugänglich, speicher-/ausdruckbar mit Empfangsnachweis) oder auf Verlangen des AN in Schriftform!",
+      faExp:"نکته طلایی و دقیق: قرارداد کار شفاهی <strong>معتبر است</strong> (باطل نمی‌شود!)، اما کارفرما طبق <strong>Nachweisgesetz (§ 2 NachwG)</strong> موظف است شروط اصلی را مستند تحویل دهد تا کارمند مدرک داشته باشد.",
+      trapNote:"فرق مهم: برای <u>بستن</u> قرارداد کار شکل شفاهی معتبر است (به همراه الزام NachwG)، اما برای <u>فسخ</u> (§ 623 BGB) شکل کاغذی با امضای دستی اجباری است!",
+      hook:"بستن قرارداد کار = شفاهی هم معتبر + الزام مستندسازی کارفرما (§ 2 NachwG)!" },
+
+    { id:"sk44", tier:1, topic:"1.3 Der Arbeitsvertrag",
+      deQ:"[Rechte & Pflichten] Wie werden Hauptpflichten und Nebenpflichten im regulären Arbeitsvertrag (§§ 611a, 613 BGB) korrekt voneinander abgegrenzt?",
+      faQ:"[حقوق و وظایف] وظایف اصلی (Hauptpflichten) و وظایف فرعی (Nebenpflichten) در قرارداد کار (§§ 611a, 613 BGB) چطور از هم جدا می‌شوند؟",
+      options:[
+        {de:"Hauptpflichten: Fürsorgepflicht (AG) und Treuepflicht (AN) | Nebenpflichten: Zahlung des Lohns (AG) und Arbeitsleistung (AN).", fa:"اصلی: Fürsorgepflicht و Treuepflicht | فرعی: پرداخت حقوق و انجام کار (برعکس!)."},
+        {de:"Hauptpflichten: persönliche Erbringung der vereinbarten Arbeitsleistung (AN, § 613 BGB) und Zahlung der Vergütung/Lohn (AG, § 611a BGB) | Nebenpflichten: u. a. Treuepflicht (AN) und Fürsorgepflicht/Zeugnis (AG).", fa:"اصلی: انجام شخصی کار (کارمند، § 613) و پرداخت حقوق (کارفرما، § 611a) | فرعی: از جمله Treuepflicht (کارمند) و Fürsorgepflicht/گواهی کار (کارفرما)."},
+        {de:"Nur der Arbeitnehmer hat Hauptpflichten; der Arbeitgeber hat lediglich gesetzliche Nebenpflichten gegenüber den Sozialversicherungen.", fa:"فقط کارمند وظیفه اصلی دارد و کارفرما فقط وظیفه فرعی بیمه‌ای دارد."},
+        {de:"Die Arbeitspflicht ist nicht persönlich gebunden – ein Arbeitnehmer darf bei Krankheit jederzeit ohne Zustimmung eine geeignete Ersatzperson schicken.", fa:"وظیفه کار شخصی نیست و کارمند هنگام بیماری می‌تواند فرد جایگزین بفرستد."}
+      ], ans:1,
+      deExp:"§ 611a BGB: Hauptpflichten = Arbeitsleistung (persönlich nach § 613 BGB!) ↔ Vergütungspflicht. Nebenpflichten = Treuepflicht (AN: Verschwiegenheit, Wettbewerbsverbot) & Fürsorgepflicht/Urlaub/Zeugnis (AG).",
+      faExp:"ستون اصلی قرارداد کار «کار شخصی در برابر پول» (Hauptpflichten) است، و محافظت و وفاداری (Fürsorgepflicht / Treuepflicht) وظایف فرعی (Nebenpflichten) هستند.",
+      trapNote:"تله گزینه ۴: طبق § 613 BGB کارمند موظف است کار را <strong>شخصاً</strong> انجام دهد و نمی‌تواند جایگزین بفرستد!",
+      hook:"Hauptpflichten = کار شخصی (§613) ⇄ حقوق (§611a) | Nebenpflichten = Treue & Fürsorge!" },
+
+    { id:"sk45", tier:1, topic:"1.4 Gesetze: Was regelt was?",
+      deQ:"[Vergleich Vertragsarten] Welche Pflichten gelten SPEZIELL im Berufsausbildungsvertrag (BBiG), NICHT aber im regulären Arbeitsvertrag?",
+      faQ:"[مقایسه دو قرارداد] کدام وظایف به‌طور خاص فقط در قرارداد آوسبیلدونگ (BBiG) وجود دارند و نه در قرارداد کار عادی؟",
+      options:[
+        {de:"Pflicht zur Verschwiegenheit über Betriebsgeheimnisse, Anspruch auf ein Zeugnis bei Beendigung sowie Anspruch auf 6 Wochen Entgeltfortzahlung bei Krankheit.", fa:"رازداری، حق دریافت گواهی پایان کار و ۶ هفته حقوق بیماری (این‌ها در هر دو قرارداد وجود دارند!)."},
+        {de:"Einhaltung der gesetzlichen Arbeitszeiten, Anspruch auf bezahlten Mindesturlaub sowie Fürsorgepflicht des Betriebs für Arbeitssicherheit.", fa:"رعایت ساعت کار، مرخصی قانونی و وظیفه ایمنی (این‌ها در هر دو قرارداد هستند!)."},
+        {de:"Pflicht zum Führen des Ausbildungsnachweises (Berichtsheft), kostenlose Bereitstellung von Ausbildungsmitteln, Berufsschulpflicht/Freistellung und Beschränkung auf ausbildungszweckdienliche Aufgaben.", fa:"نوشتن Berichtsheft، تامین رایگان وسایل آموزشی، اجبار و Freistellung مدرسه حرفه‌ای و محدودیت به کارهای مرتبط با هدف آموزش."},
+        {de:"Anspruch auf Zahlung von Lohn oder Gehalt, Pflicht zur Unterlassung von Schwarzarbeit sowie Haftung bei vorsätzlichen Schäden.", fa:"دریافت Lohn/Gehalt، عدم کار سیاه و مسئولیت خسارت عمدی."}
+      ], ans:2,
+      deExp:"Speziell BBiG (Ausbildung): Berichtsheft, Ausbildungsmittel kostenlos, Berufsschulpflicht & Freistellung, Vermittlung von Kenntnissen, nur ausbildungszweckdienliche Aufgaben. Gemeinsam in beiden Verträgen: Schweigepflicht, Fürsorge, Zeugnis, Urlaub, 6 Wochen EFZG.",
+      faExp:"Herr Gent پرسیده «Welche Rechte und Pflichten resultieren aus den Vertragsarten?» — اگر بگوید چی‌ها <u>مخصوص آوسبیلدونگ</u> هستند، دقیقاً همین ۴ مورد گزینه ۳ را بنویس!",
+      trapNote:"گزینه‌های ۱ و ۲ کاملاً درست به نظر می‌رسند، اما اشتباهشان این است که در <u>هر دو</u> نوع قرارداد وجود دارند نه فقط در آوسبیلدونگ!",
+      hook:"فقط در آوسبیلدونگ (BBiG): Berichtsheft + ابزار رایگان + مدرسه/Freistellung + Ausbildungszweck!" },
+
+    { id:"sk46", tier:2, topic:"1.2 Duales System & BBiG",
+      deQ:"[Übernahme nach der Ausbildung – § 12 BBiG & § 78a BetrVG] Wann dürfen Ausbildender und Auszubildender rechtlich wirksam eine verbindliche Weiterbeschäftigung nach der Ausbildung vereinbaren?",
+      faQ:"[توافق استخدام پس از آوسبیلدونگ] شرکت و کارآموز از چه زمانی قانوناً می‌توانند توافق الزام‌آور برای ادامه کار بعد از آوسبیلدونگ ببندند؟",
+      options:[
+        {de:"Bereits bei Unterschrift des Berufsausbildungsvertrages vor Beginn des 1. Lehrjahres, um Planungssicherheit zu schaffen.", fa:"از همان روز امضای قرارداد آوسبیلدونگ قبل از شروع سال اول."},
+        {de:"Erst innerhalb der letzten sechs Monate des Berufsausbildungsverhältnisses (§ 12 Abs. 1 Satz 2 BBiG; für den Übernahmeantrag von JAV-Mitgliedern nach § 78a BetrVG gilt die 3-Monats-Frist vor Ausbildungsende).", fa:"فقط در ۶ ماه آخر آوسبیلدونگ (§ 12 BBiG؛ و برای درخواست کتبی استخدام اعضای JAV طبق § 78a BetrVG مهلت ۳ ماه آخر اعمال می‌شود)."},
+        {de:"Gar nicht – nach dem BBiG muss jeder Auszubildende nach der Abschlussprüfung zunächst mindestens ein Jahr in einem anderen Betrieb arbeiten.", fa:"اصلاً مجاز نیست و کارآموز باید ۱ سال جای دیگر کار کند."},
+        {de:"Nur in den ersten 4 Monaten während der Probezeit; danach ist eine Übernahmevereinbarung bis zur Prüfung unzulässig.", fa:"فقط در ۴ ماه اول دوره آزمایشی و بعد از آن ممنوع است."}
+      ], ans:1,
+      deExp:"§ 12 Abs. 1 BBiG schützt Azubis vor verfrühter Bindung: Eine verbindliche Arbeitsvertrags-Vereinbarung für die Zeit nach der Ausbildung ist erst in den letzten 6 Monaten wirksam (Hinweis: Padlet 1.2 S. 3 nennt ältere 3 Monate – 3 Monate ist heute exakt die Frist für das Weiterbeschäftigungsverlangen von JAV-Mitgliedern nach § 78a BetrVG!).",
+      faExp:"چرا روز اول اجازه نمی‌دهند کارآموز را مجبور کنند بعد آموزش ۳ سال بماند؟ چون قانون (§ 12 BBiG) می‌خواهد کارآموز اول شغل و شرکت را بشناسد و تازه در <strong>۶ ماه آخر</strong> تصمیم بگیرد! (نکته: عدد ۳ ماه در جزوه قدیمی از قانون قبل اصلاحیه مانده و الان دقیقاً مال درخواست اعضای <strong>JAV</strong> است).",
+      trapNote:"توافق اجباری ماندن در شرکت که روز اول امضا شود طبق § 12 Abs. 1 BBiG <strong>باطل (nichtig)</strong> است!",
+      hook:"§ 12 BBiG (کارآموز عادی) = ۶ ماه آخر | § 78a BetrVG (JAV) = درخواست کتبی در ۳ ماه آخر!" },
+
+    { id:"sk47", tier:1, topic:"1.2 Duales System & BBiG",
+      deQ:"[Zulassung zur Abschlussprüfung – § 43 BBiG / Padlet 1.2] Welche drei Voraussetzungen müssen erfüllt sein, damit ein Auszubildender zur IHK-Abschlussprüfung zugelassen wird?",
+      faQ:"[شرط ورود به امتحان نهایی IHK] طبق § 43 BBiG و صفحه ۳ جزوه 1.2، کدام ۳ شرط برای ورود کارآموز به امتحان نهایی الزامی است؟",
+      options:[
+        {de:"Mindestens Notendurchschnitt 3,0 in der Berufsschule, Nachweis über alle Urlaubstage sowie schriftliche Empfehlung des Betriebsrats.", fa:"معدل حداقل ۳ در مدرسه، گواهی مرخصی‌ها و توصیه‌نامه شورای کارمندان."},
+        {de:"Ordnungsgemäß zurückgelegte Ausbildungszeit, Teilnahme an der vorgeschriebenen Zwischenprüfung (bzw. AP1) sowie ordnungsgemäß geführte Ausbildungsnachweise (Berichtsheft).", fa:"طی کردن صحیح مدت آموزش، شرکت در امتحان میان‌دوره (یا AP1) و نوشتن منظم دفترچه گزارش (Berichtsheft)."},
+        {de:"Ununterbrochene Anwesenheit ohne einen einzigen Krankheitstag, Nachweis der Mitgliedschaft in einer Gewerkschaft sowie Zahlung der Prüfungsgebühr durch den Azubi.", fa:"غیبت صفر، عضویت در اتحادیه و پرداخت هزینه امتحان توسط کارآموز."},
+        {de:"Abschluss eines unbefristeten Anschluss-Arbeitsvertrags mit dem Ausbildungsbetrieb, bestandene Zwischenprüfung mit Note 2 sowie Erstuntersuchung.", fa:"بستن قرارداد کار دائمی، قبولی میان‌دوره با نمره ۲ و معاینه پزشکی."}
+      ], ans:1,
+      deExp:"§ 43 Abs. 1 BBiG (Padlet 1.2 S. 3): 1. Ausbildungszeit zurückgelegt (oder endet innerhalb von 2 Monaten), 2. an Zwischenprüfung (bzw. Teil 1 der gestreckten AP) teilgenommen, 3. vorgeschriebene Ausbildungsnachweise (Berichtsheft) geführt!",
+      faExp:"نکته خیلی مهم برای خودت در FiSi: برای ورود به امتحان نهایی IHK، نمره مدرسه یا معدل شرط نیست، ولی <strong>شرکت در AP1</strong> و <strong>کامل بودن Berichtsheft</strong> شرط اجباری قانون است!",
+      trapNote:"دقت کن: «شرکت در میان‌دوره» (Teilnahme) شرط است نه قبولی با نمره خاص، و معدل مدرسه شرط ورود به امتحان IHK نیست!",
+      hook:"۳ شرط ورود به امتحان IHK (§ 43 BBiG): مدت آموزش + شرکت در میان‌دوره/AP1 + Berichtsheft!" },
+
+    { id:"sk48", tier:1, topic:"1.4 Gesetze: Was regelt was?",
+      deQ:"[Anwendungsfall KA] Ein 19-jähriger FiSi-Azubi im 2. Lehrjahr soll regelmäßig privat das Auto seines Chefs waschen und zusätzlich eine Vereinbarung über nur 16 Arbeitstage Urlaub (5-Tage-Woche) unterschreiben. Wie ist beides rechtlich zu beurteilen?",
+      faQ:"[کیس کاربردی امتحان] از یک کارآموز ۱۹ ساله FiSi در سال دوم خواسته شده مرتب ماشین شخصی رئیس را بشوید و یک توافق‌نامه با فقط ۱۶ روز مرخصی (در هفته ۵ روزه) امضا کند. وضعیت قانونی هر دو چیست؟",
+      options:[
+        {de:"Beides ist rechtlich zulässig, weil der Azubi volljährig ist und im Rahmen der Vertragsfreiheit wirksam zustimmen kann.", fa:"هر دو مجازند چون کارآموز بالای ۱۸ سال است و آزادی قرارداد دارد."},
+        {de:"Das Autowaschen ist unzulässig (Verstoß gegen § 14 BBiG – kein Ausbildungszweck); die 16 Urlaubstage sind dagegen wirksam, weil für Azubis das BUrlG nicht gilt.", fa:"شستن ماشین ممنوع است، اما ۱۶ روز مرخصی معتبر است چون گویا BUrlG شامل کارآموزان نمی‌شود."},
+        {de:"Das Autowaschen ist zulässig (Weisungsrecht nach § 13 BBiG); nur die 16 Urlaubstage sind wegen Verstoßes gegen das BUrlG unwirksam.", fa:"شستن ماشین به خاطر حق دستور مجاز است و فقط ۱۶ روز مرخصی باطل است."},
+        {de:"Beides ist unzulässig: Das private Autowaschen verstößt gegen § 14 BBiG (nur ausbildungszweckdienliche Aufgaben), und 16 Urlaubstage verstoßen gegen § 3 BUrlG (mind. 24 Werktage = 20 Arbeitstage bei 5-Tage-Woche) sowie das Günstigkeitsprinzip.", fa:"هر دو غیرقانونی‌اند: شستن ماشین شخصی نقض § 14 BBiG (کار بی‌ربط به هدف آموزش) است و ۱۶ روز مرخصی نقض § 3 BUrlG (حداقل ۲۰ روز کاری در هفته ۵ روزه) و اصل Günstigkeitsprinzip است."}
+      ], ans:3,
+      deExp:"Doppelter Rechtsverstoß: 1. § 14 Abs. 3 BBiG verbietet ausbildungsfremde Privatdienste (Autoputzen). 2. BUrlG gilt auch für volljährige Azubis (§ 2 BUrlG) → mind. 24 Werktage (= 20 Arbeitstage bei 5-Tage-Woche); 16 Tage sind wegen Verstoß gegen Gesetz & Günstigkeitsprinzip unwirksam!",
+      faExp:"دقیقاً سبک سوالات کاربردی (Anwendung von Wissen) که Herr Gent گفته! همیشه کیس را روی <strong>دو قانون دقیق</strong> بررسی کن: شستن ماشین شخصی ➔ نقض <strong>§ 14 BBiG</strong> | ۱۶ روز مرخصی در هفته ۵ روزه ➔ نقض <strong>§ 3 BUrlG</strong> (حداقل ۲۰ روز).",
+      trapNote:"تله گزینه ۲: قانون مرخصی (BUrlG) شامل کارآموزان بالای ۱۸ سال هم می‌شود (و زیر ۱۸ سال حتی مرخصی بیشترِ JArbSchG دارند)!",
+      hook:"کار شخصی رئیس ➔ نقض § 14 BBiG | زیر ۲۰ روز مرخصی (هفته ۵ روزه) ➔ نقض § 3 BUrlG!" }
   ],
 
   MATCH_DECKS: [
-    { name:"۱. آموزش و آمارها (1.1) 🔴", pairs:[
+    { name:"۱. آموزش و الزامات (1.1) 🔴", pairs:[
       {id:"skm1", de:"DIHK Platz 1 Defizit (63 %)", fa:"بیشترین ضعف دانش‌آموزان: انگیزه و Leistungsbereitschaft"},
       {id:"skm2", de:"DIHK kleinstes Defizit (10 %)", fa:"کمترین مشکل دانش‌آموزان: کار تیمی (Teamfähigkeit)"},
       {id:"skm3", de:"IAB-Quote 2018 (3,0 % vs. 17,4 %)", fa:"بیکاری با آوسبیلدونگ تقریباً ۶ برابر کمتر از بی‌مدرک"},
-      {id:"skm4", de:"Relative Einkommensarmut", fa:"درآمد کمتر از ۶۰٪ میانه (Median)؛ بیکاران ۵۰.۷٪!"},
-      {id:"skm5", de:"Schlüsselqualifikationen", fa:"مهارت‌های کلیدی برای پیشرفت و تحرک شغلی"},
+      {id:"skm4", de:"Relative Einkommensarmut", fa:"درآمد کمتر از ۶۰٪ میانه (Median)؛ بیکاران ۵۰.۷٪"},
+      {id:"skm5", de:"Schlüsselqualifikationen", fa:"۴ ستون: Fach-, Methoden-, Sozial- و Selbstkompetenz"},
       {id:"skm6", de:"Fall Ralf (28, Gastronomie)", fa:"پول نقد کوتاه‌مدت، ولی بی‌بازنشستگی و پرریسک در آینده"}
     ]},
     { name:"۲. سیستم دوگانه (1.2) 🔴", pairs:[
       {id:"skm7", de:"Duales System (2 Lernorte)", fa:"آموزش همزمان در Betrieb (عملی) و Berufsschule (تئوری)"},
       {id:"skm8", de:"Kammern (IHK / HWK)", fa:"نظارت بر آموزش، ثبت قرارداد (Lehrlingsrolle) و امتحانات"},
-      {id:"skm9", de:"BBiG (Berufsbildungsgesetz)", fa:"قانون مادر آوسبیلدونگ در سراسر آلمان"},
+      {id:"skm9", de:"BBiG & HwO", fa:"قانون مادر آوسبیلدونگ + قانون تکمیلی صنایع دستی"},
       {id:"skm10", de:"Ausbildender vs. Ausbilder", fa:"شرکت طرف قرارداد در برابر مربی دارای مدرک AEVO"},
       {id:"skm11", de:"Ausbildungsordnung", fa:"شامل Berufsbild + Ausbildungsrahmenplan + Prüfung"},
       {id:"skm12", de:"Erstuntersuchung (JArbSchG)", fa:"گواهی معاینه اولیه پزشک برای کارآموز زیر ۱۸ سال"}
     ]},
     { name:"۳. حقوق و فسخ آوسبیلدونگ 🔴", pairs:[
-      {id:"skm13", de:"Probezeit (BBiG)", fa:"۱ تا ۴ ماه؛ هر دو طرف کتبی، فوری و بی‌دلیل"},
+      {id:"skm13", de:"Probezeit (§ 20 BBiG)", fa:"۱ تا ۴ ماه اجباری؛ هر دو طرف کتبی، فوری و بی‌دلیل"},
       {id:"skm14", de:"Kündigung Betrieb (nach Probezeit)", fa:"فقط فوری با دلیل موجه سنگین (wichtiger Grund)"},
-      {id:"skm15", de:"Kündigung Azubi (4 Wochen)", fa:"فقط برای ترک آموزش یا تغییر رشته (کتبی و با دلیل!)"},
+      {id:"skm15", de:"Kündigung Azubi (4 Wochen)", fa:"فقط برای ترک آموزش یا تغییر رشته (کتبی و با دلیل)"},
       {id:"skm16", de:"Ausbildungsmittel kostenlos", fa:"وظیفه شرکت: تامین رایگان ابزار و وسایل آموزشی"},
       {id:"skm17", de:"Berichtsheft & Schweigepflicht", fa:"وظیفه کارآموز: دفترچه گزارش و رازداری شرکتی"},
       {id:"skm18", de:"Wiederholung Abschlussprüfung", fa:"حداکثر ۲ بار قابل تکرار (تمدید به درخواست کارآموز)"}
     ]},
-    { name:"۴. قرارداد کار و قوانین (1.3) 🔴", pairs:[
+    { name:"۴. قرارداد کار و هرم قوانین (1.3) 🔴", pairs:[
       {id:"skm19", de:"Vertragsfreiheit (Arbeitsvertrag)", fa:"آزادی زیاد (حتی شفاهی) در چارچوب قانون و تعرفه"},
       {id:"skm20", de:"Günstigkeitsprinzip", fa:"هرم قوانین: فقط بهتر شدن به نفع کارمند، نه بدتر شدن"},
-      {id:"skm21", de:"ArbZG (Arbeitszeit & Pause)", fa:"حداکثر ۴۸ ساعت/هفته، ۱۰ ساعت/روز؛ بالای ۶ ساعت ➔ ۳۰ دقیقه استراحت"},
+      {id:"skm21", de:"ArbZG (Arbeitszeit & Pause)", fa:"حداکثر ۴۸ ساعت/هفته، ۱۰ ساعت/روز؛ بالای ۶ ساعت ➔ ۳۰ دقیقه"},
       {id:"skm22", de:"BUrlG (Mindesturlaub)", fa:"حداقل ۲۴ Werktag (۶ روزه) = ۲۰ روز در هفته ۵ روزه"},
-      {id:"skm23", de:"Lohnfortzahlung bei Krankheit", fa:"پرداخت کامل حقوق تا ۶ هفته توسط کارفرما"},
+      {id:"skm23", de:"Lohnfortzahlung (§ 3 EFZG)", fa:"پرداخت کامل حقوق تا ۶ هفته توسط کارفرما هنگام بیماری"},
       {id:"skm24", de:"Kollektivvertrag (Tarifvertrag)", fa:"توافق اتحادیه‌ها و کارفرمایان (مثل TVöD شهرداری تریر)"}
     ]},
     { name:"۵. وظایف و کاریکاتورها 🟡", pairs:[
@@ -655,158 +990,231 @@ window.COURSES.push({
       {id:"skm28", de:"Vergütung vs. Lohn/Gehalt", fa:"دستمزد کارآموز در برابر دستمزد کارمند رسمی"},
       {id:"skm29", de:"Karikatur „Meister & Stift“", fa:"طنز وارونگی نقش: نقد سپردن کارهای بی‌ربط به کارآموز"},
       {id:"skm30", de:"Karikatur „Arbeitsrecht-Strauch“", fa:"نقد پراکندگی و پیچیدگی قوانین کار (Paragrafendschungel)"}
+    ]},
+    { name:"۶. کدام قانون چی رو تنظیم می‌کنه؟ 🔥", pairs:[
+      {id:"skm31", de:"BBiG (§§ 11, 13, 14, 20, 22)", fa:"بندهای قرارداد، وظایف، Probezeit ۱–۴ ماه و فسخ آوسبیلدونگ"},
+      {id:"skm32", de:"JArbSchG (§§ 8, 11, 19, 32)", fa:"زیر ۱۸ سال: ۴۰ ساعت/هفته، ۶۰ دقیقه استراحت، Erstuntersuchung"},
+      {id:"skm33", de:"NachwG (§ 2)", fa:"الزام کارفرما به مستندسازی شروط اصلی قرارداد کار (Text-/Schriftform)"},
+      {id:"skm34", de:"BGB (§§ 611a, 613, 622, 623)", fa:"کار شخصی در برابر حقوق، مهلت ۴ هفته و الزام کاغذی فسخ کار"},
+      {id:"skm35", de:"KSchG (§§ 1, 4)", fa:"حمایت اخراج (>۱۰ نفر، >۶ ماه، ۳ دلیل) + مهلت شکایت ۳ هفته"},
+      {id:"skm36", de:"BetrVG vs. LPersVG RLP", fa:"Betriebsrat در بخش خصوصی در برابر Personalrat شهرداری تریر"}
     ]}
   ],
 
   CLOZE_QUESTIONS: [
-    { id:"skcl1", tier:1, topic:"1.1 Ausbildung vs. Jobben", deBefore:"In der DIHK-Umfrage nannten 63 % der Betriebe Defizite bei Leistungsbereitschaft und ", deAfter:".", faHint:"رتبه ۱ ضعف دانش‌آموزان در نظرسنجی DIHK (انگیزه)؟", answer:"Motivation", accept:["motivation"], bank:["Motivation","Teamfähigkeit","Urlaub","Haftung"], faExp:"انگیزه (Motivation) با ۶۳٪ رتبه اول و کار تیمی با ۱۰٪ کمترین بود." },
-    { id:"skcl2", tier:1, topic:"1.1 Ausbildung vs. Jobben", deBefore:"Relative Einkommensarmut liegt vor, wenn weniger als ", deAfter:" % des mittleren Äquivalenzeinkommens (Median) zur Verfügung stehen.", faHint:"آستانه فقر نسبی چند درصد میانه (Median) هست؟", answer:"60", accept:["60","60%","sechzig"], bank:["20","40","60","80"], faExp:"کمتر از ۶۰٪ درآمد میانه = فقر نسبی (Armutsrisiko)." },
-    { id:"skcl3", tier:1, topic:"1.2 Duales System & BBiG", deBefore:"Die Berufsausbildung an den zwei Lernorten Betrieb und Berufsschule nennt man das ", deAfter:" System.", faHint:"نام سیستم دو مکان یادگیری در آلمان؟", answer:"Duale", accept:["duale","dualen"], bank:["Duale","Private","Freie","Zentrale"], faExp:"Duales System = Betrieb + Berufsschule." },
-    { id:"skcl4", tier:1, topic:"1.2 Duales System & BBiG", deBefore:"Die gesetzliche Grundlage der Berufsausbildung in Deutschland ist das ", deAfter:" (Abkürzung).", faHint:"مخفف قانون آموزش حرفه‌ای آلمان؟", answer:"BBiG", accept:["bbig","berufsbildungsgesetz"], bank:["BBiG","HGB","GWB","StGB"], faExp:"BBiG = Berufsbildungsgesetz." },
-    { id:"skcl5", tier:1, topic:"1.2 Duales System & BBiG", deBefore:"Die Probezeit im Berufsausbildungsvertrag dauert mindestens einen und höchstens ", deAfter:" Monate.", faHint:"حداکثر مدت دوره آزمایشی آوسبیلدونگ چند ماهه؟", answer:"4", accept:["4","vier"], bank:["2","4","6","12"], faExp:"آوسبیلدونگ: ۱ تا ۴ ماه (گول ۶ ماهِ قرارداد کار عادی رو نخور!)." },
-    { id:"skcl6", tier:1, topic:"1.2 Duales System & BBiG", deBefore:"Die Rechte des Auszubildenden sind gleichzeitig die ", deAfter:" des Ausbildungsbetriebs.", faHint:"حقوق کارآموز دقیقاً چیِ شرکت محسوب میشن؟", answer:"Pflichten", accept:["pflichten"], bank:["Pflichten","Kosten","Steuern","Zinsen"], faExp:"نکته کلیدی برگه Übersicht معلمت: Rechte des Azubis = Pflichten des Betriebs!" },
-    { id:"skcl7", tier:1, topic:"1.2 Duales System & BBiG", deBefore:"Nach der Probezeit darf der Auszubildende mit einer Frist von ", deAfter:" Wochen kündigen, wenn er die Ausbildung aufgibt oder den Beruf wechselt.", faHint:"مهلت فسخ کارآموز بعد از Probezeit برای تغییر رشته یا انصراف چند هفته‌ست؟", answer:"4", accept:["4","vier"], bank:["1","2","4","12"], faExp:"۴ هفته مهلت (فقط برای انصراف یا تغییر شغل، کتبی و با دلیل!)." },
-    { id:"skcl8", tier:1, topic:"1.2 Duales System & BBiG", deBefore:"Nach der Probezeit darf der Ausbildungsbetrieb nur noch fristlos aus einem ", deAfter:" Grund kündigen.", faHint:"شرکت بعد از Probezeit فقط با چه نوع دلیلی می‌تونه فوری اخراج کنه؟", answer:"wichtigen", accept:["wichtigen","wichtiger"], bank:["wichtigen","wirtschaftlichen","beliebigen","mündlichen"], faExp:"فقط aus wichtigem Grund (مثل دزدی یا خشونت)." },
-    { id:"skcl9", tier:1, topic:"1.2 Duales System & BBiG", deBefore:"Eine nicht bestandene Abschlussprüfung kann laut BBiG höchstens ", deAfter:" wiederholt werden.", faHint:"امتحان نهایی چند بار قابل تکراره؟ (دو بار)", answer:"zweimal", accept:["zweimal","2","2x","2 mal","zwei mal"], bank:["einmal","zweimal","dreimal","unbegrenzt"], faExp:"حداکثر ۲ بار تکرار (یعنی جمعاً ۳ بار امتحان!)." },
-    { id:"skcl10", tier:1, topic:"1.2 Duales System & BBiG", deBefore:"Der Ausbildungsbetrieb muss die erforderlichen Ausbildungsmittel ", deAfter:" zur Verfügung stellen.", faHint:"شرکت وسایل آموزشی رو چطوری باید در اختیار کارآموز بذاره؟ (رایگان)", answer:"kostenlos", accept:["kostenlos","unentgeltlich","gratis"], bank:["kostenlos","auf Kredit","gegen Miete","nur im 3. Jahr"], faExp:"تامین رایگان وسایل آموزشی (Ausbildungsmittel kostenlos) وظیفه قانونی شرکته." },
-    { id:"skcl11", tier:1, topic:"1.2 Duales System & BBiG", deBefore:"Im Handwerk heißt das Verzeichnis der Berufsausbildungsverhältnisse bei der Handwerkskammer ", deAfter:".", faHint:"اسم فهرست ثبت کارآموزان در اتاق اصناف (Handwerk)؟", answer:"Lehrlingsrolle", accept:["lehrlingsrolle"], bank:["Lehrlingsrolle","Handelsregister","Stammkapital","Tafelbild"], faExp:"نکته دقیق جزوه 1.2 صفحه ۳: در Handwerk بهش میگن Lehrlingsrolle!" },
-    { id:"skcl12", tier:1, topic:"1.3 Der Arbeitsvertrag", deBefore:"Während Auszubildende eine Vergütung erhalten, bekommen Arbeitnehmer für ihre Tätigkeit Lohn oder ", deAfter:".", faHint:"کارمندان در ازای کار Lohn یا چی می‌گیرن؟", answer:"Gehalt", accept:["gehalt"], bank:["Gehalt","Dividende","Taschengeld","Rücklage"], faExp:"Azubi = Vergütung | Arbeitnehmer = Lohn / Gehalt." },
-    { id:"skcl13", tier:1, topic:"1.3 Der Arbeitsvertrag", deBefore:"Im Arbeitszeitgesetz gilt: Nach mehr als 6 Stunden Arbeit muss eine Pause von mindestens ", deAfter:" Minuten gewährt werden.", faHint:"بعد از ۶ ساعت کار، حداقل چند دقیقه استراحت اجباریه؟", answer:"30", accept:["30","dreißig"], bank:["15","30","45","60"], faExp:"بیش از ۶ ساعت ➔ حداقل ۳۰ دقیقه استراحت (بیش از ۹ ساعت ➔ ۴۵ دقیقه)." },
-    { id:"skcl14", tier:1, topic:"1.3 Der Arbeitsvertrag", deBefore:"Der gesetzliche Mindesturlaub beträgt nach dem Bundesurlaubsgesetz mindestens ", deAfter:" Werktage (bei 6-Tage-Woche).", faHint:"حداقل مرخصی قانونی بر مبنای Werktag چقدره؟", answer:"24", accept:["24","vierundzwanzig"], bank:["12","18","24","36"], faExp:"۲۴ Werktag در هفته ۶ روزه (= ۲۰ روز در هفته ۵ روزه)." },
-    { id:"skcl15", tier:1, topic:"1.3 Der Arbeitsvertrag", deBefore:"Im Krankheitsfall hat ein Arbeitnehmer Anspruch auf Lohnfortzahlung für die Dauer von ", deAfter:" Wochen.", faHint:"پرداخت کامل حقوق در بیماری تا چند هفته‌ست؟", answer:"6", accept:["6","sechs"], bank:["2","4","6","12"], faExp:"۶ هفته کامل حقوق از طرف کارفرما." },
+    { id:"skcl1", tier:1, topic:"1.1 Ausbildung & Anforderungen", deBefore:"In der DIHK-Umfrage nannten 63 % der Betriebe Defizite bei Leistungsbereitschaft und ", deAfter:".", faHint:"رتبه ۱ ضعف دانش‌آموزان در نظرسنجی DIHK (انگیزه)؟", answer:"Motivation", accept:["motivation"], bank:["Motivation","Belastbarkeit","Disziplin","Teamfähigkeit"], faExp:"انگیزه (Motivation) با ۶۳٪ رتبه اول، تاب‌آوری ۵۸٪ دوم و کار تیمی با ۱۰٪ کمترین بود." },
+    { id:"skcl2", tier:1, topic:"1.1 Ausbildung & Anforderungen", deBefore:"Relative Einkommensarmut liegt vor, wenn weniger als ", deAfter:" % des mittleren Äquivalenzeinkommens (Median) zur Verfügung stehen.", faHint:"آستانه فقر نسبی چند درصد میانه (Median) است؟", answer:"60", accept:["60","60%","sechzig"], bank:["40","50","60","70"], faExp:"کمتر از ۶۰٪ درآمد میانه = فقر نسبی (بیکاران ۵۰.۷٪، تک‌والدها ۴۱.۰٪)." },
+    { id:"skcl3", tier:1, topic:"1.2 Duales System & BBiG", deBefore:"Die Berufsausbildung an den zwei Lernorten Betrieb und Berufsschule nennt man das ", deAfter:" System.", faHint:"نام سیستم دو مکان یادگیری در آلمان؟", answer:"Duale", accept:["duale","dualen"], bank:["Duale","Zentrale","Schulische","Tarifliche"], faExp:"Duales System = Betrieb (عملی) + Berufsschule (تئوری)." },
+    { id:"skcl4", tier:1, topic:"1.2 Duales System & BBiG", deBefore:"Die gesetzliche Grundlage der Berufsausbildung in Deutschland ist das ", deAfter:" (Abkürzung).", faHint:"مخفف قانون آموزش حرفه‌ای آلمان؟", answer:"BBiG", accept:["bbig","berufsbildungsgesetz"], bank:["BBiG","BGB","ArbZG","BUrlG"], faExp:"BBiG = Berufsbildungsgesetz (در صنایع دستی همراه با HwO)." },
+    { id:"skcl5", tier:1, topic:"1.2 Duales System & BBiG", deBefore:"Die Probezeit im Berufsausbildungsvertrag dauert mindestens einen und höchstens ", deAfter:" Monate.", faHint:"حداکثر مدت دوره آزمایشی آوسبیلدونگ چند ماه است؟", answer:"4", accept:["4","vier"], bank:["2","3","4","6"], faExp:"آوسبیلدونگ: ۱ تا ۴ ماه (§ 20 BBiG). عدد ۶ ماه مال قرارداد کار عادی است!" },
+    { id:"skcl6", tier:1, topic:"1.2 Duales System & BBiG", deBefore:"Die Rechte des Auszubildenden sind gleichzeitig die ", deAfter:" des Ausbildungsbetriebs.", faHint:"حقوق کارآموز دقیقاً چیِ شرکت محسوب می‌شوند؟", answer:"Pflichten", accept:["pflichten"], bank:["Pflichten","Vollmachten","Fristen","Weisungen"], faExp:"قاعده آینه‌ای برگه Übersicht معلمت: Rechte des Azubis = Pflichten des Ausbildungsbetriebs!" },
+    { id:"skcl7", tier:1, topic:"1.2 Duales System & BBiG", deBefore:"Nach der Probezeit darf der Auszubildende mit einer Frist von ", deAfter:" Wochen kündigen, wenn er die Ausbildung aufgibt oder den Beruf wechselt.", faHint:"مهلت فسخ کارآموز بعد از Probezeit برای تغییر رشته یا انصراف چند هفته است؟", answer:"4", accept:["4","vier"], bank:["2","3","4","6"], faExp:"۴ هفته مهلت (§ 22 Abs. 2 Nr. 2 BBiG) — فقط برای انصراف یا تغییر شغل، کتبی و با دلیل!" },
+    { id:"skcl8", tier:1, topic:"1.2 Duales System & BBiG", deBefore:"Nach der Probezeit darf der Ausbildungsbetrieb nur noch fristlos aus einem ", deAfter:" Grund kündigen.", faHint:"شرکت بعد از Probezeit فقط با چه نوع دلیلی می‌تواند فوری اخراج کند؟", answer:"wichtigen", accept:["wichtigen","wichtiger"], bank:["wichtigen","betrieblichen","persönlichen","tariflichen"], faExp:"فقط aus wichtigem Grund (مثل سرقت یا خشونت) — شرکت حق اخراج عادی ندارد." },
+    { id:"skcl9", tier:1, topic:"1.2 Duales System & BBiG", deBefore:"Eine nicht bestandene Abschlussprüfung kann laut BBiG höchstens ", deAfter:" wiederholt werden.", faHint:"امتحان نهایی چند بار قابل تکرار است؟ (دو بار)", answer:"zweimal", accept:["zweimal","2","2x","2 mal","zwei mal"], bank:["einmal","zweimal","dreimal","viermal"], faExp:"حداکثر ۲ بار تکرار (§ 37 BBiG) یعنی جمعاً ۳ بار شرکت در امتحان." },
+    { id:"skcl10", tier:1, topic:"1.2 Duales System & BBiG", deBefore:"Der Ausbildungsbetrieb muss die erforderlichen Ausbildungsmittel ", deAfter:" zur Verfügung stellen.", faHint:"شرکت وسایل آموزشی را چطور باید در اختیار کارآموز بگذارد؟ (رایگان)", answer:"kostenlos", accept:["kostenlos","unentgeltlich","gratis"], bank:["kostenlos","anteilig","befristet","tariflich"], faExp:"تامین رایگان وسایل آموزشی (Ausbildungsmittel kostenlos) وظیفه قانونی شرکت طبق § 14 BBiG است." },
+    { id:"skcl11", tier:1, topic:"1.2 Duales System & BBiG", deBefore:"Im Handwerk heißt das Verzeichnis der Berufsausbildungsverhältnisse bei der Handwerkskammer ", deAfter:".", faHint:"اسم فهرست ثبت کارآموزان در اتاق اصناف (Handwerk)؟", answer:"Lehrlingsrolle", accept:["lehrlingsrolle"], bank:["Lehrlingsrolle","Ausbildungsordnung","Betriebsordnung","Normenpyramide"], faExp:"در Handwerk (HwO) به فهرست ثبت قراردادهای کارآموزی می‌گویند Lehrlingsrolle." },
+    { id:"skcl12", tier:1, topic:"1.3 Der Arbeitsvertrag", deBefore:"Während Auszubildende eine Vergütung erhalten, bekommen Arbeitnehmer für ihre Tätigkeit Lohn oder ", deAfter:".", faHint:"کارمندان در ازای کار Lohn یا چه چیزی می‌گیرند؟", answer:"Gehalt", accept:["gehalt"], bank:["Gehalt","Abfindung","Krankengeld","Zuschlag"], faExp:"Azubi = Ausbildungsvergütung | Arbeitnehmer = Lohn / Gehalt." },
+    { id:"skcl13", tier:1, topic:"1.3 Der Arbeitsvertrag", deBefore:"Im Arbeitszeitgesetz gilt für Volljährige: Nach mehr als 6 Stunden Arbeit muss eine Pause von mindestens ", deAfter:" Minuten gewährt werden.", faHint:"بعد از ۶ ساعت کارِ بزرگسالان، حداقل چند دقیقه استراحت اجباری است؟", answer:"30", accept:["30","dreißig"], bank:["15","30","45","60"], faExp:"بزرگسالان (ArbZG): بالای ۶ ساعت ➔ ۳۰ دقیقه | بالای ۹ ساعت ➔ ۴۵ دقیقه. (۶۰ دقیقه مال زیر ۱۸ سال است!)." },
+    { id:"skcl14", tier:1, topic:"1.3 Der Arbeitsvertrag", deBefore:"Der gesetzliche Mindesturlaub beträgt nach dem Bundesurlaubsgesetz mindestens ", deAfter:" Werktage (bei 6-Tage-Woche).", faHint:"حداقل مرخصی قانونی بر مبنای Werktag چقدر است؟", answer:"24", accept:["24","vierundzwanzig"], bank:["20","24","25","30"], faExp:"۲۴ Werktag در هفته ۶ روزه (= ۲۰ Arbeitstag در هفته ۵ روزه)." },
+    { id:"skcl15", tier:1, topic:"1.3 Der Arbeitsvertrag", deBefore:"Im Krankheitsfall hat ein Arbeitnehmer nach dem EFZG Anspruch auf Lohnfortzahlung für bis zu ", deAfter:" Wochen.", faHint:"پرداخت کامل حقوق در بیماری تا چند هفته است؟", answer:"6", accept:["6","sechs"], bank:["3","4","6","12"], faExp:"تا ۶ هفته کامل توسط کارفرما (§ 3 EFZG)؛ پس از آن Krankengeld از بیمه درمان." },
     { id:"skcl16", tier:1, topic:"1.3 Der Arbeitsvertrag", deBefore:"Die Pflicht des Arbeitgebers für Arbeitssicherheit, Aufenthaltsräume und Sozialversicherung heißt ", deAfter:".", faHint:"اسم وظیفه مراقبت کارفرما از کارمندان؟", answer:"Fürsorgepflicht", accept:["fürsorgepflicht","fuersorgepflicht"], bank:["Fürsorgepflicht","Treuepflicht","Schweigepflicht","Lernpflicht"], faExp:"کارفرما = Fürsorgepflicht | کارمند = Treuepflicht." },
-    { id:"skcl17", tier:1, topic:"1.3 Der Arbeitsvertrag", deBefore:"Keine Schwarzarbeit, Verschwiegenheit und kein Wettbewerb gegen den Betrieb gehören zur ", deAfter:" des Arbeitnehmers.", faHint:"اسم وظیفه وفاداری کارمند در برابر کارفرما؟", answer:"Treuepflicht", accept:["treuepflicht"], bank:["Treuepflicht","Fürsorgepflicht","Probezeit","Vertragsfreiheit"], faExp:"عدم کار سیاه + رازداری + عدم رقابت = Treuepflicht." },
-    { id:"skcl18", tier:1, topic:"1.3 Der Arbeitsvertrag", deBefore:"Tarifverträge werden zwischen Arbeitgeberverbänden (oder Arbeitgebern) und ", deAfter:" ausgehandelt.", faHint:"طرف مقابل کارفرما در مذاکره قرارداد تعرفه‌ای (Tarifvertrag) کیه؟ (اتحادیه‌ها)", answer:"Gewerkschaften", accept:["gewerkschaften","gewerkschaft"], bank:["Gewerkschaften","Berufsschulen","Amtsgerichten","Finanzämtern"], faExp:"اتحادیه‌های کارگری (مثل ver.di) و انجمن‌های کارفرمایی." }
+    { id:"skcl17", tier:1, topic:"1.3 Der Arbeitsvertrag", deBefore:"Keine Schwarzarbeit, Verschwiegenheit und kein Wettbewerb gegen den Betrieb gehören zur ", deAfter:" des Arbeitnehmers.", faHint:"اسم وظیفه وفاداری کارمند در برابر کارفرما؟", answer:"Treuepflicht", accept:["treuepflicht"], bank:["Treuepflicht","Fürsorgepflicht","Sorgfaltspflicht","Begründungspflicht"], faExp:"عدم کار سیاه + رازداری + عدم رقابت = Treuepflicht کارمند." },
+    { id:"skcl18", tier:1, topic:"1.3 Der Arbeitsvertrag", deBefore:"Tarifverträge werden zwischen Arbeitgeberverbänden (oder Arbeitgebern) und ", deAfter:" ausgehandelt.", faHint:"طرف مقابل کارفرما در مذاکره قرارداد تعرفه‌ای کیست؟ (اتحادیه‌ها)", answer:"Gewerkschaften", accept:["gewerkschaften","gewerkschaft"], bank:["Gewerkschaften","Betriebsräten","Kammern","Arbeitsgerichten"], faExp:"اتحادیه‌های کارگری (مثل ver.di) و انجمن‌های کارفرمایی (مثل VKA برای TVöD)." },
+    // 6 NEW Cloze Questions (skcl19..skcl24)
+    { id:"skcl19", tier:1, topic:"1.4 Gesetze: Was regelt was?", deBefore:"Die Pflicht des Arbeitgebers, die wesentlichen Bedingungen eines (auch mündlichen) Arbeitsvertrags schriftlich oder in Textform auszuhändigen, steht im ", deAfter:" (Abkürzung).", faHint:"مخفف قانون الزام مستندسازی شروط قرارداد کار؟", answer:"NachwG", accept:["nachwg","nachweisgesetz"], bank:["NachwG","BUrlG","EFZG","HwO"], faExp:"§ 2 NachwG (Nachweisgesetz) کارفرما را موظف به تحویل مستند شروط اصلی قرارداد کار می‌کند." },
+    { id:"skcl20", tier:1, topic:"1.4 Gesetze: Was regelt was?", deBefore:"Arbeitszeit (max. 40 Std.), Pausen (60 Min. bei > 6 Std.) und die ärztliche Erstuntersuchung für unter 18-Jährige regelt das ", deAfter:" (Abkürzung).", faHint:"مخفف قانون حمایت از کار جوانان؟", answer:"JArbSchG", accept:["jarbschg","jugendarbeitsschutzgesetz"], bank:["JArbSchG","ArbZG","KSchG","BBiG"], faExp:"همه مقررات حمایتی کارآموزان ۱۵ تا زیر ۱۸ سال در JArbSchG آمده است." },
+    { id:"skcl21", tier:1, topic:"1.4 Gesetze: Was regelt was?", deBefore:"Jede Kündigung eines Arbeitsverhältnisses bedarf gemäß § 623 BGB zwingend der ", deAfter:" (Papier mit eigenhändiger Unterschrift).", faHint:"فرم اجباری کاغذی برای فسخ قرارداد کار و آوسبیلدونگ؟", answer:"Schriftform", accept:["schriftform"], bank:["Schriftform","Textform","Einzelform","Tarifform"], faExp:"فسخ قرارداد (§ 623 BGB و § 22 BBiG) فقط با Schriftform کاغذی و امضای دستی معتبر است — ایمیل و واتساپ باطل‌اند!" },
+    { id:"skcl22", tier:1, topic:"1.4 Gesetze: Was regelt was?", deBefore:"Das Prinzip, dass ein Einzelarbeitsvertrag gegenüber Gesetz oder Tarifvertrag nur Verbesserungen und keine Verschlechterungen enthalten darf, heißt ", deAfter:".", faHint:"نام اصل «فقط بهتر شدن به نفع کارمند» در هرم قوانین کار؟", answer:"Günstigkeitsprinzip", accept:["günstigkeitsprinzip","guenstigkeitsprinzip"], bank:["Günstigkeitsprinzip","Minimalprinzip","Weisungsrecht","Tarifautonomie"], faExp:"Günstigkeitsprinzip: از بالا به پایین هرم قوانین کار فقط بهتر شدن به نفع کارمند مجاز است." },
+    { id:"skcl23", tier:1, topic:"1.1 Ausbildung & Anforderungen", deBefore:"Überfachliche Fähigkeiten wie Teamfähigkeit, Zuverlässigkeit, Belastbarkeit und Kommunikationsfähigkeit nennt man ", deAfter:".", faHint:"نام مهارت‌های کلیدی فراتر از دانش فنی صرف؟", answer:"Schlüsselqualifikationen", accept:["schlüsselqualifikationen","schluesselqualifikationen"], bank:["Schlüsselqualifikationen","Mindestangaben","Nebenpflichten","Lernorte"], faExp:"Schlüsselqualifikationen (Fach-, Methoden-, Sozial- و Selbstkompetenz) کلید موفقیت در آوسبیلدونگ و ارتقای شغلی هستند." },
+    { id:"skcl24", tier:1, topic:"1.4 Gesetze: Was regelt was?", deBefore:"Bei der Stadtverwaltung Trier vertritt nicht der Betriebsrat (BetrVG), sondern der ", deAfter:" (LPersVG RLP) die Interessen der Beschäftigten.", faHint:"نام شورای نمایندگان کارمندان در شهرداری تریر (بخش دولتی)؟", answer:"Personalrat", accept:["personalrat"], bank:["Personalrat","Betriebsrat","Aufsichtsrat","Tarifrat"], faExp:"بخش خصوصی = Betriebsrat (BetrVG) | بخش دولتی مثل شهرداری تریر = Personalrat (LPersVG RLP)." }
   ],
 
   OPEN_QUESTIONS: [
-    { id:"skop1", tier:1, topic:"1.1 Ausbildung vs. Jobben", pts:6,
+    { id:"skop1", tier:1, topic:"1.1 Ausbildung & Anforderungen", pts:6,
       deQ:"Ralf (28) hat keine Ausbildung, verdient aber in Luxemburg in der Gastronomie mit Trinkgeld bis zu 2.500 €. Diskutieren Sie (Pro & Contra), ob Ralf recht hat!",
-      faQ:"کیس Ralf (از جزوه 1.1): ۲۸ ساله بدون مدرک تو رستوران لوکزامبورگ با انعام ۲.۵۰۰ یورو می‌گیره. موافق و مخالفش رو بررسی و جمع‌بندی کن!",
-      deModel:"• Pro Ralf (kurzfristig, +1,5 Pkt.): Sofort hohes verfügbares Einkommen im Vergleich zur Ausbildungsvergütung; keine Prüfungen oder Berufsschule.\n• Contra Ralf (langfristig, +3,5 Pkt.): Trinkgeld ist unsicher und fließt nicht in Rente/Krankengeld ein; Gastronomie ist körperlich sehr belastend; ohne Abschluss kaum Aufstiegschancen oder berufliche Mobilität; deutlich höheres Risiko für Arbeitslosigkeit (17,4 % vs. 3,0 %) und Altersarmut.\n• Fazit (+1 Pkt.): Kurzfristig bequem, langfristig sehr riskant – eine Ausbildung lohnt sich klar mehr.",
-      faModel:"• کوتاه‌مدت (Pro): الان پول نقد بیشتری از حقوق کارآموزی دستشه.\n• بلندمدت (Contra): انعام تو بازنشستگی حساب نمیشه، کار فیزیکی سنگینه، بدون مدرک فرصت ارتقا و تغییر شغل نداره و ریسک بیکاری (۱۷.۴٪ در برابر ۳٪) و فقرش خیلی بالاست.\n• نتیجه: رالف در بلندمدت اشتباه می‌کنه." },
-    { id:"skop2", tier:1, topic:"1.1 Ausbildung vs. Jobben", pts:5,
+      faQ:"کیس Ralf (جزوه 1.1): ۲۸ ساله بدون مدرک تو رستوران لوکزامبورگ با انعام ۲.۵۰۰ یورو می‌گیرد. موافق و مخالفش را بررسی و جمع‌بندی کن.",
+      deModel:"• Pro Ralf (kurzfristig, +1,5 Pkt.): Sofort deutlich höheres verfügbares Einkommen als eine Ausbildungsvergütung; keine Berufsschule oder Prüfungen.\n• Contra Ralf (langfristig, +3,5 Pkt.): Trinkgeld ist unsicher und fließt nicht in Rente oder Krankengeld ein; körperlich stark belastende Tätigkeit; ohne anerkannten Berufsabschluss kaum Aufstiegschancen oder berufliche Mobilität; deutlich höheres Arbeitslosigkeits- (17,4 % vs. 3,0 %) und Armutsrisiko im Alter.\n• Fazit (+1 Pkt.): Kurzfristig bequem, langfristig sehr riskant – eine abgeschlossene Ausbildung lohnt sich klar mehr.",
+      faModel:"• کوتاه‌مدت (Pro): الان پول نقد بیشتری از حقوق کارآموزی دارد.\n• بلندمدت (Contra): انعام تو بازنشستگی حساب نمی‌شود، کار فیزیکی سنگین است، بدون مدرک امکان ارتقا و تغییر شغل ندارد و ریسک بیکاری (۱۷.۴٪ در برابر ۳٪) و فقرش بسیار بالاست.\n• نتیجه: رالف در بلندمدت ضرر می‌کند." },
+    { id:"skop2", tier:1, topic:"1.1 Ausbildung & Anforderungen", pts:5,
       deQ:"Nennen Sie fünf Vorteile einer abgeschlossenen Berufsausbildung und belegen Sie das Arbeitslosigkeitsrisiko mit den Zahlen aus dem IAB-Liniendiagramm!",
-      faQ:"۵ مزیت آوسبیلدونگ رو بنویس و با عددهای نمودار IAB ثابت کن چرا از بیکاری محافظت می‌کنه!",
+      faQ:"۵ مزیت آوسبیلدونگ را بنویس و با آمار نمودار IAB ثابت کن چرا از بیکاری محافظت می‌کند.",
       deModel:"• 5 Vorteile (+3 Pkt.): 1. Schlüsselqualifikationen & Aufstiegsmöglichkeiten, 2. größere berufliche Mobilität, 3. geringeres Risiko, arbeitslos zu werden, 4. geringeres Risiko längerfristiger Arbeitslosigkeit, 5. geringeres Armutsrisiko.\n• IAB-Daten (+2 Pkt.): 2018 lag die Arbeitslosenquote von Personen ohne Abschluss bei 17,4 %, insgesamt bei 5,3 % und mit abgeschlossener Ausbildung bei nur 3,0 % (fast 6× niedriger!).",
-      faModel:"۵ مزیت: مهارت‌های کلیدی/ارتقا، تحرک شغلی، ریسک کمتر بیکاری، بیکاری طولانی و فقر. آمار IAB سال ۲۰۱۸: بی‌مدرک ۱۷.۴٪، کل جامعه ۵.۳٪، با آوسبیلدونگ فقط ۳.۰٪!" },
+      faModel:"۵ مزیت: مهارت‌های کلیدی/ارتقا، تحرک شغلی، ریسک کمتر بیکاری، بیکاری طولانی و فقر. آمار IAB سال ۲۰۱۸: بی‌مدرک ۱۷.۴٪، کل جامعه ۵.۳٪، با آوسبیلدونگ فقط ۳.۰٪." },
     { id:"skop3", tier:1, topic:"1.2 Duales System & BBiG", pts:6,
       deQ:"Erklären Sie das Duale System der Berufsausbildung (Lernorte + Inhalte) sowie drei zentrale Aufgaben der Kammern (z. B. IHK Trier)!",
-      faQ:"سیستم دوگانه آوسبیلدونگ (دو مکان یادگیری و محتواشون) + ۳ وظیفه اصلی اتاق‌ها (IHK/HWK) رو توضیح بده!",
-      deModel:"• Zwei Lernorte (+3 Pkt.): 1. Ausbildungsbetrieb (fachpraktische Ausbildung am realen Arbeitsplatz, z. B. Stadtverwaltung Trier); 2. Berufsschule (Fachtheorie und Allgemeinbildung, z. B. BBS GuT Trier).\n• Aufgaben der Kammern (+3 Pkt.): 1. Überwachung der Berufsausbildung (inkl. Registrierung der Verträge), 2. Organisation der überbetrieblichen Ausbildung, 3. Durchführung der Zwischen- und Abschlussprüfungen.",
-      faModel:"دو مکان: شرکت (کار عملی) + مدرسه حرفه‌ای (تئوری تخصصی و عمومی). ۳ وظیفه IHK/HWK: نظارت و ثبت قراردادها، سازماندهی آموزش فراشرکتی، برگزاری امتحانات." },
+      faQ:"سیستم دوگانه آوسبیلدونگ (دو مکان یادگیری و محتوایشان) + ۳ وظیفه اصلی اتاق‌ها (IHK/HWK) را توضیح بده.",
+      deModel:"• Zwei Lernorte (+3 Pkt.): 1. Ausbildungsbetrieb (fachpraktische Ausbildung am realen Arbeitsplatz, z. B. Stadtverwaltung Trier); 2. Berufsschule (Fachtheorie und Allgemeinbildung, z. B. BBS GuT Trier).\n• Aufgaben der Kammern (+3 Pkt.): 1. Überwachung der Berufsausbildung inkl. Registrierung der Verträge (im Handwerk: Lehrlingsrolle), 2. Organisation der überbetrieblichen Ausbildung, 3. Durchführung der Zwischen- und Abschlussprüfungen.",
+      faModel:"دو مکان: محل کار (عملی) + مدرسه حرفه‌ای (تئوری تخصصی و عمومی). ۳ وظیفه IHK/HWK: نظارت و ثبت قراردادها، آموزش فراشرکتی، برگزاری امتحانات." },
     { id:"skop4", tier:1, topic:"1.2 Duales System & BBiG", pts:6,
-      deQ:"Nennen Sie mindestens sechs gesetzliche Mindestangaben, die ein Berufsausbildungsvertrag nach § 11 BBiG enthalten muss!",
-      faQ:"حداقل ۶ مورد از اطلاعات اجباری قرارداد آوسبیلدونگ (§ 11 BBiG) رو بنویس!",
+      deQ:"Was muss in einem Berufsausbildungsvertrag drinstehen? Nennen Sie mindestens sechs gesetzliche Mindestangaben nach § 11 BBiG!",
+      faQ:"چه چیزهایی باید در قرارداد آوسبیلدونگ نوشته شود؟ حداقل ۶ مورد از بندهای اجباری § 11 BBiG را بنویس.",
       deModel:"1. Art, sachliche/zeitliche Gliederung sowie Ziel der Berufsausbildung,\n2. Beginn und Dauer der Berufsausbildung,\n3. Ausbildungsmaßnahmen außerhalb der Ausbildungsstätte,\n4. Dauer der regelmäßigen täglichen Ausbildungszeit,\n5. Dauer der Probezeit (1–4 Monate),\n6. Zahlung und Höhe der Vergütung,\n7. Dauer des Urlaubs,\n8. Voraussetzungen, unter denen gekündigt werden kann,\n9. Hinweis auf geltende Tarifverträge, Betriebs- oder Dienstvereinbarungen.",
-      faModel:"هر ۶ تا از ۹ مورد رو بنویسی نمره کامل می‌گیری: نوع و هدف، شروع و مدت، ساعت روزانه، Probezeit، حقوق Vergütung، مرخصی، شرایط فسخ و اشاره به Tarifvertrag." },
+      faModel:"هر ۶ تا از این ۹ مورد را بنویسی نمره کامل می‌گیری: نوع و هدف، شروع و مدت، آموزش بیرون شرکت، ساعت روزانه، Probezeit، حقوق Vergütung، مرخصی، شرایط فسخ و اشاره به Tarifvertrag." },
     { id:"skop5", tier:1, topic:"1.2 Duales System & BBiG", pts:6,
-      deQ:"Stellen Sie je vier Pflichten des Auszubildenden und vier Pflichten des Ausbildenden (Betriebs) im Berufsausbildungsverhältnis gegenüber!",
-      faQ:"۴ وظیفه کارآموز و ۴ وظیفه شرکت (Ausbildender) رو روبه‌روی هم بنویس!",
-      deModel:"• Pflichten Auszubildender (+3 Pkt.): Aufgaben sorgfältig ausführen (Lernpflicht), Berufsschulbesuch, Weisungen folgen & Betriebsordnung beachten, Werkzeuge pfleglich behandeln, Schweigepflicht, Berichtsheft führen.\n• Pflichten Ausbildender (+3 Pkt.): Kenntnisse & Fertigkeiten vermitteln, geeigneten Ausbilder stellen, Ausbildungsmittel kostenlos bereitstellen, für Berufsschule/Prüfung freistellen, nur ausbildungszweckdienliche Aufgaben übertragen, Vergütung zahlen, Zeugnis ausstellen.",
-      faModel:"کارآموز: یادگیری و دقت، مدرسه، رعایت مقررات، مراقبت ابزار، رازداری، Berichtsheft | شرکت: آموزش، تامین رایگان ابزار، Freistellung برای مدرسه/امتحان، کار مرتبط با هدف آموزش، حقوق و گواهی پایان کار." },
+      deQ:"Welche Rechte und Pflichten resultieren aus dem Berufsausbildungsvertrag? Stellen Sie je vier Pflichten des Auszubildenden und des Ausbildenden gegenüber!",
+      faQ:"از قرارداد آوسبیلدونگ چه حقوق و وظایفی ناشی می‌شود؟ ۴ وظیفه کارآموز و ۴ وظیفه شرکت (Ausbildender) را روبه‌روی هم بنویس.",
+      deModel:"• Pflichten Auszubildender (§ 13 BBiG, +3 Pkt.): Aufgaben sorgfältig ausführen (Lernpflicht), Berufsschule besuchen, Weisungen folgen & Betriebsordnung beachten, Werkzeuge pfleglich behandeln, Schweigepflicht wahren, Berichtsheft führen.\n• Pflichten Ausbildender (§ 14 BBiG = Rechte des Azubis, +3 Pkt.): Kenntnisse & Fertigkeiten vermitteln, geeigneten Ausbilder (AEVO) stellen, Ausbildungsmittel kostenlos bereitstellen, für Berufsschule/Prüfung freistellen, nur ausbildungszweckdienliche Aufgaben übertragen, Vergütung zahlen, Zeugnis ausstellen.",
+      faModel:"کارآموز: یادگیری دقیق، مدرسه، پیروی از دستورات/نظم، مراقبت ابزار، رازداری، Berichtsheft | شرکت (= حقوق کارآموز): آموزش، مربی با AEVO، وسایل رایگان، Freistellung، کار مرتبط با آموزش، حقوق و Zeugnis." },
     { id:"skop6", tier:1, topic:"1.2 Duales System & BBiG", pts:6,
-      deQ:"Erläutern Sie genau die Kündigungsregeln im Ausbildungsverhältnis a) während der Probezeit und b) nach Ablauf der Probezeit für beide Vertragspartner!",
-      faQ:"قوانین فسخ قرارداد آوسبیلدونگ رو الف) در دوره آزمایشی و ب) بعد از دوره آزمایشی برای هر دو طرف دقیق بنویس!",
-      deModel:"• a) Während der Probezeit (1–4 Monate, +2 Pkt.): Beide Vertragspartner können schriftlich, jederzeit fristlos und ohne Angabe von Gründen kündigen.\n• b) Nach der Probezeit (+4 Pkt.):\n  - Ausbildender (Betrieb): NUR fristlos aus wichtigem Grund (z. B. Diebstahl, Tätlichkeit).\n  - Auszubildender: Entweder fristlos aus wichtigem Grund ODER ordentlich mit 4 Wochen Frist bei Aufgabe der Ausbildung oder Wechsel in einen anderen Beruf.\n  - Form: Nach der Probezeit muss jede Kündigung schriftlich UND begründet erfolgen!",
-      faModel:"الف) Probezeit (۱ تا ۴ ماه): هر دو طرف کتبی، فوری و بی‌دلیل.\nب) بعد از Probezeit: شرکت فقط فوری با دلیل سنگین؛ کارآموز فوری با دلیل سنگین یا ۴ هفته مهلت فقط برای انصراف یا تغییر رشته. هر دو کتبی و با دلیل!" },
+      deQ:"Erläutern Sie die Kündigungsregeln im Berufsausbildungsverhältnis a) während der Probezeit und b) nach Ablauf der Probezeit für beide Seiten!",
+      faQ:"قوانین فسخ قرارداد آوسبیلدونگ را الف) در طول Probezeit و ب) پس از پایان Probezeit برای هر دو طرف دقیق بنویس.",
+      deModel:"• a) Während der Probezeit (1–4 Monate, § 20 & § 22 Abs. 1 BBiG, +2 Pkt.): Beide Vertragspartner können schriftlich, jederzeit fristlos und ohne Angabe von Gründen kündigen.\n• b) Nach der Probezeit (§ 22 Abs. 2–3 BBiG, +4 Pkt.):\n  - Ausbildender (Betrieb): NUR fristlos aus wichtigem Grund (z. B. Diebstahl, Tätlichkeit).\n  - Auszubildender: Entweder fristlos aus wichtigem Grund ODER ordentlich mit 4 Wochen Frist bei Aufgabe der Ausbildung oder Wechsel in einen anderen Beruf (NICHT für reinen Betriebswechsel im selben Beruf!).\n  - Form: Nach der Probezeit zwingend schriftlich (Papier) UND begründet!",
+      faModel:"الف) Probezeit (۱–۴ ماه): هر دو طرف کتبی، فوری و بی‌دلیل.\nب) بعد از Probezeit: شرکت فقط فوری با دلیل سنگین؛ کارآموز فوری با دلیل سنگین یا ۴ هفته مهلت فقط برای انصراف یا تغییر رشته (برای عوض کردن شرکت در همان رشته: Aufhebungsvertrag). همیشه کتبی و با دلیل!" },
     { id:"skop7", tier:1, topic:"1.3 Der Arbeitsvertrag", pts:6,
       deQ:"[Teste dein Wissen 1 – Padlet 1.3] Erläutern Sie die wesentlichen Unterschiede zwischen einem Arbeitsvertrag und einem Berufsausbildungsvertrag!",
-      faQ:"[سوال ۱ برگه تمرین 1.3] تفاوت‌های اصلی قرارداد کار و قرارداد آوسبیلدونگ رو توضیح بده!",
-      deModel:"• Zweck (+1,5): Ausbildungsvertrag = Vermittlung einer Berufsausbildung (BBiG); Arbeitsvertrag = Austausch Arbeitsleistung gegen Entgelt.\n• Vertragsfreiheit & Form (+1,5): Ausbildungsvertrag = stark reduzierte Vertragsfreiheit, Formzwang (laut Padlet Schriftform); Arbeitsvertrag = große Vertragsfreiheit, auch mündlich möglich.\n• Entlohnung (+1,5): Ausbildungsvertrag = Ausbildungsvergütung; Arbeitsvertrag = Lohn / Gehalt.\n• Kündigung & Probezeit (+1,5): Ausbildungsvertrag = Probezeit 1–4 Monate, danach keine ordentliche Kündigung durch Betrieb; Arbeitsvertrag = Probezeit bis 6 Monate, ordentliche Kündigung beidseitig möglich.",
-      faModel:"روی ۴ محور مقایسه کن: هدف (آموزش vs کار)، آزادی و شکل قرارداد (محدود/کتبی vs آزاد/حتی شفاهی)، اسم پول (Vergütung vs Lohn/Gehalt) و Probezeit/فسخ!" },
+      faQ:"[سوال ۱ تمرین 1.3] تفاوت‌های اصلی قرارداد کار و قرارداد آوسبیلدونگ را روی ۴ محور توضیح بده.",
+      deModel:"• Zweck & Gesetz (+1,5): Ausbildungsvertrag = Vermittlung einer Berufsausbildung (BBiG); Arbeitsvertrag = Arbeitsleistung gegen Entgelt (BGB).\n• Vertragsfreiheit & Form (+1,5): Ausbildungsvertrag = stark reduzierte Vertragsfreiheit & Formzwang (Padlet: Schriftform; neu § 11 BBiG auch Textform); Arbeitsvertrag = große Vertragsfreiheit, auch mündlich möglich (+ NachwG).\n• Entlohnung (+1,5): Ausbildungsvertrag = Ausbildungsvergütung; Arbeitsvertrag = Lohn / Gehalt.\n• Probezeit & Kündigung (+1,5): Ausbildungsvertrag = 1–4 Monate zwingend, danach keine ordentliche Kündigung durch Betrieb; Arbeitsvertrag = bis 6 Monate optional, ordentliche Kündigung beidseitig (4 Wochen, ggf. KSchG).",
+      faModel:"روی ۴ محور مقایسه کن: ۱) هدف و قانون ۲) آزادی و شکل قرارداد ۳) اسم پول (Vergütung vs Lohn/Gehalt) ۴) Probezeit و قوانین فسخ." },
     { id:"skop8", tier:1, topic:"1.3 Der Arbeitsvertrag", pts:5,
-      deQ:"[Teste dein Wissen 2a/2b – Padlet 1.3] Was bedeutet es, dass Arbeitsverträge grundsätzlich frei vereinbart werden können, und welche Einschränkungen gelten dabei?",
-      faQ:"[سوال ۲ برگه تمرین 1.3] آزادی قرارداد در Arbeitsvertrag یعنی چی و چه محدودیت‌هایی داره؟",
-      deModel:"• Vertragsfreiheit (+2 Pkt.): Arbeitgeber und Arbeitnehmer dürfen Form (schriftlich/mündlich) und Inhalte des Arbeitsvertrages grundsätzlich frei aushandeln.\n• Einschränkungen (+3 Pkt.): Der Vertrag darf nicht gegen zwingende gesetzliche Mindestregelungen (z. B. ArbZG, BUrlG, JArbSchG, KSchG), geltende Tarifverträge (z. B. TVöD) oder Betriebs-/Dienstvereinbarungen verstoßen (Günstigkeitsprinzip: nur Verbesserungen erlaubt!).",
-      faModel:"آزادی یعنی شکل و محتوا رو آزادانه توافق می‌کنید، ولی محدودیتش اینه که هرگز نمیشه بدتر از قوانین، Tarifvertrag یا Betriebsvereinbarung نوشت!" },
+      deQ:"[Teste dein Wissen 2a/2b – Padlet 1.3] Was bedeutet „Vertragsfreiheit“ beim Arbeitsvertrag, und welche gesetzlichen/kollektiven Grenzen gelten dabei?",
+      faQ:"[سوال ۲ تمرین 1.3] آزادی قرارداد در Arbeitsvertrag یعنی چه و چه محدودیت‌هایی دارد؟",
+      deModel:"• Vertragsfreiheit (+2 Pkt.): Arbeitgeber und Arbeitnehmer können Abschluss, Form (schriftlich/mündlich) und Inhalte grundsätzlich frei vereinbaren.\n• Grenzen (+3 Pkt.): Der Vertrag darf nicht gegen zwingende Gesetze (ArbZG, BUrlG, JArbSchG, KSchG, EFZG, MiLoG), geltende Tarifverträge (z. B. TVöD) oder Betriebs-/Dienstvereinbarungen verstoßen (Günstigkeitsprinzip: nur Verbesserungen, keine Verschlechterungen).",
+      faModel:"آزادی یعنی شکل و شروط را آزادانه توافق می‌کنید، ولی هرگز نمی‌توان بدتر از قوانین کار، Tarifvertrag یا Betriebsvereinbarung نوشت." },
     { id:"skop9", tier:1, topic:"1.3 Der Arbeitsvertrag", pts:5,
-      deQ:"[Teste dein Wissen 2c – Padlet 1.3] Erklären Sie den Unterschied zwischen Einzelarbeitsvertrag und Kollektivarbeitsvertrag (inkl. Günstigkeitsprinzip)!",
-      faQ:"[سوال 2c برگه تمرین 1.3] فرق قرارداد فردی و جمعی (Tarifvertrag) و اصل Günstigkeitsprinzip رو بنویس!",
-      deModel:"• Einzelarbeitsvertrag (+1,5): Individueller Vertrag zwischen einem einzelnen Arbeitnehmer und seinem Arbeitgeber.\n• Kollektivarbeitsvertrag / Tarifvertrag (+2): Wird kollektiv zwischen Gewerkschaften und Arbeitgeberverbänden (oder einzelnen Arbeitgebern) ausgehandelt und legt gemeinsame Arbeitsbedingungen (z. B. TVöD im öffentlichen Dienst) fest.\n• Günstigkeitsprinzip (+1,5): Gesetze → Tarifverträge → Betriebsvereinbarung → Einzelvertrag: Von oben nach unten sind nur Verbesserungen, keine Verschlechterungen zulässig.",
-      faModel:"فردی بین یک کارمند و یک کارفرماست؛ جمعی بین اتحادیه و کارفرمایان (مثل TVöD شهرداری تریر). از بالا به پایین هرم فقط بهتر شدن مجازه!" },
+      deQ:"[Teste dein Wissen 2c – Padlet 1.3] Erklären Sie den Unterschied zwischen Einzelarbeitsvertrag und Kollektivarbeitsvertrag (Tarifvertrag) anhand der Normenpyramide!",
+      faQ:"[سوال 2c تمرین 1.3] تفاوت قرارداد فردی و جمعی (Tarifvertrag) و هرم قوانین کار را توضیح بده.",
+      deModel:"• Einzelarbeitsvertrag (+1,5): Individueller Vertrag zwischen einem Arbeitnehmer und einem Arbeitgeber.\n• Kollektivarbeitsvertrag / Tarifvertrag (+2): Vertrag zwischen Gewerkschaften (z. B. ver.di) und Arbeitgeberverbänden (z. B. VKA → TVöD bei Stadtverwaltung Trier) über gemeinsame Arbeitsbedingungen.\n• Normenpyramide & Günstigkeitsprinzip (+1,5): Gesetze → Tarifverträge → Betriebs-/Dienstvereinbarung → Einzelarbeitsvertrag: Nach unten sind nur Verbesserungen zulässig.",
+      faModel:"فردی میان ۱ کارمند و ۱ کارفرماست؛ جمعی میان اتحادیه و کارفرمایان (مثل TVöD شهرداری تریر). از بالای هرم به پایین فقط بهتر شدن به نفع کارمند مجاز است." },
     { id:"skop10", tier:1, topic:"1.3 Der Arbeitsvertrag", pts:5,
-      deQ:"[Teste dein Wissen 4 – Padlet 1.3] Was sehen die gesetzlichen Mindestregelungen vor a) für die Arbeitszeit, b) für die Pausen und c) für den Urlaub?",
-      faQ:"[سوال ۴ برگه تمرین 1.3] حداقل‌ها و سقف‌های قانونی برای الف) ساعت کار ب) استراحت ج) مرخصی چقدره؟",
-      deModel:"• a) Arbeitszeit (ArbZG, +2 Pkt.): Volljährige max. 48 Stunden pro Woche; täglich max. 8 Stunden (vorübergehend bis max. 10 Stunden bei Ausgleich).\n• b) Pausen (ArbZG, +1,5 Pkt.): Nach mehr als 6 Stunden Arbeit mindestens 30 Minuten Pause (nach > 9 Std. 45 Min.).\n• c) Urlaub (BUrlG, +1,5 Pkt.): Mindestens 24 Werktage pro Jahr (bei 6-Tage-Woche, entspricht 20 Arbeitstagen bei 5-Tage-Woche).",
-      faModel:"الف) حداکثر ۴۸ ساعت در هفته و حداکثر ۱۰ ساعت در روز | ب) بعد از ۶ ساعت حداقل ۳۰ دقیقه استراحت | ج) حداقل ۲۴ Werktag (معادل ۲۰ روز در هفته ۵ روزه)." },
+      deQ:"[Teste dein Wissen 4 – Padlet 1.3] Nennen Sie die gesetzlichen Mindestregelungen (inkl. genauem Gesetz!) für a) Arbeitszeit, b) Pausen, c) Urlaub und d) Krankheit!",
+      faQ:"[سوال ۴ تمرین 1.3 + تطبیق قانون] حداقل‌ها و سقف‌های قانونی را (با نام دقیق قانون!) برای ساعت کار، استراحت، مرخصی و بیماری بنویس.",
+      deModel:"• a) Arbeitszeit (ArbZG, +1,5): Volljährige max. 48 Std./Woche; täglich 8 Std. (vorübergehend bis 10 Std. mit Ausgleich).\n• b) Pausen (ArbZG, +1): Nach > 6 Std. mind. 30 Min. Pause (nach > 9 Std. 45 Min.).\n• c) Urlaub (BUrlG, +1,5): Mind. 24 Werktage (6-Tage-Woche = 20 Arbeitstage bei 5-Tage-Woche).\n• d) Krankheit (EFZG, +1): Bis zu 6 Wochen 100 % Lohnfortzahlung durch den Arbeitgeber.",
+      faModel:"الف) ArbZG: max 48h/هفته و ۸ تا ۱۰ ساعت/روز | ب) ArbZG: بالای ۶ ساعت ۳۰ دقیقه استراحت | ج) BUrlG: ۲۴ Werktag (= ۲۰ روز در هفته ۵ روزه) | د) EFZG: ۶ هفته کامل حقوق بیماری." },
     { id:"skop11", tier:1, topic:"1.3 Der Arbeitsvertrag", pts:5,
-      deQ:"[Teste dein Wissen 5a/5b – Padlet 1.3] Nennen Sie zentrale Pflichten von Arbeitgeber und Arbeitnehmer und erklären Sie den Begriff „Fürsorgepflicht“!",
-      faQ:"[سوال ۵ برگه تمرین 1.3] وظایف کارفرما و کارمند رو بنویس و توضیح بده «Fürsorgepflicht» دقیقاً یعنی چی!",
-      deModel:"• Pflichten Arbeitgeber (+1,5): Lohn/Gehalt zahlen (auch 6 Wochen Lohnfortzahlung bei Krankheit), Urlaub gewähren, Fürsorgepflicht, Arbeitszeugnis ausstellen.\n• Pflichten Arbeitnehmer (+1,5): Vereinbarte Arbeit sorgfältig leisten, betriebliche Regeln beachten, Treuepflicht (keine Schwarzarbeit, Verschwiegenheit, kein Wettbewerb).\n• Fürsorgepflicht (+2): Arbeitgeber muss Sicherheit und Gesundheit am Arbeitsplatz schützen, geeignete Aufenthaltsräume stellen, Arbeitsschutzgesetze einhalten und Mitarbeiter bei Sozialversicherungen anmelden.",
-      faModel:"کارفرما: حقوق (و ۶ هفته بیماری)، مرخصی، گواهی کار و Fürsorgepflicht (ایمنی، سلامت، اتاق استراحت، بیمه اجتماعی). کارمند: انجام دقیق کار و Treuepflicht (بی‌کار سیاه، رازداری، بی‌رقابت)." },
+      deQ:"[Teste dein Wissen 5a/5b – Padlet 1.3] Nennen Sie zentrale Pflichten von Arbeitgeber und Arbeitnehmer im Arbeitsvertrag und erklären Sie „Fürsorgepflicht“ und „Treuepflicht“!",
+      faQ:"[سوال ۵ تمرین 1.3] وظایف اصلی و فرعی کارفرما و کارمند را بنویس و دو مفهوم Fürsorgepflicht و Treuepflicht را توضیح بده.",
+      deModel:"• Arbeitgeber (+2,5): Hauptpflicht = Lohn/Gehalt zahlen (inkl. 6 Wochen EFZG); Urlaub gewähren; Zeugnis ausstellen (§ 109 GewO); Fürsorgepflicht (Sicherheit & Gesundheit am Arbeitsplatz, geeignete Aufenthaltsräume, Arbeitsschutz, Sozialversicherungsanmeldung).\n• Arbeitnehmer (+2,5): Hauptpflicht = vereinbarte Arbeit persönlich & sorgfältig leisten (§§ 611a, 613 BGB); betriebliche Regeln beachten; Treuepflicht (keine Schwarzarbeit, Verschwiegenheit, kein Wettbewerb/keine betriebsschädigenden Handlungen).",
+      faModel:"کارفرما: حقوق، مرخصی، گواهی کار و Fürsorgepflicht (ایمنی، سلامت، اتاق استراحت، بیمه). کارمند: کار شخصی دقیق و Treuepflicht (بی‌کار سیاه، رازداری، بی‌رقابت)." },
     { id:"skop12", tier:2, topic:"1.3 Der Arbeitsvertrag", pts:6,
-      deQ:"[Karikatur-Analyse – Padlet 1.3] Beschreiben und interpretieren Sie die Karikatur „Arbeitsrecht“ von Götz Wiedenroth (Mann mit Lupe vor verwuchertem Gesetzestrauch)!",
-      faQ:"[تحلیل کاریکاتور جزوه 1.3] کاریکاتور گوتس ویدنروت («ARBEITSRECHT» و مرد با ذره‌بین) رو اول توصیف و بعد تفسیر کن!",
-      deModel:"• Beschreibung (+2,5 Pkt.): Links blickt ein Mann mit einer Lupe ratlos auf einen Blumentopf mit der Aufschrift „ARBEITSRECHT“. Aus dem Topf wächst ein extrem dichtes, chaotisch ineinander verschlungenes Geflecht aus Ranken, beschriftet mit Einzelgesetzen (Tarifrecht, Kündigungsrecht, Kündigungsschutz, Urlaubsrecht, Arbeitsvertragsrecht, Betriebsverfassungsrecht).\n• Interpretation (+3,5 Pkt.): Die Karikatur kritisiert die Zersplitterung und Unübersichtlichkeit des deutschen Arbeitsrechts. Es existiert kein einheitliches Arbeitsgesetzbuch; stattdessen herrscht ein „Paragrafendschungel“, den Laien (Arbeitnehmer wie Arbeitgeber) ohne Lupe bzw. Rechtsberatung kaum durchschauen können.",
-      faModel:"۱) توصیف: مردی با ذره‌بین مات‌ومبهوت به گلدون «ARBEITSRECHT» نگاه می‌کنه که شاخه‌های درهم‌پیچیده با اسم قانون‌های مختلف ازش زده بیرون.\n۲) تفسیر: نقد پراکندگی و پیچیدگی شدید قوانین کار آلمان و نبود یک کتاب قانون کار واحد." }
+      deQ:"[Karikatur-Analyse – Padlet 1.3] Beschreiben und interpretieren Sie die Karikatur „ARBEITSRECHT“ von Götz Wiedenroth (Mann mit Lupe vor verwuchertem Strauch)!",
+      faQ:"[تحلیل کاریکاتور جزوه 1.3] کاریکاتور گوتس ویدنروت («ARBEITSRECHT» و مرد با ذره‌بین) را اول توصیف و سپس تفسیر کن.",
+      deModel:"• Beschreibung (+2,5 Pkt.): Ein Mann blickt ratlos mit einer Lupe auf einen Blumentopf mit der Aufschrift „ARBEITSRECHT“. Aus dem Topf wächst ein dichtes, chaotisch verschlungenes Geflecht aus Ranken, beschriftet mit Einzelgesetzen (Tarifrecht, Kündigungsrecht, Kündigungsschutz, Urlaubsrecht, Arbeitsvertragsrecht, Betriebsverfassungsrecht).\n• Interpretation (+3,5 Pkt.): Kritik an der Unübersichtlichkeit und Zersplitterung des deutschen Arbeitsrechts. Es gibt kein einheitliches Arbeitsgesetzbuch; stattdessen herrscht ein schwer durchschaubarer „Paragrafendschungel“ für Laien.",
+      faModel:"۱) توصیف: مردی با ذره‌بین مات به گلدانی با نوشته ARBEITSRECHT نگاه می‌کند که شاخه‌های درهم‌پیچیده با نام قوانین مختلف از آن بیرون زده.\n۲) تفسیر: نقد نبود یک کتاب قانون کار واحد در آلمان و پیچیدگی بیش‌ازحد قوانین پراکنده." },
+    // 4 NEW OPEN QUESTIONS (skop13..skop16) — ANFORDERUNGEN, GESETZESZUORDNUNG & ANWENDUNG VON WISSEN!
+    { id:"skop13", tier:1, topic:"1.1 Ausbildung & Anforderungen", pts:6,
+      deQ:"[KA-Schwerpunkt: Anforderungen an Azubis] Welche Anforderungen stellen Ausbildungsbetriebe heute an Auszubildende? Gliedern Sie Ihre Antwort sinnvoll (z. B. nach Schlüsselqualifikationen & DIHK-Umfrage) und geben Sie ein Beispiel aus der FiSi-Praxis!",
+      faQ:"[سوال مستقیم پیام Herr Gent: الزامات کارآموز] شرکت‌ها امروز چه انتظاراتی از کارآموزها دارند؟ پاسخ را منظم (بر اساس Schlüsselqualifikationen و آمار DIHK) دسته‌بندی کن و یک مثال از کار FiSi بزن.",
+      deModel:"• 4 Kompetenzbereiche (+3 Pkt.):\n  1. Fachkompetenz (grundlegende IT-, Rechen- & Sprachkenntnisse),\n  2. Methodenkompetenz (strukturiertes Arbeiten, Informationsbeschaffung, Dokumentation),\n  3. Sozialkompetenz (Teamfähigkeit, Umgangsformen, kundenorientierte Kommunikation),\n  4. Selbstkompetenz (Leistungsbereitschaft/Motivation, Belastbarkeit, Disziplin, Zuverlässigkeit, Lernbereitschaft).\n• DIHK-Bezug (+1,5 Pkt.): Betriebe vermissen besonders Motivation (63 %), Belastbarkeit (58 %) und Ausdrucksvermögen (57 %); Teamfähigkeit (10 %) ist selten ein Problem.\n• FiSi-Praxisbeispiel (+1,5 Pkt.): Im IT-Helpdesk (z. B. Stadtverwaltung Trier) müssen Azubis täglich viele Anrufe freundlich entgegennehmen, ruhig nachfragen, Probleme logisch eingrenzen und verständlich erklären.",
+      faModel:"جواب عالی در ۳ بخش: ۱) نام بردن ۴ ستون Schlüsselqualifikationen با مثال کلمات کلیدی ۲) اشاره به آمار DIHK (انگیزه ۶۳٪، تاب‌آوری ۵۸٪، بیان ۵۷٪، انضباط ۵۲٪) ۳) مثال واقعی Helpdesk شهرداری تریر (پاسخ‌گویی محترمانه، پرسش هدفمند و توضیح شفاف به کاربر)." },
+    { id:"skop14", tier:1, topic:"1.4 Gesetze: Was regelt was?", pts:6,
+      deQ:"[KA-Schwerpunkt: Welche Gesetze regeln was genau?] Ordnen Sie den folgenden sechs Sachverhalten jeweils das genau zuständige Gesetz (Abkürzung + volle Bezeichnung) und die konkrete Regelung zu:\n1. Probezeit eines Azubis | 2. Pause eines 17-jährigen Azubis bei 7 Std. Arbeit | 3. Mindesturlaub eines 22-jährigen Angestellten | 4. Lohnfortzahlung bei Krankheit | 5. Form einer Kündigung | 6. Dokumentation mündlicher Arbeitsbedingungen.",
+      faQ:"[سوال مستقیم پیام Herr Gent: تطبیق قوانین] برای هر ۶ مورد زیر، قانون دقیق (مخفف و نام کامل) و قاعده عددی/حقوقی آن را بنویس.",
+      deModel:"1. Probezeit Azubi: BBiG (Berufsbildungsgesetz, § 20) → zwingend 1 bis 4 Monate.\n2. Pause 17-Jähriger (7 Std.): JArbSchG (Jugendarbeitsschutzgesetz, § 11) → bei > 6 Std. mind. 60 Min. Pause.\n3. Mindesturlaub 22-Jähriger: BUrlG (Bundesurlaubsgesetz, § 3) → mind. 24 Werktage (bei 6-Tage-Woche = 20 Arbeitstage bei 5-Tage-Woche).\n4. Krankheit: EFZG (Entgeltfortzahlungsgesetz, § 3) → bis zu 6 Wochen 100 % Entgeltfortzahlung durch Arbeitgeber.\n5. Kündigungsform: BGB (§ 623) bzw. BBiG (§ 22 Abs. 3) → zwingend Schriftform (Papier mit eigenhändiger Unterschrift; E-Mail/WhatsApp nichtig).\n6. Mündlicher Arbeitsvertrag: NachwG (Nachweisgesetz, § 2) → Arbeitgeber muss wesentliche Arbeitsbedingungen dokumentieren (seit 2025 in Textform, auf Wunsch Schriftform).",
+      faModel:"هر ۶ مورد دقیقاً با قانون و عددش: ۱) BBiG: ۱–۴ ماه | ۲) JArbSchG: ۶۰ دقیقه | ۳) BUrlG: ۲۴ Werktag (=۲۰ AT) | ۴) EFZG: ۶ هفته | ۵) § 623 BGB / § 22 BBiG: Schriftform کاغذی | ۶) § 2 NachwG: تحویل مستند شروط اصلی." },
+    { id:"skop15", tier:1, topic:"1.4 Gesetze: Was regelt was?", pts:6,
+      deQ:"[Anwendungsfall 1 – Ausbildungsvertrag] Lukas (20, FiSi-Azubi im 2. Lehrjahr) hat zwei Probleme:\na) Sein Ausbilder teilt ihm per WhatsApp mit, er werde wegen schlechter Berufsschulnoten mit 4 Wochen Frist ordentlich gekündigt.\nb) Lukas selbst möchte stattdessen mit 4 Wochen Frist kündigen, um seine FiSi-Ausbildung bei einem besser zahlenden IT-Betrieb fortzusetzen.\nPrüfen Sie a) und b) rechtlich mit Gesetzesbezug!",
+      faQ:"[کیس کاربردی ۱ — قرارداد آوسبیلدونگ] لوکاس ۲۰ ساله سال دوم FiSi دو مشکل دارد: الف) مربی در واتساپ گفته به خاطر نمره بد مدرسه با ۴ هفته مهلت اخراج است. ب) خود لوکاس می‌خواهد با ۴ هفته مهلت فسخ کند تا FiSi را در شرکت پردرآمدتری ادامه دهد. هر دو را با قانون بررسی کن.",
+      deModel:"• Fall a) Kündigung durch Betrieb (+3 Pkt.): Doppelter Verstoß gegen § 22 BBiG → UNWIRKSAM!\n  1. Nach der Probezeit hat der Betrieb KEIN ordentliches Kündigungsrecht (§ 22 Abs. 2 Nr. 1 BBiG) – zulässig ist nur eine fristlose Kündigung aus wichtigem Grund (schlechte Noten allein reichen nicht).\n  2. Formverstoß: Eine Kündigung per WhatsApp ist nichtig (§ 22 Abs. 3 BBiG verlangt zwingend Schriftform auf Papier mit Begründung).\n• Fall b) Kündigung durch Lukas (+3 Pkt.): EBENFALLS UNZULÄSSIG!\n  - Die 4-Wochen-Frist (§ 22 Abs. 2 Nr. 2 BBiG) gilt nur bei Aufgabe der Ausbildung oder Wechsel in einen ANDEREN Beruf.\n  - Für einen Betriebswechsel im selben Beruf (FiSi) benötigt Lukas einen einvernehmlichen Aufhebungsvertrag mit seinem aktuellen Betrieb.",
+      faModel:"الف) اخراج شرکت به ۲ دلیل باطل است: ۱) بعد از Probezeit شرکت اصلاً حق اخراج عادی ۴ هفته‌ای ندارد (فقط فوری با دلیل سنگین) ۲) فسخ در واتساپ باطل است (اجبار Schriftform کاغذی).\nب) فسخ ۴ هفته‌ای لوکاس هم غیرمجاز است چون برای همان رشته FiSi است نه تغییر رشته/انصراف ➔ باید Aufhebungsvertrag بگیرد." },
+    { id:"skop16", tier:1, topic:"1.4 Gesetze: Was regelt was?", pts:6,
+      deQ:"[Anwendungsfall 2 – Arbeitsvertrag] Nach erfolgreicher Abschlussprüfung erhält Silvia ihren ersten Arbeitsvertrag (5-Tage-Woche, tarifgebundener Betrieb mit 30 Tagen Tarifurlaub). Im Einzelvertrag stehen folgende Klauseln:\n1) „Die tägliche Arbeitszeit beträgt dauerhaft 11 Stunden bei 20 Minuten Pause.“\n2) „Der Jahresurlaub beträgt 18 Arbeitstage.“\n3) „Bei Krankheit zahlt der Arbeitgeber maximal 2 Wochen Lohn.“\nPrüfen Sie alle drei Klauseln rechtlich (Gesetz + Rechtsfolge)!",
+      faQ:"[کیس کاربردی ۲ — قرارداد کار] سیلویا بعد از قبولی، قرارداد کارش را (در شرکت دارای Tarifvertrag با ۳۰ روز مرخصی) می‌گیرد. این ۳ بند داخلش نوشته شده: ۱) روزی ۱۱ ساعت کار و ۲۰ دقیقه استراحت ۲) ۱۸ روز مرخصی ۳) حداکثر ۲ هفته حقوق بیماری. هر ۳ بند را با ذکر قانون و نتیجه بررسی کن.",
+      deModel:"• Klausel 1 (+2 Pkt.): Unwirksam – Verstoß gegen das ArbZG (§§ 3, 4): Höchstarbeitszeit max. 8 Std. (vorübergehend bis 10 Std. mit Ausgleich, niemals dauerhaft 11 Std.) und nach > 6 Std. mind. 30 Min. Pause (nach > 9 Std. 45 Min.).\n• Klausel 2 (+2 Pkt.): Unwirksam – Verstoß gegen BUrlG (mind. 20 Arbeitstage bei 5-Tage-Woche), Tarifvertrag und Günstigkeitsprinzip. Es gelten die günstigeren 30 Arbeitstage aus dem Tarifvertrag.\n• Klausel 3 (+2 Pkt.): Unwirksam – Verstoß gegen § 3 EFZG (Anspruch auf bis zu 6 Wochen Lohnfortzahlung).\n• Gesamtwirkung: Nicht der ganze Arbeitsvertrag ist nichtig – nur die rechtswidrigen Klauseln werden durch die zwingenden gesetzlichen bzw. tariflichen Regeln ersetzt.",
+      faModel:"بند ۱: باطل (نقض ArbZG: سقف روزانه ۸ و نهایتاً ۱۰ ساعت؛ استراحت بالای ۶ ساعت حداقل ۳۰ دقیقه و بالای ۹ ساعت ۴۵ دقیقه).\nبند ۲: باطل (نقض BUrlG، تعرفه و Günstigkeitsprinzip ➔ ۳۰ روز تعرفه اجرا می‌شود).\nبند ۳: باطل (نقض EFZG ➔ تا ۶ هفته حقوق بیماری).\nکل قرارداد باطل نمی‌شود، فقط این ۳ بند با قانون/تعرفه جایگزین می‌شوند." }
   ],
 
   FLASHCARDS: [
-    {id:"skfc1", tier:1, de:"DIHK-Umfrage 2019 (Defizite)", fa:"بیشترین و کمترین ضعف دانش‌آموزان", tip:"رتبه ۱: انگیزه و عملکرد (63 %) | رتبه ۲: Belastbarkeit (58 %) | کمترین: کار تیمی (10 %)!"},
+    {id:"skfc1", tier:1, de:"DIHK-Umfrage 2019 (Defizite)", fa:"بیشترین و کمترین ضعف دانش‌آموزان", tip:"بالای ۵۰٪: انگیزه (63%)، تاب‌آوری (58%)، بیان (57%)، انضباط (52%) | کمترین: کار تیمی (10%)."},
     {id:"skfc2", tier:1, de:"5 Vorteile: Ausbildung lohnt sich!", fa:"۵ مزیت کلیدی آوسبیلدونگ", tip:"۱. Schlüsselqualifikationen/ارتقا ۲. تحرک شغلی ۳. بیکاری کمتر ۴. بیکاری طولانی کمتر ۵. فقر کمتر."},
-    {id:"skfc3", tier:1, de:"IAB Arbeitslosenquote (2018)", fa:"آمار بیکاری با و بدون آوسبیلدونگ", tip:"بدون آوسبیلدونگ: 17,4 % | کل جامعه: 5,3 % | با آوسبیلدونگ: فقط 3,0 % (۶ برابر کمتر!)."},
-    {id:"skfc4", tier:1, de:"Relative Einkommensarmut", fa:"تعریف فقر نسبی (iwd 2023)", tip:"کمتر از 60 % درآمد میانه (Median). پرریسک‌ترین گروه: بیکاران (50,7 %)، بعد تک‌والدها (41,0 %)."},
+    {id:"skfc3", tier:1, de:"IAB Arbeitslosenquote (2018)", fa:"آمار بیکاری با و بدون آوسبیلدونگ", tip:"سال ۲۰۱۸: بدون آوسبیلدونگ 17,4 % | کل جامعه 5,3 % | با آوسبیلدونگ فقط 3,0 % (۶ برابر کمتر!)."},
+    {id:"skfc4", tier:1, de:"Relative Einkommensarmut", fa:"تعریف فقر نسبی (iwd 2023)", tip:"کمتر از 60 % درآمد میانه (Median). ترتیب ریسک: بیکاران (50,7 %) > تک‌والدها (41,0 %) > غیراتباع (35,5 %)."},
     {id:"skfc5", tier:1, de:"Duales System (2 Lernorte)", fa:"سیستم دوگانه آوسبیلدونگ", tip:"محل کار (عملی) + مدرسه حرفه‌ای (تئوری/عمومی) + نظارت و امتحان توسط Kammern (IHK / HWK)."},
     {id:"skfc6", tier:1, de:"Aufgaben der Kammern (IHK/HWK)", fa:"وظایف اتاق‌های بازرگانی و اصناف", tip:"۱. نظارت بر آموزش و ثبت قراردادها (Lehrlingsrolle) ۲. آموزش فراشرکتی ۳. برگزاری امتحانات."},
     {id:"skfc7", tier:1, de:"Ausbildender vs. Ausbilder", fa:"شرکت آموزش‌دهنده در برابر مربی", tip:"Ausbildender = شرکت/شهرداری طرف قرارداد | Ausbilder = مربی دارای مدرک AEVO (یا Meister)."},
-    {id:"skfc8", tier:1, de:"BBiG & Ausbildungsordnung", fa:"قانون مادر و مقررات آموزشی", tip:"Ausbildungsordnung شامل ۳ بخشه: Berufsbild + Ausbildungsrahmenplan + شرایط Prüfung."},
-    {id:"skfc9", tier:1, de:"9 Mindestangaben (§ 11 BBiG)", fa:"موارد اجباری قرارداد آوسبیلدونگ", tip:"هدف/برنامه، شروع/مدت، ساعت روزانه، Probezeit، حقوق Vergütung، مرخصی، فسخ، اشاره به Tarifvertrag."},
-    {id:"skfc10", tier:1, de:"Rechte Azubi = Pflichten Betrieb", fa:"قاعده طلایی حقوق و وظایف", tip:"هر حقی که کارآموز داره، دقیقاً وظیفه شرکته (آموزش، ابزار رایگان، Freistellung، گواهی کار، حقوق)."},
-    {id:"skfc11", tier:1, de:"Pflichten des Auszubildenden", fa:"وظایف کارآموز", tip:"یادگیری با دقت، مدرسه، پیروی از دستورات و نظم، مراقبت از ابزار، رازداری (Schweigepflicht)، Berichtsheft."},
-    {id:"skfc12", tier:1, de:"Ausbildungsmittel kostenlos", fa:"وسایل آموزشی رایگان", tip:"وظیفه شرکت (Ausbildender) هست که ابزار و وسایل مورد نیاز آموزش و امتحان رو رایگان بده!"},
-    {id:"skfc13", tier:1, de:"Probezeit im BBiG (§ 20)", fa:"دوره آزمایشی آوسبیلدونگ", tip:"حداقل ۱ ماه، حداکثر ۴ ماه! هر دو طرف کتبی، فوری (fristlos) و بدون دلیل می‌تونن فسخ کنن."},
-    {id:"skfc14", tier:1, de:"Kündigung Betrieb nach Probezeit", fa:"اخراج توسط شرکت بعد از دوره آزمایشی", tip:"شرکت حق اخراج عادی نداره! فقط و فقط فوری با دلیل سنگین (wichtiger Grund، کتبی و با دلیل)."},
-    {id:"skfc15", tier:1, de:"Kündigung Azubi nach Probezeit", fa:"فسخ توسط کارآموز بعد از دوره آزمایشی", tip:"فوری با دلیل سنگین، یا ۴ هفته مهلت فقط برای ترک آموزش یا تغییر رشته (نه عوض کردن شرکت در همون رشته!)."},
-    {id:"skfc16", tier:1, de:"Ende & Wiederholung der Prüfung", fa:"پایان قرارداد و تکرار امتحان", tip:"با قبولی فوری تموم میشه؛ در مردودی به درخواست کارآموز تمدید میشه و امتحان حداکثر ۲ بار قابل تکراره."},
-    {id:"skfc17", tier:1, de:"Erstuntersuchung (JArbSchG)", fa:"معاینه اولیه پزشک برای زیر ۱۸ سال", tip:"برای کارآموز زیر ۱۸ سال، شرکت باید گواهی پزشک Erstuntersuchung رو به IHK تحویل بده."},
-    {id:"skfc18", tier:1, de:"Vertragsfreiheit (Arbeitsvertrag)", fa:"آزادی قرارداد در قرارداد کار", tip:"بسیار زیاد (حتی شفاهی ممکنه!)، ولی محدود به قوانین کار، Tarifvertrag و Betriebsvereinbarung."},
-    {id:"skfc19", tier:1, de:"Normenpyramide & Günstigkeitsprinzip", fa:"هرم قوانین کار و اصل به نفع کارمند", tip:"Gesetze ➔ Tarifverträge ➔ Betriebsvereinbarung ➔ Einzelvertrag | فقط بهتر شدن مجازه، نه بدتر شدن!"},
-    {id:"skfc20", tier:1, de:"ArbZG: Arbeitszeit & Pause", fa:"ساعت کار و استراحت قانونی", tip:"حداکثر ۴۸ ساعت/هفته، ۸ ساعت/روز (استثنا تا ۱۰ ساعت)؛ بعد از بیش از ۶ ساعت ➔ حداقل ۳۰ دقیقه Pause."},
-    {id:"skfc21", tier:1, de:"BUrlG: Gesetzlicher Mindesturlaub", fa:"حداقل مرخصی قانونی", tip:"حداقل ۲۴ Werktage (هفته ۶ روزه) = ۲۰ Arbeitstage در هفته ۵ روزه."},
-    {id:"skfc22", tier:1, de:"Lohnfortzahlung im Krankheitsfall", fa:"پرداخت حقوق در بیماری", tip:"تا ۶ هفته کامل توسط کارفرما؛ بعد از آن Krankengeld از بیمه درمان."},
+    {id:"skfc8", tier:1, de:"BBiG & Ausbildungsordnung", fa:"قانون مادر و مقررات آموزشی", tip:"Ausbildungsordnung شامل ۳ بخش است: Berufsbild + Ausbildungsrahmenplan + شرایط Prüfung."},
+    {id:"skfc9", tier:1, de:"9 Mindestangaben (§ 11 BBiG)", fa:"موارد اجباری قرارداد آوسبیلدونگ", tip:"هدف/برنامه، شروع/مدت، مکان خارجی، ساعت روزانه، Probezeit، حقوق Vergütung، مرخصی، فسخ، اشاره به Tarifvertrag."},
+    {id:"skfc10", tier:1, de:"Rechte Azubi = Pflichten Betrieb", fa:"قاعده آینه‌ای حقوق و وظایف", tip:"هر حقی که کارآموز دارد، دقیقاً وظیفه شرکت است (آموزش، ابزار رایگان، Freistellung، کار مرتبط، گواهی، حقوق)."},
+    {id:"skfc11", tier:1, de:"Pflichten des Auszubildenden (§ 13)", fa:"وظایف کارآموز", tip:"یادگیری با دقت، مدرسه، پیروی از دستورات و نظم، مراقبت از ابزار، رازداری (Schweigepflicht)، Berichtsheft."},
+    {id:"skfc12", tier:1, de:"Ausbildungsmittel kostenlos", fa:"وسایل آموزشی رایگان", tip:"وظیفه شرکت (Ausbildender، § 14 BBiG) است که ابزار و وسایل مورد نیاز آموزش و امتحان را رایگان بدهد."},
+    {id:"skfc13", tier:1, de:"Probezeit im BBiG (§ 20)", fa:"دوره آزمایشی آوسبیلدونگ", tip:"اجباری ۱ تا ۴ ماه! هر دو طرف کتبی، فوری (fristlos) و بدون دلیل می‌توانند فسخ کنند."},
+    {id:"skfc14", tier:1, de:"Kündigung Betrieb nach Probezeit", fa:"اخراج توسط شرکت بعد از دوره آزمایشی", tip:"شرکت حق اخراج عادی ندارد! فقط و فقط فوری با دلیل سنگین (wichtiger Grund، کتبی و با دلیل)."},
+    {id:"skfc15", tier:1, de:"Kündigung Azubi nach Probezeit", fa:"فسخ توسط کارآموز بعد از دوره آزمایشی", tip:"فوری با دلیل سنگین، یا ۴ هفته مهلت فقط برای ترک آموزش یا تغییر رشته (تعویض شرکت در همان رشته = Aufhebungsvertrag)."},
+    {id:"skfc16", tier:1, de:"Ende & Wiederholung der Prüfung", fa:"پایان قرارداد و تکرار امتحان", tip:"با قبولی فوری تمام می‌شود؛ در مردودی به درخواست کارآموز تمدید می‌شود و امتحان حداکثر ۲ بار قابل تکرار است."},
+    {id:"skfc17", tier:1, de:"Erstuntersuchung (§ 32 JArbSchG)", fa:"معاینه اولیه پزشک برای زیر ۱۸ سال", tip:"برای کارآموز زیر ۱۸ سال، شرکت باید گواهی پزشک Erstuntersuchung را به IHK تحویل دهد."},
+    {id:"skfc18", tier:1, de:"Vertragsfreiheit (Arbeitsvertrag)", fa:"آزادی قرارداد در قرارداد کار", tip:"بسیار زیاد (حتی شفاهی معتبر است!)، اما محدود به قوانین کار، Tarifvertrag و Betriebsvereinbarung."},
+    {id:"skfc19", tier:1, de:"Normenpyramide & Günstigkeitsprinzip", fa:"هرم قوانین کار و اصل به نفع کارمند", tip:"Gesetze ➔ Tarifverträge ➔ Betriebsvereinbarung ➔ Einzelvertrag | فقط بهتر شدن مجاز است، نه بدتر شدن!"},
+    {id:"skfc20", tier:1, de:"ArbZG: Arbeitszeit & Pause", fa:"ساعت کار و استراحت قانونی بزرگسالان", tip:"حداکثر ۴۸ ساعت/هفته، ۸ ساعت/روز (تا ۱۰ ساعت با جبران)؛ بالای ۶ ساعت ➔ ۳۰ دقیقه، بالای ۹ ساعت ➔ ۴۵ دقیقه."},
+    {id:"skfc21", tier:1, de:"BUrlG: Gesetzlicher Mindesturlaub", fa:"حداقل مرخصی قانونی بزرگسالان", tip:"حداقل ۲۴ Werktage (هفته ۶ روزه) = ۲۰ Arbeitstage در هفته ۵ روزه."},
+    {id:"skfc22", tier:1, de:"Lohnfortzahlung (§ 3 EFZG)", fa:"پرداخت حقوق در بیماری", tip:"تا ۶ هفته ۱۰۰٪ توسط کارفرما؛ از هفته هفتم به بعد Krankengeld از بیمه درمان."},
     {id:"skfc23", tier:1, de:"Fürsorgepflicht vs. Treuepflicht", fa:"مراقبت کارفرما در برابر وفاداری کارمند", tip:"کارفرما = ایمنی، سلامت، اتاق استراحت، بیمه | کارمند = بی‌کار سیاه، رازداری، بی‌رقابت."},
     {id:"skfc24", tier:1, de:"4 Unterlagen vor Arbeitsbeginn", fa:"۴ مدرک قبل از شروع کار", tip:"۱. Arbeitszeugnis ۲. Steuer-ID ۳. Sozialversicherungsnachweis ۴. Urlaubsnachweis کارفرمای قبلی."},
-    {id:"skfc25", tier:2, de:"Einzel- vs. Kollektivarbeitsvertrag", fa:"قرارداد فردی در برابر جمعی (تعرفه‌ای)", tip:"Einzel = کارمند+کارفرما | Tarifvertrag = اتحادیه (ver.di) + کارفرمایان (مثل TVöD شهرداری تریر)."}
+    {id:"skfc25", tier:2, de:"Einzel- vs. Kollektivarbeitsvertrag", fa:"قرارداد فردی در برابر جمعی (تعرفه‌ای)", tip:"Einzel = کارمند+کارفرما | Tarifvertrag (TVG) = اتحادیه (ver.di) + کارفرمایان (مثل TVöD شهرداری تریر)."},
+    // 5 NEW Flashcards (skfc26..skfc30)
+    {id:"skfc26", tier:1, de:"4 Säulen Schlüsselqualifikationen", fa:"۴ ستون الزامات کارآموز (Anforderungen)", tip:"Fach- (تخصصی)، Methoden- (حل مسئله)، Sozial- (کار تیمی و ارتباط)، Selbstkompetenz (انگیزه، انضباط، قابلیت اعتماد)."},
+    {id:"skfc27", tier:1, de:"Nachweisgesetz (§ 2 NachwG – 2025)", fa:"الزام مستندسازی شروط قرارداد کار", tip:"قرارداد کار شفاهی معتبر است، اما کارفرما باید شروط اصلی را مستند (از ۲۰۲۵ Textform یا به درخواست کارمند Schriftform) تحویل دهد."},
+    {id:"skfc28", tier:1, de:"Schriftform (§ 623 BGB / § 22 BBiG)", fa:"شکل اجباری کاغذی برای فسخ", tip:"هر فسخ قرارداد کار یا آوسبیلدونگ باید روی کاغذ با امضای دستی باشد؛ ایمیل، PDF و واتساپ کاملاً باطل‌اند!"},
+    {id:"skfc29", tier:1, de:"Haupt- vs. Nebenpflichten (§ 611a/613 BGB)", fa:"وظایف اصلی در برابر فرعی قرارداد کار", tip:"اصلی = انجام شخصی کار (§ 613) در برابر پرداخت حقوق (§ 611a) | فرعی = Treuepflicht و Fürsorgepflicht."},
+    {id:"skfc30", tier:1, de:"Zulassung Abschlussprüfung (§ 43 BBiG)", fa:"۳ شرط ورود به امتحان نهایی IHK", tip:"۱) طی کردن مدت آموزش ۲) شرکت در میان‌دوره/AP1 ۳) نوشتن منظم Berichtsheft!"}
   ],
 
-  // Course-specific Infinite Question Generator (100% Bug-Free, Guaranteed 4 Unique Options!)
+  // Course-specific Infinite Question Generator (5 Serious Generators, Guaranteed 4 Unique Balanced Options!)
   generateQuestion: function(mode) {
     const pick = arr => arr[Math.floor(Math.random() * arr.length)];
     const shuffle = a => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
     const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
+    // 1. NEW: Gesetzeszuordnung (Welche Gesetze regeln was genau?)
+    const genGesetzZuordnung = () => {
+      const bank = [
+        { s:"Mindestangaben im Berufsausbildungsvertrag, Probezeit (1–4 Monate) und Kündigung des Azubis", g:"BBiG (Berufsbildungsgesetz)", fa:"بندهای اجباری قرارداد، دوره آزمایشی ۱–۴ ماه و فسخ آوسبیلدونگ" },
+        { s:"Höchstarbeitszeit von 40 Std./Woche, 60 Min. Pause (> 6 Std.) und Erstuntersuchung für 16-jährige Azubis", g:"JArbSchG (Jugendarbeitsschutzgesetz)", fa:"حداکثر ۴۰ ساعت/هفته، ۶۰ دقیقه استراحت و معاینه پزشکی اولیه برای کارآموز ۱۶ ساله" },
+        { s:"Höchstarbeitszeit (max. 48 Std./Woche, 8–10 Std./Tag) und Pausen (30/45 Min.) für volljährige Arbeitnehmer", g:"ArbZG (Arbeitszeitgesetz)", fa:"سقف ۴۸ ساعت/هفته، روزانه ۸–۱۰ ساعت و استراحت ۳۰/۴۵ دقیقه‌ای بزرگسالان" },
+        { s:"Gesetzlicher Mindesturlaub von mindestens 24 Werktagen (bei 6-Tage-Woche = 20 Arbeitstage) für Volljährige", g:"BUrlG (Bundesurlaubsgesetz)", fa:"حداقل مرخصی سالانه ۲۴ Werktag (= ۲۰ روز کاری در هفته ۵ روزه) برای بزرگسالان" },
+        { s:"Anspruch auf 100 % Entgeltfortzahlung durch den Arbeitgeber für bis zu 6 Wochen im Krankheitsfall", g:"EFZG (Entgeltfortzahlungsgesetz)", fa:"دریافت ۱۰۰٪ حقوق بیماری از کارفرما تا حداکثر ۶ هفته" },
+        { s:"Verpflichtung des Arbeitgebers zur Dokumentation der wesentlichen Bedingungen eines (auch mündlichen) Arbeitsvertrags", g:"NachwG (Nachweisgesetz)", fa:"الزام کارفرما به تحویل مستند شروط اصلی قرارداد کار (حتی وقتی قرارداد شفاهی بسته شده)" },
+        { s:"Grundkündigungsfrist im Arbeitsvertrag (4 Wochen zum 15./Monatsende) und zwingende Schriftform jeder Kündigung", g:"BGB (§§ 622, 623 Bürgerliches Gesetzbuch)", fa:"مهلت پایه ۴ هفته و الزام کاغذی (Schriftform) برای هر فسخ قرارداد کار" },
+        { s:"Allgemeiner Kündigungsschutz (> 10 Vollzeit-MA, > 6 Monate Zugehörigkeit) und 3-Wochen-Klagefrist beim Arbeitsgericht", g:"KSchG (Kündigungsschutzgesetz)", fa:"حمایت عمومی اخراج (بالای ۱۰ نفر و ۶ ماه) و مهلت شکایت ۳ هفته‌ای به دادگاه کار" },
+        { s:"Aushandlung und Wirkung von Tarifverträgen (z. B. TVöD) zwischen Gewerkschaften und Arbeitgeberverbänden", g:"TVG (Tarifvertragsgesetz)", fa:"مذاکره و اعتبار قراردادهای تعرفه‌ای (مثل TVöD) بین اتحادیه‌ها و کارفرمایان" },
+        { s:"Wahl und Mitbestimmungsrechte des Personalrats bei der Stadtverwaltung Trier (öffentlicher Dienst RLP)", g:"LPersVG RLP (Landespersonalvertretungsgesetz)", fa:"انتخاب و اختیارات Personalrat در شهرداری تریر (بخش دولتی راینلاند-فالتس)" },
+        { s:"Wahl und Mitbestimmungsrechte des Betriebsrats in privaten Unternehmen ab 5 wahlberechtigten Arbeitnehmern", g:"BetrVG (Betriebsverfassungsgesetz)", fa:"انتخاب و اختیارات Betriebsrat در شرکت‌های خصوصی از ۵ کارمند واجد شرایط" },
+        { s:"Anspruch eines regulären Arbeitnehmers auf Ausstellung eines schriftlichen Arbeitszeugnisses bei Beendigung", g:"GewO (§ 109 Gewerbeordnung)", fa:"حق کارمند رسمی برای دریافت گواهی کار مکتوب (Arbeitszeugnis) هنگام پایان کار" }
+      ];
+      const it = pick(bank);
+      const distractors = shuffle(bank.filter(x => x.g !== it.g)).slice(0, 3);
+      const opts = shuffle([it, ...distractors]).map(x => ({ de:x.g, fa:`قانون: ${x.g.split(" ")[0]}` }));
+      return {
+        id:"inf_sk_"+Math.random().toString(36).slice(2,9), topic:"1.4 Gesetze: Was regelt was?",
+        deQ:`[Gesetzeszuordnung KA] Welches Gesetz regelt genau folgenden Sachverhalt: „${it.s}“?`,
+        faQ:`[تطبیق قانون — سبک KA] کدام قانون دقیقاً این موضوع را تنظیم می‌کند؟ «${it.fa}»`,
+        options:opts, ans:opts.findIndex(o => o.de === it.g),
+        deExp:`Zuständiges Gesetz: ${it.g}.`,
+        faExp:`این مورد دقیقاً توسط قانون <strong>${it.g}</strong> تنظیم شده است.`,
+        trapNote:"کلیدواژه اصلی جمله را ببین: زیر ۱۸ سال = JArbSchG | آوسبیلدونگ = BBiG | ۶ هفته بیماری = EFZG | ۲۴ Werktag = BUrlG | مهلت/شکل فسخ کار = BGB | حمایت اخراج = KSchG!",
+        hook:"هر قانون یک کار دقیق دارد — این ۱۲ مخفف را از روی جدول خلاصه شب امتحان مرور کن!"
+      };
+    };
+
     const genKuendigung = () => {
       const cases = [
-        { txt:"Ein Azubi im 2. Monat der 4-monatigen Probezeit kündigt schriftlich fristlos ohne Angabe von Gründen.", fa:"کارآموز در ماه ۲ از Probezeit چهارماهه کتبی، فوری و بی‌دلیل فسخ کرده.", k:"ok",
-          why:"در طول دوره آزمایشی (۱ تا ۴ ماه) هر دو طرف می‌تونن کتبی، فوری و بدون ذکر دلیل فسخ کنن (§ 22 Abs. 1 BBiG)!" },
-        { txt:"Ein Ausbildungsbetrieb vereinbart im Ausbildungsvertrag eine Probezeit von 6 Monaten.", fa:"یک شرکت در قرارداد آوسبیلدونگ دوره آزمایشی ۶ ماهه نوشته.", k:"bad",
-          why:"غیرقانونی! طبق § 20 BBiG دوره آزمایشی آوسبیلدونگ حداکثر ۴ ماهه (۶ ماه فقط مال قرارداد کار عادیه)!" },
+        { txt:"Ein Azubi im 2. Monat seiner 4-monatigen Probezeit kündigt schriftlich fristlos ohne Angabe von Gründen.", fa:"کارآموز در ماه ۲ از Probezeit چهارماهه کتبی، فوری و بی‌دلیل فسخ کرده.", k:"ok",
+          why:"در طول دوره آزمایشی (۱ تا ۴ ماه) هر دو طرف می‌توانند کتبی، فوری و بدون ذکر دلیل فسخ کنند (§ 22 Abs. 1 BBiG)." },
+        { txt:"Ein Ausbildungsbetrieb vereinbart im Ausbildungsvertrag eine Probezeit von 6 Monaten mit 2 Wochen Kündigungsfrist.", fa:"شرکت در قرارداد آوسبیلدونگ دوره آزمایشی ۶ ماهه با مهلت ۲ هفته نوشته.", k:"bad",
+          why:"غیرقانونی! طبق § 20 BBiG دوره آزمایشی آوسبیلدونگ حداکثر ۴ ماه و فسخش فوری است (۶ ماه و ۲ هفته فقط مال قرارداد کار عادی است)." },
         { txt:"Ein Betrieb kündigt einem Azubi im 2. Lehrjahr (nach der Probezeit) ordentlich mit 4 Wochen Frist wegen Auftragsmangels.", fa:"شرکت در سال دوم (بعد از Probezeit) کارآموز را به خاطر کمبود سفارش با ۴ هفته مهلت اخراج عادی کرده.", k:"bad",
-          why:"نامعتبر! بعد از Probezeit شرکت اصلاً حق اخراج عادی نداره — فقط فوری با دلیل بسیار سنگین (wichtiger Grund)!" },
-        { txt:"Ein Azubi im 2. Lehrjahr kündigt schriftlich mit 4 Wochen Frist und Begründung, weil er die FiSi-Ausbildung abbricht und stattdessen Bäcker lernen möchte.", fa:"کارآموز سال دوم کتبی، با دلیل و ۴ هفته مهلت فسخ داده چون می‌خواد رشته‌شو عوض کنه و نانوا بشه.", k:"ok",
-          why:"کاملاً معتبر! طبق § 22 Abs. 2 Nr. 2 BBiG کارآموز می‌تونه برای ترک آموزش یا تغییر رشته با ۴ هفته مهلت (کتبی و با دلیل) فسخ کنه." },
-        { txt:"Ein Azubi im 2. Lehrjahr kündigt mit 4 Wochen Frist, um genau dieselbe FiSi-Ausbildung bei einem besser zahlenden Betrieb fortzusetzen.", fa:"کارآموز سال دوم با ۴ هفته مهلت فسخ داده که دقیقاً همین رشته FiSi رو تو یه شرکت پردرآمدتر ادامه بده.", k:"bad",
-          why:"تله معروف IHK! فسخ ۴ هفته‌ای فقط برای انصراف یا تغییر رشته‌ست، نه عوض کردن شرکت در همون رشته (باید Aufhebungsvertrag بگیره)!" },
-        { txt:"Ein Azubi kündigt nach der Probezeit wegen Berufswechsels nur mündlich per Sprachnachricht auf WhatsApp.", fa:"کارآموز بعد از Probezeit فقط شفاهی با ویس واتساپ فسخ داده.", k:"bad",
-          why:"نامعتبر! هر فسخی طبق § 22 Abs. 3 BBiG اجباراً باید کتبی روی کاغذ با امضای دستی (Schriftform) باشه!" }
+          why:"نامعتبر! بعد از Probezeit شرکت اصلاً حق اخراج عادی ندارد — فقط فوری با دلیل بسیار سنگین (wichtiger Grund)." },
+        { txt:"Ein Azubi im 2. Lehrjahr kündigt schriftlich mit 4 Wochen Frist und Begründung, weil er die FiSi-Ausbildung abbricht und stattdessen Industriekaufmann lernen möchte.", fa:"کارآموز سال دوم کتبی، با دلیل و ۴ هفته مهلت فسخ داده چون می‌خواهد رشته‌اش را عوض کند.", k:"ok",
+          why:"کاملاً معتبر! طبق § 22 Abs. 2 Nr. 2 BBiG کارآموز می‌تواند برای ترک آموزش یا تغییر به یک رشته دیگر با ۴ هفته مهلت (کتبی و با دلیل) فسخ کند." },
+        { txt:"Ein Azubi im 2. Lehrjahr kündigt mit 4 Wochen Frist, um genau dieselbe FiSi-Ausbildung bei einem besser zahlenden Betrieb fortzusetzen.", fa:"کارآموز سال دوم با ۴ هفته مهلت فسخ داده که دقیقاً همین رشته FiSi را در شرکت دیگری ادامه دهد.", k:"bad",
+          why:"تله معروف IHK! فسخ ۴ هفته‌ای فقط برای انصراف یا تغییر رشته است، نه تعویض شرکت در همان رشته (باید Aufhebungsvertrag بگیرد)." },
+        { txt:"Ein Azubi kündigt nach der Probezeit wegen Berufswechsels per E-Mail mit unterschriebenem PDF-Anhang.", fa:"کارآموز بعد از Probezeit برای تغییر رشته، فسخ را با ایمیل و فایل PDF امضاشده فرستاده.", k:"bad",
+          why:"نامعتبر! هر فسخی طبق § 22 Abs. 3 BBiG (و § 623 BGB) اجباراً باید در <strong>Schriftform کاغذی با امضای دستی</strong> باشد؛ ایمیل و PDF باطل‌اند!" }
       ];
       const c = pick(cases);
       const pool = [
-        {k:"ok", de:"Rechtlich ZULÄSSIG und wirksam gemäß §§ 20–22 BBiG.", fa:"از نظر قانون BBiG کاملاً مجاز و معتبر است."},
-        {k:"bad", de:"Rechtlich UNZULÄSSIG bzw. unwirksam (Verstoß gegen das BBiG).", fa:"از نظر قانون BBiG غیرمجاز یا نامعتبر است."},
-        {k:"ihk", de:"Schwebend unwirksam, bis der Klassenlehrer der Berufsschule zustimmt.", fa:"معلق است تا زمانی که معلم مدرسه تایید کند."},
-        {k:"arb", de:"Es gelten hier automatisch die Kündigungsfristen des HGB (§ 622) statt des BBiG.", fa:"خودکار مهلت‌های HGB به جای BBiG اجرا می‌شود."}
+        {k:"ok", de:"Rechtlich zulässig und wirksam gemäß §§ 20–22 BBiG.", fa:"از نظر §§ 20–22 BBiG کاملاً مجاز و معتبر است."},
+        {k:"bad", de:"Rechtlich unzulässig bzw. unwirksam wegen Verstoßes gegen das BBiG.", fa:"به دلیل نقض مقررات اجباری BBiG غیرمجاز یا باطل است."},
+        {k:"ihk", de:"Zunächst schwebend unwirksam; wird erst durch schriftliche Genehmigung der IHK wirksam.", fa:"فعلاً معلق است و فقط با تایید کتبی IHK معتبر می‌شود."},
+        {k:"arb", de:"Es gelten hier vorrangig die ordentlichen Kündigungsfristen des § 622 BGB statt des BBiG.", fa:"مهلت‌های عادی قرارداد کار (§ 622 BGB) جایگزین BBiG می‌شوند."}
       ];
       const sh = shuffle(pool);
       return {
         id:"inf_sk_"+Math.random().toString(36).slice(2,9), topic:"1.2 Probezeit & Kündigung (BBiG)",
         deQ:`[Prüfungsfall BBiG] Beurteilen Sie die Rechtslage: „${c.txt}“`,
-        faQ:`[پرونده واقعی امتحان SK WiL] وضعیت قانونی این مورد چیه؟ «${c.fa}»`,
+        faQ:`[پرونده واقعی BBiG] وضعیت قانونی این مورد چیست؟ «${c.fa}»`,
         options:sh.map(x=>({de:x.de,fa:x.fa})), ans:sh.findIndex(x=>x.k===c.k),
-        deExp:c.k==="ok"?"Dieser Vorgang entspricht den Vorschriften der §§ 20–22 BBiG.":"Hier liegt ein klarer Verstoß gegen die zwingenden Schutzvorschriften der §§ 20–22 BBiG vor.",
-        faExp:c.why, trapNote:"همیشه ۳ چیز رو چک کن: ۱) داخل Probezeit (۱–۴ ماه) هست یا بعدش؟ ۲) کی فسخ کرده (شرکت یا کارآموز)؟ ۳) کتبی روی کاغذ و با دلیل هست یا نه؟",
-        hook:"Probezeit ۱–۴ ماه | بعدش شرکت فقط دلیل سنگین | کارآموز ۴ هفته فقط انصراف/تغییر رشته | همیشه Schriftform!"
+        deExp:c.k==="ok"?"Dieser Vorgang entspricht vollständig den Vorschriften der §§ 20–22 BBiG.":"Hier liegt ein direkter Verstoß gegen zwingende Vorschriften der §§ 20–22 BBiG vor.",
+        faExp:c.why, trapNote:"همیشه ۳ چیز را چک کن: ۱) داخل Probezeit (۱–۴ ماه) است یا بعدش؟ ۲) کی فسخ کرده و با چه دلیلی؟ ۳) آیا روی کاغذ با امضای دستی (Schriftform) بوده؟",
+        hook:"Probezeit ۱–۴ ماه | بعدش شرکت فقط دلیل سنگین | کارآموز ۴ هفته فقط انصراف/تغییر رشته | همیشه Schriftform کاغذی!"
       };
     };
 
@@ -822,73 +1230,79 @@ window.COURSES.push({
       const opts = vals.map(v => ({ de:`${v} Arbeitstage Urlaub pro Jahr`, fa:`${v} روز کاری مرخصی در سال` }));
       return {
         id:"inf_sk_"+Math.random().toString(36).slice(2,9), topic:"1.3 Normenpyramide & Günstigkeitsprinzip",
-        deQ:`[Fall Günstigkeitsprinzip] Für eine 5-Tage-Woche gelten: Gesetz = 20 Arbeitstage Urlaub, Tarifvertrag = ${tarif} Tage, Einzelarbeitsvertrag = ${einz} Tage. Wie viele Urlaubstage stehen dem Arbeitnehmer rechtlich zu?`,
-        faQ:`[محاسبه هرم قوانین کار] در هفته ۵ روزه: قانون ۲۰ روز، Tarifvertrag برابر ${tarif} روز و قرارداد فردی ${einz} روز مرخصی نوشته. قانوناً چند روز به کارمند می‌رسه؟`,
+        deQ:`[Fall Günstigkeitsprinzip] Für eine 5-Tage-Woche gelten: BUrlG = 20 Arbeitstage Urlaub, Tarifvertrag = ${tarif} Tage, Einzelarbeitsvertrag = ${einz} Tage. Wie viele Urlaubstage stehen dem Arbeitnehmer rechtlich zu?`,
+        faQ:`[هرم قوانین کار] در هفته ۵ روزه: قانون ۲۰ روز، Tarifvertrag برابر ${tarif} روز و قرارداد فردی ${einz} روز مرخصی نوشته. قانوناً چند روز به کارمند می‌رسد؟`,
         options:opts, ans:vals.indexOf(corr),
-        deExp:`Günstigkeitsprinzip (nur Verbesserungen, keine Verschlechterungen!): Zwischen Tarifvertrag (${tarif}) und Einzelvertrag (${einz}) gilt die für den Arbeitnehmer günstigere Regelung = ${corr} Tage.`,
+        deExp:`Günstigkeitsprinzip (nur Verbesserungen, keine Verschlechterungen): Zwischen Tarifvertrag (${tarif}) und Einzelvertrag (${einz}) gilt die für den Arbeitnehmer günstigere Regelung = ${corr} Arbeitstage.`,
         faExp: isBetter
-          ? `چون قرارداد فردی (${einz} روز) از تعرفه (${tarif} روز) <strong>بهتره</strong>، دقیقاً همون ${einz} روز اجرا میشه!`
-          : `چون قرارداد فردی (${einz} روز) از تعرفه (${tarif} روز) <strong>بدتره</strong>، اون بند باطل میشه و همون ${tarif} روزِ Tarifvertrag اجرا میشه!`,
-        trapNote:"هرگز میانگین نگیر و هرگز عدد بدتر از قانون یا تعرفه رو انتخاب نکن!",
-        hook:"Günstigkeitsprinzip = همیشه بالاترین/بهترین عدد به نفع کارمند برنده میشه!"
+          ? `چون قرارداد فردی (${einz} روز) از تعرفه (${tarif} روز) <strong>بهتر است</strong>، همان ${einz} روز اجرا می‌شود.`
+          : `چون قرارداد فردی (${einz} روز) از تعرفه (${tarif} روز) <strong>بدتر است</strong>، آن بند باطل می‌شود و همان ${tarif} روز تعرفه اجرا می‌شود.`,
+        trapNote:"هرگز میانگین نگیر و هرگز به ۲۰ روز حداقل قانون قناعت نکن وقتی تعرفه بهتر (${tarif} روز) حاکم است!",
+        hook:"Günstigkeitsprinzip = همیشه بهترین عدد به نفع کارمند برنده می‌شود!"
       };
     };
 
     const genArbZG = () => {
-      const hrs = pick([5.5, 6.5, 7.5, 8, 9.5]);
-      const need = hrs <= 6 ? 0 : (hrs <= 9 ? 30 : 45);
+      const isMinor = Math.random() < 0.4;
+      const age = isMinor ? pick([16, 17]) : pick([19, 24, 30]);
+      const hrs = isMinor ? pick([5, 7]) : pick([5.5, 7.5, 9.5]);
+      const need = isMinor ? (hrs > 6 ? 60 : 30) : (hrs <= 6 ? 0 : (hrs <= 9 ? 30 : 45));
       const pool = [
-        {n:0, de:"0 Minuten gesetzliche Pflichtpause (erst ab mehr als 6 Stunden Arbeitszeit vorgeschrieben)", fa:"۰ دقیقه اجبار قانونی (استراحت اجباری از بیش از ۶ ساعت شروع می‌شود)"},
-        {n:30, de:"Mindestens 30 Minuten gesetzliche Ruhepause (§ 4 ArbZG)", fa:"حداقل ۳۰ دقیقه استراحت قانونی"},
-        {n:45, de:"Mindestens 45 Minuten gesetzliche Ruhepause (§ 4 ArbZG bei > 9 Std.)", fa:"حداقل ۴۵ دقیقه استراحت قانونی (برای بالای ۹ ساعت)"},
-        {n:60, de:"Mindestens 60 Minuten gesetzliche Ruhepause (wie im JArbSchG)", fa:"حداقل ۶۰ دقیقه استراحت قانونی (این مال زیر ۱۸ سال است!)"}
+        {n:0, de:"0 Minuten gesetzliche Pflichtpause", fa:"۰ دقیقه اجبار قانونی استراحت"},
+        {n:30, de:"Mindestens 30 Minuten gesetzliche Ruhepause", fa:"حداقل ۳۰ دقیقه استراحت قانونی"},
+        {n:45, de:"Mindestens 45 Minuten gesetzliche Ruhepause", fa:"حداقل ۴۵ دقیقه استراحت قانونی"},
+        {n:60, de:"Mindestens 60 Minuten gesetzliche Ruhepause", fa:"حداقل ۶۰ دقیقه استراحت قانونی"}
       ];
       const sh = shuffle(pool);
       return {
-        id:"inf_sk_"+Math.random().toString(36).slice(2,9), topic:"1.3 Arbeitszeit & Pausen (ArbZG)",
-        deQ:`[ArbZG-Rechnen] Ein volljähriger IT-Mitarbeiter arbeitet heute exakt ${String(hrs).replace(".",",")} Stunden. Wie viel gesetzliche Pause muss ihm der Arbeitgeber mindestens gewähren?`,
-        faQ:`[محاسبه قانون کار] یک کارمند بالغ IT امروز دقیقاً ${String(hrs).replace(".",",")} ساعت کار می‌کنه. حداقل چند دقیقه استراحت قانونی باید داشته باشه؟`,
+        id:"inf_sk_"+Math.random().toString(36).slice(2,9), topic:"ArbZG vs. JArbSchG (Pausen)",
+        deQ:`[Pausen-Check] Ein ${age}-jähriger Beschäftigter arbeitet heute exakt ${String(hrs).replace(".",",")} Stunden. Wie viel gesetzliche Pause muss mindestens gewährt werden?`,
+        faQ:`[محاسبه استراحت قانونی] فردی ${age} ساله امروز دقیقاً ${String(hrs).replace(".",",")} ساعت کار می‌کند. حداقل چند دقیقه استراحت قانونی اجباری است؟`,
         options:sh.map(x=>({de:x.de,fa:x.fa})), ans:sh.findIndex(x=>x.n===need),
-        deExp:`§ 4 ArbZG: Bis 6 Std. = 0 Min., über 6 bis 9 Std. = mind. 30 Min., über 9 Std. = mind. 45 Min. Pause.`,
-        faExp:`برای ${String(hrs).replace(".",",")} ساعت کارِ کارمند بالغ، حداقل استراحت قانونی برابر <strong>${need} دقیقه</strong> هست!`,
-        trapNote:"مرز قانونی بزرگسالان (ArbZG): تا ۶ ساعت = ۰ | بالای ۶ تا ۹ ساعت = ۳۰ دقیقه | بالای ۹ ساعت = ۴۵ دقیقه! (۶۰ دقیقه فقط مال زیر ۱۸ سال در JArbSchG هست).",
-        hook:"ArbZG (بالای ۱۸): تا ۶h=۰ | >۶ تا ۹h=۳۰ دقیقه | >۹h=۴۵ دقیقه!"
+        deExp: isMinor
+          ? `§ 11 JArbSchG (< 18 Jahre): > 4,5–6 Std. = 30 Min., > 6 Std. = 60 Min. Pause → hier ${need} Min.!`
+          : `§ 4 ArbZG (≥ 18 Jahre): bis 6 Std. = 0 Min., > 6–9 Std. = 30 Min., > 9 Std. = 45 Min. Pause → hier ${need} Min.!`,
+        faExp:`اول سن را چک کن (${age} سال ➔ ${isMinor ? "قانون جوانان JArbSchG" : "قانون بزرگسالان ArbZG"})! برای ${String(hrs).replace(".",",")} ساعت کار دقیقاً <strong>${need} دقیقه</strong> استراحت لازم است.`,
+        trapNote:"بزرگ‌ترین تله: برای بالای ۶ ساعت، بزرگسالان ۳۰ دقیقه ولی زیر ۱۸ سال ۶۰ دقیقه استراحت دارند!",
+        hook:"بالای ۱۸ (ArbZG): >6h=30 | >9h=45 || زیر ۱۸ (JArbSchG): >4,5h=30 | >6h=60!"
       };
     };
 
     const genPflicht = () => {
       const items = [
-        {t:"Ausbildungsmittel kostenlos zur Verfügung stellen", who:"betr", fa:"تامین رایگان وسایل آموزشی"},
-        {t:"Für Berufsschule und Prüfungen freistellen", who:"betr", fa:"آزاد کردن برای مدرسه حرفه‌ای و امتحانات"},
-        {t:"Nur Aufgaben übertragen, die dem Ausbildungszweck dienen", who:"betr", fa:"سپردن فقط کارهای مرتبط با هدف آموزش"},
-        {t:"Bei Beendigung ein schriftliches Zeugnis ausstellen", who:"betr", fa:"صدور گواهی مکتوب در پایان دوره"},
-        {t:"Ausbildungs- und Tätigkeitsnachweis (Berichtsheft) führen", who:"azubi", fa:"نوشتن دفترچه گزارش (Berichtsheft)"},
-        {t:"Über Betriebs- und Geschäftsgeheimnisse Stillschweigen bewahren", who:"azubi", fa:"رازداری درباره اسرار شرکت"},
-        {t:"Werkzeug, Maschinen und Einrichtungen pfleglich behandeln", who:"azubi", fa:"مراقبت از ابزار و تجهیزات"},
-        {t:"Für Arbeitssicherheit, Aufenthaltsräume und Sozialversicherung sorgen (Fürsorgepflicht)", who:"ag", fa:"تامین ایمنی محیط کار، اتاق استراحت و بیمه (Fürsorgepflicht)"},
-        {t:"Keine Schwarzarbeit verrichten und keine Konkurrenz machen (Treuepflicht)", who:"an", fa:"نداشتن کار سیاه و عدم رقابت با کارفرما (Treuepflicht)"}
+        {t:"Ausbildungsmittel kostenlos zur Verfügung stellen (§ 14 BBiG)", who:"betr", fa:"تامین رایگان وسایل آموزشی"},
+        {t:"Für Berufsschule und Prüfungen freistellen (§ 15 BBiG)", who:"betr", fa:"آزاد کردن برای مدرسه حرفه‌ای و امتحانات"},
+        {t:"Nur Aufgaben übertragen, die dem Ausbildungszweck dienen (§ 14 BBiG)", who:"betr", fa:"سپردن فقط کارهای مرتبط با هدف آموزش"},
+        {t:"Ausbildungs- und Tätigkeitsnachweis (Berichtsheft) führen (§ 13 BBiG)", who:"azubi", fa:"نوشتن دفترچه گزارش (Berichtsheft)"},
+        {t:"Werkzeug, Maschinen und Einrichtungen pfleglich behandeln (§ 13 BBiG)", who:"azubi", fa:"مراقبت از ابزار و تجهیزات کارآموزی"},
+        {t:"Für Arbeitssicherheit, Aufenthaltsräume und Sozialversicherung sorgen (Fürsorgepflicht)", who:"ag", fa:"تامین ایمنی محیط کار، اتاق استراحت و ثبت بیمه (Fürsorgepflicht)"},
+        {t:"Lohn/Gehalt zahlen inkl. 6 Wochen Entgeltfortzahlung bei Krankheit", who:"ag", fa:"پرداخت حقوق و ۶ هفته حقوق ایام بیماری"},
+        {t:"Keine Schwarzarbeit verrichten und keine Konkurrenz machen (Treuepflicht)", who:"an", fa:"نداشتن کار سیاه و عدم رقابت با کارفرما (Treuepflicht)"},
+        {t:"Die vereinbarte Arbeitsleistung persönlich und sorgfältig erbringen (§ 613 BGB)", who:"an", fa:"انجام شخصی و دقیق کار توافق‌شده"}
       ];
       const it = pick(items);
       const pool = [
-        {k:"betr", de:"Pflicht des Ausbildenden (Ausbildungsbetriebs) nach dem BBiG", fa:"وظیفه شرکت آموزش‌دهنده (Ausbildender) در آوسبیلدونگ"},
-        {k:"azubi", de:"Pflicht des Auszubildenden (Azubis) nach dem BBiG", fa:"وظیفه کارآموز (Auszubildender) در آوسبیلدونگ"},
-        {k:"ag", de:"Fürsorgepflicht des Arbeitgebers im regulären Arbeitsvertrag", fa:"وظیفه مراقبت کارفرما (Fürsorgepflicht) در قرارداد کار"},
-        {k:"an", de:"Treuepflicht des Arbeitnehmers im regulären Arbeitsvertrag", fa:"وظیفه وفاداری کارمند (Treuepflicht) در قرارداد کار"}
+        {k:"betr", de:"Gesetzliche Pflicht des Ausbildenden (Ausbildungsbetriebs) im Ausbildungsvertrag", fa:"وظیفه شرکت آموزش‌دهنده (Ausbildender) در قرارداد آوسبیلدونگ"},
+        {k:"azubi", de:"Gesetzliche Pflicht des Auszubildenden (Azubis) im Ausbildungsvertrag", fa:"وظیفه کارآموز (Auszubildender) در قرارداد آوسبیلدونگ"},
+        {k:"ag", de:"Pflicht des Arbeitgebers im regulären Arbeitsvertrag", fa:"وظیفه کارفرما (Arbeitgeber) در قرارداد کار عادی"},
+        {k:"an", de:"Pflicht des Arbeitnehmers im regulären Arbeitsvertrag", fa:"وظیفه کارمند (Arbeitnehmer) در قرارداد کار عادی"}
       ];
       const sh = shuffle(pool);
       return {
         id:"inf_sk_"+Math.random().toString(36).slice(2,9), topic:"Rechte & Pflichten (BBiG / Arbeitsvertrag)",
-        deQ:`[Zuordnung Pflichten] Wem ist folgende gesetzliche Pflicht zuzuordnen: „${it.t}“?`,
-        faQ:`[تفکیک وظایف] این وظیفه قانونی بر عهده چه کسی هست؟ «${it.fa}»`,
+        deQ:`[Zuordnung Pflichten] Welcher Vertragspartei ist folgende Pflicht direkt zuzuordnen: „${it.t}“?`,
+        faQ:`[تفکیک حقوق و وظایف] این وظیفه قانونی مستقیماً بر عهده کدام طرف قرارداد است؟ «${it.fa}»`,
         options:sh.map(x=>({de:x.de,fa:x.fa})), ans:sh.findIndex(x=>x.k===it.who),
         deExp:`„${it.t}“ gehört zu: ${pool.find(p=>p.k===it.who).de}.`,
-        faExp:`این مورد دقیقاً جزو <strong>${pool.find(p=>p.k===it.who).fa}</strong> هست.`,
-        trapNote:"یادت باشه: حقوق کارآموز دقیقاً همان وظایف شرکت هست؛ و Fürsorgepflicht مال کارفرماست در حالی که Treuepflicht مال کارمنده!",
-        hook:"وسایل رایگان/آموزش=شرکت | Berichtsheft/رازداری=کارآموز | Fürsorge=کارفرما | Treue=کارمند!"
+        faExp:`این مورد دقیقاً جزو <strong>${pool.find(p=>p.k===it.who).fa}</strong> است.`,
+        trapNote:"حواست به دو تفکیک باشد: آوسبیلدونگ (Ausbildender/Azubi) در برابر قرارداد کار (Arbeitgeber/Arbeitnehmer)؛ و Fürsorge = کارفرما در برابر Treue = کارمند.",
+        hook:"ابزار رایگان/Freistellung=شرکت | Berichtsheft=کارآموز | Fürsorge=کارفرما | Treue=کارمند!"
       };
     };
 
-    const genAll = mode === "calc" ? [genGuenstig, genArbZG, genKuendigung] : [genKuendigung, genGuenstig, genArbZG, genPflicht];
+    const genAll = mode === "calc"
+      ? [genGuenstig, genArbZG, genKuendigung]
+      : [genGesetzZuordnung, genGesetzZuordnung, genKuendigung, genGuenstig, genArbZG, genPflicht];
     return pick(genAll)();
   }
 });
