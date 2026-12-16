@@ -74,5 +74,6 @@
   7. `Dkom_Larissa Backes`
   8. `ReEt_Larissa Backes`
 - **قانون رصد پوشه‌ها (مدیریت کانتکست)**: هر بار کاربر درخواست بررسی جزوه‌ها را داد، **اول فقط لیست نام فایل‌های `Ausbildung_Unterlagen/`** را بخوان و نشان بده؛ سپس **فقط فایل‌های همان یک درسی** را که کاربر انتخاب می‌کند باز کن و بخوان تا حافظه چت بیهوده پر نشود.
+- PDF + Diagram Rule (Windows v2.41.1): NEVER open multi-page `.pdf` files directly with the built-in viewer. First run a Python `pymupdf` (`fitz`) script into `$env:TEMP` to extract all text AND export pages containing images/diagrams as compressed JPEGs (max width 1000px, quality 75). Inspect at most 6–8 JPEG pages per conversation so context never overflows.
 - **قانون تمیزی ریپو**: هیچ فایل موقت یا اسکریپت آزمایشی (مثل `inspect_courses.js` یا `serve_exam.js`) نباید در ریشه `Exam/` باقی بماند؛ پس از اتمام کار بلافاصله پاکشان کن. در صورت نیاز به اسکریپت دائمی بررسی سلامت ساختار/بکاپ، فقط `verify_integrity.js` در مسیر `.agents/scripts/` نگهداری شود.
 - **نقشه راه (Roadmap)**: فهرست ویژگی‌های آینده اپ در فایل `.agents/roadmap.md` نگهداری می‌شود.
