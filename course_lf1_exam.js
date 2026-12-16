@@ -1,62 +1,94 @@
-// Course 1: Dedicated Exam Pack — Herr Gent's 6 Exact Topics (BBS GuT Trier / IHK WiSo)
+// Course 1: Archive Pack — Herr Gent's 6 Exact Topics (BBS GuT Trier / IHK WiSo — Stand 2026 inkl. MoPeG eGbR)
+// 100% Backward Compatible (id: "exam_tomorrow", ex1..ex36, ex_cl1..ex_cl18, ex_op1..ex_op12 preserved)
 window.COURSES = window.COURSES || [];
 window.COURSES.push({
   id: "exam_tomorrow",
   shortTitle: "🎯 ویژه امتحان فردا (۶ موضوع Herr Gent)",
   title: "🎯 بسته اختصاصی امتحان فردا (۶ موضوع دقیق Herr Gent)",
   icon: "🔥",
-  badge: "🔴 اولویت اول — امتحان فردا",
-  isPriority: true,
-  desc: "فقط و فقط ۶ موضوعی که Herr Gent تو گروه مشخص کرده: اشخاص حقیقی/حقوقی، Rechts- & Geschäftsfähigkeit (BGB)، Körperschaften öR/Privatrecht، سه بخش اقتصاد، شرکت انفرادی و مقایسه همه اشکال حقوقی!",
+  badge: "📦 آرشیو LF1 — ۶ موضوع Herr Gent (به‌روز ۲۰۲۶)",
+  isPriority: false,
+  desc: "مرجع کامل ۶ موضوع دقیق Herr Gent (به‌روزرسانی‌شده مطابق قانون ۲۰۲۶ و MoPeG 2024): اشخاص حقیقی/حقوقی، Rechts- & Geschäftsfähigkeit (BGB)، Körperschaften öR/Privatrecht، سه بخش اقتصاد، شرکت انفرادی و مقایسه همه اشکال حقوقی (از جمله eGbR).",
 
   CHEAT_SHEET_HTML: `
-    <h2>📋 خلاصه تک‌صفحه‌ای شب امتحان (دقیقاً ۶ موضوع Herr Gent)</h2>
-    <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">همه چیزهایی که فردا سر جلسه امتحان میاد، یکجا و بدون شلوغی!</p>
+    <h2>📋 خلاصه تک‌صفحه‌ای ۶ موضوع دقیق Herr Gent (آرشیو LF1 — به‌روز ۲۰۲۶)</h2>
+    <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">جمع‌بندی کامل ۶ محور حقوقی و اقتصادی با آپدیت قانونی MoPeG 2024 (eGbR).</p>
 
     <h3 style="margin-top:14px;color:var(--primary);">۱ و ۲. اشخاص و اهلیت‌ها (Rechtsfähigkeit vs. Geschäftsfähigkeit)</h3>
-    <table class="cheat-table">
-      <tr><th>مفهوم</th><th>تعریف خیلی ساده</th><th>ماده قانون و نکته امتحان</th></tr>
-      <tr><td><strong>Natürliche Person</strong></td><td>انسان واقعی (از تولد تا مرگ)</td><td>§ 1 BGB — حتی نوزاد ۱ روزه هم Rechtsfähig هست (می‌تونه ارث ببره!).</td></tr>
-      <tr><td><strong>Juristische Person</strong></td><td>سازمان یا شرکت با شخصیت قانونی مستقل (توسط مدیر/ارکانش عمل می‌کنه)</td><td>خصوصی (با ثبت: GmbH, AG, eG, e.V.) | عمومی (با قانون: شهرداری تریر، IHK).</td></tr>
-      <tr><td><strong>Rechtsfähigkeit</strong></td><td>توانایی داشتن حق و تکلیف (صاحب ملک شدن، ارث بردن)</td><td>هر انسانی از لحظه تولد کامل داره (هیچ ربطی به سن نداره!).</td></tr>
-      <tr><td><strong>Geschäftsfähigkeit</strong></td><td>توانایی بستن قرارداد معتبر به تنهایی</td><td>بستگی به سن داره! سه پله: زیر ۷ سال / ۷ تا ۱۷ سال / بالای ۱۸ سال.</td></tr>
-    </table>
+    <div class="table-wrap">
+      <table class="cheat-table">
+        <tr><th>مفهوم</th><th>تعریف خیلی ساده</th><th>ماده قانون و نکته امتحان</th></tr>
+        <tr><td><strong>Natürliche Person</strong></td><td>انسان واقعی (از تولد تا مرگ)</td><td>§ 1 BGB — حتی نوزاد ۱ روزه هم Rechtsfähig است (می‌تواند ارث ببرد).</td></tr>
+        <tr><td><strong>Juristische Person</strong></td><td>سازمان یا شرکت با شخصیت قانونی مستقل (توسط مدیر/ارکانش عمل می‌کند)</td><td>خصوصی (با ثبت: GmbH, AG, eG, e.V.) | عمومی (با قانون: شهرداری تریر، IHK).</td></tr>
+        <tr><td><strong>Rechtsfähigkeit</strong></td><td>توانایی داشتن حق و تکلیف (صاحب ملک شدن، ارث بردن)</td><td>هر انسانی از لحظه تولد کامل دارد (هیچ ربطی به سن ندارد).</td></tr>
+        <tr><td><strong>Geschäftsfähigkeit</strong></td><td>توانایی بستن قرارداد معتبر به تنهایی</td><td>بستگی به سن دارد؛ سه پله: زیر ۷ سال / ۷ تا ۱۷ سال / بالای ۱۸ سال.</td></tr>
+      </table>
+    </div>
 
-    <table class="cheat-table" style="margin-top:10px;">
-      <tr><th>سن</th><th>وضعیت (BGB)</th><th>وضعیت قرارداد بدون والدین</th><th>استثناهای مهم امتحان</th></tr>
-      <tr><td><strong>۰ تا ۶ سال</strong> (زیر ۷)</td><td><strong>geschäftsunfähig</strong> (§ 104)</td><td><strong>nichtig</strong> (از اساس باطل — § 105)</td><td>هیچ استثنایی نداره! حتی خرید ۱ یورویی هم قانوناً باطله.</td></tr>
-      <tr><td><strong>۷ تا ۱۷ سال</strong></td><td><strong>beschränkt geschäftsfähig</strong> (§ 106)</td><td><strong>schwebend unwirksam</strong> (معلق تا تایید والدین: Einwilligung قبل / Genehmigung بعد)</td><td>۱) هدیه خالص بدون شرط (§ 107)<br>۲) پول توجیبی نقدی <strong>Taschengeldparagraph</strong> (§ 110 — <u>قسطی و آبونمان ممنوع!</u>)<br>۳) کار با اجازه والدین (§ 113 — <u>آوسبیلدونگ نیاز به امضای والدین داره!</u>)</td></tr>
-      <tr><td><strong>۱۸ سال به بالا</strong></td><td><strong>voll geschäftsfähig</strong> (§ 2)</td><td><strong>voll wirksam</strong> (فوراً کاملاً معتبر)</td><td>تنها استثنا: اختلال روانی دائمی (§ 104 Nr. 2).</td></tr>
-    </table>
+    <div class="table-wrap">
+      <table class="cheat-table">
+        <tr><th>سن</th><th>وضعیت (BGB)</th><th>وضعیت قرارداد بدون والدین</th><th>استثناهای مهم امتحان</th></tr>
+        <tr><td><strong>۰ تا ۶ سال</strong> (زیر ۷)</td><td><strong>geschäftsunfähig</strong> (§ 104)</td><td><strong>nichtig</strong> (از اساس باطل — § 105)</td><td>هیچ استثنایی ندارد؛ حتی خرید ۱ یورویی هم قانوناً باطل است.</td></tr>
+        <tr>
+          <td><strong>۷ تا ۱۷ سال</strong></td>
+          <td><strong>beschränkt geschäftsfähig</strong> (§ 106)</td>
+          <td><strong>schwebend unwirksam</strong> (معلق تا تایید والدین: Einwilligung قبل / Genehmigung بعد)</td>
+          <td>
+            <ul class="clean-list">
+              <li>هدیه خالص بدون شرط (§ 107)</li>
+              <li>پول توجیبی نقدی <strong>Taschengeldparagraph</strong> (§ 110 — <u>قسطی و آبونمان ممنوع</u>)</li>
+              <li>کار با اجازه والدین (§ 113 — <u>آوسبیلدونگ نیاز به امضای والدین دارد</u>)</li>
+            </ul>
+          </td>
+        </tr>
+        <tr><td><strong>۱۸ سال به بالا</strong></td><td><strong>voll geschäftsfähig</strong> (§ 2)</td><td><strong>voll wirksam</strong> (فوراً کاملاً معتبر)</td><td>تنها استثنا: اختلال روانی دائمی (§ 104 Nr. 2).</td></tr>
+      </table>
+    </div>
 
     <h3 style="margin-top:18px;color:var(--primary);">۳. Körperschaften des öffentlichen Rechts در برابر Privatrecht</h3>
-    <table class="cheat-table">
-      <tr><th>دسته</th><th>چطور به وجود میاد؟</th><th>مثال‌های قطعی امتحان</th></tr>
-      <tr><td><strong>Körperschaft des öffentlichen Rechts</strong></td><td>با قانون یا اقدام دولتی (Gesetz / Verwaltungsakt)</td><td>• <strong>Gebietskörperschaft:</strong> Bund, Länder, Gemeinden (مثل <strong>Stadtverwaltung Trier</strong>)<br>• <strong>Personalkörperschaft:</strong> <strong>IHK Trier</strong>, HWK, Ärztekammer<br><em>(تله: بیمارستان دولتی و ARD/ZDF میشن Anstalt، نه Körperschaft!)</em></td></tr>
-      <tr><td><strong>Körperschaft des Privatrechts</strong></td><td>با ثبت در دفتر ثبت (Registereintragung)</td><td><strong>e.V.</strong> (انجمن ثبت‌شده)، <strong>GmbH</strong>، <strong>UG</strong>، <strong>AG</strong>، <strong>eG</strong></td></tr>
-    </table>
+    <div class="table-wrap">
+      <table class="cheat-table">
+        <tr><th>دسته</th><th>چطور به وجود می‌آید؟</th><th>مثال‌های قطعی امتحان</th></tr>
+        <tr>
+          <td><strong>Körperschaft des öffentlichen Rechts</strong></td>
+          <td>با قانون یا اقدام دولتی (Gesetz / Verwaltungsakt)</td>
+          <td>
+            <ul class="clean-list">
+              <li><strong>Gebietskörperschaft:</strong> Bund, Länder, Gemeinden (مثل <strong>Stadtverwaltung Trier</strong>)</li>
+              <li><strong>Personalkörperschaft:</strong> <strong>IHK Trier</strong>, HWK, Ärztekammer</li>
+              <li><em>تله:</em> بیمارستان دولتی و ARD/ZDF می‌شوند <strong>Anstalt</strong>، نه Körperschaft!</li>
+            </ul>
+          </td>
+        </tr>
+        <tr><td><strong>Körperschaft des Privatrechts</strong></td><td>با ثبت در دفتر ثبت (Registereintragung)</td><td><strong>e.V.</strong> (انجمن ثبت‌شده)، <strong>GmbH</strong>، <strong>UG</strong>، <strong>AG</strong>، <strong>eG</strong></td></tr>
+      </table>
+    </div>
 
     <h3 style="margin-top:18px;color:var(--primary);">۴. سه بخش اقتصاد (Drei-Sektoren-Modell)</h3>
-    <table class="cheat-table">
-      <tr><th>بخش</th><th>کارش چیه؟</th><th>مثال‌ها</th></tr>
-      <tr><td><strong>Primärer Sektor</strong> (بخش اول)</td><td>برداشت مستقیم مواد خام از طبیعت (Urproduktion)</td><td>کشاورزی (Landwirtschaft)، جنگلداری (Forstwirtschaft)، ماهیگیری (Fischerei)</td></tr>
-      <tr><td><strong>Sekundärer Sektor</strong> (بخش دوم)</td><td>فرآوری مواد خام و ساخت کالا (Produzierendes Gewerbe)</td><td>صنعت (کارخانه ماشین)، صنایع دستی (نجاری/نانوایی)، ساخت‌وساز (Bau)</td></tr>
-      <tr><td><strong>Tertiärer Sektor</strong> (بخش سوم)</td><td>خدمات (Dienstleistungssektor — بزرگ‌ترین بخش در آلمان، ~۷۰٪!)</td><td>تجارت/فروشگاه (Handel)، بانک/بیمه، <strong>خدمات IT</strong>، <strong>شهرداری تریر (Verwaltung)</strong></td></tr>
-    </table>
+    <div class="table-wrap">
+      <table class="cheat-table">
+        <tr><th>بخش</th><th>کارش چیست؟</th><th>مثال‌ها</th></tr>
+        <tr><td><strong>Primärer Sektor</strong> (بخش اول)</td><td>برداشت مستقیم مواد خام از طبیعت (Urproduktion)</td><td>کشاورزی (Landwirtschaft)، جنگلداری (Forstwirtschaft)، ماهیگیری (Fischerei)</td></tr>
+        <tr><td><strong>Sekundärer Sektor</strong> (بخش دوم)</td><td>فرآوری مواد خام و ساخت کالا (Produzierendes Gewerbe)</td><td>صنعت (کارخانه ماشین)، صنایع دستی (نجاری/نانوایی)، ساخت‌وساز (Bau)</td></tr>
+        <tr><td><strong>Tertiärer Sektor</strong> (بخش سوم)</td><td>خدمات (Dienstleistungssektor — بزرگ‌ترین بخش در آلمان، بالای ۷۰٪)</td><td>تجارت/فروشگاه (Handel)، بانک/بیمه، <strong>خدمات IT</strong>، <strong>شهرداری تریر (Verwaltung)</strong></td></tr>
+      </table>
+    </div>
 
-    <h3 style="margin-top:18px;color:var(--primary);">۵ و ۶. مقایسه فشرده اشکال حقوقی شرکت‌ها (Rechtsformen)</h3>
-    <table class="cheat-table">
-      <tr><th>شرکت</th><th>دسته و ثبت</th><th>سرمایه و موسس</th><th>مسئولیت (Haftung)</th><th>نکته طلایی امتحان</th></tr>
-      <tr><td><strong>Einzelunternehmen</strong></td><td>انفرادی (e.K. ➔ HRA)</td><td>۱ نفر، بدون حداقل</td><td>نامحدود (کل مال شخصی)</td><td>سریع‌ترین تاسیس؛ کل سود و کل ریسک مال یک نفر.</td></tr>
-      <tr><td><strong>GbR</strong> (§ 705 BGB)</td><td>شخصی (بدون HR اجباری)</td><td>حداقل ۲ نفر، ۰ €</td><td>نامحدود شخصی</td><td>محضر نمی‌خواد؛ مدیر خارجی نمیشه آورد!</td></tr>
-      <tr><td><strong>OHG</strong></td><td>شخصی (HRA)</td><td>حداقل ۲ نفر، ۰ €</td><td>unmittelbar, unbeschränkt, solidarisch</td><td>اعتبار بانکی بالا؛ سود: جزوه قدیم ۴٪ / MoPeG 2024 بدون ۴٪.</td></tr>
-      <tr><td><strong>KG</strong></td><td>شخصی (HRA)</td><td>حداقل ۲ نفر، ۰ €</td><td>Komplementär نامحدود / Kommanditist محدود به Einlage</td><td>Kommanditist مدیریت نداره (فقط کنترل)؛ تا واریز کامل Einlage به اندازه مابه‌التفاوت ضامن شخصیه!</td></tr>
-      <tr><td><strong>GmbH &amp; Co. KG</strong></td><td><strong>شخصی!</strong> (HRA)</td><td>GmbH + شریک محدود</td><td>هیچ آدمی با مال شخصی ضامن نیست</td><td>تله IHK: با وجود اسم GmbH، این شرکت <strong>Personengesellschaft</strong> هست!</td></tr>
-      <tr><td><strong>GmbH</strong></td><td>سرمایه‌ای (HRB)</td><td>از ۱ نفر، <strong>25.000 € Stammkapital</strong></td><td>محدود به دارایی شرکت</td><td>مدیر خارجی مجاز؛ Aufsichtsrat فقط بالای <strong>500 کارمند</strong> اجباری.</td></tr>
-      <tr><td><strong>UG (haftungsb.)</strong></td><td>سرمایه‌ای (HRB)</td><td>از ۱ نفر، <strong>1 €</strong></td><td>محدود به دارایی شرکت</td><td>هر سال <strong>۲۵٪ سود</strong> ذخیره اجباری تا رسیدن به ۲۵.۰۰۰ €!</td></tr>
-      <tr><td><strong>AG</strong></td><td>سرمایه‌ای (HRB)</td><td>از ۱ نفر، <strong>50.000 € Grundkapital</strong></td><td>محدود به دارایی شرکت</td><td>۳ رکن (HV ➔ AR ➔ Vorstand)؛ حساس >75%؛ <strong>Sperrminorität >25%</strong>.</td></tr>
-      <tr><td><strong>eG</strong> (تعاونی)</td><td>تعاونی (GnR)</td><td>حداقل <strong>۳ عضو</strong></td><td>دارایی تعاونی</td><td>هدف: حمایت از اعضا؛ <strong>هر عضو دقیقاً ۱ رأی</strong> مستقل از سرمایه!</td></tr>
-    </table>
+    <h3 style="margin-top:18px;color:var(--primary);">۵ و ۶. مقایسه فشرده اشکال حقوقی شرکت‌ها (Rechtsformen — آپدیت MoPeG 2024)</h3>
+    <div class="table-wrap">
+      <table class="cheat-table">
+        <tr><th>شرکت</th><th>دسته و ثبت</th><th>سرمایه و موسس</th><th>مسئولیت (Haftung)</th><th>نکته طلایی امتحان (۲۰۲۶)</th></tr>
+        <tr><td><strong>Einzelunternehmen</strong></td><td>انفرادی (e.K. ➔ HRA)</td><td>۱ نفر، بدون حداقل</td><td>نامحدود (کل مال شخصی)</td><td>سریع‌ترین تاسیس؛ کل سود و کل ریسک مال یک نفر.</td></tr>
+        <tr><td><strong>GbR / eGbR</strong> (§ 705 BGB)</td><td>شخصی (اختیاری <strong>eGbR در Gesellschaftsregister</strong>)</td><td>حداقل ۲ نفر، ۰ €</td><td>نامحدود شخصی</td><td>محضر نمی‌خواهد و مدیر خارجی مجاز نیست؛ <strong>آپدیت MoPeG 2024:</strong> امکان ثبت به عنوان <strong>eGbR</strong> در <em>Gesellschaftsregister</em> (الزامی برای خرید ملک/ثبت دارایی در دفاتر رسمی).</td></tr>
+        <tr><td><strong>OHG</strong></td><td>شخصی (HRA)</td><td>حداقل ۲ نفر، ۰ €</td><td>unmittelbar, unbeschränkt, solidarisch</td><td>اعتبار بانکی بالا؛ آپدیت MoPeG 2024: تقسیم سود جدید بر اساس سهم سرمایه (حذف نرخ ثابت ۴٪ قدیمی).</td></tr>
+        <tr><td><strong>KG</strong></td><td>شخصی (HRA)</td><td>حداقل ۲ نفر، ۰ €</td><td>Komplementär نامحدود / Kommanditist محدود به Einlage</td><td>Kommanditist مدیریت ندارد (فقط کنترل)؛ تا واریز کامل Einlage به اندازه مابه‌التفاوت ضامن شخصی است.</td></tr>
+        <tr><td><strong>GmbH &amp; Co. KG</strong></td><td><strong>شخصی</strong> (HRA)</td><td>GmbH + شریک محدود</td><td>هیچ آدمی با مال شخصی ضامن نیست</td><td>تله IHK: با وجود اسم GmbH، این شرکت <strong>Personengesellschaft</strong> است.</td></tr>
+        <tr><td><strong>GmbH</strong></td><td>سرمایه‌ای (HRB)</td><td>از ۱ نفر، <strong>25.000 € Stammkapital</strong></td><td>محدود به دارایی شرکت</td><td>مدیر خارجی مجاز؛ Aufsichtsrat فقط بالای <strong>500 کارمند</strong> اجباری.</td></tr>
+        <tr><td><strong>UG (haftungsb.)</strong></td><td>سرمایه‌ای (HRB)</td><td>از ۱ نفر، <strong>1 €</strong></td><td>محدود به دارایی شرکت</td><td>هر سال <strong>۲۵٪ سود</strong> ذخیره اجباری تا رسیدن به ۲۵.۰۰۰ €.</td></tr>
+        <tr><td><strong>AG</strong></td><td>سرمایه‌ای (HRB)</td><td>از ۱ نفر، <strong>50.000 € Grundkapital</strong></td><td>محدود به دارایی شرکت</td><td>۳ رکن (HV ➔ AR ➔ Vorstand)؛ حساس >75%؛ <strong>Sperrminorität >25%</strong>.</td></tr>
+        <tr><td><strong>eG</strong> (تعاونی)</td><td>تعاونی (GnR)</td><td>حداقل <strong>۳ عضو</strong></td><td>دارایی تعاونی</td><td>هدف: حمایت از اعضا؛ <strong>هر عضو دقیقاً ۱ رأی</strong> مستقل از سرمایه.</td></tr>
+      </table>
+    </div>
   `,
 
   LEARN_MODULES: [
@@ -64,57 +96,57 @@ window.COURSES.push({
       id: "ex_l1",
       title: "۱. شخص حقیقی و شخص حقوقی (Natürliche vs. Juristische Person) 🔴",
       blocks: [
-        { h: "فرق این دوتا چیه؟", p: "• <span class='chip'>Natürliche Person</span> (شخص حقیقی): هر انسان زنده‌ای از لحظه تکمیل تولد تا مرگ (<span class='chip'>§ 1 BGB</span>).<br>• <span class='chip'>Juristische Person</span> (شخص حقوقی): یک سازمان یا شرکت که قانون بهش هویت مستقل میده تا بتونه خودش صاحب حساب بانکی بشه، قرارداد ببنده و شکایت کنه (مثل GmbH، AG یا <strong>Stadtverwaltung Trier</strong>). چون خودش دست و پا نداره، از طریق مدیرانش (<span class='chip'>Organe</span> مثل Geschäftsführer، Vorstand یا Oberbürgermeister) کار می‌کنه!" }
+        { h: "فرق این دوتا چیه؟", p: "<ul class='clean-list'><li><span class='chip'>Natürliche Person</span> (شخص حقیقی): هر انسان زنده‌ای از لحظه تکمیل تولد تا مرگ (<span class='chip'>§ 1 BGB</span>).</li><li><span class='chip'>Juristische Person</span> (شخص حقوقی): یک سازمان یا شرکت که قانون به او هویت مستقل می‌دهد تا بتواند خودش صاحب حساب بانکی شود، قرارداد ببندد و شکایت کند (مثل GmbH، AG یا <strong>Stadtverwaltung Trier</strong>). چون خودش دست و پا ندارد، از طریق مدیرانش (<span class='chip'>Organe</span> مثل Geschäftsführer، Vorstand یا Oberbürgermeister) عمل می‌کند.</li></ul>" }
       ],
-      simpleAlt: "تصور کن تو (انسان واقعی) میشی شخص حقیقی. حالا فرض کن شرکت BMW رو می‌بینی؛ BMW خودش یه ساختمون و یه اسمه و نمی‌تونه خودش خودکار بگیره دستش امضا کنه، ولی از نظر قانون مثل یه آدم مستقله: خودش حساب بانکی داره، خودش مالیات میده و اگه ماشین خراب بسازه از خود BMW شکایت می‌کنن نه از کارگرش! به این شخصیت قانونی میگن <strong>Juristische Person</strong>.",
-      storyAlt: "تله امتحان: نپرسن «کی شخص حقوقی رو امضا می‌کنه؟» و بگی خودش! همیشه یادت باشه شخص حقوقی فقط از طریق <strong>Organe</strong> (مثلاً مدیرعامل در GmbH، هیئت مدیره در AG، یا شهردار در Stadtverwaltung Trier) عمل می‌کنه."
+      simpleAlt: "تصور کن تو (انسان واقعی) می‌شوی شخص حقیقی. حالا شرکت BMW خودش یک ساختمان و یک نام است و نمی‌تواند خودش خودکار بگیرد دستش امضا کند، ولی از نظر قانون مثل یک آدم مستقل است: خودش حساب بانکی دارد، مالیات می‌دهد و اگر محصول خراب بسازد از خود BMW شکایت می‌کنند نه از کارگرش! به این شخصیت قانونی می‌گویند <strong>Juristische Person</strong>.",
+      storyAlt: "تله امتحان: همیشه یادت باشد شخص حقوقی فقط از طریق <strong>Organe</strong> (مدیرعامل در GmbH، هیئت مدیره در AG، یا شهردار در Stadtverwaltung Trier) قرارداد می‌بندد."
     },
     {
       id: "ex_l2",
       title: "۲. تفاوت طلایی Rechtsfähigkeit و Geschäftsfähigkeit (§§ 1, 2, 104–113 BGB) 🔴",
       blocks: [
-        { h: "اصلاً این دو تا کلمه چه فرقی با هم دارن؟ (حتماً میاد!)", p: "• <span class='chip'>Rechtsfähigkeit</span> (اهلیت تمتع / صاحب حق بودن): یعنی بتونی صاحب حق و تکلیف بشی (مثلاً صاحب یه خونه بشی یا ارث ببری). <strong>هر انسانی از لحظه تولد تا مرگ ۱۰۰٪ اینو داره</strong> — حتی یه نوزاد ۲ روزه!<br>• <span class='chip'>Geschäftsfähigkeit</span> (اهلیت معامله / قرارداد بستن): یعنی بتونی <strong>خودت به تنهایی</strong> قرارداد قانونی معتبر ببندی. این یکی کاملاً به <strong>سن</strong> بستگی داره!" },
-        { h: "سه پله سنی Geschäftsfähigkeit در قانون BGB آلمان", p: "۱) <strong>زیر ۷ سال</strong> (<span class='chip'>geschäftsunfähig, § 104</span>): هر قراردادی ببنده از اساس باطله (<span class='chip'>nichtig, § 105</span>).<br>۲) <strong>۷ تا ۱۷ سال</strong> (<span class='chip'>beschränkt geschäftsfähig, § 106</span>): قراردادش بدون اجازه والدین معلق و بی‌اعتباره (<span class='chip'>schwebend unwirksam</span>). اجازه <strong>قبل از کار</strong> میشه <span class='chip'>Einwilligung</span>، تایید <strong>بعد از کار</strong> میشه <span class='chip'>Genehmigung</span>!<br>۳) <strong>۱۸ سال تمام به بالا</strong> (<span class='chip'>voll geschäftsfähig, § 2</span>): هر قراردادی ببنده فوراً کاملاً معتبره!" },
-        { h: "استثناهای خیلی مهم ۷ تا ۱۷ ساله‌ها (تله‌های قطعی امتحان!)", p: "• <span class='chip'>§ 107 BGB</span> (فقط نفع قانونی / <em>lediglich rechtlich vorteilhaft</em>): مثلاً هدیه نقدی بدون شرط ➔ بدون والدین هم معتبره!<br>• <span class='chip'>§ 110 BGB</span> (<strong>Taschengeldparagraph</strong>): اگه نوجوان با پول توجیبی خودش چیزی رو <strong>نقدی و کامل</strong> بخره معتبره. <strong>تله بزرگ:</strong> خرید <u>قسطی (Ratenkauf)</u> یا <u>قرارداد اشتراک ماهانه (Handyvertrag)</u> اصلاً شامل § 110 نمیشه!<br>• <span class='chip'>§ 113 BGB</span> (قرارداد کار با اجازه والدین): ولی <strong>تله بزرگ:</strong> قرارداد کارآموزی (<strong>Ausbildungsvertrag</strong>) استثناست و حتماً امضای والدین رو می‌خواد!" }
+        { h: "اصلاً این دو تا کلمه چه فرقی با هم دارن؟", p: "<ul class='clean-list'><li><span class='chip'>Rechtsfähigkeit</span> (اهلیت تمتع / صاحب حق بودن): یعنی بتوانی صاحب حق و تکلیف شوی (مثلاً صاحب یک خانه شوی یا ارث ببری). <strong>هر انسانی از لحظه تولد تا مرگ ۱۰۰٪ این را دارد</strong> — حتی یک نوزاد ۲ روزه!</li><li><span class='chip'>Geschäftsfähigkeit</span> (اهلیت معامله / قرارداد بستن): یعنی بتوانی <strong>خودت به تنهایی</strong> قرارداد قانونی معتبر ببندی. این یکی کاملاً به <strong>سن</strong> بستگی دارد.</li></ul>" },
+        { h: "سه پله سنی Geschäftsfähigkeit در قانون BGB آلمان", p: "<ul class='clean-list'><li><strong>زیر ۷ سال</strong> (<span class='chip'>geschäftsunfähig, § 104</span>): هر قراردادی ببندد از اساس باطل است (<span class='chip'>nichtig, § 105</span>).</li><li><strong>۷ تا ۱۷ سال</strong> (<span class='chip'>beschränkt geschäftsfähig, § 106</span>): قراردادش بدون اجازه والدین معلق و بی‌اعتبار است (<span class='chip'>schwebend unwirksam</span>). اجازه <strong>قبل از کار</strong> می‌شود <span class='chip'>Einwilligung</span>، تایید <strong>بعد از کار</strong> می‌شود <span class='chip'>Genehmigung</span>.</li><li><strong>۱۸ سال تمام به بالا</strong> (<span class='chip'>voll geschäftsfähig, § 2</span>): هر قراردادی ببندد فوراً کاملاً معتبر است.</li></ul>" },
+        { h: "استثناهای خیلی مهم ۷ تا ۱۷ ساله‌ها (تله‌های قطعی امتحان)", p: "<ul class='clean-list'><li><span class='chip'>§ 107 BGB</span> (فقط نفع قانونی / <em>lediglich rechtlich vorteilhaft</em>): مثلاً هدیه نقدی بدون شرط ➔ بدون والدین هم معتبر است.</li><li><span class='chip'>§ 110 BGB</span> (<strong>Taschengeldparagraph</strong>): اگر نوجوان با پول توجیبی خودش چیزی را <strong>نقدی و کامل</strong> بخرد معتبر است. <strong>تله بزرگ:</strong> خرید <u>قسطی (Ratenkauf)</u> یا <u>قرارداد اشتراک ماهانه (Handyvertrag)</u> اصلاً شامل § 110 نمی‌شود!</li><li><span class='chip'>§ 113 BGB</span> (قرارداد کار با اجازه والدین): <strong>تله بزرگ:</strong> قرارداد کارآموزی (<strong>Ausbildungsvertrag</strong>) استثناست و حتماً امضای والدین را می‌خواهد!</li></ul>" }
       ],
-      simpleAlt: "خیلی خودمونی بگم: فرض کن یه نوزاد ۱ ماهه از پدربزرگش یه خونه ارث می‌بره. آیا می‌تونه صاحب اون خونه بشه؟ <strong>بله!</strong> چون <strong>Rechtsfähig</strong> هست. حالا آیا اون نوزاد می‌تونه فردا بره بنگاه اون خونه رو بفروشه؟ <strong>معلومه که نه!</strong> چون <strong>Geschäftsunfähig</strong> هست! فرق Rechtsfähigkeit و Geschäftsfähigkeit دقیقاً همینه!",
-      storyAlt: "دو تا اسم آلمانی رو با هم قاطی نکن تا ۲ نمره مفت بگیری:<br>• <strong>Einwilligung</strong> = اجازه <u>قبل</u> از معامله (اولش E داره مثل Erste = اول!).<br>• <strong>Genehmigung</strong> = تایید <u>بعد</u> از معامله.<br>و یادت نره: نوجوان ۱۶ ساله با ۱۰۰ یورو پول توجیبی می‌تونه نقدی بازی بخره (§ 110)، ولی نمی‌تونه گوشی قسطی ماهی ۲۰ یورو برداره!"
+      simpleAlt: "فرض کن یک نوزاد ۱ ماهه از پدربزرگش خانه ارث می‌برد. آیا می‌تواند صاحب آن خانه شود؟ <strong>بله!</strong> چون <strong>Rechtsfähig</strong> است. آیا آن نوزاد می‌تواند فردا برود بنگاه آن خانه را بفروشد؟ <strong>نه!</strong> چون <strong>Geschäftsunfähig</strong> است. فرق Rechtsfähigkeit و Geschäftsfähigkeit دقیقاً همین است.",
+      storyAlt: "دو کلمه را قاطی نکن:<ul class='clean-list'><li><strong>Einwilligung</strong> = اجازه <u>قبل</u> از معامله (اولش E مثل Erste = اول).</li><li><strong>Genehmigung</strong> = تایید <u>بعد</u> از معامله.</li></ul>"
     },
     {
       id: "ex_l3",
       title: "۳. Körperschaften des öffentlichen Rechts در برابر Privatrecht 🔴",
       blocks: [
-        { h: "فرق حقوق عمومی و خصوصی در اشخاص حقوقی", p: "• <strong>حقوق عمومی (<span class='chip'>öffentliches Recht</span>):</strong> با قانون یا دستور دولتی ساخته میشن و وظایف عمومی دارن:<br>  - <span class='chip'>Gebietskörperschaft</span> (بر اساس قلمرو): دولت فدرال (Bund)، ایالت‌ها (Länder)، شهرداری‌ها (مثل <strong>Stadtverwaltung Trier</strong>).<br>  - <span class='chip'>Personalkörperschaft</span> (بر اساس اعضا): <strong>IHK Trier</strong>، اتاق اصناف (HWK)، نظام پزشکی.<br>  - <em>مراقب تله باش:</em> بیمارستان دولتی و شبکه ARD/ZDF میشن <span class='chip'>Anstalt</span> (موسسه)، نه Körperschaft!<br>• <strong>حقوق خصوصی (<span class='chip'>Privatrecht / Zivilrecht</span>):</strong> با ثبت در دفتر ثبت (Register) ساخته میشن: <span class='chip'>e.V.</span> (انجمن)، <span class='chip'>GmbH</span>، <span class='chip'>UG</span>، <span class='chip'>AG</span>، <span class='chip'>eG</span>." }
+        { h: "فرق حقوق عمومی و خصوصی در اشخاص حقوقی", p: "<ul class='clean-list'><li><strong>حقوق عمومی (<span class='chip'>öffentliches Recht</span>):</strong> با قانون یا دستور دولتی ساخته می‌شوند و وظایف عمومی دارند: <span class='chip'>Gebietskörperschaft</span> (دولت فدرال، ایالت‌ها، شهرداری‌ها مثل <strong>Stadtverwaltung Trier</strong>) و <span class='chip'>Personalkörperschaft</span> (<strong>IHK Trier</strong>، HWK، نظام پزشکی). <em>مراقب تله باش:</em> بیمارستان دولتی و ARD/ZDF می‌شوند <span class='chip'>Anstalt</span> نه Körperschaft!</li><li><strong>حقوق خصوصی (<span class='chip'>Privatrecht / Zivilrecht</span>):</strong> با ثبت در دفتر ثبت (Register) ساخته می‌شوند: <span class='chip'>e.V.</span> (انجمن)، <span class='chip'>GmbH</span>، <span class='chip'>UG</span>، <span class='chip'>AG</span>، <span class='chip'>eG</span>.</li></ul>" }
       ],
-      simpleAlt: "اگه یه سازمان کار «دولتی/شهری/عمومی» می‌کنه و نمی‌تونی هر وقت خواستی خودت یه دونه‌ش رو تو محله بسازی (مثل شهرداری تریر یا IHK)، میشه <strong>öffentliches Recht</strong>. ولی اگه من و تو می‌تونیم فردا بریم محضر و بسازیمش (مثل باشگاه ورزشی e.V. یا شرکت GmbH)، میشه <strong>Privatrecht</strong>!",
-      storyAlt: "توی امتحان اگه عکس نمودار صفحه ۱ جزوه 8.2 بیاد، این ۳ تا رو چشم‌بسته بدون:<br>۱) <strong>Stadtverwaltung Trier</strong> ➔ Gebietskörperschaft des öffentlichen Rechts<br>۲) <strong>IHK</strong> ➔ Personalkörperschaft des öffentlichen Rechts<br>۳) <strong>GmbH / AG / e.V.</strong> ➔ Körperschaft des Privatrechts!"
+      simpleAlt: "اگر یک سازمان کار «دولتی/شهری/عمومی» می‌کند و نمی‌توانی هر وقت خواستی خودت یکی شبیهش بسازی (مثل شهرداری تریر یا IHK)، می‌شود <strong>öffentliches Recht</strong>. ولی اگر بتوانی فردا بروی محضر و بسازی (مثل باشگاه ورزشی e.V. یا شرکت GmbH)، می‌شود <strong>Privatrecht</strong>.",
+      storyAlt: "سه مثال کلیدی نمودار صفحه ۱ جزوه 8.2:<ul class='clean-list'><li><strong>Stadtverwaltung Trier</strong> ➔ Gebietskörperschaft des öffentlichen Rechts</li><li><strong>IHK</strong> ➔ Personalkörperschaft des öffentlichen Rechts</li><li><strong>GmbH / AG / e.V.</strong> ➔ Körperschaft des Privatrechts</li></ul>"
     },
     {
       id: "ex_l4",
       title: "۴. سه بخش اقتصاد: Primärer, Sekundärer & Tertiärer Sektor 🔴",
       blocks: [
-        { h: "مدل سه‌بخشی اقتصاد (Drei-Sektoren-Modell)", p: "۱) <span class='chip'>Primärer Sektor</span> (بخش اول / استخراجی — <em>Urproduktion</em>): برداشت مستقیم مواد خام از طبیعت ➔ کشاورزی، جنگلداری، ماهیگیری.<br>۲) <span class='chip'>Sekundärer Sektor</span> (بخش دوم / تولیدی — <em>Produzierendes Gewerbe</em>): تبدیل مواد خام به کالای فیزیکی ➔ کارخانه‌ها (خودرو، شیمی)، صنایع دستی (نجاری، نانوایی)، ساخت‌وساز.<br>۳) <span class='chip'>Tertiärer Sektor</span> (بخش سوم / خدماتی — <em>Dienstleistungen</em>): فروش، پشتیبانی و خدمات ➔ فروشگاه‌ها (Handel)، بانک و بیمه، <strong>شرکت‌های IT</strong>، آموزش و <strong>شهرداری تریر (öffentliche Verwaltung)</strong>." }
+        { h: "مدل سه‌بخشی اقتصاد (Drei-Sektoren-Modell)", p: "<ul class='clean-list'><li><span class='chip'>Primärer Sektor</span> (بخش اول / استخراجی — <em>Urproduktion</em>): برداشت مستقیم مواد خام از طبیعت ➔ کشاورزی، جنگلداری، ماهیگیری.</li><li><span class='chip'>Sekundärer Sektor</span> (بخش دوم / تولیدی — <em>Produzierendes Gewerbe</em>): تبدیل مواد خام به کالای فیزیکی ➔ کارخانه‌ها (خودرو، شیمی)، صنایع دستی (نجاری، نانوایی)، ساخت‌وساز.</li><li><span class='chip'>Tertiärer Sektor</span> (بخش سوم / خدماتی — <em>Dienstleistungen</em>): فروش، پشتیبانی و خدمات ➔ فروشگاه‌ها (Handel)، بانک و بیمه، <strong>شرکت‌های IT</strong>، آموزش و <strong>شهرداری تریر (öffentliche Verwaltung)</strong>.</li></ul>" }
       ],
-      simpleAlt: "مسیر یه تیکه چوب رو دنبال کن تا هیچ‌وقت یادت نره:<br>• درخت رو تو جنگل قطع می‌کنن ➔ <strong>بخش ۱ (Primär)</strong>.<br>• تو کارخونه از اون چوب میز می‌سازن ➔ <strong>بخش ۲ (Sekundär)</strong>.<br>• تو فروشگاه IKEA اون میز رو می‌فروشن و با نرم‌افزار IT فاکتور می‌زنن ➔ <strong>بخش ۳ (Tertiär)</strong>!",
-      storyAlt: "سوال محبوب معلم‌ها: «امروز در آلمان بیشتر شاغلان (حدود ۷۰٪) در کدام بخش کار می‌کنند؟» جواب: <strong>Tertiärer Sektor</strong>! به این حرکت از کشاورزی به صنعت و بعد به خدمات میگن <span class='chip'>Strukturwandel / Tertiärisierung</span>."
+      simpleAlt: "مسیر یک تکه چوب:<ul class='clean-list'><li>درخت را در جنگل قطع می‌کنند ➔ <strong>بخش ۱ (Primär)</strong>.</li><li>در کارگاه از آن چوب میز می‌سازند ➔ <strong>بخش ۲ (Sekundär)</strong>.</li><li>در فروشگاه میز را می‌فروشند و با نرم‌افزار IT فاکتور می‌زنند ➔ <strong>بخش ۳ (Tertiär)</strong>.</li></ul>",
+      storyAlt: "در آلمان امروز بالای ۷۰٪ شاغلان در <strong>Tertiärer Sektor</strong> کار می‌کنند. به این تحول از کشاورزی به صنعت و سپس خدمات می‌گویند <span class='chip'>Strukturwandel / Tertiärisierung</span>."
     },
     {
       id: "ex_l5",
       title: "۵. شرکت انفرادی (Einzelunternehmung) در برابر شرکت‌های شخصی و سرمایه‌ای 🔴",
       blocks: [
-        { h: "سه دسته بزرگ دنیای کسب‌وکار", p: "• <span class='chip'>Einzelunternehmung</span>: فقط <strong>یک نفر</strong> مالک و مدیره. ساده و ارزان تاسیس میشه، کل سود مال خودشه، ولی با <strong>کل دارایی شخصیش</strong> مسئوله!<br>• <span class='chip'>Personengesellschaften</span> (مثل GbR, OHG, KG, GmbH &amp; Co. KG): حداقل <strong>۲ نفر</strong> شریک میشن؛ محور اصلی «شخص شرکا» هست که خودشان کار و مدیریت می‌کنن؛ شخصیت حقوقی جدا (Juristische Person) ندارن.<br>• <span class='chip'>Kapitalgesellschaften</span> (مثل GmbH, UG, AG): محور اصلی «سرمایه» هست؛ خودشون یک <strong>Juristische Person</strong> مستقل هستن؛ حداقل سرمایه قانونی دارن (جز UG با ۱ €)؛ مسئولیتشون <strong>محدود به دارایی شرکت</strong> هست و میشه مدیر خارجی استخدام کرد!" }
+        { h: "سه دسته بزرگ دنیای کسب‌وکار", p: "<ul class='clean-list'><li><span class='chip'>Einzelunternehmung</span>: فقط <strong>یک نفر</strong> مالک و مدیر است. ساده و ارزان تاسیس می‌شود، کل سود مال خودش است، ولی با <strong>کل دارایی شخصی‌اش</strong> مسئول است.</li><li><span class='chip'>Personengesellschaften</span> (مثل GbR/eGbR, OHG, KG, GmbH &amp; Co. KG): حداقل <strong>۲ نفر</strong> شریک می‌شوند؛ محور اصلی «شخص شرکا» است که خودشان کار و مدیریت می‌کنند؛ شخصیت حقوقی مستقل (Juristische Person) ندارند.</li><li><span class='chip'>Kapitalgesellschaften</span> (مثل GmbH, UG, AG): محور اصلی «سرمایه» است؛ خودشان یک <strong>Juristische Person</strong> مستقل هستند؛ حداقل سرمایه قانونی دارند (جز UG با ۱ €)؛ مسئولیتشان <strong>محدود به دارایی شرکت</strong> است و می‌توان مدیر خارجی استخدام کرد.</li></ul>" }
       ],
-      simpleAlt: "خیلی ساده: <strong>انفرادی</strong> = یه مغازه که فقط خودتی و هر چی دربیاری و هر چی بدهی بیاری پای خودته. <strong>Personengesellschaft</strong> = چند تا دوست با هم جمع میشن، کنار هم کار می‌کنن و پشت هم وایمیستن (با مال شخصی). <strong>Kapitalgesellschaft</strong> = یه گاوصندوق قانونی (مثل GmbH با ۲۵ هزار یورو) می‌سازن؛ هر کی بخواد پولش رو بگیره فقط تا سقف پول داخل اون گاوصندوق می‌تونه برداره و کاری به خونه و ماشین شخصی تو نداره!",
-      storyAlt: "سه سوالی که معلم فردا ممکنه بپرسه: ۱) چرا Einzelunternehmen هنوز پرتعدادترینه؟ چون سریع، ارزون و بدون سرمایه اولیه است و آزادی کامل داری. ۲) کی تبدیلش می‌کنن به شرکت؟ وقتی سرمایه بیشتر یا شریک کاری می‌خوان یا ریسک شخصی زیاد میشه!"
+      simpleAlt: "<strong>انفرادی</strong> = یک مغازه که فقط خودتی و هر سود و بدهی پای خودت است. <strong>Personengesellschaft</strong> = چند دوست کنار هم با مال شخصی پشت هم می‌ایستند. <strong>Kapitalgesellschaft</strong> = یک گاوصندوق قانونی (مثل GmbH با ۲۵ هزار یورو)؛ طلبکار فقط به دارایی داخل شرکت دسترسی دارد نه خانه شخصی تو!",
+      storyAlt: "دلایل تبدیل شرکت انفرادی به شرکت چندنفره: نیاز به سرمایه بیشتر، تقسیم کار/تخصص، برنامه‌ریزی جانشینی و کاهش ریسک شخصی."
     },
     {
       id: "ex_l6",
-      title: "۶. همه اشکال حقوقی بخش خصوصی (Rechtsformen) و فرق‌های دقیقشون 🔴",
+      title: "۶. همه اشکال حقوقی بخش خصوصی (Rechtsformen) + آپدیت MoPeG 2024 🔴",
       blocks: [
-        { h: "نکات مقایسه سریع برای فردا", p: "• <strong>GbR vs. OHG:</strong> هردو مسئولیت شخصی نامحدود دارن، ولی OHG برای تاجرها (Handelsgewerbe) در HRA ثبت میشه و مسئولیتش <strong>unmittelbar, unbeschränkt, solidarisch</strong> هست.<br>• <strong>KG vs. GmbH &amp; Co. KG:</strong> در KG، شریک Komplementär با مال شخصی ضامنه و Kommanditist محدود. در GmbH &amp; Co. KG یک GmbH جای Komplementär می‌شینه تا هیچ آدمی با مال شخصی ضامن نشه — اما حواست باشه هنوز <strong>Personengesellschaft</strong> هست!<br>• <strong>GmbH vs. UG vs. AG:</strong> سرمایه ۲۵هزار (Stammkapital) / ۱ یورو (+۲۵٪ ذخیره) / ۵۰هزار (Grundkapital). در AG سه رکن (HV ➔ AR ➔ Vorstand) و Sperrminorität >25%. در GmbH هیئت نظارت فقط بالای ۵۰۰ کارمند اجباریه.<br>• <strong>eG (تعاونی):</strong> حداقل ۳ عضو، هدف حمایت از اعضا (نه سود محض)، <strong>۱ عضو = ۱ رأی</strong>." }
+        { h: "نکات مقایسه سریع (به‌روز ۲۰۲۶)", p: "<ul class='clean-list'><li><strong>GbR / eGbR (آپدیت MoPeG 2024):</strong> حداقل ۲ نفر، بدون حداقل سرمایه و بدون مدیر خارجی، مسئولیت شخصی نامحدود. طبق اصلاحیه <strong>MoPeG (از ۱ ژانویه ۲۰۲۴)</strong>، یک GbR می‌تواند به صورت اختیاری به عنوان <strong><span class='chip'>eGbR</span> (eingetragene GbR)</strong> در دفتر جدید <strong><span class='chip'>Gesellschaftsregister</span></strong> ثبت شود (و اگر بخواهد ملک بخرد یا سهام شرکتی را ثبت کند، ثبت eGbR الزامی است!).</li><li><strong>OHG:</strong> برای تاجران (Handelsgewerbe) در HRA ثبت می‌شود؛ مسئولیت <strong>unmittelbar, unbeschränkt, solidarisch</strong>. (طبق MoPeG 2024، تقسیم سود پیش‌فرض ۴٪ قدیمی حذف شده و بر اساس سهم مشارکت است).</li><li><strong>KG vs. GmbH &amp; Co. KG:</strong> در KG شریک Komplementär ضامن کامل و Kommanditist محدود است. در GmbH &amp; Co. KG یک GmbH جای Komplementär می‌نشیند تا هیچ انسانی با مال شخصی ضامن نشود — اما هنوز <strong>Personengesellschaft</strong> است.</li><li><strong>GmbH vs. UG vs. AG:</strong> سرمایه ۲۵هزار (Stammkapital) / ۱ یورو (+۲۵٪ ذخیره) / ۵۰هزار (Grundkapital). در AG سه رکن (HV ➔ AR ➔ Vorstand) و Sperrminorität >25%. در GmbH هیئت نظارت فقط بالای ۵۰۰ کارمند اجباری است.</li><li><strong>eG (تعاونی):</strong> حداقل ۳ عضو، هدف حمایت از اعضا (Förderzweck)، <strong>۱ عضو = ۱ رأی</strong>.</li></ul>" }
       ],
-      simpleAlt: "اگه سر جلسه بین اسم‌ها گیج شدی، فقط این ۴ تا کلمه کلیدی رو چک کن:<br>۱) سرمایه می‌پرسه؟ GmbH=25k | AG=50k | UG=1€(+25%).<br>۲) دو مدل شریک می‌پرسه؟ KG (Komplementär ضامن، Kommanditist محدود).<br>۳) هر نفر ۱ رأی می‌پرسه؟ فقط تعاونی (eG).<br>۴) بدون محضر و بدون مدیر خارجی؟ GbR!",
-      storyAlt: "تله آخر: توی جزوه معلمت صفحه ۷ یه غلط تایپی نوشته «Haftungsunbeschränkte UG»؛ گول نخور! UG <strong>haftungsbeschränkt</strong> (مسئولیت محدود) هست!"
+      simpleAlt: "۴ کلیدواژه سریع سر جلسه:<ul class='clean-list'><li>سرمایه: GmbH=25k | AG=50k | UG=1€(+25%).</li><li>دو مدل شریک: KG (Komplementär ضامن، Kommanditist محدود).</li><li>هر نفر ۱ رأی: فقط تعاونی (eG).</li><li>ثبت اختیاری در Gesellschaftsregister (MoPeG 2024): <strong>eGbR</strong>!</li></ul>",
+      storyAlt: "تله آخر: UG همیشه <strong>haftungsbeschränkt</strong> (مسئولیت محدود) است؛ و با وجود MoPeG 2024، مسئولیت شرکای eGbR همچنان شخصی و نامحدود باقی می‌ماند!"
     }
   ],
 
@@ -238,8 +270,8 @@ window.COURSES.push({
       options:[
         {de:"Sie ist dauerhaft geschäftsunfähig und darf daher überhaupt keine eigenen Verträge abschließen.", fa:"برای همیشه فاقد اهلیت معامله است و اصلاً نمی‌تواند قرارداد ببندد."},
         {de:"Sie wird durch ihre gesetzlichen Organe vertreten (z. B. Geschäftsführer der GmbH, Vorstand der AG, Oberbürgermeister der Stadt).", fa:"از طریق ارکان قانونی خود نمایندگی و اداره می‌شود (مثل مدیرعامل در GmbH، هیئت مدیره در AG و شهردار در شهرداری)."},
-        {de:"Jeder beliebige Angestellte oder Auszubildende darf automatisch im Namen der juristischen Person Immobilien kaufen.", fa:"هر کارمند یا کارآموزی خودکار می‌تواند به نام آن ملک بخرد."},
-        {de:"Sie benötigt für jeden einzelnen Vertrag eine schriftliche Genehmigung des Amtsgerichts.", fa:"برای هر قرارداد تکی نیاز به تایید کتبی دادگاه بخش دارد."}
+        {de:"Jeder unbefristet angestellte Mitarbeiter besitzt automatisch gesetzliche Einzelvertretungsmacht für alle Rechtsgeschäfte.", fa:"هر کارمند با قرارداد نامحدود خودکار اختیار قانونی نمایندگی منفرد برای تمام معاملات شرکت دارد."},
+        {de:"Jeder geschäftliche Vertrag muss vorab durch das Handelsregister bzw. die zuständige IHK genehmigt werden.", fa:"هر قرارداد تجاری باید پیشاپیش توسط دفتر ثبت تجاری یا IHK تایید و امضا شود."}
       ], ans:1,
       deExp:"Juristische Personen sind selbst rechtsfähig und handeln geschäftsfähig durch ihre Organe (Geschäftsführer, Vorstand, Oberbürgermeister).",
       faExp:"شخص حقوقی خودش صاحب حق و تکلیفه، ولی دست و زبانش <strong>ارکان قانونی‌اش (Organe)</strong> هستن که به نمایندگی ازش امضا می‌زنن!",
@@ -251,7 +283,7 @@ window.COURSES.push({
       faQ:"طبق نمودار صفحه ۱ جزوه 8.2، اشخاص حقوقی حقوق خصوصی و اشخاص حقوقی حقوق عمومی چطور به وجود میان؟",
       options:[
         {de:"Privatrecht: durch Eintragung in ein öffentliches Register (z. B. Handels-, Vereins-, Genossenschaftsregister) | Öffentliches Recht: durch Gesetz oder staatlichen Verwaltungsakt.", fa:"حقوق خصوصی: با ثبت در دفتر ثبت (تجاری/انجمن/تعاونی) | حقوق عمومی: با قانون یا اقدام اداری دولت."},
-        {de:"Privatrecht: durch Geburt | Öffentliches Recht: durch mündlichen Vertrag zwischen zwei Bürgern.", fa:"حقوق خصوصی: با تولد | حقوق عمومی: با قرارداد شفاهی دو شهروند."},
+        {de:"Privatrecht: durch notariellen Vertrag ohne Registereintragung | Öffentliches Recht: durch Beschluss einer privaten Hauptversammlung.", fa:"حقوق خصوصی: صرفاً با قرارداد محضری بدون ثبت | حقوق عمومی: با مصوبه مجمع عمومی سهامداران."},
         {de:"Privatrecht: durch Gesetz des Bundestages | Öffentliches Recht: durch Eintragung im Handelsregister B.", fa:"حقوق خصوصی: با قانون پارلمان | حقوق عمومی: با ثبت در HRB."},
         {de:"Beide entstehen formlos ohne staatliche Mitwirkung oder Registereintragung.", fa:"هر دو بی‌تشریفات و بدون ثبت یا قانون به وجود می‌آیند."}
       ], ans:0,
@@ -364,9 +396,9 @@ window.COURSES.push({
       faQ:"منظور از «Strukturwandel / Tertiärisierung» (تحول ساختاری اقتصاد) در آلمان چیه؟",
       options:[
         {de:"Die historische Verschiebung der Beschäftigten: weg von der Landwirtschaft (Primär) über die Industrie (Sekundär) hin zur Dienstleistungsgesellschaft (Tertiär, heute über 70 %).", fa:"جابه‌جایی تاریخی شاغلان از کشاورزی (بخش ۱) به صنعت (بخش ۲) و امروز به جامعه خدماتی (بخش ۳ با بیش از ۷۰٪ شاغلان)."},
-        {de:"Die Rückkehr der Mehrheit aller deutschen Arbeitnehmer in die Landwirtschaft und Fischerei.", fa:"بازگشت اکثریت کارمندان آلمان به کشاورزی و ماهیگیری."},
-        {de:"Die gesetzliche Abschaffung des sekundären Sektors durch das Kartellrecht.", fa:"حذف قانونی بخش صنعت توسط قانون کارتل."},
-        {de:"Die Umwandlung aller Einzelunternehmen in börsennotierte Aktiengesellschaften.", fa:"تبدیل همه شرکت‌های انفرادی به شرکت سهامی بورسی."}
+        {de:"Die langfristige Verlagerung der Mehrheit der Beschäftigten aus dem Dienstleistungsbereich zurück in die industrielle Fertigung (Re-Industrialisierung über 70 %).", fa:"بازگشت اکثریت شاغلان از بخش خدمات به تولید صنعتی (صنعتی‌شدن مجدد بالای ۷۰٪)."},
+        {de:"Die gesetzliche Trennung von Handwerk und Großindustrie innerhalb des sekundären Sektors zur Förderung des Mittelstands.", fa:"تفکیک قانونی صنایع دستی و صنایع بزرگ درون بخش دوم برای حمایت از کسب‌وکارهای متوسط."},
+        {de:"Die vollständige Umwandlung öffentlich-rechtlicher Körperschaften in börsennotierte Aktiengesellschaften des Privatrechts.", fa:"تبدیل کامل نهادهای حقوق عمومی به شرکت‌های سهامی بورسی حقوق خصوصی."}
       ], ans:0,
       deExp:"Tertiärisierung = starkes Wachstum des tertiären Sektors (Dienstleistungen/IT/Verwaltung > 70 % der Erwerbstätigen in Deutschland).",
       faExp:"قدیما بیشتر مردم تو مزرعه کار می‌کردن (بخش ۱)، بعد رفتن کارخونه (بخش ۲)، الان بالای ۷۰٪ آلمان تو خدمات و IT و ادارات (بخش ۳) کار می‌کنن!",
@@ -378,9 +410,9 @@ window.COURSES.push({
       faQ:"معدن (Bergbau) در کتاب‌های درسی و آمار رسمی آلمان چطور دسته‌بندی میشه؟ (نکته تیزهوشان برای امتحان!)",
       options:[
         {de:"Klassisch oft als Urproduktion im primären Sektor; in der deutschen amtlichen Statistik (Statistisches Bundesamt) wird er wegen industrieller Technik jedoch meist dem sekundären Sektor zugerechnet.", fa:"در کتاب‌های کلاسیک معمولاً بخش ۱ (استخراج از طبیعت)، اما در آمار رسمی آلمان به خاطر ماشین‌آلات صنعتی اغلب بخش ۲ حساب می‌شود."},
-        {de:"Er gehört eindeutig zum tertiären Dienstleistungssektor, weil dort keine Rohstoffe gewonnen werden.", fa:"قطعاً جزو بخش سوم (خدمات) است چون هیچ ماده خامی استخراج نمی‌شود."},
-        {de:"Er ist ausschließlich eine Körperschaft des öffentlichen Rechts.", fa:"فقط یک نهاد حقوق عمومی است."},
-        {de:"Er zählt juristisch zur Einzelunternehmung und nicht zu einem Wirtschaftssektor.", fa:"جزو شرکت انفرادی است نه بخش اقتصادی."}
+        {de:"Er gehört eindeutig zum tertiären Dienstleistungssektor, weil dort keine Rohstoffe weiterverarbeitet werden.", fa:"قطعاً جزو بخش سوم (خدمات) است چون مواد خام فرآوری نمی‌شوند."},
+        {de:"Er wird wegen der langen Transportwege und des Rohstoffhandels einheitlich dem Handel im tertiären Sektor zugeordnet.", fa:"به دلیل زنجیره حمل‌ونقل و فروش مواد خام، به طور یکپارچه در بخش سوم (تجارت) قرار می‌گیرد."},
+        {de:"Er bildet im klassischen Drei-Sektoren-Modell einen eigenständigen vierten Sektor außerhalb der drei Hauptsektoren.", fa:"در مدل کلاسیک سه‌بخشی، بخش چهارم مستقلی خارج از سه بخش اصلی تشکیل می‌دهد."}
       ], ans:0,
       deExp:"Wichtige Feinheit: Klassisch = Urproduktion (Primär); amtliche Statistik (Destatis) = Produzierendes Gewerbe (Sekundär). In der Klausur kurz begründen!",
       faExp:"اگه فردا معلم درباره Bergbau پرسید، دونستن این نکته دقیق نمره کامل رو برات تضمین می‌کنه: ذاتاً استخراج از طبیعته (Primär)، اما آمار رسمی آلمان تو بخش ۲ (Produzierendes Gewerbe) میذارتش!",
@@ -421,9 +453,9 @@ window.COURSES.push({
       faQ:"چرا یک شرکت انفرادی در حال رشد (مثل نجاری کیپر در جزوه) معمولاً شکل حقوقیش رو به یک شرکت چندنفره تبدیل می‌کنه؟",
       options:[
         {de:"Um zusätzliches Eigenkapital zu beschaffen, Fachkompetenz/Arbeitslast auf weitere Mitinhaber zu verteilen und ggf. die persönliche Haftung zu begrenzen.", fa:"برای جذب سرمایه بیشتر، تقسیم کار و تخصص بین شرکا و در صورت نیاز محدود کردن مسئولیت شخصی."},
-        {de:"Weil Einzelunternehmen in Deutschland gesetzlich nach genau drei Jahren verboten sind.", fa:"چون شرکت‌های انفرادی بعد از ۳ سال در آلمان ممنوع می‌شوند."},
-        {de:"Weil Einzelunternehmer überhaupt keine Mitarbeiter einstellen dürfen.", fa:"چون مالک شرکت انفرادی اجازه استخدام کارمند ندارد."},
-        {de:"Um höhere Gründungskosten und strengere Veröffentlichungspflichten zu erreichen.", fa:"برای اینکه هزینه‌های تاسیس و تعهدات اداری را بیشتر کند."}
+        {de:"Weil ein Einzelunternehmen nach dem HGB ab einem Jahresumsatz von 50.000 € zwingend in eine GmbH umgewandelt werden muss.", fa:"چون طبق HGB هر شرکت انفرادی با فروش بالای ۵۰ هزار یورو اجباراً باید به GmbH تبدیل شود."},
+        {de:"Weil ein Einzelunternehmer rechtlich weder Auszubildende noch Prokuristen im Betrieb beschäftigen darf.", fa:"چون مالک شرکت انفرادی حق استخدام کارآموز یا دادن وکالت تجاری (Prokura) ندارد."},
+        {de:"Weil Kapitalgesellschaften im Gegensatz zu Einzelunternehmen grundsätzlich von der Gewerbesteuer befreit sind.", fa:"چون شرکت‌های سرمایه‌ای برخلاف شرکت‌های انفرادی کلاً از مالیات کسب‌وکار معاف‌اند."}
       ], ans:0,
       deExp:"PDF 8.2 S. 1–2: Gründe für Umwandlung = höherer Kapitalbedarf, Verteilung von Arbeit/Verantwortung/Risiko, Nachfolge (z. B. Tochter) oder Haftungsbegrenzung.",
       faExp:"وقتی کسب‌وکار بزرگ میشه، نه پول یک نفر کفاف میده و نه وقتش، و ریسک از دست دادن خونه و ماشین هم خیلی زیاد میشه!",
@@ -495,8 +527,8 @@ window.COURSES.push({
         {de:"In der GbR kann jederzeit ein unbeteiligter Dritter als externer Geschäftsführer angestellt werden.", fa:"در GbR هر زمان می‌توان یک فرد غریبه را به عنوان مدیرعامل خارجی استخدام کرد."},
         {de:"Die GbR unterliegt stets der Körperschaftsteuer und der strengen Bilanzierungspflicht.", fa:"GbR همیشه مشمول مالیات شرکتی و الزام ترازنامه است."}
       ], ans:0,
-      deExp:"PDF 8.2 S. 4–6: GbR = sehr günstig & einfach, aber unbeschränkte Privathaftung, kein externer Geschäftsführer, Einkommensteuer.",
-      faExp:"دو تا نکته ظریف GbR از جزوه معلمت: ۱) حداقل ۲ نفر می‌خواد (تک‌نفره نمیشه!) ۲) نمی‌تونی مدیرعامل خارجی (خارج از شرکا) استخدام کنی!",
+      deExp:"PDF 8.2 S. 4–6 & MoPeG-Update (seit 01.01.2024): GbR = günstig & formlos, aber unbeschränkte Privathaftung, kein externer Geschäftsführer, Einkommensteuer. Seit MoPeG 2024 kann sich eine GbR optional als „eGbR“ im neuen Gesellschaftsregister eintragen lassen (Pflicht z. B. für Grundstückserwerb / Grundbuch).",
+      faExp:"دو نکته کلیدی GbR: ۱) حداقل ۲ نفر می‌خواهد و ۲) مدیرعامل خارجی مجاز نیست. <strong>آپدیت قانونی MoPeG 2024:</strong> از ژانویه ۲۰۲۴ یک GbR می‌تواند به صورت اختیاری به عنوان <strong>eGbR</strong> در دفتر جدید <strong>Gesellschaftsregister</strong> ثبت شود (و برای خرید ملک در دفتر املاک الزامی است؛ اما مسئولیت شرکا همچنان شخصی و نامحدود می‌ماند).",
       trapNote:"گزینه ۳ دقیقاً یکی از «معایب GbR» توی صفحه ۵ جزوه 8.2 رو برعکس کرده!",
       hook:"GbR = ارزون و سریع، ولی ۲ نفر + مال شخصی + بدون مدیر خارجی!" },
 
@@ -603,13 +635,13 @@ window.COURSES.push({
       faQ:"چرا شرکت OHG پیش بانک‌ها معمولاً اعتبار وام‌گیری بیشتری نسبت به GmbH یا GmbH & Co. KG داره؟",
       options:[
         {de:"Weil in der OHG alle Gesellschafter unmittelbar, unbeschränkt (mit ihrem Privatvermögen) und solidarisch haften – die Bank hat dadurch deutlich höhere Sicherheiten.", fa:"چون در OHG همه شرکا با کل دارایی شخصی‌شان به‌طور نامحدود و تضامنی ضامن هستند و بانک امنیت بسیار بیشتری دارد."},
-        {de:"Weil eine OHG gesetzlich mindestens 100.000 € Stammkapital auf einem Sperrkonto hinterlegen muss.", fa:"چون OHG باید ۱۰۰ هزار یورو در حساب مسدود بگذارد."},
-        {de:"Weil bei einer OHG der Staat für alle offenen Bankkredite bürgt.", fa:"چون دولت ضامن وام‌های OHG است."},
-        {de:"Weil eine GmbH in Deutschland überhaupt keine Bankkredite aufnehmen darf.", fa:"چون GmbH در آلمان حق گرفتن وام بانکی ندارد."}
+        {de:"Weil eine OHG gesetzlich mindestens 100.000 € Stammkapital auf einem Sperrkonto hinterlegen muss.", fa:"چون OHG قانوناً باید ۱۰۰ هزار یورو در حساب مسدود بگذارد."},
+        {de:"Weil eine OHG durch ihre Eintragung im Handelsregister A eine staatliche Ausfallbürgschaft der IHK erhält.", fa:"چون OHG با ثبت در HRA از ضمانت‌نامه دولتی IHK برخوردار می‌شود."},
+        {de:"Weil eine GmbH aufgrund ihrer Haftungsbeschränkung rechtlich keine langfristigen Bankdarlehen aufnehmen darf.", fa:"چون GmbH به خاطر مسئولیت محدود حق گرفتن وام بانکی بلندمدت ندارد."}
       ], ans:0,
       deExp:"PDF 8.2 S. 4 & 11: Je breiter die persönliche Haftung (OHG), desto höher die Sicherheit für die Bank → höhere Kreditwürdigkeit als bei stark haftungsbeschränkten Formen.",
-      faExp:"از دید بانک نگاه کن: وقتی کل خونه و ماشین و حساب شخصی همه شرکای OHG پشت وام هست، بانک خیلی راحت‌تر وام میده تا یه GmbH که فقط ۲۵ هزار یورو تو حسابشه!",
-      trapNote:"OHG اصلاً حداقل سرمایه قانونی نداره (گزینه ۲ غلطه) — قوتش تو مسئولیت مال شخصی شرکاست!",
+      faExp:"از دید بانک نگاه کن: وقتی کل خانه، ماشین و حساب شخصی همه شرکای OHG پشت وام است، بانک خیلی راحت‌تر وام می‌دهد تا یک GmbH که فقط ۲۵ هزار یورو سرمایه پایه دارد.",
+      trapNote:"OHG اصلاً حداقل سرمایه قانونی ندارد (گزینه ۲ غلط است) — قدرتش در مسئولیت مال شخصی شرکاست!",
       hook:"مسئولیت شخصی نامحدود (OHG) = امنیت بیشتر بانک = Kreditwürdigkeit بالاتر!" },
 
     { id:"ex36", tier:2, topic:"Rechtsformen der Privatwirtschaft",
@@ -617,9 +649,9 @@ window.COURSES.push({
       faQ:"طبق ویدیوی Merkhilfe Wirtschaft، هنگام انتخاب شکل حقوقی مناسب یک شرکت، کدام ۵ عامل تعیین‌کننده هستن؟",
       options:[
         {de:"Unternehmensleitung, Haftung, Kapitalbeschaffung, Steuerbelastung sowie Publizitäts- und Prüfungspflichten.", fa:"نحوه مدیریت، مسئولیت بدهی، تامین سرمایه، بار مالیاتی و تعهدات انتشار گزارش مالی و حسابرسی."},
-        {de:"Ausschließlich die Farbe des Firmenlogos und die Anzahl der Bürostühle.", fa:"فقط رنگ لوگو و تعداد صندلی‌های دفتر."},
-        {de:"Nur der Wohnort des Bürgermeisters und die Größe des Parkplatzes.", fa:"فقط محل سکونت شهردار و اندازه پارکینگ."},
-        {de:"Ausschließlich das Lebensalter der Kunden und die Öffnungszeiten.", fa:"فقط سن مشتریان و ساعات کاری."}
+        {de:"Branchentarifvertrag, Zugehörigkeit zu einem der drei Wirtschaftssektoren, Standort der Hausbank sowie Anzahl der Ausbildungsplätze.", fa:"قرارداد تعرفه‌ای صنفی، تعلق به یکی از سه بخش اقتصاد، محل شعبه بانک و تعداد ظرفیت کارآموز."},
+        {de:"Ausschließlich die einmaligen Notarkosten, die monatliche Büromiete, die geplante Teamgröße im ersten Monat und das Mindestalter der Gründer.", fa:"صرفاً هزینه‌های یک‌باره محضر، اجاره ماهانه دفتر، اندازه تیم در ماه اول و حداقل سن بنیان‌گذاران."},
+        {de:"Rechtsfähigkeit der Lieferanten, Entfernung zum zuständigen Amtsgericht, Zahlungsziel der Kunden sowie Anzahl der Geschäftskonten.", fa:"اهلیت حقوقی تامین‌کنندگان، فاصله تا دادگاه ثبت، مهلت پرداخت مشتریان و تعداد حساب‌های بانکی."}
       ], ans:0,
       deExp:"Video Merkhilfe (Min. 3:43): Entscheidungsfaktoren = Unternehmensleitung, Haftung, Kapitalbeschaffung, Steuerbelastung, Publizitäts-/Prüfungspflichten.",
       faExp:"این ۵ عامل دقیقاً تو ویدیوی Merkhilfe اومده بودن و برای سوال تشریحی «بر چه اساسی شکل حقوقی انتخاب می‌کنیم؟» عالی‌ان!",
@@ -740,8 +772,8 @@ window.COURSES.push({
     { id:"ex_op10", tier:1, topic:"Rechtsformen der Privatwirtschaft", pts:5,
       deQ:"Vergleichen Sie die GbR (§ 705 BGB) mit der GmbH anhand von vier Kriterien (Gründungsaufwand, Haftung, Geschäftsführung, Besteuerung)!",
       faQ:"شرکت GbR رو با GmbH بر اساس ۴ معیار (هزینه تاسیس، مسئولیت، مدیرعامل، مالیات) مقایسه کن!",
-      deModel:"• Gründungsaufwand: GbR = formlos, kein Notar/HR, kein Mindestkapital | GmbH = Notar, HRB, 25.000 € Stammkapital.\n• Haftung: GbR = unbeschränkt privat | GmbH = auf Gesellschaftsvermögen beschränkt.\n• Geschäftsführung: GbR = nur Teilhaber (kein externer GF) | GmbH = Fremdgeschäftsführer möglich.\n• Besteuerung: GbR = Einkommensteuer der Gesellschafter | GmbH = Körperschaft- & Gewerbesteuer.",
-      faModel:"GbR: بی‌محضر و ارزون، مال شخصی، بدون مدیر خارجی، مالیات درآمد شخصی | GmbH: محضر و ۲۵ هزار یورو، مسئولیت محدود، مدیر خارجی مجاز، مالیات شرکتی." },
+      deModel:"• Gründungsaufwand: GbR = formlos, kein Notar/HR, kein Mindestkapital (MoPeG 2024: optionale Eintragung als eGbR im Gesellschaftsregister, Pflicht z. B. bei Grundstückserwerb) | GmbH = Notar, HRB, 25.000 € Stammkapital.\n• Haftung: GbR/eGbR = unbeschränkt privat | GmbH = auf Gesellschaftsvermögen beschränkt.\n• Geschäftsführung: GbR = nur Teilhaber (kein externer GF) | GmbH = Fremdgeschäftsführer möglich.\n• Besteuerung: GbR = Einkommensteuer der Gesellschafter | GmbH = Körperschaft- & Gewerbesteuer.",
+      faModel:"GbR: بی‌محضر و ارزان، مال شخصی، بدون مدیر خارجی، مالیات درآمد شخصی (آپدیت MoPeG 2024: امکان ثبت اختیاری به عنوان eGbR در Gesellschaftsregister، الزامی برای خرید ملک) | GmbH: محضر و ۲۵ هزار یورو، مسئولیت محدود، مدیر خارجی مجاز، مالیات شرکتی." },
     { id:"ex_op11", tier:2, topic:"Rechtsformen der Privatwirtschaft", pts:5,
       deQ:"Wie unterscheidet sich eine eingetragene Genossenschaft (eG) von einer Aktiengesellschaft (AG) in Bezug auf Zweck, Mindestgründerzahl und Stimmrecht?",
       faQ:"تعاونی (eG) با شرکت سهامی (AG) از نظر هدف، حداقل موسس و حق رأی چه فرقی داره؟",
@@ -776,7 +808,7 @@ window.COURSES.push({
     {id:"ex_fc19", tier:1, de:"Tertiärisierung / Strukturwandel", fa:"تحول ساختاری به سمت خدمات", tip:"حرکت تاریخی شاغلان از کشاورزی (۱) ➔ صنعت (۲) ➔ خدمات و IT (۳)."},
     {id:"ex_fc20", tier:1, de:"Einzelunternehmung (e.K.)", fa:"شرکت انفرادی", tip:"۱ نفر، بدون حداقل سرمایه، کل سود مال خودشه، ولی مسئولیت نامحدود با کل مال شخصی!"},
     {id:"ex_fc21", tier:1, de:"Personen- vs. Kapitalgesellschaft", fa:"تفاوت شرکت شخصی و سرمایه‌ای", tip:"شخصی = محوریت آدم‌ها + مال شخصی (HRA) | سرمایه‌ای = شخص حقوقی مستقل + مسئولیت محدود (HRB)."},
-    {id:"ex_fc22", tier:1, de:"GbR (§ 705 BGB)", fa:"شرکت مدنی ۲ نفره", tip:"ارزون و بی‌محضر، ولی حداقل ۲ نفر + مسئولیت شخصی نامحدود + بدون امکان مدیر خارجی!"},
+    {id:"ex_fc22", tier:1, de:"GbR / eGbR (§ 705 BGB & MoPeG 2024)", fa:"شرکت مدنی ۲ نفره + آپدیت eGbR", tip:"ارزان و بی‌محضر، حداقل ۲ نفر، مسئولیت شخصی نامحدود، بدون مدیر خارجی؛ از ۲۰۲۴ (MoPeG) قابل ثبت به عنوان eGbR در Gesellschaftsregister (الزامی برای خرید ملک)!"},
     {id:"ex_fc23", tier:1, de:"OHG (Haftung)", fa:"مسئولیت در OHG", tip:"unmittelbar (مستقیم) + unbeschränkt (با مال شخصی) + solidarisch (تضامنی) ➔ اعتبار بانکی بالا!"},
     {id:"ex_fc24", tier:1, de:"KG: Komplementär vs. Kommanditist", fa:"دو نوع شریک در KG", tip:"Komplementär = ضامن کامل + مدیر | Kommanditist = محدود به Einlage + فقط حق کنترل."},
     {id:"ex_fc25", tier:1, de:"GmbH & Co. KG (IHK-Falle!)", fa:"تله معروف IHK", tip:"با وجود اسم GmbH، این شرکت یک Personengesellschaft (در HRA) هست نه Kapitalgesellschaft!"},

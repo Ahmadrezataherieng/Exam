@@ -1,27 +1,29 @@
-// Course: LF02 Projektmanagement — Netzplantechnik V2 (100% Audited, Balanced Options, Real Vorgangsliste Tables!)
-// Includes Bug-Fixed np20 (E gets GP=1, B/C get GP=2) + Built-in Real Procedural Netzplan DAG Solver
+// Course: LF02 Projektmanagement — Netzplantechnik V3 Pro (IHK AP1 Audited, Balanced Options, Real Vorgangsliste Tables)
+// 100% Backward Compatible (id: "lf02_netzplan", np1..np28, npcl1..npcl16, npop1..npop8 preserved)
 window.COURSES = window.COURSES || [];
 window.COURSES.push({
   id: "lf02_netzplan",
-  shortTitle: "🔥 LF02: Netzplan (دقیق جزوه)",
-  title: "🔥 امتحان پنج‌شنبه — LF02 Projektmanagement: Netzplan (جزوه + تمرین ۱ و ۲ + آزمایشگاه ۴-حالته)",
+  shortTitle: "🕸️ LF02: Netzplantechnik",
+  title: "🕸️ LF02 Projektmanagement — Netzplantechnik (قوانین رسم، تمرین ۱ و ۲ + آزمایشگاه ۴-حالته)",
   icon: "🕸️",
-  badge: "🔴 اولویت اول — امتحان پنج‌شنبه (LF02)",
+  badge: "📘 ماژول کلیدی — LF02 Projektmanagement",
   isPriority: true,
-  desc: "دقیقاً مطابق ۴ صفحه دست‌نویس کلاست (قوانین رسم DIN A4 افقی، FAZ/FEZ/SAZ/SEZ، قانون Max/Min، GP و FP، مسیر بحرانی، تحلیل تأخیرها + Übung 1 و Übung 2 + آزمایشگاه تعاملی ۴-حالته و مولد نامحدود!)",
+  desc: "مرجع کامل Netzplantechnik مطابق جزوه کلاسی LF02 و استاندارد IHK AP1 (قوانین رسم DIN A4 افقی، FAZ/FEZ/SAZ/SEZ، قانون Max/Min، GP و FP، مسیر بحرانی، تحلیل تأخیرها + Übung 1 و Übung 2 + آزمایشگاه تعاملی ۴-حالته و مولد نامحدود).",
 
   CHEAT_SHEET_HTML: `
-    <h2>📋 خلاصه تک‌صفحه‌ای شب امتحان — LF02 Netzplan</h2>
-    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:10px;">تمام قوانین رسم معلمت، فرمول‌های قطعی IHK AP1 و جواب مرجع تمرین‌های ۱ و ۲ یکجا!</p>
+    <h2>📋 خلاصه تک‌صفحه‌ای شب امتحان — LF02 Netzplantechnik</h2>
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:10px;">تمام قوانین رسم کلاسی، فرمول‌های قطعی IHK AP1 و کلید مرجع تمرین‌های ۱ و ۲ یکجا.</p>
 
-    <h3 style="margin-top:12px;color:var(--primary);">۱. قوانین رسمی رسم Netzplan (دقیقاً از صفحه ۱ دست‌نویست)</h3>
-    <table class="cheat-table">
-      <tr><th>قانون رسم (Vorgaben)</th><th>نکته مهم برای از دست ندادن نمره رسم</th></tr>
-      <tr><td><strong>کاغذ افقی</strong></td><td><code>DIN-A4-Blatt im Querformat</code> (حالت افقی / Landscape).</td></tr>
-      <tr><td><strong>یک ردیف پیوسته</strong></td><td>کل Netzplan را در یک ردیف (<code>in einer Zeile</code>) از چپ به راست بکش (وسط صفحه نشکن و نبر خط پایین!).</td></tr>
-      <tr><td><strong>فاصله بین کارهای موازی</strong></td><td>بسته‌های کاری موازی (<code>Parallele Arbeitspakete</code>) را با فاصله کافی زیر هم بکش تا اعداد <code>FAZ/SAZ</code> قاطی نشن.</td></tr>
-      <tr><td><strong>خطوط اتصال فقط از طرفین!</strong></td><td><code>Verbindungslinien werden nur seitlich eingezeichnet</code> — خط فقط از سمت راست یک جعبه به سمت چپ جعبه بعدی وصل میشه (نه از بالا و نه از پایین!).</td></tr>
-    </table>
+    <h3 style="margin-top:12px;color:var(--primary);">۱. قوانین رسمی رسم Netzplan (Vorgaben LF02)</h3>
+    <div class="table-wrap">
+      <table class="cheat-table">
+        <tr><th>قانون رسم (Vorgaben)</th><th>نکته مهم برای از دست ندادن نمره رسم</th></tr>
+        <tr><td><strong>کاغذ افقی</strong></td><td><code>DIN-A4-Blatt im Querformat</code> (حالت افقی / Landscape).</td></tr>
+        <tr><td><strong>یک ردیف پیوسته</strong></td><td>کل Netzplan را در یک ردیف (<code>in einer Zeile</code>) از چپ به راست بکش (وسط صفحه نشکن و نبر خط پایین).</td></tr>
+        <tr><td><strong>فاصله بین کارهای موازی</strong></td><td>بسته‌های کاری موازی (<code>Parallele Arbeitspakete</code>) را با فاصله کافی زیر هم بکش تا اعداد <code>FAZ/SAZ</code> قاطی نشوند.</td></tr>
+        <tr><td><strong>خطوط اتصال فقط از طرفین</strong></td><td><code>Verbindungslinien werden nur seitlich eingezeichnet</code> — خط فقط از سمت راست یک جعبه به سمت چپ جعبه بعدی وصل می‌شود (نه از بالا و نه از پایین).</td></tr>
+      </table>
+    </div>
 
     <h3 style="margin-top:16px;color:var(--primary);">۲. ساختار هر جعبه (Vorgangsknoten) و ۷ مخفف حیاتی</h3>
     <div style="display:flex;justify-content:center;margin:12px 0;">
@@ -43,62 +45,84 @@ window.COURSES.push({
       </div>
     </div>
 
-    <table class="cheat-table">
-      <tr><th>مخفف</th><th>اسم آلمانی</th><th>فرمول دقیق محاسبه</th></tr>
-      <tr><td><strong>FAZ</strong></td><td>Frühester Anfangszeitpunkt</td><td>شروع = <code>0</code> | بعدی = <code>FEZ</code> قبلی | <strong>در تلاقی (چند قبلی): بزرگ‌ترین FEZ (Max!)</strong></td></tr>
-      <tr><td><strong>FEZ</strong></td><td>Frühester Endzeitpunkt</td><td><code>FEZ = FAZ + D</code> (از چپ به راست / Vorwärtsrechnung)</td></tr>
-      <tr><td><strong>SEZ</strong></td><td>Spätester Endzeitpunkt</td><td>آخری: <code>SEZ = FEZ</code> | قبلی = <code>SAZ</code> بعدی | <strong>در انشعاب (چند بعدی): کوچک‌ترین SAZ (Min!)</strong></td></tr>
-      <tr><td><strong>SAZ</strong></td><td>Spätester Anfangszeitpunkt</td><td><code>SAZ = SEZ − D</code> (از راست به چپ / Rückwärtsrechnung) — <em>تست صحت: اولی باید SAZ = 0 بشه!</em></td></tr>
-      <tr><td><strong>GP</strong></td><td><strong>Gesamtpuffer</strong></td><td><code>GP = SAZ − FAZ</code> (یا <code>SEZ − FEZ</code>) — حداکثر تأخیر بدون تغییر پایان کل پروژه!</td></tr>
-      <tr><td><strong>FP</strong></td><td><strong>Freier Puffer</strong></td><td><code>FP = min(FAZ بعدی‌ها) − FEZ فعلی</code> — حداکثر تأخیر بدون جابه‌جایی شروع زودترین کارِ بعدی!</td></tr>
-      <tr><td><strong>Kritischer Pfad</strong></td><td>مسیر بحرانی</td><td>مسیر پیوسته از شروع تا پایان که روی تمام کارهایش <strong><code>GP = 0</code></strong> (و <code>FP = 0</code>) است!</td></tr>
-    </table>
+    <div class="table-wrap">
+      <table class="cheat-table">
+        <tr><th>مخفف</th><th>اسم آلمانی</th><th>فرمول دقیق محاسبه</th></tr>
+        <tr><td><strong>FAZ</strong></td><td>Frühester Anfangszeitpunkt</td><td>شروع = <code>0</code> | بعدی = <code>FEZ</code> قبلی | <strong>در تلاقی (چند قبلی): بزرگ‌ترین FEZ (Max)</strong></td></tr>
+        <tr><td><strong>FEZ</strong></td><td>Frühester Endzeitpunkt</td><td><code>FEZ = FAZ + D</code> (از چپ به راست / Vorwärtsrechnung)</td></tr>
+        <tr><td><strong>SEZ</strong></td><td>Spätester Endzeitpunkt</td><td>آخری: <code>SEZ = FEZ</code> | قبلی = <code>SAZ</code> بعدی | <strong>در انشعاب (چند بعدی): کوچک‌ترین SAZ (Min)</strong></td></tr>
+        <tr><td><strong>SAZ</strong></td><td>Spätester Anfangszeitpunkt</td><td><code>SAZ = SEZ − D</code> (از راست به چپ / Rückwärtsrechnung) — <em>تست صحت: اولی باید SAZ = 0 شود.</em></td></tr>
+        <tr><td><strong>GP</strong></td><td><strong>Gesamtpuffer</strong></td><td><code>GP = SAZ − FAZ</code> (یا <code>SEZ − FEZ</code>) — حداکثر تأخیر بدون تغییر پایان کل پروژه.</td></tr>
+        <tr><td><strong>FP</strong></td><td><strong>Freier Puffer</strong></td><td><code>FP = min(FAZ بعدی‌ها) − FEZ فعلی</code> — حداکثر تأخیر بدون جابه‌جایی شروع زودترین کار بعدی.</td></tr>
+        <tr><td><strong>Kritischer Pfad</strong></td><td>مسیر بحرانی</td><td>مسیر پیوسته از شروع تا پایان که روی تمام کارهایش <strong><code>GP = 0</code></strong> (و <code>FP = 0</code>) است.</td></tr>
+      </table>
+    </div>
 
-    <h3 style="margin-top:16px;color:var(--primary);">۳. کلید مرجع هر دو تمرین کلاست (Übung 1 &amp; Übung 2 — ۱۰۰٪ بررسی‌شده)</h3>
-    <table class="cheat-table">
-      <tr><th>تمرین</th><th>مسیر بحرانی و کل مدت</th><th>کارهای غیربحرانی (دارای Puffer)</th></tr>
-      <tr><td><strong>Übung 1</strong></td><td><code>A − B − C − F − G</code> | مدت کل: <strong>18</strong></td><td>• <code>D</code> (D=2): FAZ=6, FEZ=8, SAZ=10, SEZ=12, <strong>GP=4, FP=1</strong><br>• <code>E</code> (D=1): FAZ=9, FEZ=10, SAZ=12, SEZ=13, <strong>GP=3, FP=3</strong></td></tr>
-      <tr><td><strong>Übung 2</strong></td><td><code>A − B − C − E − G − H</code> | مدت کل: <strong>19</strong></td><td>• <code>D</code> (D=2): FAZ=3, FEZ=5, SAZ=8, SEZ=10, <strong>GP=5, FP=0</strong> <em>(تله عالی: GP=5 ولی FP=0!)</em><br>• <code>F</code> (D=4): FAZ=5, FEZ=9, SAZ=10, SEZ=14, <strong>GP=5, FP=5</strong></td></tr>
-    </table>
+    <h3 style="margin-top:16px;color:var(--primary);">۳. کلید مرجع هر دو تمرین کلاسی (Übung 1 &amp; Übung 2 — ۱۰۰٪ بررسی‌شده)</h3>
+    <div class="table-wrap">
+      <table class="cheat-table">
+        <tr><th>تمرین</th><th>مسیر بحرانی و کل مدت</th><th>کارهای غیربحرانی (دارای Puffer)</th></tr>
+        <tr>
+          <td><strong>Übung 1</strong></td>
+          <td><code>A − B − C − F − G</code> | مدت کل: <strong>18</strong></td>
+          <td>
+            <ul class="clean-list">
+              <li><code>D</code> (D=2): FAZ=6, FEZ=8, SAZ=10, SEZ=12, <strong>GP=4, FP=1</strong></li>
+              <li><code>E</code> (D=1): FAZ=9, FEZ=10, SAZ=12, SEZ=13, <strong>GP=3, FP=3</strong></li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Übung 2</strong></td>
+          <td><code>A − B − C − E − G − H</code> | مدت کل: <strong>19</strong></td>
+          <td>
+            <ul class="clean-list">
+              <li><code>D</code> (D=2): FAZ=3, FEZ=5, SAZ=8, SEZ=10, <strong>GP=5, FP=0</strong> <em>(تله کلاسیک: GP=5 ولی FP=0!)</em></li>
+              <li><code>F</code> (D=4): FAZ=5, FEZ=9, SAZ=10, SEZ=14, <strong>GP=5, FP=5</strong></li>
+            </ul>
+          </td>
+        </tr>
+      </table>
+    </div>
   `,
 
   LEARN_MODULES: [
     {
       id: "np_l1",
-      title: "۱. اصلاً Netzplan چیه و چطوری باید رسمش کنیم؟ (قوانین صفحه ۱ جزوه) 🔴",
+      title: "۱. اصلاً Netzplan چیه و چطوری باید رسمش کنیم؟ (قوانین رسمی LF02) 🔴",
       blocks: [
-        { h: "چرا Netzplan توی پروژه‌های IT و امتحان AP1 اینقدر مهمه؟", p: "وقتی مثلاً تو <strong>Stadtverwaltung Trier</strong> قراره ۵۰ تا سیستم جدید نصب بشه یا یک سرور مهاجرت کنه، بعضی کارها باید پشت سر هم انجام بشن و بعضی کارها می‌تونن <strong>موازی (parallel)</strong> جلو برن.<br>نمودار <span class='chip'>Netzplan</span> دقیقاً به ۳ سوال حیاتی جواب میده:<br>۱) کل پروژه حداقل چقدر طول می‌کشه؟<br>۲) کدام کارها اصلاً نباید دیر بشن (<span class='chip'>Kritischer Pfad</span>)؟<br>۳) روی کدام کارها هنوز جا برای تأخیر داریم (<span class='chip'>Pufferzeiten</span>)؟" },
-        { h: "۴ قانون رسم معلمت (اگه رعایت نکنی نمره رسم کم میشه!)", p: "۱) کاغذ A4 حتماً <strong>افقی (<span class='chip'>Querformat / Landscape</span>)</strong>.<br>۲) کل Netzplan در <strong>یک ردیف پیوسته</strong> از چپ به راست.<br>۳) کارهای موازی با <strong>فاصله کافی</strong> زیر هم تا اعداد بیرون جعبه (FAZ/FEZ/SAZ/SEZ) تو هم نرن.<br>۴) خطوط اتصال <strong>فقط از طرفین (سمت راست به سمت چپ جعبه بعد)</strong> — هرگز خط رو از سقف یا کف جعبه وصل نکن!" }
+        { h: "چرا Netzplan توی پروژه‌های IT و امتحان AP1 اینقدر مهمه؟", p: "وقتی مثلاً در <strong>Stadtverwaltung Trier</strong> قرار است ۵۰ سیستم جدید نصب شود یا یک سرور مهاجرت کند، بعضی کارها باید پشت سر هم انجام شوند و بعضی کارها می‌توانند <strong>موازی (parallel)</strong> جلو بروند. نمودار <span class='chip'>Netzplan</span> دقیقاً به ۳ سوال حیاتی جواب می‌دهد:<ul class='clean-list'><li>کل پروژه حداقل چقدر طول می‌کشد؟</li><li>کدام کارها اصلاً نباید تأخیر بخورند (<span class='chip'>Kritischer Pfad</span>)؟</li><li>روی کدام کارها هنوز فضای تأخیر داریم (<span class='chip'>Pufferzeiten</span>)؟</li></ul>" },
+        { h: "۴ قانون رسم کلاسی (برای از دست ندادن نمره رسم)", p: "<ul class='clean-list'><li>کاغذ A4 حتماً <strong>افقی (<span class='chip'>Querformat / Landscape</span>)</strong>.</li><li>کل Netzplan در <strong>یک ردیف پیوسته (in einer Zeile)</strong> از چپ به راست.</li><li>کارهای موازی با <strong>فاصله کافی</strong> زیر هم تا اعداد بیرون جعبه (FAZ/FEZ/SAZ/SEZ) تداخل پیدا نکنند.</li><li>خطوط اتصال <strong>فقط از طرفین (سمت راست به سمت چپ جعبه بعد — nur seitlich)</strong>؛ هرگز خط را از بالا یا پایین جعبه وصل نکن!</li></ul>" }
       ],
-      simpleAlt: "تصور کن می‌خوای پاستا با سس درست کنی! جوشیدن پاستا ۱۰ دقیقه طول می‌کشه، پختن سس ۱۵ دقیقه. هر دو رو همزمان می‌ذاری رو گاز (موازی). غذا کی آماده میشه؟ دقیقه ۱۵ (بزرگ‌تره!). پس سس روی <strong>مسیر بحرانی</strong> قرار داره (اگه ۵ دقیقه دیر بشه، شام ۵ دقیقه دیر میشه). ولی پاستا ۵ دقیقه <strong>پوفر (Puffer)</strong> داره: حتی اگه ۵ دقیقه دیرتر بذاریش رو گاز، باز هم دقیقه ۱۵ شام حاضره!",
-      storyAlt: "تو امتحان‌های مدرسه، بعضی دانش‌آموزها برای جا شدن نقاشی روی کاغذ عمودی، بعد از گره D خط می‌کشن میرن سطر پایین صفحه! معلمت دقیقاً به همین خاطر نوشته: <strong>DIN-A4 im Querformat + kompletter Netzplan in einer Zeile + Linien nur seitlich!</strong>"
+      simpleAlt: "تصور کن می‌خواهی پاستا با سس درست کنی: جوشیدن پاستا ۱۰ دقیقه طول می‌کشد، پختن سس ۱۵ دقیقه. هر دو را همزمان می‌گذاری روی گاز (موازی). غذا کی آماده می‌شود؟ دقیقه ۱۵ (بزرگ‌تره!). پس سس روی <strong>مسیر بحرانی</strong> قرار دارد (اگر ۵ دقیقه دیر شود، شام ۵ دقیقه دیر می‌شود). ولی پاستا ۵ دقیقه <strong>پوفر (Puffer)</strong> دارد: حتی اگر ۵ دقیقه دیرتر بگذاری روی گاز، باز هم دقیقه ۱۵ شام حاضر است!",
+      storyAlt: "در امتحان‌های مدرسه، بعضی دانش‌آموزها برای جا شدن نقاشی روی کاغذ عمودی، بعد از گره D خط می‌کشند می‌روند سطر پایین صفحه! دقیقاً به همین خاطر در جزوه LF02 تأکید شده: <strong>DIN-A4 im Querformat + kompletter Netzplan in einer Zeile + Linien nur seitlich!</strong>"
     },
     {
       id: "np_l2",
       title: "۲. رمزگشایی جعبه (Vorgangsknoten) + محاسبه رفت (Vorwärtsrechnung) 🔴",
       blocks: [
-        { h: "رفت از چپ به راست: پیدا کردن FAZ و FEZ", p: "• کار اول همیشه با <span class='chip'>FAZ = 0</span> شروع میشه.<br>• برای هر کار: <strong><code>FEZ = FAZ + D</code></strong> (زودترین زمان پایان = زودترین شروع + مدت کار).<br>• وقتی یه خط میره به کار بعدی، <code>FEZ</code> قبلی میشه <code>FAZ</code> بعدی.<br>• <strong>قانون طلایی تلاقی (<span class='chip'>Zusammenführung</span>):</strong> اگه دو یا چند فلش به یک جعبه وارد بشن (مثل <code>E</code> یا <code>G</code> در Übung 1)، <strong>بزرگ‌ترین FEZ (Maximum!)</strong> رو برمی‌داریم! چرا؟ چون کار بعدی نمی‌تونه شروع بشه تا <u>همه</u> پیش‌نیازهاش تموم شده باشن!" }
+        { h: "رفت از چپ به راست: پیدا کردن FAZ و FEZ", p: "<ul class='clean-list'><li>کار اول همیشه با <span class='chip'>FAZ = 0</span> شروع می‌شود.</li><li>برای هر کار: <strong><code>FEZ = FAZ + D</code></strong> (زودترین زمان پایان = زودترین شروع + مدت کار).</li><li>وقتی یک خط به کار بعدی می‌رود، <code>FEZ</code> قبلی می‌شود <code>FAZ</code> بعدی.</li><li><strong>قانون طلایی تلاقی (<span class='chip'>Zusammenführung</span>):</strong> اگر دو یا چند فلش به یک جعبه وارد شوند (مثل <code>E</code> یا <code>G</code> در Übung 1)، <strong>بزرگ‌ترین FEZ (Maximum)</strong> را برمی‌داریم؛ چون کار بعدی نمی‌تواند شروع شود تا <u>همه</u> پیش‌نیازهایش تمام شده باشند!</li></ul>" }
       ],
-      simpleAlt: "فرض کن برای نصب ویندوز روی سرور هم باید <strong>سخت‌افزار</strong> برسه (روز ۹) و هم <strong>لایسنس</strong> آماده بشه (روز ۶). کی می‌تونی نصب رو شروع کنی؟ روز ۶ که هنوز سرور نیومده! پس باید صبر کنی تا دیرتره تموم بشه = <strong>روز ۹ (بزرگ‌ترین عدد / Maximum)</strong>!",
-      storyAlt: "تو <strong>Übung 1</strong> خودت ببین: به گره <code>E</code> هم <code>C</code> وارد میشه (FEZ=9) هم <code>D</code> (FEZ=8). کدوم رو برداشتی؟ <strong>9 (بزرگ‌تره!)</strong>. بعد به <code>G</code> هم <code>F</code> وارد میشه (13) هم <code>E</code> (10) ➔ باز هم بزرگ‌تره یعنی <strong>13</strong>!"
+      simpleAlt: "فرض کن برای نصب ویندوز روی سرور هم باید <strong>سخت‌افزار</strong> برسد (روز ۹) و هم <strong>لایسنس</strong> آماده شود (روز ۶). کی می‌توانی نصب را شروع کنی؟ روز ۶ که هنوز سرور نیامده! پس باید صبر کنی تا دیرتره تمام شود = <strong>روز ۹ (بزرگ‌ترین عدد / Maximum)</strong>.",
+      storyAlt: "در <strong>Übung 1</strong> ببین: به گره <code>E</code> هم <code>C</code> وارد می‌شود (FEZ=9) هم <code>D</code> (FEZ=8). کدام را برمی‌داریم؟ <strong>9 (بزرگ‌تره)</strong>. بعد به <code>G</code> هم <code>F</code> وارد می‌شود (13) هم <code>E</code> (10) ➔ باز هم بزرگ‌تره یعنی <strong>13</strong>."
     },
     {
       id: "np_l3",
       title: "۳. محاسبه برگشت (Rückwärtsrechnung): پیدا کردن SEZ و SAZ 🔴",
       blocks: [
-        { h: "برگشت از راست به چپ + تست سلامت محاسبه!", p: "• از <strong>آخرین کار</strong> شروع می‌کنیم و <code>FEZ</code> آخر رو عیناً می‌نویسیم تو <code>SEZ</code> (چون نمی‌خوایم کل پروژه دیرتر از کمترین زمان ممکن تموم بشه!).<br>• برای هر کار: <strong><code>SAZ = SEZ − D</code></strong> (دیرترین زمان شروع = دیرترین پایان منهای مدت کار).<br>• وقتی برمی‌گردیم چپ، <code>SAZ</code> کار بعدی میشه <code>SEZ</code> کار قبلی.<br>• <strong>قانون طلایی برگشت (انشعاب به چند کار بعدی):</strong> اگه از یک کار دو یا چند خط خارج بشه (مثل <code>C</code> در Übung 1 یا <code>D</code> در Übung 2)، هنگام برگشت <strong>کوچک‌ترین SAZ (Minimum!)</strong> رو برمی‌داریم!<br>• <strong>✅ تست سلامت ۱۰۰٪ سر جلسه:</strong> وقتی برگشتی به کار اول (<code>A</code>)، حتماً باید <strong><code>SAZ = 0</code></strong> دربیاد! اگه ۰ درنیومد، وسط راه یه جا جمع یا تفریق یا Min رو اشتباه کردی!" }
+        { h: "برگشت از راست به چپ + تست سلامت محاسبه", p: "<ul class='clean-list'><li>از <strong>آخرین کار</strong> شروع می‌کنیم و <code>FEZ</code> آخر را عیناً در <code>SEZ</code> می‌نویسیم (چون نمی‌خواهیم کل پروژه دیرتر از کمترین زمان ممکن تمام شود).</li><li>برای هر کار: <strong><code>SAZ = SEZ − D</code></strong> (دیرترین زمان شروع = دیرترین پایان منهای مدت کار).</li><li>وقتی به چپ برمی‌گردیم، <code>SAZ</code> کار بعدی می‌شود <code>SEZ</code> کار قبلی.</li><li><strong>قانون طلایی برگشت (انشعاب به چند کار بعدی):</strong> اگر از یک کار دو یا چند خط خارج شود (مثل <code>C</code> در Übung 1 یا <code>D</code> در Übung 2)، هنگام برگشت <strong>کوچک‌ترین SAZ (Minimum)</strong> را برمی‌داریم!</li><li><strong>✅ تست سلامت ۱۰۰٪ سر جلسه:</strong> وقتی برگشتی به کار اول (<code>A</code>)، حتماً باید <strong><code>SAZ = 0</code></strong> دربیاید! اگر ۰ درنیامد، وسط راه جمع/تفریق یا Min را اشتباه کرده‌ای.</li></ul>" }
       ],
-      simpleAlt: "حفظش مثل آب خوردنه:<br>• <strong>رفت (از چپ به راست ➔) = بزرگ‌ترین (MAX)</strong><br>• <strong>برگشت (از راست به چپ ⬅) = کوچک‌ترین (MIN)</strong><br>چرا تو برگشت کوچک‌ترین؟ فرض کن کار <code>D</code> هم برای <code>F</code> لازمه (که دیرترین شروعش روز ۱۰ هست) و هم برای <code>E</code> (دیرترین شروعش روز ۱۱). پس <code>D</code> نهایتاً تا کی باید تموم بشه تا هیچ‌کدومشون لنگ نمونن؟ تا روز ۱۰ (کوچک‌تره)!",
-      storyAlt: "تو <strong>Übung 2</strong> خودت این دقیقاً روی گره <code>D</code> اتفاق افتاد! از <code>D</code> دو خط می‌رفت به <code>E</code> (SAZ=11) و <code>F</code> (SAZ=10). تو برگشت، کوچک‌ترین رو برداشتی یعنی <strong>10</strong>! پس <code>SEZ(D)=10</code> و <code>SAZ(D)=10−2=8</code>."
+      simpleAlt: "حفظش خیلی ساده است:<ul class='clean-list'><li><strong>رفت (از چپ به راست ➔) = بزرگ‌ترین (MAX)</strong></li><li><strong>برگشت (از راست به چپ ⬅) = کوچک‌ترین (MIN)</strong></li></ul>چرا در برگشت کوچک‌ترین؟ فرض کن کار <code>D</code> هم برای <code>F</code> لازم است (دیرترین شروعش روز ۱۰) و هم برای <code>E</code> (دیرترین شروعش روز ۱۱). پس <code>D</code> نهایتاً تا کی باید تمام شود تا هیچ‌کدام لنگ نمانند؟ تا روز ۱۰ (کوچک‌تره).",
+      storyAlt: "در <strong>Übung 2</strong> این دقیقاً روی گره <code>D</code> اتفاق می‌افتد: از <code>D</code> دو خط می‌رود به <code>E</code> (SAZ=11) و <code>F</code> (SAZ=10). در برگشت، کوچک‌ترین را برمی‌داریم یعنی <strong>10</strong> ➔ پس <code>SEZ(D)=10</code> و <code>SAZ(D)=10−2=8</code>."
     },
     {
       id: "np_l4",
       title: "۴. فرق حیاتی Gesamtpuffer (GP) و Freier Puffer (FP) + مسیر بحرانی 🔴",
       blocks: [
-        { h: "تله محبوب IHK: تفاوت GP و FP چیه؟", p: "• <strong><span class='chip'>Gesamtpuffer (GP)</span> (پوفر کل):</strong> <code>GP = SAZ − FAZ</code> (یا <code>SEZ − FEZ</code>). میگه این کار حداکثر چقدر می‌تونه دیر بشه <u>بدون اینکه تاریخ پایان کل پروژه</u> عقب بیفته!<br>• <strong><span class='chip'>Freier Puffer (FP)</span> (پوفر آزاد):</strong> <code>FP = min(FAZ بعدی‌ها) − FEZ فعلی</code>. میگه این کار حداکثر چقدر می‌تونه دیر بشه <u>بدون اینکه حتی زودترین شروعِ کارِ بعدی (FAZ)</u> رو هل بده عقب!<br>• <strong>قانون همیشه درست:</strong> همیشه <strong><code>FP ≤ GP</code></strong> (پوفر آزاد هیچ‌وقت از پوفر کل بزرگ‌تر نمیشه!).<br>• <strong><span class='chip'>Kritischer Pfad</span> (مسیر بحرانی):</strong> مسیری از شروع تا پایان که روی تمام گره‌هایش <strong><code>GP = 0</code></strong> (و طبعاً <code>FP = 0</code>) باشه!" }
+        { h: "تله محبوب IHK: تفاوت GP و FP چیست؟", p: "<ul class='clean-list'><li><strong><span class='chip'>Gesamtpuffer (GP)</span> (پوفر کل):</strong> <code>GP = SAZ − FAZ</code> (یا <code>SEZ − FEZ</code>). نشان می‌دهد این کار حداکثر چقدر می‌تواند دیر شود <u>بدون اینکه تاریخ پایان کل پروژه</u> عقب بیفتد.</li><li><strong><span class='chip'>Freier Puffer (FP)</span> (پوفر آزاد):</strong> <code>FP = min(FAZ بعدی‌ها) − FEZ فعلی</code>. نشان می‌دهد این کار حداکثر چقدر می‌تواند دیر شود <u>بدون اینکه حتی زودترین شروع کار بعدی (FAZ)</u> را به عقب هل بدهد.</li><li><strong>قانون همیشه درست:</strong> همیشه <strong><code>0 ≤ FP ≤ GP</code></strong> (پوفر آزاد هیچ‌وقت از پوفر کل بزرگ‌تر نمی‌شود).</li><li><strong><span class='chip'>Kritischer Pfad</span> (مسیر بحرانی):</strong> مسیری از شروع تا پایان که روی تمام گره‌هایش <strong><code>GP = 0</code></strong> (و طبعاً <code>FP = 0</code>) باشد.</li></ul>" }
       ],
-      simpleAlt: "تفاوت <strong>GP</strong> و <strong>FP</strong> رو با <strong>Übung 2 گره D</strong> برای همیشه بفهم! در Übung 2، برای گره <code>D</code> شده بود <code>GP = 5</code> ولی <code>FP = 0</code>! چرا؟ چون کار <code>F</code> دقیقاً به محض تموم شدن <code>D</code> (روز ۵) می‌خواد شروع بشه. اگه <code>D</code> حتی ۱ روز دیر بشه، کار <code>F</code> مجبوره به جای روز ۵، روز ۶ شروع بشه (پس <strong>FP = 0</strong>!). اما کل پروژه دیر نمیشه چون <code>F</code> خودش ۵ روز فضا داره (پس <strong>GP = 5</strong>)!",
-      storyAlt: "قانون طلایی سوال‌های «تأخیر (Verzögerung)» تو امتحان:<br>• اگه کار روی <strong>مسیر بحرانی (GP=0)</strong> به اندازه X روز دیر بشه ➔ پایان کل پروژه دقیقاً <strong>X روز</strong> دیر میشه!<br>• اگه کار <strong>غیربحرانی (دارای GP)</strong> به اندازه X روز دیر بشه:<br>  - اگر <code>X ≤ GP</code> ➔ کل پروژه <strong>هیچ تأخیری</strong> نداره!<br>  - اگر <code>X > GP</code> ➔ کل پروژه دقیقاً <strong><code>X − GP</code> روز</strong> دیر میشه!"
+      simpleAlt: "تفاوت <strong>GP</strong> و <strong>FP</strong> را با <strong>Übung 2 گره D</strong> برای همیشه بفهم! در Übung 2، برای گره <code>D</code> می‌شود <code>GP = 5</code> ولی <code>FP = 0</code>! چرا؟ چون کار <code>F</code> دقیقاً به محض تمام شدن <code>D</code> (روز ۵) می‌خواهد شروع شود. اگر <code>D</code> حتی ۱ روز دیر شود، کار <code>F</code> مجبور است به جای روز ۵، روز ۶ شروع شود (پس <strong>FP = 0</strong>). اما کل پروژه دیر نمی‌شود چون <code>F</code> خودش ۵ روز فضا دارد (پس <strong>GP = 5</strong>)!",
+      storyAlt: "قانون طلایی سوال‌های «تأخیر (Verzögerung)» در امتحان:<ul class='clean-list'><li>اگر کار روی <strong>مسیر بحرانی (GP=0)</strong> به اندازه X روز دیر شود ➔ پایان کل پروژه دقیقاً <strong>X روز</strong> دیر می‌شود.</li><li>اگر کار <strong>غیربحرانی (دارای GP)</strong> به اندازه X روز دیر شود و <code>X ≤ GP</code> باشد ➔ کل پروژه <strong>هیچ تأخیری</strong> ندارد.</li><li>اگر <code>X > GP</code> باشد ➔ کل پروژه دقیقاً <strong><code>X − GP</code> روز</strong> دیر می‌شود!</li></ul>"
     }
   ],
 
@@ -108,9 +132,9 @@ window.COURSES.push({
       faQ:"طبق صفحه ۱ جزوه دست‌نویست، کدام قوانین رسمی برای رسم Netzplan باید رعایت بشه؟",
       options:[
         {de:"DIN-A4-Blatt im Querformat, kompletter Netzplan in einer Zeile, parallele Arbeitspakete mit genügend Abstand und Verbindungslinien ausschließlich seitlich.", fa:"کاغذ A4 افقی، کل Netzplan در یک ردیف پیوسته، فاصله کافی برای کارهای موازی و خطوط اتصال فقط از طرفین."},
-        {de:"DIN-A4-Blatt im Hochformat, automatischer Zeilenumbruch nach jeweils drei Knoten sowie senkrechte Verbindungslinien von oben nach unten.", fa:"کاغذ A4 عمودی، شکستن نمودار بعد از هر سه جعبه و خطوط عمودی از بالا به پایین."},
-        {de:"DIN-A4-Blatt im Querformat, Darstellung von rechts nach links und direkte Berührung paralleler Arbeitspakete ohne Zwischenraum.", fa:"کاغذ افقی، رسم از راست به چپ و چسباندن کارهای موازی بدون فاصله."},
-        {de:"DIN-A4-Blatt im Hochformat, alle Vorgänge untereinander in einer Spalte und Verbindungslinien an der Ober- und Unterkante.", fa:"کاغذ عمودی، چیدن همه کارها در یک ستون و وصل کردن خطوط از بالا و پایین جعبه."}
+        {de:"DIN-A4-Blatt im Querformat, Darstellung in einer Zeile mit Abstand für parallele Vorgänge, jedoch mit vertikalen Verbindungslinien an Ober- und Unterkante.", fa:"کاغذ A4 افقی در یک ردیف با فاصله کارهای موازی، اما با خطوط اتصال عمودی از لبه بالا و پایین جعبه‌ها."},
+        {de:"DIN-A4-Blatt im Hochformat, strukturierter Zeilenumbruch nach jeder Verzweigung und Verbindungslinien seitlich von links nach rechts.", fa:"کاغذ A4 عمودی با شکستن منظم سطر پس از هر انشعاب و خطوط اتصال جانبی از چپ به راست."},
+        {de:"DIN-A4-Blatt im Querformat, getrennte Darstellung kritischer und nicht-kritischer Vorgänge in zwei Zeilenblöcken mit Verbindungslinien an allen vier Knotenseiten.", fa:"کاغذ A4 افقی با تفکیک کارهای بحرانی و غیربحرانی در دو بلوک سطری و خطوط اتصال از هر چهار ضلع جعبه."}
       ], ans:0,
       deExp:"Vorgaben aus LF02: DIN-A4 Querformat, kompletter Netzplan in einer Zeile, parallele Arbeitspakete mit genügend Abstand, Verbindungslinien nur seitlich!",
       faExp:"دقیقاً ۴ خط اول صفحه ۱ دفتر خودت! دلیلش اینه که بیرون بالا و پایین هر جعبه عددهای FAZ/FEZ/SAZ/SEZ نوشته میشن، پس خط اتصال فقط باید از طرفین وصل بشه تا شلوغ نشه.",
@@ -121,10 +145,10 @@ window.COURSES.push({
       deQ:"Wofür stehen die sechs Zeit- und Puffer-Abkürzungen FAZ, FEZ, SAZ, SEZ, GP und FP im Netzplan exakt?",
       faQ:"شش مخفف FAZ، FEZ، SAZ، SEZ، GP و FP در Netzplan دقیقاً مخفف چی هستن؟",
       options:[
-        {de:"FAZ = Frühester Anfangszeitpunkt, FEZ = Frühester Endzeitpunkt, SAZ = Spätester Anfangszeitpunkt, SEZ = Spätester Endzeitpunkt, GP = Gesamtpuffer, FP = Freier Puffer.", fa:"زودترین شروع، زودترین پایان، دیرترین شروع، دیرترین پایان، پوفر کل (Gesamtpuffer) و پوفر آزاد (Freier Puffer)."},
-        {de:"FAZ = Frühester Arbeitszeitraum, FEZ = Fester Endzeitpunkt, SAZ = Spätester Arbeitsbeginn, SEZ = System-Endzeitpunkt, GP = Gesamtpunkte, FP = Fehlerpuffer.", fa:"مخفف‌های گمراه‌کننده با Gesamtpunkte و Fehlerpuffer."},
-        {de:"FAZ = Freier Anfangszeitpunkt, FEZ = Freier Endzeitpunkt, SAZ = Standard-Anfangszeit, SEZ = Standard-Endzeit, GP = Grundpuffer, FP = Finaler Puffer.", fa:"مخفف‌های اشتباه با Freier Anfangszeitpunkt و Grundpuffer."},
-        {de:"FAZ = Fixer Anfangszeitpunkt, FEZ = Fixer Endzeitpunkt, SAZ = Sicherheitsanfangszeit, SEZ = Sicherheitsendzeit, GP = Gesamtprojektzeit, FP = Folgepuffer.", fa:"مخفف‌های اشتباه با Fixer و Sicherheitszeit."}
+        {de:"FAZ = Frühester Anfangszeitpunkt, FEZ = Frühester Endzeitpunkt, SAZ = Spätester Anfangszeitpunkt, SEZ = Spätester Endzeitpunkt, GP = Gesamtpuffer, FP = Freier Puffer.", fa:"FAZ = زودترین شروع، FEZ = زودترین پایان، SAZ = دیرترین شروع، SEZ = دیرترین پایان، GP = پوفر کل (Gesamtpuffer)، FP = پوفر آزاد (Freier Puffer)."},
+        {de:"FAZ = Frühester Arbeitszeitpunkt, FEZ = Frühester Endzeitraum, SAZ = Spätester Arbeitsbeginn, SEZ = Spätester Endzeitraum, GP = Gesamtpunkte, FP = Folgepuffer.", fa:"FAZ = زودترین زمان کار، FEZ = زودترین بازه پایان، SAZ = دیرترین شروع کار، SEZ = دیرترین بازه پایان، GP = مجموع امتیازات (Gesamtpunkte)، FP = پوفر بعدی."},
+        {de:"FAZ = Freier Anfangszeitpunkt, FEZ = Freier Endzeitpunkt, SAZ = Standard-Anfangszeitpunkt, SEZ = Standard-Endzeitpunkt, GP = Grundpuffer, FP = Finaler Puffer.", fa:"FAZ = زمان شروع آزاد، FEZ = زمان پایان آزاد، SAZ = زمان شروع استاندارد، SEZ = زمان پایان استاندارد، GP = پوفر پایه، FP = پوفر نهایی."},
+        {de:"FAZ = Fixer Anfangszeitpunkt, FEZ = Fixer Endzeitpunkt, SAZ = Sicherheitsanfangszeit, SEZ = Sicherheitsendzeit, GP = Gesamtprojektdauer, FP = Freie Projektdauer.", fa:"FAZ = شروع ثابت، FEZ = پایان ثابت، SAZ = زمان شروع ایمنی، SEZ = زمان پایان ایمنی، GP = کل مدت پروژه، FP = مدت آزاد پروژه."}
       ], ans:0,
       deExp:"Standard-Legende (DIN 69900 / IHK AP1): FAZ, FEZ, SAZ, SEZ, GP (Gesamtpuffer – NICHT Gesamtpunkte!), FP (Freier Puffer).",
       faExp:"یادت باشه تو صفحه ۲ دفترت هم خودت اول اشتباهی نوشته بودی Gesamtpunkte و بعد درستش کردی به <strong>Gesamtpuffer</strong>! تو امتحان حتماً حواست به این کلمه باشه.",
@@ -220,9 +244,9 @@ window.COURSES.push({
       faQ:"«مسیر بحرانی» (Kritischer Pfad) در Netzplan چطور تعریف میشه و چه اثر عملی‌ای روی پروژه داره؟",
       options:[
         {de:"Durchgehender Weg von Start bis Ende, auf dem alle Vorgänge GP = 0 haben; jede Verzögerung hier verschiebt das Projektende direkt.", fa:"مسیر پیوسته از شروع تا پایان که تمام کارهایش GP=0 دارند؛ هر تأخیری روی آن مستقیماً پایان پروژه را عقب می‌اندازد."},
-        {de:"Kürzester zeitlicher Weg durch den Netzplan, auf dem die Vorgänge den größten Gesamtpuffer für unvorhergesehene Probleme besitzen.", fa:"کوتاه‌ترین مسیر زمانی که کارهایش بیشترین پوفر کل را برای حوادث غیرمنتظره دارند."},
+        {de:"Kürzester zeitlicher Weg durch den Netzplan, auf dem die Vorgänge den größten Gesamtpuffer für unvorhergesehene Probleme besitzen.", fa:"کوتاه‌ترین مسیر زمانی در Netzplan که کارهایش بیشترین پوفر کل را برای حوادث غیرمنتظره دارند."},
         {de:"Weg mit den meisten einzelnen Arbeitspaketen, unabhängig davon, wie lang deren jeweilige Zeitdauer oder Pufferzeit ausfällt.", fa:"مسیری که بیشترین تعداد جعبه و کار را دارد، بدون توجه به مدت زمان یا پوفرها."},
-        {de:"Summe aller parallelen nicht-kritischen Arbeitspakete, die bei Zeitdruck ohne Auswirkung auf den Endtermin gestrichen werden dürfen.", fa:"مجموع همه کارهای موازی غیربحرانی که می‌توان در کمبود وقت حذفشان کرد."}
+        {de:"Durchgehender Weg aller Vorgänge mit FP = 0, unabhängig davon, ob bei einzelnen Knoten noch ein positiver Gesamtpuffer (GP > 0) besteht.", fa:"مسیر پیوسته تمام کارهایی که FP=0 دارند، بدون توجه به اینکه در برخی گره‌ها هنوز پوفر کل مثبت (GP > 0) وجود دارد یا نه."}
       ], ans:0,
       deExp:"Kritischer Pfad: alle Vorgänge mit GP = 0; er ist zeitlich der LÄNGSTE Pfad und bestimmt die Gesamtprojektdauer!",
       faExp:"تله خیلی معروف گزینه ۳: ممکنه یه مسیر فقط ۳ تا کار ۱۰ روزه داشته باشه (جمعاً ۳۰ روز) و مسیر موازیش ۵ تا کار ۲ روزه (جمعاً ۱۰ روز) ➔ مسیر بحرانی <strong>طولانی‌ترین مسیر از نظر زمانه</strong>، نه تعداد جعبه‌ها!",
@@ -249,8 +273,8 @@ window.COURSES.push({
       options:[
         {de:"Ja – wenn zwei oder mehr parallele Zweige exakt dieselbe maximale Zeitdauer benötigen, besitzen alle Vorgänge beider Zweige GP = 0.", fa:"بله — اگر دو یا چند شاخه موازی دقیقاً هم‌زمان و برابر حداکثر مدت زمان باشند، تمام کارهای هر دو شاخه GP=0 می‌گیرند."},
         {de:"Nein – mathematisch darf in jedem korrekt berechneten Netzplan grundsätzlich immer nur genau ein einziger kritischer Pfad existieren.", fa:"خیر — از نظر ریاضی در هر Netzplan سالم همیشه فقط دقیقاً یک مسیر بحرانی وجود دارد."},
-        {de:"Ja – allerdings nur dann, wenn der gesamte Netzplan ausschließlich streng seriell ohne parallele Arbeitspakete aufgebaut ist.", fa:"بله — اما فقط وقتی کل نمودار کاملاً خطی و بدون هیچ کار موازی باشد."},
-        {de:"Nein – bei zwei gleich langen parallelen Zweigen erhält der obere Zweig automatisch einen Gesamtpuffer von mindestens einem Tag.", fa:"خیر — در دو شاخه برابر، شاخه بالایی خودکار یک روز پوفر می‌گیرد."}
+        {de:"Ja – jedoch ausschließlich dann, wenn der Netzplan mehrere getrennte Start- und Endknoten ohne gemeinsame Zusammenführung enthält.", fa:"بله — اما فقط وقتی نمودار چند گره شروع و پایان کاملاً جداگانه بدون تلاقی مشترک داشته باشد."},
+        {de:"Nein – bei zwei gleich langen parallelen Zweigen erhält der später beginnende Zweig automatisch einen Gesamtpuffer von einem Tag.", fa:"خیر — در دو شاخه موازی هم‌طول، شاخه‌ای که دیرتر شروع می‌شود خودکار یک روز پوفر کل می‌گیرد."}
       ], ans:0,
       deExp:"Wenn zwei parallele Teilpfade exakt gleich lang sind (und den längsten Weg bilden), sind beide Zweige kritisch (alle GP = 0)!",
       faExp:"بله کاملاً ممکنه! دقیقاً تو آزمایشگاه Netzplan پروژه <strong>WLAN-Ausbau BBS</strong> رو برات طوری طراحی کردم که دو مسیر بحرانی همزمان داشته باشه تا به چشم خودت ببینی!",
@@ -431,10 +455,10 @@ window.COURSES.push({
       deQ:"In einem IT-Projekt liegt ein Vorgang auf dem kritischen Pfad und verzögert sich um 4 Arbeitstage. Welche Maßnahme kann das geplante Projektende trotzdem noch retten?",
       faQ:"در یک پروژه IT، یکی از کارهای روی مسیر بحرانی ۴ روز تأخیر خورده. چه اقدامی هنوز می‌تونه تاریخ تحویل پروژه رو نجات بده؟",
       options:[
-        {de:"Verkürzung nachfolgender Vorgänge auf dem kritischen Pfad (z. B. mehr Personal, Überstunden oder Parallelisierung/Fast-Tracking).", fa:"کوتاه کردن زمان کارهای بعدیِ روی مسیر بحرانی (مثلاً اضافه کردن نیرو، اضافه‌کاری یا موازی‌سازی)."},
+        {de:"Verkürzung nachfolgender Vorgänge auf dem kritischen Pfad (z. B. mehr Personal, Überstunden oder Parallelisierung/Fast-Tracking).", fa:"کوتاه کردن زمان کارهای بعدیِ روی مسیر بحرانی (مثلاً اضافه کردن نیرو، اضافه‌کاری یا موازی‌سازی / Fast-Tracking)."},
         {de:"Verkürzung eines nicht-kritischen parallelen Vorgangs, der ohnehin 6 Arbeitstage Gesamtpuffer besitzt.", fa:"کوتاه کردن یک کار موازی غیربحرانی که همین الان هم ۶ روز پوفر کل دارد."},
-        {de:"Erhöhung der Dauer eines nicht-kritischen Vorgangs um 4 Tage, um den Gesamtpuffer auf null auszugleichen.", fa:"افزایش مدت یک کار غیربحرانی برای صفر کردن پوفرش."},
-        {de:"Verschiebung des Startzeitpunkts FAZ beim allerersten Vorgang von Tag 0 auf Tag 4.", fa:"جابه‌جا کردن شروع کار اول از روز ۰ به روز ۴."}
+        {de:"Rechnerische Übertragung von 4 Tagen Gesamtpuffer aus einem parallelen nicht-kritischen Zweig direkt auf den verzögerten kritischen Vorgang.", fa:"انتقال محاسباتی ۴ روز پوفر کل از یک شاخه موازی غیربحرانی به صورت مستقیم روی کار بحرانیِ تأخیرخورده."},
+        {de:"Erneute Durchführung der Rückwärtsrechnung mit unverändertem SEZ am Endknoten, damit sich der fehlende Puffer auf alle Vorgänge verteilt.", fa:"تکرار محاسبه برگشت با SEZ ثابت در کار آخر تا کمبود زمان به طور مساوی بین همه کارها تقسیم شود."}
       ], ans:0,
       deExp:"Nur Maßnahmen AUF dem kritischen Pfad (Crashing = mehr Ressourcen, Fast-Tracking = Parallelisierung) verkürzen die Gesamtprojektdauer!",
       faExp:"اگه بری یه کار غیربحرانی رو تندتر کنی (گزینه ۲)، هیچ فرقی به حال پایان کل پروژه نمی‌کنه! برای نجات پروژه باید حتماً <strong>روی کارهای بعدیِ مسیر بحرانی</strong> زمان ذخیره کنی.",
@@ -445,10 +469,10 @@ window.COURSES.push({
       deQ:"Welchen Vorteil hat ein Netzplan gegenüber einem Balkendiagramm (Gantt-Diagramm), und welchen Nachteil hat er in der Praxis?",
       faQ:"مزیت اصلی Netzplan نسبت به نمودار میله‌ای (Gantt) چیه و چه عیبی در عمل داره؟",
       options:[
-        {de:"Vorteil: Abhängigkeiten, Pufferzeiten (GP/FP) und Kritischer Pfad exakt berechenbar | Nachteil: bei vielen Vorgängen unübersichtlich und keine direkte Kalender-Zeitachse.", fa:"مزیت: وابستگی‌ها، پوفرها و مسیر بحرانی دقیق محاسبه می‌شوند | عیب: در پروژه‌های بزرگ شلوغ می‌شود و محور تقویمی مستقیم ندارد."},
-        {de:"Vorteil: zeigt Kalenderwochen und Balkenlängen auf einen Blick | Nachteil: kann grundsätzlich keinerlei Abhängigkeiten zwischen Arbeitspaketen darstellen.", fa:"مزیت: هفته‌های تقویمی را میله‌ای نشان می‌دهد | عیب: اصلاً وابستگی نشان نمی‌دهد."},
-        {de:"Vorteil: erfordert keinerlei Vorwärts- oder Rückwärtsrechnung | Nachteil: bildet ausschließlich Projektkosten, aber keine Dauern ab.", fa:"مزیت: محاسبه رفت و برگشت ندارد | عیب: فقط هزینه‌ها را نشان می‌دهد."},
-        {de:"Vorteil: ersetzt sowohl das Lastenheft als auch das Pflichtenheft | Nachteil: darf nur bei Projekten mit höchstens fünf Vorgängen verwendet werden.", fa:"مزیت: جایگزین Lasten-/Pflichtenheft است | عیب: حداکثر ۵ کار مجاز است."}
+        {de:"Vorteil: Abhängigkeiten, Pufferzeiten (GP/FP) und Kritischer Pfad exakt berechenbar | Nachteil: bei vielen Vorgängen unübersichtlich und keine direkte Kalender-Zeitachse.", fa:"مزیت: وابستگی‌ها، پوفرها (GP/FP) و مسیر بحرانی دقیق محاسبه می‌شوند | عیب: در پروژه‌های بزرگ شلوغ می‌شود و محور تقویمی مستقیم ندارد."},
+        {de:"Vorteil: direkte Darstellung von Kalenderwochen und Balkenlängen für das Management | Nachteil: logische Vorgänger-Nachfolger-Abhängigkeiten sind gar nicht darstellbar.", fa:"مزیت: نمایش مستقیم هفته‌های تقویمی و طول میله‌ها برای مدیریت | عیب: وابستگی‌های منطقی پیش‌نیاز و بعدی اصلاً قابل نمایش نیست."},
+        {de:"Vorteil: direkte Darstellung von Budgetverbrauch, Stundensätzen und Meilensteinkosten im Knoten | Nachteil: parallele Arbeitspakete lassen sich nicht eindeutig abbilden.", fa:"مزیت: نمایش مستقیم مصرف بودجه، نرخ ساعتی و هزینه مایلستون‌ها در گره | عیب: کارهای موازی را نمی‌توان دقیق نمایش داد."},
+        {de:"Vorteil: geringerer Pflege- und Rechenaufwand als ein Gantt-Diagramm | Nachteil: der kritische Pfad kann nur geschätzt und nicht mathematisch eindeutig bestimmt werden.", fa:"مزیت: زحمت نگهداری و محاسبه کمتر نسبت به Gantt | عیب: مسیر بحرانی فقط تخمینی است و دقیقاً قابل محاسبه نیست."}
       ], ans:0,
       deExp:"Netzplan = stark bei Abhängigkeiten, Puffern & kritischem Pfad; Gantt = visuell übersichtlicher mit direkter Zeitachse (Kalenderwochen/Tage) für Kunden/Management.",
       faExp:"تو پروژه‌های واقعی (هم شهرداری تریر هم شرکت‌های بزرگ) معمولاً هر دو رو کنار هم استفاده می‌کنن: محاسبه دقیق با <strong>Netzplan</strong>، نمایش زمان‌بندی تقویمی برای مدیران با <strong>Gantt</strong>!",
@@ -460,9 +484,9 @@ window.COURSES.push({
       faQ:"مقدار پوفر آزاد (FP) برای آخرین کار پروژه (Endknoten تکی) همیشه چنده؟",
       options:[
         {de:"Immer 0, weil beim Endknoten SEZ = FEZ (also GP = 0) gilt und kein weiterer Nachfolger existiert.", fa:"همیشه ۰، چون در کار آخر SEZ=FEZ (یعنی GP=0) است و کار بعدی وجود ندارد."},
-        {de:"Immer gleich der gesamten Projektdauer (FEZ), weil danach alle Folgeprojekte starten können.", fa:"همیشه برابر کل مدت پروژه (FEZ)."},
-        {de:"Immer gleich der eigenen Dauer D des Endknotens, damit ein Sicherheitspuffer für die Abnahme bleibt.", fa:"همیشه برابر مدت D خودش برای احتیاط تحویل."},
-        {de:"Immer gleich der Summe der Gesamtpuffer aller parallelen Vorgänge davor.", fa:"همیشه برابر مجموع GP کارهای موازی قبل از خودش."}
+        {de:"Immer gleich dem Gesamtpuffer (GP) des direkten Vorgängers, da der Endknoten dessen restliche Zeitreserve übernimmt.", fa:"همیشه برابر پوفر کل (GP) پیش‌نیاز مستقیم خود، چون گره پایانی ذخیره زمانی آن را به ارث می‌برد."},
+        {de:"Immer gleich der eigenen Dauer D des Endknotens, da zwischen SEZ und FAZ genau diese Zeitspanne als Reserve liegt.", fa:"همیشه برابر مدت D خود گره پایانی، چون بین SEZ و FAZ دقیقاً همین بازه به عنوان ذخیره وجود دارد."},
+        {de:"Immer gleich der Differenz zwischen dem größten und dem kleinsten FEZ der einlaufenden Vorgänger.", fa:"همیشه برابر اختلاف بزرگ‌ترین و کوچک‌ترین FEZ پیش‌نیازهای ورودی به گره آخر."}
       ], ans:0,
       deExp:"Endvorgang: SEZ = FEZ → GP = 0 und da 0 ≤ FP ≤ GP gilt (und kein Nachfolger existiert), ist auch FP = 0!",
       faExp:"چون آخرین کار نه کار بعدی داره و نه پوفر کل (GP=0)، پس همیشه <code>GP = 0</code> و <code>FP = 0</code> هست (دقیقاً مثل <code>G</code> در Übung 1 و <code>H</code> در Übung 2!).",
@@ -489,8 +513,8 @@ window.COURSES.push({
       options:[
         {de:"Wenn beide Vorgänge fachlich nicht voneinander abhängen (keiner ist Vorgänger des anderen), z. B. bei identischem Vorgänger.", fa:"وقتی هیچ‌کدام پیش‌نیاز دیگری نباشند (مثلاً هر دو پیش‌نیاز مشترک یکسانی داشته باشند)."},
         {de:"Nur dann, wenn beide Vorgänge exakt dieselbe Zeitdauer D besitzen und gleichzeitig enden.", fa:"فقط وقتی مدت D هر دو دقیقاً برابر باشد و همزمان تمام شوند."},
-        {de:"Immer dann, wenn der zweite Vorgang den ersten als direkten Vorgänger in der Vorgangsliste stehen hat.", fa:"وقتی دومی مستقیماً اولی را به عنوان پیش‌نیاز در جدول داشته باشد."},
-        {de:"Sobald beide Vorgänge denselben Gesamtpuffer (GP = 0) auf dem kritischen Pfad aufweisen.", fa:"فقط وقتی هر دو روی مسیر بحرانی باشند."}
+        {de:"Immer dann, wenn beide Vorgänge denselben Nachfolger haben, auch wenn der zweite Vorgang direkt vom ersten abhängt.", fa:"هر زمان هر دو کار یک بعدی مشترک داشته باشند، حتی اگر کار دوم مستقیماً به کار اول وابسته باشد."},
+        {de:"Sobald beide Vorgänge denselben Gesamtpuffer (GP = 0) auf dem kritischen Pfad aufweisen.", fa:"فقط وقتی هر دو روی مسیر بحرانی دارای GP=0 باشند."}
       ], ans:0,
       deExp:"Parallelität hängt ausschließlich von den Vorgänger-/Nachfolger-Beziehungen ab – NICHT von der Dauer!",
       faExp:"مثلاً در Übung 1، هم <code>C</code> (مدت ۳) و هم <code>D</code> (مدت ۲) پیش‌نیازشون <code>B</code> بود و به هم ربطی نداشتن ➔ پس زیر هم (موازی) کشیدیمشون، با اینکه مدتشون فرق داشت!",
@@ -767,7 +791,8 @@ window.COURSES.push({
       { de: exceed ? `Das Projektende verschiebt sich um ${projShift} Tage auf neu ${newEnd} Tage (${delay} − GP ${gp} = ${projShift}).` : `Das Projektende bleibt unverändert bei ${baseEnd} Tagen, da die Verzögerung (${delay}) innerhalb von GP (${gp}) liegt.`,
         fa: exceed ? `پایان کل پروژه ${projShift} روز عقب می‌افتد (از ${baseEnd} به ${newEnd}).` : `پایان کل پروژه روی ${baseEnd} روز ثابت می‌ماند (چون تأخیر ${delay} از GP=${gp} کمتر یا مساوی است).`, ok:true },
       { de:`Das Projektende verschiebt sich um volle ${delay} Tage nach hinten auf neu ${baseEnd + delay} Tage.`, fa:`پایان پروژه کل ${delay} روز عقب می‌افتد (${baseEnd + delay}).`, ok:false },
-      { de:`Das Projektende verkürzt sich um ${gp} Tage auf neu ${baseEnd - gp} Tage.`, fa:`پروژه ${gp} روز زودتر تمام می‌شود.`, ok:false },
+      { de: exceed ? `Das Projektende verschiebt sich um ${delay + gp} Tage auf neu ${baseEnd + delay + gp} Tage (Verzögerung + GP).` : `Das Projektende verschiebt sich um ${Math.max(1, gp - delay + 1)} Tage auf neu ${baseEnd + Math.max(1, gp - delay + 1)} Tage (Restpuffer).`,
+        fa: exceed ? `پایان پروژه به اندازه مجموع تأخیر و GP (${delay + gp} روز) عقب می‌افتد (${baseEnd + delay + gp}).` : `پایان پروژه به اندازه ${Math.max(1, gp - delay + 1)} روز عقب می‌افتد (${baseEnd + Math.max(1, gp - delay + 1)}).`, ok:false },
       { de: exceed ? `Das Projektende bleibt trotz Überschreitung des Gesamtpuffers unverändert bei ${baseEnd} Tagen.` : `Das Projektende verschiebt sich um genau ${gp} Tage auf neu ${baseEnd + gp} Tage.`,
         fa: exceed ? `پایان پروژه با وجود عبور از GP ثابت می‌ماند.` : `پایان پروژه ${gp} روز عقب می‌افتد.`, ok:false }
     ];

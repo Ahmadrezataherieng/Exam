@@ -463,7 +463,7 @@
 
   function renderDiagramHTML() {
     const s = LAB.solved;
-    const NODE_W = 152, NODE_H = 112, COL_GAP = 56, ROW_GAP = 32, PAD_X = 24, PAD_Y = 20;
+    const NODE_W = 152, NODE_H = 112, COL_GAP = 56, ROW_GAP = 40, PAD_X = 24, PAD_Y = 20;
     const maxCol = Math.max(...s.nodes.map(n => n.col));
     const maxRow = Math.max(...s.nodes.map(n => n.row));
     const canvasW = PAD_X * 2 + (maxCol + 1) * NODE_W + maxCol * COL_GAP;
@@ -474,16 +474,51 @@
       pos[n.id] = { x: PAD_X + n.col * (NODE_W + COL_GAP), y: PAD_Y + n.row * (NODE_H + ROW_GAP) };
     });
 
+    const segHitsNode = (ax, ay, bx, by, n) => {
+      const p = pos[n.id];
+      const pad = 4;
+      const minX = Math.min(ax, bx), maxX = Math.max(ax, bx);
+      const minY = Math.min(ay, by), maxY = Math.max(ay, by);
+      return !(maxX < p.x - pad || minX > p.x + NODE_W + pad || maxY < p.y - pad || minY > p.y + NODE_H + pad);
+    };
+    const pathHitsAny = (pts, interNodes) => {
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [ax, ay] = pts[i], [bx, by] = pts[i + 1];
+        if (interNodes.some(n => segHitsNode(ax, ay, bx, by, n))) return true;
+      }
+      return false;
+    };
+
     const showCritHighlight = (LAB.mode === "delay" || LAB.revealed || LAB.checked);
+    const midLaneY = PAD_Y + NODE_H + ROW_GAP / 2;
     let svgEdges = "";
     s.nodes.forEach(u => {
       u.succs.forEach(vId => {
         const v = s.map[vId];
         const x1 = pos[u.id].x + NODE_W, y1 = pos[u.id].y + NODE_H / 2;
         const x2 = pos[v.id].x, y2 = pos[v.id].y + NODE_H / 2;
-        const midX = x1 + (x2 - x1) * 0.5;
         const isCritEdge = showCritHighlight && u.isCrit && v.isCrit && (u.FEZ === v.FAZ);
-        svgEdges += `<path d="M ${x1} ${y1} L ${midX} ${y1} L ${midX} ${y2} L ${x2 - 3} ${y2}" fill="none" stroke="${isCritEdge ? '#ef4444' : '#64748b'}" stroke-width="${isCritEdge ? '3.2' : '2'}" marker-end="${isCritEdge ? 'url(#npArrowCrit)' : 'url(#npArrow)'}" />`;
+        let pts;
+        if (v.col - u.col <= 1) {
+          const midX = x1 + (x2 - x1) * 0.5;
+          pts = [[x1, y1], [midX, y1], [midX, y2], [x2 - 3, y2]];
+        } else {
+          const interNodes = s.nodes.filter(w => w.col > u.col && w.col < v.col);
+          const gapAfterU = x1 + COL_GAP * 0.45;
+          const gapBeforeV = x2 - COL_GAP * 0.45;
+          const topLaneY = Math.max(8, PAD_Y * 0.5);
+          const botLaneY = canvasH - Math.max(8, PAD_Y * 0.5);
+          const candidates = [
+            [[x1, y1], [gapBeforeV, y1], [gapBeforeV, y2], [x2 - 3, y2]],
+            [[x1, y1], [gapAfterU, y1], [gapAfterU, y2], [x2 - 3, y2]],
+            [[x1, y1], [gapAfterU, y1], [gapAfterU, midLaneY], [gapBeforeV, midLaneY], [gapBeforeV, y2], [x2 - 3, y2]],
+            [[x1, y1], [gapAfterU, y1], [gapAfterU, topLaneY], [gapBeforeV, topLaneY], [gapBeforeV, y2], [x2 - 3, y2]],
+            [[x1, y1], [gapAfterU, y1], [gapAfterU, botLaneY], [gapBeforeV, botLaneY], [gapBeforeV, y2], [x2 - 3, y2]]
+          ];
+          pts = candidates.find(c => !pathHitsAny(c, interNodes)) || candidates[2];
+        }
+        const dStr = pts.map((pt, idx) => `${idx === 0 ? "M" : "L"} ${pt[0]} ${pt[1]}`).join(" ");
+        svgEdges += `<path d="${dStr}" data-edge="${esc(u.id)}->${esc(v.id)}" fill="none" stroke="${isCritEdge ? '#ef4444' : '#64748b'}" stroke-width="${isCritEdge ? '3.2' : '2'}" marker-end="${isCritEdge ? 'url(#npArrowCrit)' : 'url(#npArrow)'}" />`;
       });
     });
 

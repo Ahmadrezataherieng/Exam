@@ -12,15 +12,71 @@ window.COURSES.push({
 
   CHEAT_SHEET_HTML: `
     <h2>📋 خلاصه تک‌صفحه‌ای SK WiL جامع (Lernbaustein 1 RLP + IHK WiSo)</h2>
-    <table class="cheat-table">
-      <tr><th>مبحث</th><th>اعداد و قوانین قطعی سر جلسه امتحان (به‌روز ۲۰۲۶)</th></tr>
-      <tr><td><strong>حمایت از جوانان (JArbSchG)</strong></td><td>• سن: <strong>15 تا زیر 18 سال</strong> | ساعت کار: حداکثر <strong>8 Std./Tag</strong>، <strong>40 Std./Woche</strong>، هفته ۵ روزه.<br>• استراحت (Pause): بالای 4,5 تا 6 ساعت ➔ <strong>30 Min.</strong> | بالای 6 ساعت ➔ <strong>60 Min.</strong>!<br>• ممنوعیت شب: <strong>20:00 تا 06:00</strong> | مرخصی سالانه: زیر 16 سال <strong>30</strong>، زیر 17 سال <strong>27</strong>، زیر 18 سال <strong>25 Werktag</strong>.<br>• روز مدرسه حرفه‌ای بالای ۵ زنگ (۴۵ دقیقه‌ای): هفته‌ای ۱ بار به عنوان یک روز کاری کامل حساب میشه (<strong>Freistellung</strong> — برای بالای ۱۸ سال هم صدق می‌کنه!).</td></tr>
-      <tr><td><strong>فسخ قرارداد کار (BGB &amp; KSchG)</strong></td><td>• در Probezeit کار عادی (حداکثر ۶ ماه): مهلت <strong>2 Wochen</strong>.<br>• مهلت پایه عادی (§ 622 BGB): <strong>4 Wochen zum 15. oder Monatsende</strong> | فرم: فقط کاغذی با امضای دستی (§ 623 BGB).<br>• حمایت عمومی <strong>KSchG</strong>: شرکت بالای <strong>10 نفر تمام‌وقت</strong> + سابقه بالای <strong>6 ماه</strong> ➔ اخراج فقط با ۳ دلیل موجه (<strong>personen-, verhaltens-, betriebsbedingt</strong>)!<br>• مهلت شکایت به دادگاه کار (Arbeitsgericht): فقط <strong>3 Wochen</strong>!<br>• حمایت ویژه (Besonderer Kündigungsschutz): بارداران (MuSchG)، معلولان شدید (Integrationsamt)، اعضای <strong>Betriebsrat / Personalrat / JAV</strong>.</td></tr>
-      <tr><td><strong>مشارکت کارمندان (Mitbestimmung)</strong></td><td>• بخش خصوصی: <strong>Betriebsrat</strong> (قانون BetrVG، از ۵ کارمند واجد شرایط، انتخاب هر ۴ سال).<br>• بخش دولتی (<strong>Stadtverwaltung Trier</strong>): <strong>Personalrat</strong> (قانون LPersVG RLP)!<br>• شورای جوانان و کارآموزان (<strong>JAV</strong>، § 60 BetrVG): از <strong>5</strong> نوجوان (<18) یا <strong>کارآموز در هر سنی</strong> (سقف ۲۵ سال برای کارآموزان از ۲۰۲۱ حذف شده!)، انتخاب هر ۲ سال.</td></tr>
-      <tr><td><strong>تعرفه و اعتصاب (Tarifautonomie)</strong></td><td>• طرفین: اتحادیه (مثلاً <strong>ver.di</strong>) + کارفرمایان (مثلاً <strong>VKA</strong> ➔ قرارداد <strong>TVöD / TVAöD</strong> در شهرداری تریر).<br>• در طول مدت قرارداد: <strong>Friedenspflicht</strong> (ممنوعیت اعتصاب). برای اعتصاب نامحدود: <strong>Urabstimmung با 75 %</strong> رأی اعضا!<br>• ابزار کارفرما: <strong>Aussperrung</strong> (تعطیل کردن محل کار).</td></tr>
-      <tr><td><strong>۵ ستون بیمه اجتماعی (Sozialversicherung)</strong></td><td>۱) <strong>KV</strong> (درمان) ۲) <strong>RV</strong> (بازنشستگی) ۳) <strong>AV</strong> (بیکاری) ۴) <strong>PV</strong> (مراقبت) ➔ پرداخت مشترک کارمند و کارفرما.<br>۵) <strong>UV</strong> (بیمه حوادث شغلی — Berufsgenossenschaft / Unfallkasse): <strong>۱۰۰٪ فقط توسط کارفرما!</strong></td></tr>
-      <tr><td><strong>کدهای گواهی کار (Arbeitszeugnis)</strong></td><td>• نمره ۱: <em>„stets zur vollsten Zufriedenheit“</em> | نمره ۲: <em>„stets zur vollen Zufriedenheit“</em><br>• نمره ۳: <em>„zur vollen Zufriedenheit“</em> | نمره ۴: <em>„zur Zufriedenheit“</em> | نمره ۵: <em>„hat sich bemüht“</em>!</td></tr>
-    </table>
+    <div class="table-wrap">
+      <table class="cheat-table">
+        <tr><th style="width:24%;">مبحث</th><th>اعداد و قوانین قطعی سر جلسه امتحان (به‌روز ۲۰۲۶)</th></tr>
+        <tr>
+          <td><strong>حمایت از جوانان (JArbSchG)</strong></td>
+          <td>
+            <ul class="clean-list">
+              <li>سن: <strong>15 تا زیر 18 سال</strong> | ساعت کار: حداکثر <strong>8 Std./Tag</strong>، <strong>40 Std./Woche</strong>، هفته ۵ روزه.</li>
+              <li>استراحت (Pause): بالای 4,5 تا 6 ساعت ➔ <strong>30 Min.</strong> | بالای 6 ساعت ➔ <strong>60 Min.</strong></li>
+              <li>ممنوعیت شب: <strong>20:00 تا 06:00</strong> | مرخصی سالانه: زیر 16 سال <strong>30</strong>، زیر 17 سال <strong>27</strong>، زیر 18 سال <strong>25 Werktag</strong>.</li>
+              <li>روز مدرسه حرفه‌ای بالای ۵ زنگ (۴۵ دقیقه‌ای): هفته‌ای ۱ بار به عنوان یک روز کاری کامل حساب می‌شود (<strong>Freistellung</strong> — شامل بالای ۱۸ سال نیز می‌شود).</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>فسخ قرارداد کار (BGB &amp; KSchG)</strong></td>
+          <td>
+            <ul class="clean-list">
+              <li>در Probezeit کار عادی (حداکثر ۶ ماه): مهلت <strong>2 Wochen</strong> | مهلت پایه عادی (§ 622 BGB): <strong>4 Wochen zum 15. oder Monatsende</strong> | فرم: فقط کاغذی با امضای دستی (§ 623 BGB).</li>
+              <li>حمایت عمومی <strong>KSchG</strong>: شرکت بالای <strong>10 نفر تمام‌وقت</strong> + سابقه بالای <strong>6 ماه</strong> ➔ اخراج فقط با ۳ دلیل موجه (<strong>personen-, verhaltens-, betriebsbedingt</strong>).</li>
+              <li>مهلت شکایت به دادگاه کار (Arbeitsgericht): فقط <strong>3 Wochen</strong>.</li>
+              <li>حمایت ویژه (Besonderer Kündigungsschutz): بارداران (MuSchG)، معلولان شدید (Integrationsamt)، اعضای <strong>Betriebsrat / Personalrat / JAV</strong>.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>مشارکت کارمندان (Mitbestimmung)</strong></td>
+          <td>
+            <ul class="clean-list">
+              <li>بخش خصوصی: <strong>Betriebsrat</strong> (قانون BetrVG، از ۵ کارمند واجد شرایط، انتخاب هر ۴ سال).</li>
+              <li>بخش دولتی (<strong>Stadtverwaltung Trier</strong>): <strong>Personalrat</strong> (قانون LPersVG RLP).</li>
+              <li>شورای جوانان و کارآموزان (<strong>JAV</strong>، § 60 BetrVG): از <strong>5</strong> نوجوان (<18) یا <strong>کارآموز در هر سنی</strong> (سقف ۲۵ سال برای کارآموزان حذف شده است)، انتخاب هر ۲ سال.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>تعرفه و اعتصاب (Tarifautonomie)</strong></td>
+          <td>
+            <ul class="clean-list">
+              <li>طرفین: اتحادیه (مثلاً <strong>ver.di</strong>) + کارفرمایان (مثلاً <strong>VKA</strong> ➔ قرارداد <strong>TVöD / TVAöD</strong> در شهرداری تریر).</li>
+              <li>در طول مدت قرارداد: <strong>Friedenspflicht</strong> (ممنوعیت اعتصاب). برای اعتصاب نامحدود: <strong>Urabstimmung با 75 %</strong> رأی اعضا.</li>
+              <li>ابزار کارفرما: <strong>Aussperrung</strong> (تعطیل کردن محل کار).</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>۵ ستون بیمه اجتماعی (Sozialversicherung)</strong></td>
+          <td>
+            <ul class="clean-list">
+              <li><strong>KV</strong> (درمان)، <strong>RV</strong> (بازنشستگی)، <strong>AV</strong> (بیکاری)، <strong>PV</strong> (مراقبت) ➔ پرداخت مشترک کارمند و کارفرما.</li>
+              <li><strong>UV</strong> (بیمه حوادث شغلی — Berufsgenossenschaft / Unfallkasse): <strong>۱۰۰٪ فقط توسط کارفرما</strong>.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>کدهای گواهی کار (Arbeitszeugnis)</strong></td>
+          <td>
+            <ul class="clean-list">
+              <li>نمره ۱: <em>„stets zur vollsten Zufriedenheit“</em> | نمره ۲: <em>„stets zur vollen Zufriedenheit“</em></li>
+              <li>نمره ۳: <em>„zur vollen Zufriedenheit“</em> | نمره ۴: <em>„zur Zufriedenheit“</em> | نمره ۵: <em>„hat sich bemüht“</em></li>
+            </ul>
+          </td>
+        </tr>
+      </table>
+    </div>
   `,
 
   LEARN_MODULES: [

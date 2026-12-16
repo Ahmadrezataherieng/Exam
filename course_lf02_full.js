@@ -1,24 +1,74 @@
-// Course: LF02 Comprehensive V2 (KMK Rahmenlehrplan 1. Ausbildungsjahr / IHK AP1 — 100% Audited!)
-// Fixed: genNWA guaranteed 4 unique options + Real NWA Table + Balanced Serious Exam Options
+// Course: LF02 Comprehensive V3 Pro (KMK Rahmenlehrplan 1. Ausbildungsjahr / IHK AP1 — Stand 2026)
+// 100% Backward Compatible (id: "lf02_full", lf2_1..lf2_18, lf2cl1..lf2cl12, lf2op1..lf2op6 preserved)
 window.COURSES = window.COURSES || [];
 window.COURSES.push({
   id: "lf02_full",
   shortTitle: "💻 LF02 جامع (PM + خرید + ارگونومی + AP1)",
   title: "💻 بسته جامع LF02 (۵–۶ ماه اول): مدیریت پروژه، Lasten-/Pflichtenheft، خرید و NWA، ارگونومی و Green IT",
   icon: "🛠️",
-  badge: "🟡 حالت ۲ — پوشش کامل سرفصل ۵–۶ ماهه LF02 & AP1",
+  badge: "🟡 پوشش کامل سرفصل LF02 & IHK AP1 (به‌روز ۲۰۲۶)",
   isPriority: false,
-  desc: "تمام مباحث LF02 علاوه بر Netzplan (دقیقاً مطابق KMK و IHK AP1): ویژگی‌های پروژه و مثلث جادویی، SMART، PSP و Gantt، Lastenheft در برابر Pflichtenheft، محاسبه Bezugspreis و Nutzwertanalyse (NWA)، ارگونومی میز کار IT، محاسبه هزینه برق (kWh) و سخت‌افزار!",
+  desc: "تمام مباحث LF02 علاوه بر Netzplan (مطابق KMK و IHK AP1 ۲۰۲۶): ویژگی‌های پروژه و مثلث جادویی، SMART، PSP و Gantt، Lastenheft در برابر Pflichtenheft، محاسبه Bezugspreis و Nutzwertanalyse (NWA)، ارگونومی میز کار (ArbStättV / ASR A3.4 با ۵۰۰ لوکس)، Green IT (مقیاس A–G در EU-Energielabel) و تفکیک لایسنس‌های OEM/Retail/Volumen/SaaS.",
 
   CHEAT_SHEET_HTML: `
-    <h2>📋 خلاصه تک‌صفحه‌ای LF02 جامع (KMK &amp; IHK AP1)</h2>
-    <table class="cheat-table">
-      <tr><th>مبحث</th><th>فرمول‌ها و نکات قطعی سر جلسه امتحان</th></tr>
-      <tr><td><strong>مدیریت پروژه (DIN 69901)</strong></td><td>• <strong>ویژگی پروژه:</strong> یکتا (<em>Einmaligkeit</em>)، هدف مشخص، محدودیت زمان/بودجه/نیرو، پیچیده (کار روتین روزمره مثل ریست پسورد پروژه نیست!).<br>• <strong>Magisches Dreieck (مثلث جادویی):</strong> <strong>Zeit (زمان)</strong> • <strong>Kosten (هزینه)</strong> • <strong>Qualität/Leistung (کیفیت)</strong> — تغییر یک رأس، بقیه را تحت تاثیر می‌گذارد!<br>• <strong>SMART:</strong> <strong>S</strong>pezifisch, <strong>M</strong>essbar, <strong>A</strong>ttraktiv/Akzeptiert, <strong>R</strong>ealistisch, <strong>T</strong>erminiert.<br>• <strong>۴ فاز پروژه:</strong> ۱) Initialisierung/Definition ۲) Planung ۳) Durchführung/Steuerung ۴) Abschluss.<br>• <strong>PSP:</strong> شکستن پروژه به <em>Arbeitspakete</em> | <strong>Meilenstein:</strong> نقطه کنترل با <strong>مدت = 0</strong>!</td></tr>
-      <tr><td><strong>اسناد پروژه</strong></td><td>• <strong>Lastenheft</strong> (تهیه توسط <strong>مشتری / Auftraggeber</strong>): <em>WAS &amp; WOFÜR?</em> (چی می‌خوایم و برای چی؟)<br>• <strong>Pflichtenheft</strong> (تهیه توسط <strong>مجری IT / Auftragnehmer</strong>): <em>WIE &amp; WOMIT?</em> (چطور و با چه تکنولوژی پیاده می‌کنیم؟)<br>• <strong>Ist-Analyse</strong> (وضعیت فعلی) ➔ <strong>Soll-Konzept</strong> (وضعیت مطلوب) ➔ <strong>Übergabeprotokoll</strong> (صورت‌جلسه تحویل نهایی).</td></tr>
-      <tr><td><strong>مقایسه قیمت و NWA</strong></td><td>• <strong>محاسبه Bezugspreis (AP1 قطعی!):</strong><br>  <code>Listenpreis − Rabatt = Zieleinkaufspreis − Skonto = Bareinkaufspreis + Bezugskosten = Bezugspreis</code>!<br>• <strong>Nutzwertanalyse (NWA):</strong> ترکیب معیارهای کیفی و کمی ➔ <code>Gewichtung × Punkte = gewichtete Punkte</code> (مجموع وزن‌ها = ۱۰۰٪؛ بالاترین جمع کل برنده!).</td></tr>
-      <tr><td><strong>ارگونومی و Green IT</strong></td><td>• <strong>مانیتور (ArbStättV):</strong> فاصله <strong>50–80 cm</strong>، بالاترین خط متن کمی پایین‌تر از خط چشم (زاویه نگاه مایل به پایین)، نور پنجره از <strong>پهلو (seitlich)</strong> تا بازتاب و خیرگی نداشته باشه، زاویه آرنج و زانو <strong>90°</strong>.<br>• <strong>Green IT:</strong> نشان‌های <strong>Blauer Engel</strong>، <strong>TCO Certified</strong>، <strong>EU-Energielabel</strong>؛ بازیافت طبق <strong>ElektroG / WEEE</strong> (هرگز سطل زباله عادی!).<br>• <strong>محاسبه برق (AP1!):</strong> <code>kWh = (Watt ÷ 1000) × Stunden</code> ➔ <code>Kosten = kWh × €/kWh</code>!</td></tr>
-    </table>
+    <h2>📋 خلاصه تک‌صفحه‌ای LF02 جامع (KMK &amp; IHK AP1 — ۲۰۲۶)</h2>
+    <div class="table-wrap">
+      <table class="cheat-table">
+        <tr><th style="width:24%;">مبحث</th><th>فرمول‌ها و نکات قطعی سر جلسه امتحان</th></tr>
+        <tr>
+          <td><strong>مدیریت پروژه (DIN 69901)</strong></td>
+          <td>
+            <ul class="clean-list">
+              <li><strong>ویژگی پروژه:</strong> یکتا (<em>Einmaligkeit</em>)، هدف مشخص، محدودیت زمان/بودجه/نیرو، پیچیده (کار روتین روزمره مثل ریست پسورد پروژه نیست).</li>
+              <li><strong>Magisches Dreieck (مثلث جادویی):</strong> <strong>Zeit (زمان)</strong> • <strong>Kosten (هزینه)</strong> • <strong>Qualität/Leistung (کیفیت)</strong> — تغییر یک رأس، بقیه را تحت تاثیر می‌گذارد.</li>
+              <li><strong>SMART:</strong> <strong>S</strong>pezifisch, <strong>M</strong>essbar, <strong>A</strong>ttraktiv/Akzeptiert, <strong>R</strong>ealistisch, <strong>T</strong>erminiert.</li>
+              <li><strong>۴ فاز پروژه:</strong> ۱) Initialisierung/Definition ۲) Planung ۳) Durchführung/Steuerung ۴) Abschluss.</li>
+              <li><strong>PSP:</strong> شکستن پروژه به <em>Arbeitspakete</em> | <strong>Meilenstein:</strong> نقطه کنترل با <strong>مدت = 0</strong>.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>اسناد پروژه</strong></td>
+          <td>
+            <ul class="clean-list">
+              <li><strong>Lastenheft</strong> (تهیه توسط <strong>مشتری / Auftraggeber</strong>): <em>WAS &amp; WOFÜR?</em> (چی می‌خواهیم و برای چی؟)</li>
+              <li><strong>Pflichtenheft</strong> (تهیه توسط <strong>مجری IT / Auftragnehmer</strong>): <em>WIE &amp; WOMIT?</em> (چطور و با چه تکنولوژی پیاده می‌کنیم؟)</li>
+              <li><strong>ترتیب استاندارد:</strong> <strong>Ist-Analyse</strong> ➔ <strong>Lastenheft</strong> ➔ <strong>Pflichtenheft / Soll-Konzept</strong> ➔ اجرا/تست ➔ <strong>Übergabeprotokoll</strong>.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>مقایسه قیمت و NWA</strong></td>
+          <td>
+            <ul class="clean-list">
+              <li><strong>محاسبه Bezugspreis (قطعی AP1):</strong> <code>Listenpreis − Rabatt = Zieleinkaufspreis − Skonto = Bareinkaufspreis + Bezugskosten = Bezugspreis</code> (درصد Rabatt و Skonto را هرگز جمع نزن!).</li>
+              <li><strong>Nutzwertanalyse (NWA):</strong> ترکیب معیارهای کیفی و کمی ➔ <code>Gewichtung × Punkte = gewichtete Punkte</code> (مجموع وزن‌ها = ۱۰۰٪؛ بالاترین جمع کل برنده).</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>ارگونومی و Green IT (۲۰۲۶)</strong></td>
+          <td>
+            <ul class="clean-list">
+              <li><strong>مانیتور (ArbStättV / ASR A3.4):</strong> فاصله <strong>50–80 cm</strong>، بالاترین خط متن کمی پایین‌تر از خط چشم، نور پنجره از <strong>پهلو (seitlich)</strong>، زاویه آرنج و زانو <strong>90°</strong>، روشنایی میز کار اداری حداقل <strong>500 Lux (طبق ASR A3.4)</strong>.</li>
+              <li><strong>Green IT:</strong> نشان‌های <strong>Blauer Engel</strong>، <strong>TCO Certified</strong>، و <strong>EU-Energielabel با مقیاس جدید A تا G</strong> (مقیاس قدیمی A+++ حذف شده است)؛ بازیافت تخصصی طبق <strong>ElektroG / WEEE</strong>.</li>
+              <li><strong>محاسبه برق (AP1):</strong> <code>kWh = (Watt ÷ 1000) × Stunden</code> ➔ <code>Kosten = kWh × €/kWh</code>.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>مدل‌های لایسنس نرم‌افزار</strong></td>
+          <td>
+            <ul class="clean-list">
+              <li><strong>OEM:</strong> همراه سخت‌افزار جدید، ارزان‌تر، بدون پشتیبانی مستقیم تولیدکننده و بدون حق Re-Imaging سازمانی.</li>
+              <li><strong>Retail (FPP):</strong> خرید تکی آزاد، قابل انتقال به سیستم دیگر، ولی برای تعداد زیاد گران و وقت‌گیر.</li>
+              <li><strong>Volumenlizenz:</strong> خرید تعداد بالا با تخفیف، فعال‌سازی متمرکز (KMS/MAK) و حق Re-Imaging — بهترین گزینه برای سازمان‌ها و ادارات.</li>
+              <li><strong>SaaS / Subskription:</strong> اشتراک دوره‌ای ابری (مثل Microsoft 365)، همیشه به‌روز ولی با هزینه مستمر (OpEx).</li>
+            </ul>
+          </td>
+        </tr>
+      </table>
+    </div>
   `,
 
   LEARN_MODULES: [
@@ -26,46 +76,46 @@ window.COURSES.push({
       id: "lf2_l1",
       title: "۱. مبانی مدیریت پروژه: تعریف Projekt، مثلث جادویی و SMART 🔴",
       blocks: [
-        { h: "چه کاری «پروژه» هست و چه کاری نیست؟", p: "طبق <span class='chip'>DIN 69901</span> یک پروژه حتماً باید یکتا (<span class='chip'>einmalig</span>)، هدفمند، دارای محدودیت زمانی و مالی و نسبتاً پیچیده باشه (مثلاً مهاجرت ۱۰۰ سیستم شهرداری تریر به ویندوز ۱۱ = پروژه ✅؛ ولی پاسخ روزانه به ۵۰ تلفن هلپ‌دسک = کار روتین روزمره / <em>Tagesgeschäft</em> ❌).<br>• <strong><span class='chip'>Magisches Dreieck</span>:</strong> سه رأس <strong>زمان (Zeit)</strong>، <strong>هزینه (Kosten)</strong> و <strong>کیفیت/محدوده (Qualität/Leistung)</strong>. اگه زمان رو نصف کنی، یا هزینه میره بالا (نیروی بیشتر) یا کیفیت میاد پایین!<br>• <strong><span class='chip'>SMART-Regel</span>:</strong> اهداف باید <strong>S</strong>pezifisch (دقیق)، <strong>M</strong>essbar (قابل اندازه‌گیری)، <strong>A</strong>ttraktiv/Akzeptiert (پذیرفته‌شده)، <strong>R</strong>ealistisch (واقع‌بینانه) و <strong>T</strong>erminiert (دارای ددلاین مشخص) باشن." }
+        { h: "چه کاری «پروژه» هست و چه کاری نیست؟", p: "طبق <span class='chip'>DIN 69901</span> یک پروژه حتماً باید یکتا (<span class='chip'>einmalig</span>)، هدفمند، دارای محدودیت زمانی و مالی و نسبتاً پیچیده باشد (مثلاً مهاجرت ۱۰۰ سیستم شهرداری تریر به سیستم‌عامل جدید = پروژه ✅؛ ولی پاسخ روزانه به تلفن هلپ‌دسک = کار روتین روزمره / <em>Tagesgeschäft</em> ❌).<ul class='clean-list'><li><strong><span class='chip'>Magisches Dreieck</span>:</strong> سه رأس <strong>زمان (Zeit)</strong>، <strong>هزینه (Kosten)</strong> و <strong>کیفیت/محدوده (Qualität/Leistung)</strong>. اگر زمان را نصف کنی، یا هزینه بالا می‌رود (نیروی بیشتر) یا کیفیت پایین می‌آید.</li><li><strong><span class='chip'>SMART-Regel</span>:</strong> اهداف باید <strong>S</strong>pezifisch (دقیق)، <strong>M</strong>essbar (قابل اندازه‌گیری)، <strong>A</strong>ttraktiv/Akzeptiert (پذیرفته‌شده)، <strong>R</strong>ealistisch (واقع‌بینانه) و <strong>T</strong>erminiert (دارای ددلاین مشخص) باشند.</li></ul>" }
       ],
-      simpleAlt: "اگه مدیر بگه «سایت رو بهتر کن» این هدف SMART نیست (نه دقیق هست، نه قابل اندازه‌گیری و نه تاریخ داره!). ولی اگه بگه «تا ۱۵ مارس سرعت لود صفحه اصلی شهرداری رو از ۴ ثانیه به زیر ۱.۵ ثانیه بیار» این ۱۰۰٪ SMART هست!",
-      storyAlt: "تله IHK: توی <strong>PSP (Projektstrukturplan)</strong> اول پروژه رو به بسته‌های کاری (Arbeitspakete) می‌شکنیم؛ بعدش تازه با همون بسته‌ها می‌ریم <strong>Netzplan</strong> و <strong>Gantt</strong> می‌کشیم! و یادت باشه یک <strong>Meilenstein</strong> همیشه <strong>مدت صفر (Dauer = 0)</strong> داره."
+      simpleAlt: "اگر مدیر بگوید «سایت را بهتر کن» این هدف SMART نیست (نه دقیق هست، نه قابل اندازه‌گیری و نه تاریخ دارد). ولی اگر بگوید «تا ۱۵ مارس سرعت لود صفحه اصلی شهرداری را از ۴ ثانیه به زیر ۱.۵ ثانیه برسان» این ۱۰۰٪ SMART است!",
+      storyAlt: "تله IHK: در <strong>PSP (Projektstrukturplan)</strong> اول پروژه را به بسته‌های کاری (Arbeitspakete) می‌شکنیم؛ بعدش با همان بسته‌ها <strong>Netzplan</strong> و <strong>Gantt</strong> می‌کشیم. و یادت باشد یک <strong>Meilenstein</strong> همیشه <strong>مدت صفر (Dauer = 0)</strong> دارد."
     },
     {
       id: "lf2_l2",
       title: "۲. فرق طلایی Lastenheft و Pflichtenheft + Ist/Soll 🔴",
       blocks: [
-        { h: "کی می‌نویسه و چی توش می‌نویسه؟ (۱۰۰٪ سوال AP1!)", p: "• <strong><span class='chip'>Ist-Analyse</span>:</strong> بررسی دقیق وضعیت الان (سخت‌افزار، شبکه، مشکلات فعلی).<br>• <strong><span class='chip'>Lastenheft</span>:</strong> توسط <strong>کارفرما / مشتری (Auftraggeber)</strong> نوشته میشه ➔ جواب میده به <strong>WAS &amp; WOFÜR?</strong> (چه نیازهایی داریم و برای چه هدفی؟).<br>• <strong><span class='chip'>Pflichtenheft</span>:</strong> توسط <strong>مجری / تیم IT (Auftragnehmer)</strong> نوشته میشه ➔ جواب میده به <strong>WIE &amp; WOMIT?</strong> (با چه سخت‌افزار، نرم‌افزار و معماری فنی اجراش می‌کنیم؟). پس از تأیید مشتری، سند الزام‌آور قرارداد میشه!<br>• <strong><span class='chip'>Übergabeprotokoll</span>:</strong> صورت‌جلسه رسمی تحویل و تست عملکرد در پایان پروژه + آموزش کاربران (<span class='chip'>Einweisung</span>)." }
+        { h: "کی می‌نویسه و چی توش می‌نویسه؟ (۱۰۰٪ سوال AP1)", p: "<ul class='clean-list'><li><strong><span class='chip'>Ist-Analyse</span>:</strong> بررسی دقیق وضعیت فعلی (سخت‌افزار، شبکه، مشکلات موجود).</li><li><strong><span class='chip'>Lastenheft</span>:</strong> توسط <strong>کارفرما / مشتری (Auftraggeber)</strong> نوشته می‌شود ➔ جواب می‌دهد به <strong>WAS &amp; WOFÜR?</strong> (چه نیازهایی داریم و برای چه هدفی؟).</li><li><strong><span class='chip'>Pflichtenheft</span>:</strong> توسط <strong>مجری / تیم IT (Auftragnehmer)</strong> نوشته می‌شود ➔ جواب می‌دهد به <strong>WIE &amp; WOMIT?</strong> (با چه سخت‌افزار، نرم‌افزار و معماری فنی اجرا می‌کنیم؟). پس از تأیید مشتری، سند الزام‌آور قرارداد می‌شود.</li><li><strong><span class='chip'>Übergabeprotokoll</span>:</strong> صورت‌جلسه رسمی تحویل و تست عملکرد در پایان پروژه + آموزش کاربران (<span class='chip'>Einweisung</span>).</li></ul>" }
       ],
-      simpleAlt: "رمز حفظ کردنش خیلی باحاله: <strong>Lastenheft</strong> یعنی «باری (Last) که مشتری می‌ذاره رو دوش ما» (چی می‌خوام؟). <strong>Pflichtenheft</strong> یعنی «تعهدی (Pflicht) که ما به عنوان مهندس IT قبول می‌کنیم چطور اجراش کنیم» (چطوری می‌سازم؟)!",
-      storyAlt: "اگه تو بخش IT شهرداری تریر یه اداره دیگه بگه «ما ۲۰ تا لپ‌تاپ می‌خوایم که بشه تو جلسات بی‌سیم وصل کرد و ۶ ساعت باتری بده» این میشه <strong>Lastenheft</strong>. وقتی تیم FiSi دقیق مدل Dell/Lenovo، رم، داک USB-C و نصب ایمیج رو مشخص می‌کنه میشه <strong>Pflichtenheft</strong>!"
+      simpleAlt: "رمز حفظ کردنش: <strong>Lastenheft</strong> یعنی «باری (Last) که مشتری می‌گذارد روی دوش ما» (چی می‌خواهم؟). <strong>Pflichtenheft</strong> یعنی «تعهدی (Pflicht) که ما به عنوان مهندس IT قبول می‌کنیم چطور اجرا کنیم» (چطوری می‌سازم؟).",
+      storyAlt: "اگر در بخش IT شهرداری تریر یک اداره بگوید «ما ۲۰ لپ‌تاپ می‌خواهیم که در جلسات بی‌سیم وصل شود و ۶ ساعت باتری بدهد» این می‌شود <strong>Lastenheft</strong>. وقتی تیم FiSi دقیق مدل، رم، داک USB-C و ایمیج سازمانی را مشخص می‌کند می‌شود <strong>Pflichtenheft</strong>."
     },
     {
       id: "lf2_l3",
       title: "۳. مقایسه پیشنهادها (Angebotsvergleich) و Nutzwertanalyse (NWA) 🔴",
       blocks: [
-        { h: "دو روش محاسباتی فوق‌العاده پرتکرار در LF02 و AP1", p: "۱) <strong>محاسبه قیمت واقعی خرید (<span class='chip'>Bezugspreis</span>):</strong><br>  <code>Listenpreis − Rabatt = Zieleinkaufspreis</code><br>  <code>Zieleinkaufspreis − Skonto = Bareinkaufspreis</code><br>  <code>Bareinkaufspreis + Bezugskosten (Versand/Fracht) = Bezugspreis</code>!<br>  <em>تله بزرگ:</em> هیچ‌وقت درصد Rabatt و Skonto رو با هم جمع نزن! Skonto همیشه از <strong>Zieleinkaufspreis</strong> حساب میشه!<br>۲) <strong><span class='chip'>Nutzwertanalyse (NWA)</span>:</strong> وقتی فقط ارزون‌ترین قیمت کافی نیست و گارانتی، کیفیت و زمان تحویل هم مهمه، به هر معیار یک وزن (Gewichtung، جمع کل ۱۰۰٪) می‌دیم ➔ <code>وزن × امتیاز</code> رو جمع می‌زنیم و بالاترین عدد برنده میشه." }
+        { h: "دو روش محاسباتی فوق‌العاده پرتکرار در LF02 و AP1", p: "<ul class='clean-list'><li><strong>محاسبه قیمت واقعی خرید (<span class='chip'>Bezugspreis</span>):</strong> <code>Listenpreis − Rabatt = Zieleinkaufspreis − Skonto = Bareinkaufspreis + Bezugskosten (Versand/Fracht) = Bezugspreis</code>. <em>تله بزرگ:</em> هیچ‌وقت درصد Rabatt و Skonto را با هم جمع نزن! Skonto همیشه روی <strong>Zieleinkaufspreis</strong> حساب می‌شود.</li><li><strong><span class='chip'>Nutzwertanalyse (NWA)</span>:</strong> وقتی فقط ارزان‌ترین قیمت کافی نیست و گارانتی، کیفیت و زمان تحویل هم مهم است، به هر معیار وزن (Gewichtung، جمع کل ۱۰۰٪) می‌دهیم ➔ <code>وزن × امتیاز</code> را جمع می‌زنیم و بالاترین عدد برنده می‌شود.</li></ul>" }
       ],
-      simpleAlt: "چرا نباید Rabatt ۱۰٪ و Skonto ۲٪ رو با هم ۱۲٪ حساب کنی؟ چون اول فروشنده ۱۰٪ تخفیف میده (مثلاً ۱.۰۰۰ € میشه ۹۰۰ €)، بعد اگه زود نقدی پرداخت کنی ۲٪ تخفیف Skonto روی <strong>همون ۹۰۰ €</strong> می‌خوره (۱۸ € میشه ۸۸۲ €، نه ۸۸۰ €)!",
-      storyAlt: "تله دوم Bezugspreis: هزینه حمل و نقل (<strong>Versand-/Bezugskosten</strong>) معمولاً آخرِ کار به Bareinkaufspreis اضافه میشه و شامل Skonto نمی‌شه (مگر صریحاً خلافش گفته بشه)!"
+      simpleAlt: "چرا نباید Rabatt ۱۰٪ و Skonto ۲٪ را با هم ۱۲٪ حساب کنی؟ چون اول فروشنده ۱۰٪ تخفیف می‌دهد (۱.۰۰۰ € می‌شود ۹۰۰ €)، بعد اگر زود نقدی پرداخت کنی ۲٪ تخفیف Skonto روی <strong>همان ۹۰۰ €</strong> می‌خورد (۱۸ € می‌شود ۸۸۲ €، نه ۸۸۰ €)!",
+      storyAlt: "تله دوم Bezugspreis: هزینه حمل و نقل (<strong>Versand-/Bezugskosten</strong>) آخر کار به Bareinkaufspreis اضافه می‌شود و شامل Skonto نمی‌شود (مگر صریحاً خلافش گفته شود)."
     },
     {
       id: "lf2_l4",
-      title: "۴. ارگونومی میز کار IT (ArbStättV) و Green IT (محاسبه برق kWh) 🔴",
+      title: "۴. ارگونومی میز کار IT (ArbStättV & ASR A3.4) و Green IT (به‌روز ۲۰۲۶) 🔴",
       blocks: [
-        { h: "استانداردهای ارگونومی و زیست‌محیطی در خرید سیستم", p: "• <strong>ارگونومی (<span class='chip'>ArbStättV</span>):</strong> فاصله چشم تا مانیتور <strong>50 تا 80 سانتی‌متر</strong>؛ بالاترین خط متن کمی پایین‌تر از سطح چشم تا گردن خم نشه؛ قرارگیری میز به‌طوری که نور پنجره از <strong>پهلو (seitlich / parallel zur Fensterfront)</strong> بتابه (نه پشت مانیتور، نه پشت سر کاربر!)؛ زاویه آرنج و زانو حدود <strong>90 درجه</strong>؛ صفحه نمایش ضدبازتاب (entspiegelt).<br>• <strong>Green IT:</strong> نشان‌های معتبر مثل <strong>Blauer Engel</strong>، <strong>TCO Certified</strong> و <strong>EU-Energielabel</strong>؛ تحویل قطعات خراب طبق <strong>ElektroG / WEEE</strong> (بازیافت تخصصی).<br>• <strong>فرمول طلایی برق (AP1):</strong> <code>Energie (kWh) = (Watt ÷ 1000) × Stunden</code> ➔ <code>Kosten = kWh × €/kWh</code>." }
+        { h: "استانداردهای ارگونومی، روشنایی ۵۰۰ لوکس و مقیاس A–G", p: "<ul class='clean-list'><li><strong>ارگونومی (<span class='chip'>ArbStättV</span> &amp; <span class='chip'>ASR A3.4</span>):</strong> فاصله چشم تا مانیتور <strong>50 تا 80 سانتی‌متر</strong>؛ بالاترین خط متن کمی پایین‌تر از سطح چشم؛ نور پنجره از <strong>پهلو (seitlich / parallel zur Fensterfront)</strong>؛ زاویه آرنج و زانو حدود <strong>90 درجه</strong>؛ صفحه نمایش ضدبازتاب (entspiegelt) و حداقل روشنایی محیط کار اداری <strong>500 Lux</strong> طبق استاندارد <strong>ASR A3.4</strong>.</li><li><strong>Green IT (۲۰۲۶):</strong> نشان‌های معتبر <strong>Blauer Engel</strong>، <strong>TCO Certified</strong> و <strong>EU-Energielabel با مقیاس یکپارچه A تا G</strong> (کلاس‌های قدیمی A+ تا A+++ دیگر حذف شده‌اند)؛ بازیافت تخصصی تجهیزات خراب طبق <strong>ElektroG / WEEE</strong>.</li><li><strong>فرمول طلایی برق (AP1):</strong> <code>Energie (kWh) = (Watt ÷ 1000) × Stunden</code> ➔ <code>Kosten = kWh × €/kWh</code>.</li></ul>" }
       ],
-      simpleAlt: "یه کامپیوتر ۱۰۰ واتی رو اگه ۱۰ ساعت روشن بذاری میشه دقیقاً <code>(100 ÷ 1000) × 10 = 1 kWh</code>! با برق ۰.۳۵ یورو، میشه ۳۵ سنت. حالا اگه برای ۲۰۰ تا PC در شهرداری تریر فقط ۲۰ وات در هر PC صرفه‌جویی کنی، سالانه هزاران یورو پول مالیات شهروندها ذخیره میشه!",
-      storyAlt: "تله ارگونومی: هیچ‌وقت مانیتور رو روبه‌روی پنجره (خیرگی نور بیرون) یا پشت به پنجره (بازتاب نور روی صفحه) نذار — همیشه <strong>زاویه ۹۰ درجه نسبت به پنجره (نور از پهلو)</strong>!"
+      simpleAlt: "یک کامپیوتر ۱۰۰ واتی را اگر ۱۰ ساعت روشن بگذاری می‌شود دقیقاً <code>(100 ÷ 1000) × 10 = 1 kWh</code>. با برق ۰.۳۵ یورو، می‌شود ۳۵ سنت. اگر برای ۲۰۰ تا PC در شهرداری تریر فقط ۲۰ وات در هر PC صرفه‌جویی کنی، سالانه هزاران یورو صرفه‌جویی می‌شود!",
+      storyAlt: "تله ارگونومی و روشنایی AP1: مانیتور را هرگز روبه‌روی پنجره (خیرگی) یا پشت به پنجره (بازتاب) نگذار — همیشه <strong>نور از پهلو</strong> و روشنایی دفتر حداقل <strong>500 Lux (ASR A3.4)</strong>!"
     },
     {
       id: "lf2_l5",
-      title: "۵. سخت‌افزار کلاینت و لایسنس نرم‌افزار متناسب با نیاز مشتری 🟡",
+      title: "۵. سخت‌افزار کلاینت و تفکیک لایسنس‌های OEM / Retail / Volumen / SaaS 🟡",
       blocks: [
-        { h: "انتخاب درست قطعات (LF02: Arbeitsplätze nach Kundenwunsch)", p: "• <strong>حافظه:</strong> <strong>NVMe/M.2 SSD</strong> خیلی سریع‌تر، بی‌صداتر و کم‌مصرف‌تر از HDD مکانیکی (بهترین گزینه برای سیستم‌عامل و برنامه‌ها).<br>• <strong>RAM:</strong> کار اداری ساده ۸ تا ۱۶ گیگابایت؛ گرافیک/CAD/مجازی‌سازی ۳۲ گیگابایت به بالا.<br>• <strong>پورت‌ها:</strong> <strong>USB-C (با Power Delivery &amp; DisplayPort Alt Mode)</strong> برای اتصال تک‌کابل به داک و مانیتور؛ <strong>DisplayPort / HDMI</strong> برای تصویر دیجیتال.<br>• <strong>لایسنس‌ها:</strong> نرم‌افزار اختصاصی (<strong>Proprietär / EULA</strong> مثل Windows/Office با لایسنس تکی، حجمی <strong>Volumenlizenz</strong> یا اشتراکی <strong>SaaS</strong>) در برابر <strong>Open Source</strong> (مثل Linux / LibreOffice با کد باز مثل GPL)." }
+        { h: "انتخاب درست قطعات و مدل لایسنس (LF02 & AP1)", p: "<ul class='clean-list'><li><strong>حافظه:</strong> <strong>NVMe/M.2 SSD</strong> بسیار سریع‌تر، بی‌صداتر و کم‌مصرف‌تر از HDD مکانیکی (بهترین گزینه برای سیستم‌عامل و برنامه‌ها).</li><li><strong>RAM و پورت‌ها:</strong> کار اداری ۸ تا ۱۶ گیگابایت؛ CAD/مجازی‌سازی ۳۲ گیگابایت به بالا | <strong>USB-C (Power Delivery + DisplayPort Alt Mode)</strong> برای اتصال تک‌کابل به داک و مانیتور.</li><li><strong>تفکیک ۴ مدل لایسنس تجاری (بسیار مهم در AP1):</strong> <strong>OEM</strong> (همراه سخت‌افزار جدید، ارزان‌تر، بدون پشتیبانی مستقیم تولیدکننده و محدودیت Re-Imaging)، <strong>Retail / FPP</strong> (خرید تکی آزاد و قابل انتقال، گران برای سازمان)، <strong>Volumenlizenz</strong> (خرید حجمی با تخفیف، فعال‌سازی متمرکز KMS/MAK و Re-Imaging برای ادارات/شرکت‌ها) و <strong>SaaS / Subskription</strong> (اشتراک ابری مستمر مثل Microsoft 365 با آپدیت دائمی).</li><li><strong>Open Source:</strong> کد منبع باز (مثل Linux / LibreOffice تحت GPL/MIT) — دارای لایسنس رسمی است و پشتیبانی سازمانی پولی نیز می‌تواند داشته باشد.</li></ul>" }
       ],
-      simpleAlt: "اگه مشتری یک کارمند اداری ساده‌ست که فقط Word و ایمیل کار می‌کنه، براش کارت گرافیک ۲.۰۰۰ یورویی نبند (این نقض Minimalprinzip و نیاز مشتریه)! ولی برای تیم CAD شهرداری (نقشه‌کشی شهری)، رم ۳۲ گیگ، CPU قوی و کارت گرافیک تخصصی لازمه.",
-      storyAlt: "تله لایسنس: <strong>Open Source</strong> الزاماً همیشه به معنی «رایگان برای پشتیبانی سازمانی» نیست، بلکه یعنی <strong>کد منبع آن باز (Quellcode offen)</strong> و قابل بررسی/تغییر است!"
+      simpleAlt: "اگر مشتری یک کارمند اداری ساده است که فقط Office و ایمیل کار می‌کند، کارت گرافیک ۲.۰۰۰ یورویی نبند (نقض اصل صرفه‌جویی / Minimalprinzip). ولی برای تیم CAD شهرداری، رم ۳۲ گیگ، CPU قوی و گرافیک تخصصی لازم است.",
+      storyAlt: "تله لایسنس: در بخش دولتی مثل <strong>Stadtverwaltung Trier</strong> برای ۵۰۰ میز کار هرگز ۵۰۰ جعبه Retail یا OEM پراکنده نمی‌خرند؛ از <strong>Volumenlizenz</strong> (یا قراردادهای فریم‌ورک سازمانی / SaaS) برای فعال‌سازی یکپارچه و رعایت دقیق حقوق لایسنس استفاده می‌کنند."
     }
   ],
 
@@ -104,12 +154,12 @@ window.COURSES.push({
       faQ:"کدام هدف پروژه IT کاملاً طبق هر ۵ شرط قانون SMART نوشته شده؟",
       options:[
         {de:"Bis zum 30.06. werden 30 neue ergonomische Büro-PCs im Amt für Soziales innerhalb des Budgets von 36.000 € eingerichtet und per Übergabeprotokoll abgenommen.", fa:"تا ۳۰ ژوئن، ۳۰ سیستم اداری ارگونومیک جدید در اداره رفاه با بودجه ۳۶.۰۰۰ € نصب و با صورت‌جلسه تحویل داده می‌شوند."},
-        {de:"Die älteren Arbeitsplatzrechner in der Verwaltung sollen zeitnah deutlich schneller, energiesparender und moderner ausgestattet werden.", fa:"سیستم‌های قدیمی اداره باید به زودی خیلی سریع‌تر، کم‌مصرف‌تر و مدرن‌تر شوند (مبهم، بی‌عدد و بی‌تاریخ!)."},
-        {de:"Bis morgen um 12:00 Uhr werden sämtliche 450 Arbeitsplätze der Stadtverwaltung mit 0 € Zusatzbudget vollständig neu verkabelt und migriert.", fa:"تا فردا ظهر کل ۴۵۰ سیستم با ۰ یورو بودجه کاملاً کابل‌کشی و مهاجرت می‌شوند (غیرواقع‌بینانه — نقض R!)."},
-        {de:"Es werden 30 neue Büro-PCs im Amt für Soziales mit 16 GB RAM und NVMe-SSD beschafft und vollständig installiert (ohne Endtermin).", fa:"۳۰ کامپیوتر با مشخصات دقیق نصب می‌شوند، اما هیچ تاریخ پایانی (T) ذکر نشده!"}
+        {de:"Die älteren Arbeitsplatzrechner in der Verwaltung sollen im laufenden Jahr deutlich schneller, energiesparender und moderner ausgestattet werden.", fa:"سیستم‌های قدیمی اداره در سال جاری باید به شکل محسوسی سریع‌تر، کم‌مصرف‌تر و مدرن‌تر شوند."},
+        {de:"Bis zum 30.06. soll ein einzelner Auszubildender neben dem regulären Helpdesk-Betrieb an zwei Arbeitstagen 30 Arbeitsplätze ausschreiben, beschaffen, einrichten und schulen.", fa:"تا ۳۰ ژوئن یک کارآموز به تنهایی در کنار کار روزانه هلپ‌دسک ظرف ۲ روز کاری ۳۰ سیستم را مناقصه، خریداری، نصب و آموزش دهد."},
+        {de:"Im Amt für Soziales werden 30 neue Büro-PCs mit 16 GB RAM und NVMe-SSD innerhalb des Budgets von 36.000 € beschafft und vollständig installiert.", fa:"در اداره رفاه ۳۰ کامپیوتر با ۱۶ گیگ رم و NVMe-SSD در چارچوب بودجه ۳۶.۰۰۰ € خریداری و به طور کامل نصب می‌شوند."}
       ], ans:0,
       deExp:"SMART = Spezifisch (30 PCs im Amt), Messbar (30 Stück / 36.000 € / Protokoll), Attraktiv/Akzeptiert, Realistisch, Terminiert (bis 30.06.)!",
-      faExp:"ببین هر کدوم از گزینه‌های غلط کدوم حرف SMART رو نقض کرده: گزینه ۲ مبهمه (نه S/M/T)، گزینه ۳ غیرواقع‌بینانه‌ست (نه R)، گزینه ۴ تاریخ نداره (نه T)! فقط گزینه ۱ کاملِ کامله!",
+      faExp:"هر گزینه غلط یکی از حروف SMART را نقض کرده است: گزینه ۲ معیار عددی و تاریخ دقیق ندارد (نقض S/M/T)، گزینه ۳ از نظر ظرفیت نیرو و زمان کاملاً غیرواقع‌بینانه است (نقض R)، و گزینه ۴ با وجود عدد دقیق، هیچ تاریخ پایانی ندارد (نقض T)!",
       trapNote:"حواست به گزینه ۴ باشه: خیلی علمی به نظر میاد ولی چون تاریخ پایان (Terminiert) نداره SMART نیست!",
       hook:"SMART = Spezifisch + Messbar + Attraktiv + Realistisch + Terminiert!" },
 
@@ -146,9 +196,9 @@ window.COURSES.push({
       faQ:"ترتیب منطقی تولید اسناد در یک پروژه تجهیز سیستم‌های مشتری چیه؟",
       options:[
         {de:"1. Ist-Analyse → 2. Lastenheft (Kunde) → 3. Pflichtenheft / Soll-Konzept (IT) → 4. Umsetzung & Test → 5. Übergabeprotokoll & Einweisung.", fa:"۱. تحلیل وضع موجود ← ۲. Lastenheft مشتری ← ۳. Pflichtenheft / طرح مطلوب IT ← ۴. اجرا و تست ← ۵. صورت‌جلسه تحویل و آموزش."},
-        {de:"1. Pflichtenheft (IT) → 2. Ist-Analyse → 3. Lastenheft (Kunde) → 4. Umsetzung & Test → 5. Übergabeprotokoll.", fa:"اول Pflichtenheft، بعد تحلیل وضع موجود و بعد Lastenheft."},
-        {de:"1. Ist-Analyse → 2. Umsetzung & Test → 3. Lastenheft (Kunde) → 4. Pflichtenheft (IT) → 5. Übergabeprotokoll.", fa:"اول اجرا و تست، بعد تازه نوشتن Lastenheft و Pflichtenheft!"},
-        {de:"1. Übergabeprotokoll → 2. Lastenheft → 3. Pflichtenheft → 4. Ist-Analyse → 5. Umsetzung & Test.", fa:"شروع پروژه با صورت‌جلسه تحویل نهایی!"}
+        {de:"1. Pflichtenheft (IT) → 2. Ist-Analyse → 3. Lastenheft (Kunde) → 4. Umsetzung & Test → 5. Übergabeprotokoll.", fa:"۱. Pflichtenheft ← ۲. تحلیل وضع موجود ← ۳. Lastenheft مشتری ← ۴. اجرا و تست ← ۵. صورت‌جلسه تحویل."},
+        {de:"1. Lastenheft (Kunde) → 2. Pflichtenheft (IT) → 3. Ist-Analyse → 4. Umsetzung & Test → 5. Übergabeprotokoll.", fa:"۱. Lastenheft مشتری ← ۲. Pflichtenheft ← ۳. تحلیل وضع موجود ← ۴. اجرا و تست ← ۵. صورت‌جلسه تحویل."},
+        {de:"1. Ist-Analyse → 2. Pflichtenheft (IT) → 3. Umsetzung & Test → 4. Lastenheft (Kunde) → 5. Übergabeprotokoll.", fa:"۱. تحلیل وضع موجود ← ۲. Pflichtenheft ← ۳. اجرا و تست ← ۴. Lastenheft مشتری ← ۵. صورت‌جلسه تحویل."}
       ], ans:0,
       deExp:"Erst Ist-Zustand erfassen, dann Anforderungen (Lastenheft), dann Lösung (Pflichtenheft), dann bauen/testen, am Ende abnehmen (Übergabeprotokoll) & einweisen.",
       faExp:"مسیر طبیعی یک پروژه واقعی از اول تا آخر: الان چی داریم (Ist) ➔ مشتری چی می‌خواد (Lastenheft) ➔ چطوری می‌سازیم (Pflichtenheft) ➔ اجرا و تست ➔ تحویل رسمی (Übergabeprotokoll)!",
@@ -205,12 +255,12 @@ window.COURSES.push({
       faQ:"طبق مقررات ارگونومی میز کار (ArbStättV)، مانیتور نسبت به پنجره و چشم کاربر چطور باید تنظیم بشه؟",
       options:[
         {de:"Lichteinfall seitlich (Blickrichtung parallel zur Fensterfront), Sehabstand ca. 50–80 cm, oberste Textzeile leicht unter Augenhöhe, Arme/Beine ca. 90°.", fa:"نور پنجره از پهلو (نگاه موازی با پنجره)، فاصله ۵۰ تا ۸۰ سانتی‌متر، بالاترین خط متن کمی پایین‌تر از سطح چشم، زاویه آرنج و زانو ۹۰ درجه."},
-        {de:"Monitor direkt vor dem Fenster (Blick frontal nach außen), Sehabstand 30–40 cm und oberste Textzeile deutlich über der Augenhöhe.", fa:"مانیتور مستقیم جلوی پنجره (خیرگی)، فاصله ۳۰ تا ۴۰ سانت و خط اول بالای سطح چشم."},
-        {de:"Fenster direkt im Rücken des Mitarbeiters (Licht frontal auf das Display), Sehabstand 50–80 cm und stark glänzendes Display.", fa:"پنجره دقیقاً پشت سر کارمند (بازتاب نور روی صفحه!) با نمایشگر براق."},
-        {de:"Lichteinfall seitlich, jedoch Sehabstand mindestens 120 cm bei gestreckten Armen und leicht nach hinten geneigtem Kopf.", fa:"نور از پهلو اما فاصله بیش از ۱۲۰ سانت و خم شدن سر به عقب."}
+        {de:"Monitor direkt vor dem Fenster (Blick frontal nach außen), Sehabstand 50–80 cm und oberste Textzeile exakt auf Augenhöhe.", fa:"مانیتور مستقیم روبه‌روی پنجره (نگاه رو به بیرون)، فاصله ۵۰ تا ۸۰ سانت و بالاترین خط دقیقاً هم‌تراز چشم."},
+        {de:"Fenster direkt im Rücken des Mitarbeiters (Tageslicht frontal auf das Display), Sehabstand 50–80 cm und Arme/Beine im 90°-Winkel.", fa:"پنجره دقیقاً پشت سر کارمند (نور مستقیم روی صفحه نمایش)، فاصله ۵۰ تا ۸۰ سانت و زاویه ۹۰ درجه مفاصل."},
+        {de:"Lichteinfall seitlich, jedoch Sehabstand 30–40 cm bei leicht über der Augenhöhe liegender oberster Textzeile und ca. 200 Lux Beleuchtungsstärke.", fa:"نور از پهلو، اما فاصله ۳۰ تا ۴۰ سانت با بالاترین خط کمی بالاتر از سطح چشم و روشنایی ۲۰۰ لوکس."}
       ], ans:0,
-      deExp:"Ergonomie-Regeln: Fenster seitlich (keine Blendung/Reflexion), Sehabstand 50–80 cm, leichter Blick nach unten (oberste Zeile unter Augenhöhe), 90°-Winkel Arme/Beine, entspiegeltes Display.",
-      faExp:"چهار قاعده طلایی ارگونومی میز کار IT: نور <strong>از پهلو</strong>، فاصله <strong>۵۰ تا ۸۰ سانت</strong>، خط بالا <strong>کمی زیر چشم</strong> (نگاه مایل به پایین)، زاویه مفاصل <strong>۹۰ درجه</strong>!",
+      deExp:"Ergonomie-Regeln (ArbStättV & ASR A3.4): Fenster seitlich (keine Blendung/Reflexion), Sehabstand 50–80 cm, leichter Blick nach unten (oberste Zeile unter Augenhöhe), 90°-Winkel Arme/Beine, entspiegeltes Display und mindestens 500 Lux Beleuchtungsstärke im Büro.",
+      faExp:"پنج قاعده طلایی ارگونومی میز کار IT (۲۰۲۶): نور <strong>از پهلو</strong>، فاصله <strong>۵۰ تا ۸۰ سانت</strong>، خط بالا <strong>کمی زیر چشم</strong>، زاویه مفاصل <strong>۹۰ درجه</strong> و حداقل روشنایی <strong>500 Lux طبق ASR A3.4</strong>!",
       trapNote:"پنجره نه جلوی چشم (خیرگی) و نه پشت سر (بازتاب روی مانیتور) — فقط از پهلو!",
       hook:"ارگونومی = نور از پهلو + فاصله 50–80cm + زیر خط چشم + زاویه 90°!" },
 
@@ -232,13 +282,13 @@ window.COURSES.push({
       deQ:"Welche Bedeutung haben Umweltzeichen wie „Blauer Engel“ oder „TCO Certified“ sowie das „ElektroG / WEEE-Symbol“ (durchgestrichene Mülltonne) bei der IT-Beschaffung?",
       faQ:"نشان‌های زیست‌محیطی «Blauer Engel» و «TCO Certified» و علامت سطل زباله خط‌خورده (ElektroG / WEEE) در خرید IT چه معنی دارن؟",
       options:[
-        {de:"Blauer Engel / TCO Certified kennzeichnen energieeffiziente, schadstoffarme und ergonomische IT-Geräte | Durchgestrichene Mülltonne (ElektroG/WEEE) verlangt getrenntes Recycling (kein Hausmüll).", fa:"Blauer Engel و TCO نشانه کم‌مصرفی، کم‌آلایندگی و ارگونومی‌اند | سطل زباله خط‌خورده یعنی بازیافت تخصصی زباله الکترونیکی (هرگز زباله خانگی نه!)."},
-        {de:"Blauer Engel / TCO Certified bestätigen ausschließlich die maximale Rechenleistung der CPU | WEEE-Symbol erlaubt die Entsorgung im normalen Restmüll.", fa:"فقط قدرت CPU را تایید می‌کنند و اجازه انداختن در زباله خانگی را می‌دهند."},
-        {de:"TCO Certified steht für die Total Cost of Ownership in Euro | ElektroG regelt ausschließlich die gesetzlichen Strompreise für Unternehmen.", fa:"تله مخفف: TCO اینجا به معنی گواهی سبز سوئدی است نه فقط Total Cost of Ownership، و ElektroG قانون بازیافت است نه قیمت برق!"},
-        {de:"Beide Zeichen sind rein freiwillige Werbelogos ohne Prüfkriterien und ersetzen die gesetzliche Gewährleistung von zwei Jahren.", fa:"فقط لوگوی تبلیغاتی بدون معیار هستند و جایگزین گارانتی می‌شوند."}
+        {de:"Blauer Engel / TCO Certified kennzeichnen energieeffiziente, schadstoffarme und ergonomische IT-Geräte | Durchgestrichene Mülltonne (ElektroG/WEEE) verlangt getrenntes Recycling (kein Hausmüll).", fa:"Blauer Engel و TCO نشانه کم‌مصرفی، کم‌آلایندگی و ارگونومی‌اند | سطل زباله خط‌خورده (ElektroG/WEEE) الزام به بازیافت تخصصی زباله الکترونیکی را نشان می‌دهد."},
+        {de:"Blauer Engel / TCO Certified bewerten ausschließlich die Rechenleistung unter Volllast | das WEEE-Symbol bestätigt lediglich die allgemeine CE-Konformität im EU-Binnenmarkt.", fa:"Blauer Engel و TCO فقط قدرت پردازش را می‌سنجند | علامت WEEE صرفاً تاییدیه عمومی CE در بازار اروپاست."},
+        {de:"TCO Certified steht für die Total Cost of Ownership in Euro | ElektroG regelt ausschließlich die gesetzlichen Strompreis-Obergrenzen für Rechenzentren.", fa:"TCO Certified مخفف هزینه کل مالکیت به یورو است | قانون ElektroG صرفاً سقف قیمت برق مراکز داده را تنظیم می‌کند."},
+        {de:"Beide Umweltzeichen basieren auf der EU-Energielabel-Skala A+ bis A+++ und ersetzen die gesetzliche Rücknahmepflicht nach dem ElektroG.", fa:"هر دو نشان بر پایه مقیاس A+ تا A+++ انرژی اروپا هستند و جایگزین تعهد بازپس‌گیری قانونی ElektroG می‌شوند."}
       ], ans:0,
-      deExp:"Green IT: Blauer Engel / TCO Certified (Energieeffizienz, Ergonomie, Langlebigkeit, geringe Schadstoffe) + ElektroG/WEEE (fachgerechtes Recycling, Rücknahmepflicht).",
-      faExp:"در مناقصه‌های بخش دولتی مثل <strong>Stadtverwaltung Trier</strong> داشتن گواهی‌های Green IT (مثل Blauer Engel یا TCO Certified) اغلب شرط اجباری خرید مانیتور و کامپیوتره!",
+      deExp:"Green IT (Stand 2026): Blauer Engel / TCO Certified (Energieeffizienz, Ergonomie, Langlebigkeit, geringe Schadstoffe), EU-Energielabel mit einheitlicher A–G-Skala (ohne alte A+++-Klassen!) sowie ElektroG/WEEE (fachgerechtes Recycling & Rücknahmepflicht).",
+      faExp:"در مناقصه‌های بخش دولتی مثل <strong>Stadtverwaltung Trier</strong> داشتن گواهی‌های Green IT (مثل Blauer Engel، TCO Certified و رده‌بندی جدید <strong>A تا G</strong> در EU-Energielabel بدون A+++ قدیمی) اغلب شرط خرید مانیتور و کامپیوتر است!",
       trapNote:"تله گزینه ۳ خیلی زیرکانه‌ست: نشان <strong>TCO Certified</strong> (از سوئد) یک استاندارد ارگونومی و زیست‌محیطی سخت‌گیرانه‌ست و <strong>ElektroG</strong> قانون بازیافت زباله الکترونیکیه!",
       hook:"Blauer Engel / TCO = کم‌مصرف و سبز | سطل خط‌خورده (WEEE/ElektroG) = بازیافت تخصصی!" },
 
@@ -262,9 +312,9 @@ window.COURSES.push({
       faQ:"مزیت اصلی یک پورت مدرن USB-C (دارای Power Delivery و DisplayPort Alt Mode) روی میز کار با داکینگ چیه؟",
       options:[
         {de:"Über ein einziges verdrehsicheres Kabel werden gleichzeitig Stromversorgung (Laden), Bildsignale (Monitore), Daten und Netzwerk (via Dock) übertragen.", fa:"تنها از طریق یک کابل دوسویه، همزمان شارژ برق، تصویر مانیتورها، انتقال داده و شبکه (از طریق داک) برقرار می‌شود."},
-        {de:"Er überträgt ausschließlich analoge Bild- und Tonsignale wie VGA und erfordert für Strom sowie Netzwerk stets getrennte Zusatzkabel.", fa:"فقط تصویر آنالوگ مثل VGA منتقل می‌کند و برای شارژ و شبکه کابل جدا می‌خواهد."},
-        {de:"Er ermöglicht die direkte drahtlose Verbindung ohne physisches Kabel zwischen Notebook, Monitor und Switch.", fa:"اتصال کاملاً بی‌سیم بدون کابل بین لپ‌تاپ و مانیتور ایجاد می‌کند."},
-        {de:"Er ersetzt den internen Arbeitsspeicher (RAM) des Notebooks durch den Speicher der angeschlossenen Dockingstation.", fa:"جایگزین حافظه RAM داخلی لپ‌تاپ می‌شود."}
+        {de:"Er überträgt zwar digitale Bildsignale per DisplayPort Alt Mode, kann jedoch technisch keine Ladeleistung (Power Delivery) über dasselbe Kabel bereitstellen.", fa:"اگرچه تصویر دیجیتال را از طریق DisplayPort Alt Mode منتقل می‌کند، اما از نظر فنی نمی‌تواند همزمان توان شارژ (PD) را از همان کابل عبور دهد."},
+        {de:"Er unterstützt bauartbedingt lediglich USB-2.0-Datenraten bis 480 Mbit/s und ist daher für Multi-Monitor-Dockingstationen ungeeignet.", fa:"به دلیل ساختار فیزیکی فقط سرعت USB 2.0 تا ۴۸۰ مگابیت را پشتیبانی می‌کند و برای داک چندمانیتوره مناسب نیست."},
+        {de:"Er versorgt das Notebook zwar mit Strom, erfordert aber für Gigabit-LAN und externe Monitore stets getrennte HDMI- und RJ45-Direktkabel am Gerät.", fa:"اگرچه برق لپ‌تاپ را تأمین می‌کند، اما برای شبکه گیگابیتی و مانیتور خارجی همیشه کابل‌های جداگانه HDMI و RJ45 به خود لپ‌تاپ لازم است."}
       ], ans:0,
       deExp:"USB-C (Single-Cable-Docking): verdrehsicher, Power Delivery (bis 100/240 W), Video (DisplayPort Alt Mode), Daten & LAN über ein Kabel → ideal für Desk-Sharing!",
       faExp:"برای میزهای کاری مدرن و Desk-Sharing تو شرکت‌ها و ادارات، کابل تکی USB-C به داک (یا مانیتور USB-C Hub) یک انقلاب راحتیه!",
@@ -289,14 +339,14 @@ window.COURSES.push({
       deQ:"Welches Lizenzmodell eignet sich für die Stadtverwaltung Trier (z. B. 500 Arbeitsplätze) deutlich besser als 500 einzelne Retail-Einzelplatzlizenzen?",
       faQ:"کدام مدل لایسنس برای سازمانی مثل شهرداری تریر (مثلاً ۵۰۰ کامپیوتر) بسیار بهتر از خرید ۵۰۰ لایسنس تکی (Retail) هست؟",
       options:[
-        {de:"Volumenlizenzen (zentrale Aktivierung via KMS/MAK mit Mengenrabatt) oder zentral verwaltete Unternehmens-Abonnements (z. B. SaaS / Named-User).", fa:"لایسنس حجمی (Volumenlizenz با تخفیف تعداد و فعال‌سازی متمرکز) یا اشتراک سازمانی متمرکز."},
-        {de:"Der Kauf einer einzelnen privaten Home-Einzelplatzlizenz, die per Image auf sämtliche 500 Arbeitsplätze geklont wird.", fa:"خرید یک لایسنس خانگی تکی و کلون کردن آن روی هر ۵۰۰ سیستم (نقض مستقیم کپی‌رایت!)."},
-        {de:"Die Installation von 500 zeitlich begrenzten Shareware-Testversionen, die alle 30 Tage manuell neu aufgesetzt werden.", fa:"نصب ۵۰۰ نسخه آزمایشی ۳۰ روزه و نصب مجدد ماهانه."},
-        {de:"Einzelne OEM-Privatlizenzen ohne zentrale Verwaltungsrechte, die jeweils manuell per Telefon aktiviert werden müssen.", fa:"لایسنس‌های تکی OEM خانگی بدون مدیریت متمرکز و با فعال‌سازی تلفنی."}
+        {de:"Volumenlizenzen (zentrale Aktivierung via KMS/MAK, Re-Imaging-Recht & Mengenrabatt) oder zentral verwaltete Unternehmens-Abonnements (z. B. SaaS / Named-User).", fa:"لایسنس حجمی (Volumenlizenz با تخفیف تعداد، حق Re-Imaging و فعال‌سازی متمرکز KMS/MAK) یا اشتراک سازمانی متمرکز (SaaS)."},
+        {de:"500 einzelne Retail-Lizenzen (FPP), da diese bei großen Stückzahlen grundsätzlich günstiger sind als Volumenlizenzen und immer einen zentralen KMS-Server enthalten.", fa:"۵۰۰ لایسنس تکی Retail (FPP)، چون در تعداد بالا همیشه ارزان‌تر از لایسنس حجمی هستند و سرور مرکزی KMS دارند."},
+        {de:"500 vorinstallierte OEM-Einzellizenzen ohne Volumenvertrag, da diese automatisch ein unbeschränktes zentrales Re-Imaging-Recht mit identischem MAK-Key gewähren.", fa:"۵۰۰ لایسنس تکی OEM بدون قرارداد حجمی، چون خودکار حق Re-Imaging مرکزی با یک کلید مشترک MAK می‌دهند."},
+        {de:"Zeitlich begrenzte Evaluation-/Trial-Lizenzen, die im öffentlichen Dienst nach Ablauf der Testphase ohne Nachlizenzierung dauerhaft weiterbetrieben werden dürfen.", fa:"لایسنس‌های آزمایشی محدود (Trial) که در ادارات دولتی پس از پایان دوره تست بدون خرید لایسنس قابل ادامه استفاده هستند."}
       ], ans:0,
-      deExp:"Volumenlizenz: zentral verwaltbar, einheitlicher Lizenzschlüssel/KMS, günstiger Stückpreis, rechtssicheres Lizenzmanagement (Software Asset Management).",
-      faExp:"لایسنس حجمی (Volumenlizenz) هم تخفیف خوبی میده هم تیم FiSi می‌تونه ۵۰۰ سیستم رو یکجا و اتوماتیک (با KMS یا ایمیج) فعال کنه بدون اینکه ۵۰۰ تا کارت کد بخونه!",
-      trapNote:"ادارات دولتی مثل شهرداری تریر هم دقیقاً مثل شرکت‌های خصوصی مشمول قانون کپی‌رایت (UrhG) هستند!",
+      deExp:"Lizenzmodelle (IHK AP1): Volumenlizenz (zentrale Aktivierung via KMS/MAK, Re-Imaging-Recht, Mengenrabatt) oder SaaS (Abo mit laufenden Updates/OpEx) vs. OEM (an Neuhardware gekoppelt, kein Hersteller-Direktsupport, kein Re-Imaging) und Retail/FPP (Einzelkauf, übertragbar, hoher Verwaltungsaufwand bei 500 PCs).",
+      faExp:"تفکیک ۴ مدل لایسنس در AP1: <strong>Volumenlizenz</strong> (تخفیف تعداد + فعال‌سازی متمرکز KMS/MAK + حق Re-Imaging) و <strong>SaaS</strong> (اشتراک ابری مستمر) برای ۵۰۰ سیستم ایده‌آل‌اند؛ در مقابل <strong>OEM</strong> (وابسته به سخت‌افزار جدید و بدون Re-Imaging) و <strong>Retail/FPP</strong> (تکی گران با مدیریت سخت) برای این مقیاس مناسب نیستند.",
+      trapNote:"ادارات دولتی مثل شهرداری تریر هم کاملاً مشمول قانون کپی‌رایت (UrhG) هستند؛ و OEM بدون قرارداد حجمی حق Re-Imaging مرکزی نمی‌دهد!",
       hook:"۵۰۰ سیستم سازمانی = Volumenlizenz (ارزان‌تر + مدیریت متمرکز)!" },
 
     { id:"lf2_17", tier:2, topic:"Projektmanagement (DIN 69901)",
@@ -397,13 +447,13 @@ window.COURSES.push({
     { id:"lf2op4", tier:1, topic:"Ergonomie & ArbStättV", pts:5,
       deQ:"Nennen Sie fünf ergonomische Regeln für die Einrichtung eines IT-Bildschirmarbeitsplatzes (ArbStättV)!",
       faQ:"۵ قانون ارگونومی برای چیدمان میز کار و مانیتور IT رو بنویس!",
-      deModel:"1. Tageslicht/Fenster seitlich (parallel zur Blickrichtung, keine Blendung/Spiegelung).\n2. Sehabstand zum Monitor ca. 50–80 cm.\n3. Oberste Textzeile leicht unterhalb der Augenhöhe (leicht abgesenkter Blick).\n4. Entspiegeltes, flimmerfreies Display & ausreichende Raumbeleuchtung.\n5. Sitzhaltung: Ober-/Unterarme und Ober-/Unterschenkel im ca. 90°-Winkel, Füße flach auf dem Boden.",
-      faModel:"۱. نور پنجره از پهلو ۲. فاصله ۵۰ تا ۸۰ سانت ۳. خط اول کمی پایین‌تر از خط چشم ۴. صفحه ضدبازتاب ۵. زاویه ۹۰ درجه آرنج و زانو." },
+      deModel:"1. Tageslicht/Fenster seitlich (parallel zur Blickrichtung, keine Blendung/Spiegelung).\n2. Sehabstand zum Monitor ca. 50–80 cm.\n3. Oberste Textzeile leicht unterhalb der Augenhöhe (leicht abgesenkter Blick).\n4. Entspiegeltes, flimmerfreies Display & ausreichende Raumbeleuchtung (mindestens 500 Lux nach ASR A3.4).\n5. Sitzhaltung: Ober-/Unterarme und Ober-/Unterschenkel im ca. 90°-Winkel, Füße flach auf dem Boden.",
+      faModel:"۱. نور پنجره از پهلو ۲. فاصله ۵۰ تا ۸۰ سانت ۳. خط اول کمی پایین‌تر از خط چشم ۴. صفحه ضدبازتاب و روشنایی حداقل ۵۰۰ لوکس (ASR A3.4) ۵. زاویه ۹۰ درجه آرنج و زانو." },
     { id:"lf2op5", tier:1, topic:"Green IT & Stromkosten", pts:5,
       deQ:"Berechnen Sie die jährlichen Stromkosten für 50 Arbeitsplätze: Leistungsaufnahme 80 W pro Platz, Betrieb 8 Std./Tag an 250 Tagen/Jahr, Strompreis 0,30 €/kWh – und nennen Sie 2 Green-IT-Maßnahmen!",
       faQ:"هزینه برق سالانه ۵۰ میز کار (هر میز ۸۰ وات، روزی ۸ ساعت، ۲۵۰ روز، برق ۰.۳۰ €/kWh) رو حساب کن و ۲ اقدام Green IT بنویس!",
-      deModel:"• Strom pro Platz: (80 W ÷ 1.000) × 8 Std. × 250 Tage = 0,08 kW × 2.000 Std. = 160 kWh/Jahr → 160 × 0,30 € = 48,00 €/Platz.\n• Gesamt (50 Plätze): 50 × 48,00 € = 2.400,00 €/Jahr (8.000 kWh).\n• 2 Green-IT-Maßnahmen: Energiesparmodus/automatisches Abschalten, Geräte mit Blauer Engel / TCO Certified, Virtualisierung/Thin Clients, fachgerechtes Recycling nach ElektroG.",
-      faModel:"هر میز: 0.08 kW × 2000h = 160 kWh × 0.30 = 48 € ➔ کل ۵۰ میز = 2.400 € در سال! اقدامات: حالت صرفه‌جویی برق، خرید با نشان Blauer Engel/TCO، Thin Client و بازیافت ElektroG." },
+      deModel:"• Strom pro Platz: (80 W ÷ 1.000) × 8 Std. × 250 Tage = 0,08 kW × 2.000 Std. = 160 kWh/Jahr → 160 × 0,30 € = 48,00 €/Platz.\n• Gesamt (50 Plätze): 50 × 48,00 € = 2.400,00 €/Jahr (8.000 kWh).\n• 2 Green-IT-Maßnahmen: Energiesparmodus/automatisches Abschalten, Geräte mit Blauer Engel / TCO Certified / gutem EU-Energielabel (Skala A–G), Virtualisierung/Thin Clients, fachgerechtes Recycling nach ElektroG.",
+      faModel:"هر میز: 0.08 kW × 2000h = 160 kWh × 0.30 = 48 € ➔ کل ۵۰ میز = 2.400 € در سال! اقدامات: حالت صرفه‌جویی برق، خرید با نشان Blauer Engel/TCO و مقیاس A–G انرژی اروپا، Thin Client و بازیافت ElektroG." },
     { id:"lf2op6", tier:2, topic:"Nutzwertanalyse (NWA)", pts:5,
       deQ:"Erklären Sie Sinn und Ablauf einer Nutzwertanalyse (NWA) und nennen Sie ein mögliches Risiko bzw. einen Kritikpunkt dieses Verfahrens!",
       faQ:"کاربرد و مراحل Nutzwertanalyse (NWA) رو بنویس و یک عیب/نقد این روش رو بگو!",

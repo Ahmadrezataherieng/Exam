@@ -1,26 +1,77 @@
-// Course 2: Complete LF1 & SkWil Archive (Organigramm, Grundfunktionen, IT-Software, Vollmachten, Kartellrecht, Präsentation)
-// 100% Backward Compatible with LF1_SkWil_Backup.json (mc1..mc44 preserved!)
+// Course 2: Complete LF1 & SkWil Archive (Organigramm, Grundfunktionen, IT-Software, Vollmachten, Kartellrecht, Präsentation — Stand 2026)
+// 100% Backward Compatible with LF1_SkWil_Backup.json (id: "lf1_full", mc1..mc65, cl1..cl16, op1..op10 preserved!)
 window.COURSES = window.COURSES || [];
 window.COURSES.push({
   id: "lf1_full",
   shortTitle: "📦 بسته کامل LF1 & SkWil (آرشیو کامل)",
   title: "📦 بسته جامع LF1 & SkWil (ساختار، IT، اختیارات، کارتل، ارائه + پیشرفت قبلی تو)",
   icon: "📦",
-  badge: "🔵 آرشیو کامل ۶۵ تستی + پیشرفت قبلی تو",
+  badge: "🔵 آرشیو کامل ۶۵ تستی (به‌روز ۲۰۲۶)",
   isPriority: false,
-  desc: "تمام مباحث تکمیلی LF1 و SkWil (ساختار سازمانی، کارکردهای پایه، نرم‌افزارهای ERP/CRM/DMS، اختیارات Prokura/i.V.، کارتل، ورشکستگی و اصول ارائه DeKomm) — پیشرفت ۴۴ سوال قبلی و ۱۴ اشتباهت اینجا حفظ شده!",
+  desc: "تمام مباحث تکمیلی LF1 و SkWil (ساختار سازمانی، کارکردهای پایه، نرم‌افزارهای ERP/CRM/DMS، اختیارات Prokura/i.V.، کارتل، ورشکستگی و اصول ارائه DeKomm) — پیشرفت قبلی و کل IDهای بکاپ اینجا کاملاً حفظ شده‌اند.",
 
   CHEAT_SHEET_HTML: `
-    <h2>📋 خلاصه تک‌صفحه‌ای بسته کامل LF1 &amp; SkWil</h2>
-    <table class="cheat-table">
-      <tr><th>موضوع</th><th>نکات کلیدی سر جلسه امتحان</th></tr>
-      <tr><td><strong>Prokura (ppa.) vs. i. V.</strong></td><td>• <strong>Prokura:</strong> ثبت در HR، امضا <code>ppa.</code>، حق وام/استخدام/دادگاه دارد؛ <u>فروش ملک، امضای ترازنامه، بستن شرکت و دادن Prokura ممنوع!</u><br>• <strong>Handlungsvollmacht:</strong> بدون ثبت در HR، امضا <code>i. V.</code>، بدون مجوز ویژه حق وام و دادگاه ندارد.</td></tr>
-      <tr><td><strong>ساختار سازمانی</strong></td><td>• <strong>Einlinie:</strong> ۱ رئیس، مسیر طولانی | <strong>Stablinie (شهرداری تریر):</strong> واحد مشاور <u>بدون Weisungsbefugnis</u> | <strong>Mehrlinie/Matrix:</strong> دو رئیس (بخش = disziplinarisch، پروژه = fachlich) ➔ ریسک تضاد قدرت!</td></tr>
-      <tr><td><strong>مواد و عوامل تولید</strong></td><td>• <strong>Rohstoffe:</strong> بدنه اصلی (فلز/شیشه) | <strong>Hilfsstoffe:</strong> فرعی ولی داخل محصول (پیچ/چسب) | <strong>Betriebsstoffe:</strong> خارج از محصول (برق/آب/روغن — تله IHK: جزو <strong>Werkstoffe</strong> هست نه Betriebsmittel!).</td></tr>
-      <tr><td><strong>اصل اقتصادی</strong></td><td>• <strong>Minimalprinzip:</strong> هدف ثابت + کمترین هزینه | <strong>Maximalprinzip:</strong> بودجه ثابت + بیشترین نتیجه.</td></tr>
-      <tr><td><strong>نرم‌افزار IT</strong></td><td><strong>ERP</strong>=کل منابع (SAP) | <strong>CRM</strong>=مشتری | <strong>SCM</strong>=کل زنجیره | <strong>SRM</strong>=تامین‌کننده | <strong>DMS</strong>=اسناد (E-Akte) | <strong>PPS</strong>=تولید | <strong>BI</strong>=Data Mining &amp; Reports.</td></tr>
-      <tr><td><strong>ارائه BBS GuT</strong></td><td>۷۰ محتوا (۱۰ تعامل!) + ۱۵ اجرا + ۱۵ اسلاید/زمان. نمره ۱ از ۹۰! Handout بعد از ارائه؛ عکس Creative Commons؛ Win11 Editor حداکثر 1080p (بی‌4K).</td></tr>
-    </table>
+    <h2>📋 خلاصه تک‌صفحه‌ای بسته کامل LF1 &amp; SkWil (آرشیو — به‌روز ۲۰۲۶)</h2>
+    <div class="table-wrap">
+      <table class="cheat-table">
+        <tr><th style="width:24%;">موضوع</th><th>نکات کلیدی سر جلسه امتحان</th></tr>
+        <tr>
+          <td><strong>Prokura (ppa.) vs. i. V.</strong></td>
+          <td>
+            <ul class="clean-list">
+              <li><strong>Prokura (§§ 48–53 HGB):</strong> ثبت در HR، امضا <code>ppa.</code>، حق وام/استخدام/دادگاه دارد؛ <u>فروش/رهن ملک، امضای ترازنامه، بستن شرکت و دادن Prokura ممنوع</u>.</li>
+              <li><strong>Handlungsvollmacht (§ 54 HGB):</strong> بدون ثبت در HR، امضا <code>i. V.</code>، بدون مجوز ویژه حق وام و دادگاه ندارد.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>ساختار سازمانی</strong></td>
+          <td>
+            <ul class="clean-list">
+              <li><strong>Einlinie:</strong> ۱ رئیس، شفاف ولی مسیر اداری طولانی.</li>
+              <li><strong>Stablinie (شهرداری تریر):</strong> واحد مشاور (Stabsstelle) <u>بدون Weisungsbefugnis</u>.</li>
+              <li><strong>Mehrlinie / Matrix:</strong> دو رئیس (بخش = disziplinarisch، پروژه = fachlich) ➔ ریسک تضاد قدرت.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>مواد و عوامل تولید</strong></td>
+          <td>
+            <ul class="clean-list">
+              <li><strong>Rohstoffe:</strong> بدنه اصلی (فلز/شیشه) | <strong>Hilfsstoffe:</strong> فرعی ولی داخل محصول (پیچ/چسب).</li>
+              <li><strong>Betriebsstoffe:</strong> خارج از محصول (برق/آب/روغن — تله IHK: جزو <strong>Werkstoffe</strong> است نه Betriebsmittel!).</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>اصل اقتصادی</strong></td>
+          <td>
+            <ul class="clean-list">
+              <li><strong>Minimalprinzip:</strong> هدف ثابت + کمترین هزینه ممکن.</li>
+              <li><strong>Maximalprinzip:</strong> بودجه/منبع ثابت + بیشترین نتیجه ممکن.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>نرم‌افزار IT</strong></td>
+          <td>
+            <ul class="clean-list">
+              <li><strong>ERP</strong> = کل منابع (SAP) | <strong>CRM</strong> = مشتری | <strong>SCM</strong> = کل زنجیره | <strong>SRM</strong> = تامین‌کننده.</li>
+              <li><strong>DMS</strong> = اسناد دیجیتال (E-Akte) | <strong>PPS</strong> = تولید | <strong>BI</strong> = Data Mining &amp; Reports.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>ارائه BBS GuT (به‌روز ۲۰۲۶)</strong></td>
+          <td>
+            <ul class="clean-list">
+              <li><strong>بارم:</strong> ۷۰ محتوا (شامل ۱۰ تعامل) + ۱۵ اجرا + ۱۵ اسلاید/زمان | نمره ۱ از <strong>۹۰ امتیاز</strong>.</li>
+              <li><strong>قوانین:</strong> Handout بعد از ارائه؛ عکس با مجوز Creative Commons؛ Win11 Video-Editor قدیمی حداکثر 1080p بدون 4K (<strong>آپدیت ۲۰۲۶:</strong> در ویندوز ۱۱ جدید با <strong>Microsoft Clipchamp</strong> جایگزین شده است).</li>
+            </ul>
+          </td>
+        </tr>
+      </table>
+    </div>
   `,
 
   LEARN_MODULES: [
@@ -28,46 +79,46 @@ window.COURSES.push({
       id: "fl1",
       title: "۱. اختیارات تجاری: Prokura (ppa.) در برابر Handlungsvollmacht (i. V.) 🔴",
       blocks: [
-        { h: "فرق دو اختیار بزرگ در شرکت‌های آلمانی", p: "• <span class='chip'>Prokura (§§ 48–53 HGB)</span>: ثبت در دفتر تجاری (HR)، امضا با <strong>ppa.</strong>، اجازه تقریباً همه کارهای تجاری (حتی گرفتن وام و استخدام) <u>جز</u> فروش/رهن ملک بدون مجوز خاص، امضای ترازنامه سالانه، بستن شرکت و دادن Prokura به نفر دیگه.<br>• <span class='chip'>Handlungsvollmacht (§ 54 HGB)</span>: در ۳ سطح (General-, Art-, Einzelvollmacht)، <strong>بدون ثبت در HR</strong>، امضا با <strong>i. V.</strong>، بدون مجوز خاص حق گرفتن وام بانکی و دعوای دادگاهی نداره." }
+        { h: "فرق دو اختیار بزرگ در شرکت‌های آلمانی", p: "<ul class='clean-list'><li><span class='chip'>Prokura (§§ 48–53 HGB)</span>: ثبت در دفتر تجاری (HR)، امضا با <strong>ppa.</strong>، اجازه تقریباً همه کارهای تجاری (حتی گرفتن وام و استخدام) <u>جز</u> فروش/رهن ملک بدون مجوز خاص، امضای ترازنامه سالانه، بستن شرکت و دادن Prokura به نفر دیگر.</li><li><span class='chip'>Handlungsvollmacht (§ 54 HGB)</span>: در ۳ سطح (General-, Art-, Einzelvollmacht)، <strong>بدون ثبت در HR</strong>، امضا با <strong>i. V.</strong>، بدون مجوز خاص حق گرفتن وام بانکی و دعوای دادگاهی ندارد.</li></ul>" }
       ],
-      simpleAlt: "تصور کن رئیس شرکت میره مسافرت ۲ ماهه. اگه به معاونش «کارت طلایی» بده که حتی بتونه از بانک وام بگیره و کارمند استخدام کنه، اون میشه <strong>Prokura (ppa.)</strong> (ولی هنوز حق نداره ساختمون شرکت رو بفروشه!). اگه فقط به کارمند خرید بگه «تو فقط حق داری تا ۵ هزار یورو مانیتور بخری»، اون میشه <strong>Handlungsvollmacht (i. V.)</strong>!",
-      storyAlt: "تله امتحان: هر وقت دیدی یک کارمند با امضای <code>i. V.</code> رفته بانک وام گرفته ➔ قراردادش بدون مجوز ویژه <strong>نامعتبره</strong>! اما اگه <code>ppa.</code> رفته وام گرفته ➔ <strong>معتبره</strong>!"
+      simpleAlt: "تصور کن رئیس شرکت ۲ ماه مسافرت می‌رود. اگر به معاونش «کارت طلایی» بدهد که حتی بتواند از بانک وام بگیرد و کارمند استخدام کند، می‌شود <strong>Prokura (ppa.)</strong> (ولی هنوز حق ندارد ساختمان شرکت را بفروشد). اگر فقط به کارمند خرید بگوید «فقط تا ۵ هزار یورو مانیتور بخر»، می‌شود <strong>Handlungsvollmacht (i. V.)</strong>.",
+      storyAlt: "تله امتحان: هر وقت دیدی یک کارمند با امضای <code>i. V.</code> رفته بانک وام گرفته ➔ قراردادش بدون مجوز ویژه <strong>نامعتبر است</strong>! اما اگر <code>ppa.</code> رفته وام گرفته ➔ <strong>معتبر است</strong>."
     },
     {
       id: "fl2",
       title: "۲. ساختار سازمانی (Organigramm) و Stelle در برابر Instanz 🔴",
       blocks: [
-        { h: "۴ سیستم رهبری + ساختار شهرداری تریر", p: "• <span class='chip'>Stelle</span> = جایگاه کاری | <span class='chip'>Instanz</span> = جایگاهی که <strong>حق دستور دادن (<span class='chip'>Weisungsbefugnis</span>)</strong> داره.<br>• <span class='chip'>Einliniensystem</span>: هر کارمند دقیقاً ۱ رئیس ➔ شفاف ولی کند.<br>• <span class='chip'>Stabliniensystem</span> (دقیقاً <strong>Stadtverwaltung Trier</strong>): واحد مشاور (<span class='chip'>Stabsstelle</span> مثل Datenschutz) کمک می‌کنه ولی <strong>keine Weisungsbefugnis</strong>!<br>• <span class='chip'>Matrixorganisation</span>: دو رئیس هم‌سطح — مدیر بخش (<strong>disziplinarisch</strong>: مرخصی/ارزیابی) + مدیر پروژه (<strong>fachlich</strong>: کار پروژه)." }
+        { h: "۴ سیستم رهبری + ساختار شهرداری تریر", p: "<ul class='clean-list'><li><span class='chip'>Stelle</span> = جایگاه کاری | <span class='chip'>Instanz</span> = جایگاهی که <strong>حق دستور دادن (<span class='chip'>Weisungsbefugnis</span>)</strong> دارد.</li><li><span class='chip'>Einliniensystem</span>: هر کارمند دقیقاً ۱ رئیس ➔ شفاف ولی کند.</li><li><span class='chip'>Stabliniensystem</span> (دقیقاً <strong>Stadtverwaltung Trier</strong>): واحد مشاور (<span class='chip'>Stabsstelle</span> مثل Datenschutz) کمک می‌کند ولی <strong>keine Weisungsbefugnis</strong> دارد.</li><li><span class='chip'>Matrixorganisation</span>: دو رئیس هم‌سطح — مدیر بخش (<strong>disziplinarisch</strong>: مرخصی/ارزیابی) + مدیر پروژه (<strong>fachlich</strong>: کار پروژه).</li></ul>" }
       ],
-      simpleAlt: "فرق Stabsstelle با رئیس خیلی ساده‌ست: مشاور حقوقی یا مسئول حفاظت داده (Stabsstelle) مثل «کمک‌راننده با نقشه» کنار رئیس می‌شینه و میگه «آقای رئیس این راه بهتره»، ولی خودش حق نداره فرمون رو بگیره و به کارمندها دستور بده!",
-      storyAlt: "تله ماتریس: خیلی وقت‌ها تو امتحان میگن «بزرگ‌ترین عیب Matrixorganisation چیه؟» جواب: درگیری صلاحیت بین مدیر بخش و مدیر پروژه و فشار روی کارمند بین دو رئیس!"
+      simpleAlt: "فرق Stabsstelle با رئیس خیلی ساده است: مشاور حقوقی یا مسئول حفاظت داده (Stabsstelle) مثل کمک‌راننده با نقشه کنار رئیس می‌نشیند و مشورت می‌دهد، ولی خودش حق ندارد فرمان را بگیرد و به کارمندان دستور بدهد.",
+      storyAlt: "تله ماتریس: بزرگ‌ترین عیب Matrixorganisation درگیری صلاحیت بین مدیر بخش و مدیر پروژه و فشار روی کارمند بین دو رئیس است."
     },
     {
       id: "fl3",
       title: "۳. کارکردهای پایه (ویدیوهای جسیکا)، مواد تولیدی و نرم‌افزارهای IT 🔴",
       blocks: [
-        { h: "۴ مرحله کارخانه + Roh/Hilfs/Betriebsstoffe + اصل اقتصادی", p: "• ترتیب: Planung ➔ ۱. Finanzierung (داخلی vs خارجی) ➔ ۲. Beschaffung (انبار «سرمایه مرده» vs Just-in-Time) ➔ ۳. Produktion (صنعت/کشاورزی/دستی/معدن؛ <strong>تجارت تولید نمی‌کنه!</strong>) ➔ ۴. Absatz/Vertrieb.<br>• <strong>مواد:</strong> <span class='chip'>Rohstoffe</span> (بدنه اصلی) | <span class='chip'>Hilfsstoffe</span> (پیچ/چسب داخل محصول) | <span class='chip'>Betriebsstoffe</span> (برق/آب/روغن خارج از محصول — تله IHK: جزو <strong>Werkstoffe</strong> هست!).<br>• <strong>نرم‌افزارها:</strong> ERP (کل منابع)، CRM (مشتری)، SCM (کل زنجیره)، SRM (تامین‌کننده)، DMS (اسناد)، PPS (تولید)، BI (گزارش/Data Mining)." }
+        { h: "۴ مرحله کارخانه + Roh/Hilfs/Betriebsstoffe + اصل اقتصادی", p: "<ul class='clean-list'><li><strong>ترتیب:</strong> Planung ➔ ۱. Finanzierung (داخلی vs خارجی) ➔ ۲. Beschaffung (انبار «سرمایه مرده» vs Just-in-Time) ➔ ۳. Produktion (صنعت/کشاورزی/دستی/معدن؛ <strong>تجارت تولید نمی‌کند</strong>) ➔ ۴. Absatz/Vertrieb.</li><li><strong>مواد:</strong> <span class='chip'>Rohstoffe</span> (بدنه اصلی) | <span class='chip'>Hilfsstoffe</span> (پیچ/چسب داخل محصول) | <span class='chip'>Betriebsstoffe</span> (برق/آب/روغن خارج از محصول — تله IHK: جزو <strong>Werkstoffe</strong> است!).</li><li><strong>نرم‌افزارها:</strong> ERP (کل منابع)، CRM (مشتری)، SCM (کل زنجیره)، SRM (تامین‌کننده)، DMS (اسناد)، PPS (تولید)، BI (گزارش/Data Mining).</li></ul>" }
       ],
-      simpleAlt: "اگه بین <strong>Minimalprinzip</strong> و <strong>Maximalprinzip</strong> گیر می‌کنی فقط به این نگاه کن «چی ثابته؟»: اگه <strong>هدف ثابته</strong> (مثلاً ۳۰ تا لپ‌تاپ دقیق با ارزون‌ترین قیمت) ➔ <strong>Minimal</strong>. اگه <strong>پول ثابته</strong> (مثلاً ۱۵ هزار یورو داریم، بهترین سرور ممکن رو بگیر) ➔ <strong>Maximal</strong>!",
-      storyAlt: "فرق تولید سری و گونه‌ای: تو <strong>Serienfertigung</strong> دستگاه رو باید دوباره تنظیم کنی (مبل/ماشین). تو <strong>Sortenfertigung</strong> روی همون خط و با همون ماده خام چند مدل می‌زنی (ورق فلزی با ضخامت مختلف یا انواع نوشیدنی). تو <strong>Massenfertigung</strong> سال‌ها یه چیز کاملاً یکسان می‌زنی (میخ/کاغذ)."
+      simpleAlt: "برای تفکیک <strong>Minimalprinzip</strong> و <strong>Maximalprinzip</strong> فقط ببین «چی ثابت است؟»: اگر <strong>هدف ثابت است</strong> (۳۰ لپ‌تاپ با ارزان‌ترین قیمت) ➔ <strong>Minimal</strong>. اگر <strong>پول ثابت است</strong> (۱۵ هزار یورو برای بهترین سرور ممکن) ➔ <strong>Maximal</strong>.",
+      storyAlt: "تفاوت انواع تولید: در <strong>Serienfertigung</strong> دستگاه برای هر سری دوباره تنظیم می‌شود (مبل/ماشین). در <strong>Sortenfertigung</strong> روی همان خط و ماده خام چند مدل می‌زنند (ورق فلزی با ضخامت مختلف یا نوشیدنی). در <strong>Massenfertigung</strong> سال‌ها یک چیز یکسان می‌زنند (میخ/کاغذ)."
     },
     {
       id: "fl4",
       title: "۴. مدل پورتر، تعارض اهداف، کارتل و ورشکستگی 🟡",
       blocks: [
-        { h: "پورتر، کارتل ممنوع/مجاز و ورشکستگی", p: "• <strong>پورتر:</strong> فعالیت‌های <strong>Primär</strong> (لجستیک ورودی، تولید، بازاریابی، لجستیک خروجی، خدمات) در برابر <strong>Unterstützend</strong> (زیرساخت، منابع انسانی، <strong>توسعه فناوری/IT</strong>، خرید).<br>• <strong>کارتل:</strong> تبانی قیمت/مقدار/منطقه/تولید ممنوعه؛ استثنا § 2 GWB (بهره‌وری + نفع مشتری + رقابت + شروط ضروری).<br>• <strong>ادغام:</strong> Konzern (حقوقی مستقل) | Holding (فقط سهام‌داری) | Trust/Fusion (ادغام کامل).<br>• <strong>ورشکستگی:</strong> دادگاه <strong>Amtsgericht</strong> یک <strong>Insolvenzverwalter</strong> می‌ذاره برای نجات شرکت و شغل‌ها (Sanierung / Schutzschirmverfahren)." }
+        { h: "پورتر، کارتل ممنوع/مجاز و ورشکستگی", p: "<ul class='clean-list'><li><strong>پورتر:</strong> فعالیت‌های <strong>Primär</strong> (لجستیک ورودی، تولید، بازاریابی، لجستیک خروجی، خدمات) در برابر <strong>Unterstützend</strong> (زیرساخت، منابع انسانی، <strong>توسعه فناوری/IT</strong>، خرید).</li><li><strong>کارتل:</strong> تبانی قیمت/مقدار/منطقه/تولید ممنوع است؛ استثنا § 2 GWB (بهره‌وری + نفع مشتری + رقابت زنده + شروط ضروری).</li><li><strong>ادغام:</strong> Konzern (حقوقی مستقل) | Holding (فقط سهام‌داری) | Trust/Fusion (ادغام کامل).</li><li><strong>ورشکستگی:</strong> دادگاه <strong>Amtsgericht</strong> یک <strong>Insolvenzverwalter</strong> تعیین می‌کند برای نجات شرکت و شغل‌ها (Sanierung / Schutzschirmverfahren).</li></ul>" }
       ],
-      simpleAlt: "توی آلمان ورشکستگی یعنی «آژیر نجات»! دادگاه اول سعی می‌کنه با Insolvenzplan یا چتر حمایتی (Schutzschirmverfahren) شرکت رو زنده نگه داره تا کارمندها بیکار نشن.",
-      storyAlt: "رابطه اهداف: اگه برق شرکت رو کم کنی هم محیط‌زیست سود می‌بره هم پول کمتر میدی = <strong>komplementär</strong>. ولی اگه فیلتر ۱۰۰ هزار یورویی بخری، سود امسال کم میشه = <strong>Zielkonflikt (konkurrierend)</strong>!"
+      simpleAlt: "در آلمان ورشکستگی یعنی «آژیر نجات»: دادگاه اول سعی می‌کند با Insolvenzplan یا چتر حمایتی (Schutzschirmverfahren) شرکت را زنده نگه دارد تا کارمندان بیکار نشوند.",
+      storyAlt: "رابطه اهداف: اگر مصرف برق شرکت را کم کنی هم محیط‌زیست سود می‌برد هم پول کمتر می‌دهی = <strong>komplementär</strong>. ولی اگر فیلتر ۱۰۰ هزار یورویی بخری، سود امسال کم می‌شود = <strong>Zielkonflikt (konkurrierend)</strong>."
     },
     {
       id: "fl5",
-      title: "۵. ارائه حرفه‌ای (DeKomm)، برگه BBS GuT و ویدیوهای PowerPoint / Win11 🔵",
+      title: "۵. ارائه حرفه‌ای (DeKomm)، برگه BBS GuT و ابزارهای ۲۰۲۶ 🔵",
       blocks: [
-        { h: "نکات امتحانی ارائه و ابزارها", p: "• <strong>برگه BBS GuT:</strong> ۷۰ محتوا (شامل ۱۰ تعامل!) + ۱۵ اجرا + ۱۵ اسلاید/زمان. نمره ۱ از ۹۰.<br>• <strong>DeKomm:</strong> سخنرانی آزاد با Moderationskarten (کلیدواژه)، افت تمرکز بعد ۵–۱۰ دقیقه، پخش <strong>Handout بعد از ارائه</strong>.<br>• <strong>پاورپوینت:</strong> اسلاید ۲=Gliederung، بولت‌پوینت کوتاه، عدد بزرگ روی اسلاید، عکس با تیک <strong>Nur Creative Commons</strong>، کشیدن عکس فقط از گوشه‌ها. <strong>Win11 Editor:</strong> رایگان، Storyboard، خروجی max 1080p (بی‌4K). <strong>Prezi:</strong> بوم زوم‌شونده غیرخطی." }
+        { h: "نکات امتحانی ارائه و ابزارها", p: "<ul class='clean-list'><li><strong>برگه BBS GuT:</strong> ۷۰ محتوا (شامل ۱۰ تعامل) + ۱۵ اجرا + ۱۵ اسلاید/زمان؛ نمره ۱ از ۹۰.</li><li><strong>DeKomm:</strong> سخنرانی آزاد با Moderationskarten (کلیدواژه)، افت تمرکز بعد ۵–۱۰ دقیقه، پخش <strong>Handout بعد از ارائه</strong>.</li><li><strong>پاورپوینت:</strong> اسلاید ۲ = Gliederung، بولت‌پوینت کوتاه، عدد بزرگ روی اسلاید، عکس با تیک <strong>Nur Creative Commons</strong>، تغییر اندازه عکس فقط از گوشه‌ها.</li><li><strong>تدوین ویدیو و Prezi (آپدیت ۲۰۲۶):</strong> Win11 Video-Editor کلاسیک رایگان با Storyboard و خروجی max 1080p (بدون 4K) بود که در نسخه‌های جدید ویندوز ۱۱ جای خود را به <strong>Microsoft Clipchamp</strong> داده است. <strong>Prezi:</strong> بوم زوم‌شونده غیرخطی.</li></ul>" }
       ],
-      simpleAlt: "قانون طلایی پاورپوینت: اسلایدت قراره کمکت کنه نه اینکه جایت حرف بزنه! اگه از روش بخونی یا عکس رو از بالا فشار بدی کج بشه، نمره می‌پره!",
-      storyAlt: "اگه کلاس بعد ۷ دقیقه خوابش برد، فقط با یه سوال ساده («کی تا حالا...؟») یا یه داستان کوتاه (Anekdote) هم بیدارشون می‌کنی هم ۱۰ امتیاز تعامل رو می‌گیری!"
+      simpleAlt: "قانون طلایی پاورپوینت: اسلاید قرار است کمکت کند نه اینکه جای تو حرف بزند! اگر از روی اسلاید بخوانی یا عکس را از کناره‌ها بکشی که کج شود، نمره کم می‌شود.",
+      storyAlt: "اگر کلاس بعد از ۷ دقیقه خسته شد، با یک سوال ساده یا مثال کوتاه هم توجه را برمی‌گردانی هم ۱۰ امتیاز تعامل را می‌گیری."
     }
   ],
 
@@ -553,10 +604,10 @@ window.COURSES.push({
       deQ:"Welche Regeln empfiehlt das PowerPoint-Tutorial („Die Ente“) für Bilder, Zahlen und Folien?",
       faQ:"ویدیوی پاورپوینت چه قوانینی برای عکس، اعداد و اسلاید گفت؟",
       options:[
-        {de:"Folie 2 = Gliederung; Stichpunkte; Onlinebilder mit „Nur Creative Commons“, nur an Ecken skalieren; große Zahlen sichtbar schreiben.", fa:"اسلاید ۲ = فهرست؛ بولت‌پوینت؛ عکس Creative Commons و کشیدن فقط از گوشه‌ها؛ نوشتن عددهای بزرگ."},
-        {de:"Folie 2 = Quellen; lange Absätze; Bilder von oben stauchen; Zahlen nie schreiben.", fa:"اسلاید ۲ = منابع؛ پاراگراف؛ فشردن از بالا؛ ننوشتن اعداد."},
-        {de:"Pixelige Bilder stark vergrößern; Designwechsel ohne Kontrolle.", fa:"بزرگ کردن عکس تار؛ بدون تست نهایی."},
-        {de:"Gliederung auf letzter Folie; als Textdatei speichern.", fa:"فهرست در آخر؛ ذخیره متنی."}
+        {de:"Folie 2 = Gliederung; Stichpunkte; Onlinebilder mit „Nur Creative Commons“, nur an Ecken skalieren; große Zahlen sichtbar schreiben.", fa:"اسلاید ۲ = فهرست؛ بولت‌پوینت؛ عکس با تیک Creative Commons و تغییر اندازه فقط از گوشه‌ها؛ نوشتن عددهای بزرگ روی اسلاید."},
+        {de:"Folie 2 = Quellenverzeichnis; ausformulierte Fließtexte als Gedächtnisstütze; beliebige Webbilder ohne Lizenzfilter; Skalierung an den Seitenrändern.", fa:"اسلاید ۲ = منابع؛ متن‌های کامل پاراگرافی به عنوان یادآور؛ عکس‌های عمومی بدون فیلتر لایسنس؛ کشیدن از کناره‌ها."},
+        {de:"Folie 2 = Gliederung; Stichpunkte ohne Zahlenangaben (Zahlen nur im Handout); kostenlose Suchmaschinenbilder ohne Quellenangabe im Unterricht.", fa:"اسلاید ۲ = فهرست؛ بولت‌پوینت بدون اعداد (اعداد فقط در Handout)؛ استفاده از عکس‌های موتور جستجو بدون منبع در کلاس."},
+        {de:"Folie 2 = Fazit; vollständige Sätze in einheitlicher Schriftgröße 12 pt; getrennte Anpassung von Bildbreite und Bildhöhe an das Folienraster.", fa:"اسلاید ۲ = نتیجه‌گیری؛ جملات کامل با فونت ۱۲؛ تنظیم جداگانه عرض و ارتفاع عکس برای پر کردن کادر اسلاید."}
       ], ans:0,
       deExp:"Creative Commons (Urheberrecht), Ecken-Skalierung (Proportionen), Zahlen sichtbar, Endcheck in Bildschirmpräsentation.",
       faExp:"همه نکات عملی ویدیو پاورپوینت یکجا!",
@@ -572,8 +623,8 @@ window.COURSES.push({
         {de:"Reines Browser-Tool ohne MP4-Export.", fa:"فقط تحت وب بدون خروجی MP4."},
         {de:"Kann nur Bilder aneinanderreihen ohne Filter oder Hardwarebeschleunigung.", fa:"فقط اسلایدشو بدون فیلتر و شتاب‌دهی سخت‌افزاری."}
       ], ans:1,
-      deExp:"Win11 Video-Editor: kostenlos, Storyboard, Filter, 3D-Effekte, Hardwarebeschleunigung, max. 1080p Full HD (kein 4K).",
-      faExp:"تو ویدیو هم فیلتر زد (کلاسیک/سیاه‌وسفید)، هم افکت آتش سه‌بعدی و موزیک و Hardwarebeschleunigung، و خروجی تا 1080p (بی‌4K)!",
+      deExp:"Win11 Video-Editor (Unterrichtsvideo): kostenlos, Storyboard, Filter, 3D-Effekte, Hardwarebeschleunigung, max. 1080p Full HD (kein 4K). Hinweis 2026: Microsoft hat den klassischen Windows-11-Video-Editor (Fotos-Legacy) inzwischen durch „Microsoft Clipchamp“ ersetzt.",
+      faExp:"در ویدیوی کلاسی، فیلتر، افکت سه‌بعدی، موزیک، Hardwarebeschleunigung و خروجی حداکثر 1080p (بدون 4K) نشان داده شد. <strong>آپدیت ۲۰۲۶:</strong> در نسخه‌های جدید ویندوز ۱۱، مایکروسافت ویرایشگر کلاسیک «Video-Editor» را رسماً با <strong>Microsoft Clipchamp</strong> جایگزین کرده است.",
       trapNote:"گزینه ۴ غلطه چون فیلتر و Hardwarebeschleunigung هر دو داخل ویدیو نشون داده شدن!",
       hook:"Win11 Editor = رایگان + Storyboard + 3D + فیلتر + max 1080p (بی‌4K)!" },
 
@@ -581,10 +632,10 @@ window.COURSES.push({
       deQ:"Was unterscheidet Prezi (prezi.com/de/) von klassischen PowerPoint-Folien?",
       faQ:"فرق Prezi با پاورپوینت خطی چیه؟",
       options:[
-        {de:"Streng lineare Folien ohne Sprungmöglichkeit.", fa:"اسلایدهای کاملاً خطی بدون پرش."},
-        {de:"Nicht-lineare Zoom-Oberfläche (Canvas), um flexibel zwischen Gesamtüberblick und Details zu zoomen.", fa:"بوم زوم‌شونده غیرخطی برای رفت‌وآمد بین نمای کلی و جزئیات."},
-        {de:"Reines Videoschnittprogramm für MP3.", fa:"فقط برنامه تدوین ویدیو و MP3."},
-        {de:"Nur offline ohne visuelle Elemente.", fa:"فقط آفلاین بدون تصویر."}
+        {de:"Streng lineare Folienabfolge ohne Sprungmöglichkeit zwischen den Hauptthemen.", fa:"اسلایدهای کاملاً خطی بدون امکان پرش مستقیم بین موضوعات اصلی."},
+        {de:"Nicht-lineare Zoom-Oberfläche (Canvas), um flexibel zwischen Gesamtüberblick und Details zu zoomen.", fa:"بوم زوم‌شونده غیرخطی (Canvas) برای جابه‌جایی منعطف بین نمای کلی و جزئیات."},
+        {de:"Reines Tabellenkalkulations- und Diagramm-Werkzeug ohne visuelle Präsentationsansicht.", fa:"صرفاً ابزار صفحه‌گسترده و نمودارسازی بدون نمای ارائه تصویری."},
+        {de:"Ausschließlich ein lokales PowerPoint-Add-in zur Umwandlung linearer Folien in PDF-Handouts.", fa:"صرفاً یک افزونه آفلاین پاورپوینت برای تبدیل اسلایدهای خطی به PDF."}
       ], ans:1,
       deExp:"Prezi = Zooming Canvas für Überblick & Details.",
       faExp:"بوم زوم‌شونده غیرخطی، عالی برای نشون دادن کل و جزء.",
@@ -595,10 +646,10 @@ window.COURSES.push({
       deQ:"Wie definiert § 17 HGB den Begriff „Firma“ rechtlich exakt?",
       faQ:"ماده ۱۷ HGB کلمه «Firma» رو از نظر حقوقی چطور تعریف می‌کنه؟",
       options:[
-        {de:"Das physische Betriebsgebäude.", fa:"ساختمان فیزیکی شرکت."},
-        {de:"Der rechtliche Name des Kaufmanns, unter dem er Geschäfte betreibt sowie klagen und verklagt werden kann.", fa:"نام قانونی تاجر که زیر آن معامله و شکایت می‌کند."},
-        {de:"Jeder Zusammenschluss ohne Handelsregister.", fa:"هر دورهمی بدون ثبت تجاری."},
-        {de:"Das bunte Unternehmenslogo.", fa:"لوگوی رنگی شرکت."}
+        {de:"Das physische Betriebsgebäude bzw. der gewerbliche Standort eines Unternehmens.", fa:"ساختمان فیزیکی یا محل استقرار تجاری شرکت."},
+        {de:"Der rechtliche Name des Kaufmanns, unter dem er Geschäfte betreibt sowie klagen und verklagt werden kann.", fa:"نام قانونی تاجر که زیر آن معامله، امضا و طرح دعوا/دفاع در دادگاه می‌کند."},
+        {de:"Die interne Aufbauorganisation (Organigramm) einer Kapitalgesellschaft im Handelsregister B.", fa:"ساختار سازمانی داخلی (Organigramm) یک شرکت سرمایه‌ای در HRB."},
+        {de:"Die beim Patent- und Markenamt eingetragene Bild- oder Wortmarke einzelner Produkte.", fa:"علامت تجاری (برند/لوگو) ثبت‌شده برای محصولات خاص در اداره ثبت اختراعات و علائم."}
       ], ans:1,
       deExp:"§ 17 HGB: Firma = rechtlicher Handelsname des Kaufmanns.",
       faExp:"توی قانون آلمان Firma فقط و فقط به معنی «اسم حقوقی تاجر» هست نه ساختمان!",
@@ -610,12 +661,12 @@ window.COURSES.push({
       faQ:"قانون MoPeG از ۲۰۲۴ چه تغییری در تقسیم سود قانونی OHG داد؟",
       options:[
         {de:"Alt (Padlet 2021): 4 % auf Einlage + Rest nach Köpfen. Neu (2024): keine 4-%-Regel mehr, sondern nach Beteiligungsverhältnissen / Einlagenwerten / Köpfen.", fa:"قدیم (جزوه ۲۰۲۱): ۴٪ سرمایه + بقیه نفری. جدید (۲۰۲۴): حذف ۴٪؛ نسبت مشارکت / آورده / نفری."},
-        {de:"Erhöhung der 4 % auf verbindliche 8 %.", fa:"افزایش ۴٪ به ۸٪."},
-        {de:"Abschaffung der OHG.", fa:"حذف کامل OHG."},
-        {de:"Pflicht zu 25 % gesetzlicher Rücklage in der OHG.", fa:"الزام ذخیره ۲۵٪ در OHG."}
+        {de:"Erhöhung der gesetzlichen Vorabverzinsung von 4 % auf verbindliche 8 % pro Geschäftsjahr.", fa:"افزایش سود پایه قانونی سرمایه از ۴٪ به ۸٪ اجباری در سال."},
+        {de:"Gesetzliche Umwandlung aller bestehenden OHGs in eingetragene Gesellschaften bürgerlichen Rechts (eGbR).", fa:"تبدیل قانونی تمام شرکت‌های OHG موجود به شرکت مدنی ثبت‌شده (eGbR)."},
+        {de:"Einführung einer Pflicht zu 25 % gesetzlicher Gewinnrücklage auch für die OHG.", fa:"الزام ذخیره اجباری ۲۵٪ سود سالانه در OHG (مشابه UG)."}
       ], ans:0,
-      deExp:"MoPeG (seit 01.01.2024) strich die starre 4-%-Regel im HGB.",
-      faExp:"قانون ۲۰۲۴ (MoPeG) اون ۴٪ قدیمی رو حذف کرد؛ اما برای تمرین جزوه ۲۰۲۱ بلد بودنش مفیده.",
+      deExp:"MoPeG (seit 01.01.2024) strich die starre 4-%-Regel in der OHG und schuf zusätzlich das neue Gesellschaftsregister für die eGbR.",
+      faExp:"قانون MoPeG از ۲۰۲۴ هم آن قانون قدیمی ۴٪ OHG را حذف کرد و هم امکان ثبت <strong>eGbR</strong> در <strong>Gesellschaftsregister</strong> را آورد.",
       trapNote:"ذخیره ۲۵٪ مال UG هست نه OHG!",
       hook:"MoPeG 2024 = حذف ۴٪ قدیمی OHG!" },
 
@@ -792,9 +843,9 @@ window.COURSES.push({
       faQ:"دو شریک یک بوتیک OHG تاسیس می‌کنن. در کدام ادارات باید ثبتش کنن؟",
       options:[
         {de:"Gewerbeamt, Finanzamt, Amtsgericht (HRA), IHK und Berufsgenossenschaft (bei Personal auch Krankenkasse/Arbeitsagentur).", fa:"اداره کسب‌وکار (Gewerbeamt)، مالیات (Finanzamt)، دادگاه بخش (HRA)، IHK و بیمه حوادث شغلی (BG)."},
-        {de:"Nur beim Bundeskartellamt und Wirtschaftsministerium.", fa:"فقط اداره کارتل و وزارت اقتصاد."},
-        {de:"Formlos per E-Mail an die Hausbank.", fa:"فقط با ایمیل به بانک."},
-        {de:"Ausschließlich im Genossenschaftsregister.", fa:"فقط در دفتر تعاونی‌ها."}
+        {de:"Ausschließlich beim Bundeskartellamt, dem Finanzamt und dem Bundeswirtschaftsministerium.", fa:"فقط اداره کارتل، اداره مالیات و وزارت اقتصاد فدرال."},
+        {de:"Ausschließlich beim Finanzamt und beim zuständigen Arbeitsgericht ohne Eintragung im Handelsregister.", fa:"فقط اداره مالیات و دادگاه کار بدون ثبت در دفتر ثبت تجاری."},
+        {de:"Gewerbeamt, Finanzamt und Eintragung im Genossenschaftsregister (GnR) statt im Handelsregister.", fa:"اداره کسب‌وکار، مالیات و ثبت در دفتر تعاونی‌ها (GnR) به جای دفتر تجاری."}
       ], ans:0,
       deExp:"OHG-Gründung: Gewerbeamt, Finanzamt, Amtsgericht (HRA via Notar), IHK, Berufsgenossenschaft.",
       faExp:"۵ اداره اصلی تاسیس OHG: Gewerbeamt، Finanzamt، Amtsgericht (HRA)، IHK و Berufsgenossenschaft.",
@@ -848,9 +899,9 @@ window.COURSES.push({
       faQ:"در «دفتر بدون کاغذ» (جزوه ۱.۲) کدام دسته‌بندی درسته؟",
       options:[
         {de:"Arbeitsmittel: PC, vernetzte Peripherie, DMS/Office-Software | Digitale Gestaltungsmittel: digitale Organigramme, Formulare, Verzeichnisse.", fa:"وسایل کار: کامپیوتر، شبکه، DMS/آفیس | ابزار سازمانی دیجیتال: نمودارها، فرم‌ها و فهرست‌های دیجیتال."},
-        {de:"Arbeitsmittel: nur Papierordner | Gestaltungsmittel: Kopierpapier.", fa:"فقط زونکن و کاغذ کپی."},
-        {de:"Kollaboration heißt isolierte Speicherung auf USB-Sticks.", fa:"همکاری یعنی ذخیره جدا روی فلش USB."},
-        {de:"DMS-Software ist ein Rohstoff.", fa:"DMS ماده خام است."}
+        {de:"Arbeitsmittel: digitale Organigramme, Formulare und Aktenpläne | Digitale Gestaltungsmittel: PC, vernetzte Peripherie und Scanner (Vertauschung).", fa:"وسایل کار: نمودارها، فرم‌ها و فهرست‌ها | ابزار سازمانی دیجیتال: کامپیوتر، شبکه و اسکنر (جابه‌جایی دو دسته)."},
+        {de:"Arbeitsmittel: ausschließlich zentrale Rechenzentrums-Server | Kollaboration: getrennte Offline-Ablage auf lokalen Arbeitsplatz-Datenträgern.", fa:"وسایل کار: فقط سرور مرکزی | همکاری (Kollaboration): ذخیره آفلاین و جداگانه روی دیسک محلی هر کارمند."},
+        {de:"Arbeitsmittel: DMS-Software als Elementarfaktor „Werkstoffe“ | Digitale Gestaltungsmittel: physische Aktenordner und Papierformulare.", fa:"وسایل کار: نرم‌افزار DMS به عنوان «مواد تولیدی» | ابزار سازمانی: زونکن و فرم‌های کاغذی."}
       ], ans:0,
       deExp:"Papierloses Büro = digitale Arbeitsmittel (PC/DMS) + digitale Gestaltungsmittel (digitale Pläne/Formulare) + Kollaboration.",
       faExp:"مرتبط با دیجیتالی‌سازی واقعی در شهرداری تریر (E-Akte)!",
@@ -946,9 +997,9 @@ window.COURSES.push({
       faQ:"طبق جدول تقسیم وظایف IT (جزوه ۱.۲)، چهار زیربخش اصلی «Betreuung der EDV» کدامند؟",
       options:[
         {de:"Beschaffung, Installation, Wartung sowie Fortbildung und Beratung.", fa:"تدارکات (خرید)، نصب، نگهداری/پشتیبانی و آموزش/مشاوره."},
-        {de:"Buchhaltung, Steuererklärung, Gebäudereinigung und Kantine.", fa:"حسابداری، مالیات، نظافت و سلف."},
-        {de:"Nur das Löten von Prozessoren am Fließband.", fa:"فقط لحیم‌کاری روی خط مونتاژ."},
-        {de:"Nur Fernsehwerbung und Kartellverhandlungen.", fa:"فقط تبلیغ تلویزیونی."}
+        {de:"Finanzbuchhaltung, Jahresabschlussprüfung, Lohnabrechnung und Rohstoffeinkauf.", fa:"حسابداری مالی، حسابرسی سالانه، صدور فیش حقوقی و خرید مواد خام تولید."},
+        {de:"Industrielle Chip-Fertigung, Serienmontage von Hardware, Großhandel und Versandlogistik.", fa:"تولید صنعتی تراشه، مونتاژ سری سخت‌افزار، عمده‌فروشی و لجستیک ارسال."},
+        {de:"Marktforschung, Preispolitik, Kartellrechtsprüfung und strategische Unternehmensfinanzierung.", fa:"تحقیقات بازار، قیمت‌گذاری، بررسی قانون کارتل و تامین مالی راهبردی."}
       ], ans:0,
       deExp:"Betreuung der EDV = Beschaffung, Installation, Wartung, Fortbildung & Beratung.",
       faExp:"دقیقاً ۴ کار اصلی یک FiSi در محل کار!",

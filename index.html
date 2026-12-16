@@ -1119,17 +1119,20 @@ window.addEventListener("popstate", (ev) => {
     saveState();
   }
 
-  // Handle stepping back out of active exam simulator
-  if (currentTab === "sim" && simState && st.sub !== "simRunning") {
+  // Handle stepping back out of active exam simulator or exam result
+  const simResEl = document.getElementById("simResult");
+  const showingSimResult = simResEl && simResEl.style.display !== "none";
+  if (currentTab === "sim" && (simState || showingSimResult) && st.sub !== "simRunning" && st.sub !== "simResult") {
     stopSimSafely();
     if (st.tab === "sim") { updateBackButton(); return; }
   }
 
   // Handle stepping back out of active mistakes practice session
-  if (currentTab === "mistakes" && mistSession && st.sub !== "mistakeSession") {
+  const mistBox = document.getElementById("mistakesSessionBox");
+  const showingMistBox = mistBox && mistBox.style.display !== "none";
+  if (currentTab === "mistakes" && (mistSession || showingMistBox) && st.sub !== "mistakeSession") {
     mistSession = null;
-    const box = document.getElementById("mistakesSessionBox");
-    if (box) box.style.display = "none";
+    if (mistBox) mistBox.style.display = "none";
     if (st.tab === "mistakes") { renderMistakes(); updateBackButton(); return; }
   }
 
@@ -1606,9 +1609,9 @@ function renderSim() {
         <button class="speak-btn" onclick="speakDE(simState.qs[simState.idx].deQ)">🔊</button>
       </div>
       ${renderDeTable(q.deTable)}
-      ${!simState.deOnly?`<div class="fa-box rtl" lang="fa">🇮🇷 ${esc(q.faQ)}</div>`:""}
+      ${!simState.deOnly?`<div class="fa-box rtl fa-hideable" lang="fa">🇮🇷 ${esc(q.faQ)}</div>`:""}
       <div class="options-list">
-        ${order.map((origIdx, dispIdx) => `<button class="opt-btn" style="${sel===origIdx?'border-color:var(--primary);background:rgba(59,130,246,0.18);':''}" onclick="simState.answers['${q.id}']=${origIdx};renderSim()"><div class="opt-de ltr" lang="de"><span class="opt-letter">${letters[dispIdx]}</span><span>${esc(q.options[origIdx].de)}</span></div>${!simState.deOnly?`<div class="opt-fa rtl" lang="fa">${esc(q.options[origIdx].fa)}</div>`:""}</button>`).join("")}
+        ${order.map((origIdx, dispIdx) => `<button class="opt-btn" style="${sel===origIdx?'border-color:var(--primary);background:rgba(59,130,246,0.18);':''}" onclick="simState.answers['${q.id}']=${origIdx};renderSim()"><div class="opt-de ltr" lang="de"><span class="opt-letter">${letters[dispIdx]}</span><span>${esc(q.options[origIdx].de)}</span></div>${!simState.deOnly?`<div class="opt-fa rtl fa-hideable" lang="fa">${esc(q.options[origIdx].fa)}</div>`:""}</button>`).join("")}
       </div>
       <div class="q-footer">
         <button class="btn btn-outline" onclick="jumpSim(${simState.idx-1})" ${simState.idx===0?'disabled':''}>➡️ قبلی</button>
@@ -1634,14 +1637,27 @@ function finishSim() {
       <div style="font-size:2.4rem;font-weight:800;color:${g.c};margin:10px 0;">Note: ${g.n}</div>
       <div style="font-size:1.08rem;font-weight:700;">امتیاز: ${correct} از ${simState.qs.length} (${pct} از ۱۰۰)</div>
       <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px;">
-        <button class="btn" onclick="document.getElementById('simResult').style.display='none';document.getElementById('simIntro').style.display='block';">🔄 امتحان جدید</button>
+        <button class="btn" onclick="resetSimToIntro()">🔄 امتحان جدید</button>
         <button class="btn btn-bad" onclick="switchTab('mistakes')">🚨 مرور اشتباهات</button>
       </div>
     </div>
     ${wrongs.length?`<hr style="border-color:var(--border);margin:18px 0;"/><h3 style="margin-bottom:12px;">❌ تحلیل دقیق اشتباهاتت در این امتحان:</h3>${wrongs.map(({q, sel})=>`<div class="card" style="background:var(--bg-elev);margin-bottom:16px;"><div class="de-box ltr" lang="de" style="margin-top:0;"><div class="de-box-inner">${esc(q.deQ)}</div></div>${renderDeTable(q.deTable)}<div class="explain-box show is-bad" style="margin-top:10px;">${buildCoachHtml(q, sel, false)}</div></div>`).join("")}`:`<div style="text-align:center;color:var(--ok);font-weight:800;margin-top:12px;">🎉 نمره کامل بدون هیچ اشتباهی!</div>`}`;
   simState = null;
+  try {
+    if (history.state && history.state.sub === "simRunning") {
+      history.replaceState({ tab: "sim", courseId: state.activeCourseId, sub: "simResult", depth: navDepth }, "", "#sim-result");
+    }
+  } catch (e) {}
   updateBackButton();
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function resetSimToIntro() {
+  stopSimSafely();
+  if (history.state && (history.state.sub === "simResult" || history.state.sub === "simRunning")) {
+    history.back();
+    return;
+  }
+  updateBackButton();
 }
 
 // ===================== 7. MATCHING =====================
@@ -1847,7 +1863,12 @@ function startMistakesSession(custom) {
 }
 function closeMistakeSession() {
   mistSession = null;
-  document.getElementById("mistakesSessionBox").style.display = "none";
+  const box = document.getElementById("mistakesSessionBox");
+  if (box) box.style.display = "none";
+  if (history.state && history.state.sub === "mistakeSession") {
+    history.back();
+    return;
+  }
   updateBackButton();
   renderMistakes();
 }
