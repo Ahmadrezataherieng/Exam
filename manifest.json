@@ -1,0 +1,21 @@
+{
+  "name": "Azubi Pro Studio",
+  "short_name": "Azubi Studio",
+  "description": "Interaktives IHK & Klassenarbeit Lernstudio für Fachinformatiker Systemintegration (BBS GuT Trier)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1120",
+  "theme_color": "#3b82f6",
+  "lang": "de",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
