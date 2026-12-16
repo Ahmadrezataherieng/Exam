@@ -1,5 +1,5 @@
 /* Azubi Pro Studio V5.0 — Safe Network-First Service Worker */
-const CACHE_NAME = "azubi-pro-studio-v5.0.0";
+const CACHE_NAME = "azubi-pro-studio-v5.0.1";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -8,6 +8,7 @@ const CORE_ASSETS = [
   "./sync_engine.js",
   "./study_tools.js",
   "./netzplan_lab.js",
+  "./course_lf03_netzwerk.js",
   "./course_skwil_ausbildung.js",
   "./course_lf02_netzplan.js",
   "./course_skwil_extended.js",

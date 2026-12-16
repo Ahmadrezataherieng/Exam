@@ -1143,6 +1143,327 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  // ===================== 5B. PLICKERS 40-FRAGEN-SPRINT (60 MIN / 100 PKT) =====================
+  let plickersState = null;
+  let plickersTimerId = null;
+
+  function stopPlickersSafely() {
+    if (plickersTimerId) { clearInterval(plickersTimerId); plickersTimerId = null; }
+    plickersState = null;
+  }
+
+  function isPlickersRunning() {
+    return !!plickersState;
+  }
+
+  function fmtDeNum(n) {
+    return (Math.round(n * 10) / 10).toFixed(1).replace(".", ",").replace(",0", "");
+  }
+
+  function updateSimIntroForCourse() {
+    const box = document.getElementById("plickersSimBox");
+    if (!box) return;
+    const c = activeCourse();
+    const mcLen = (c && Array.isArray(c.MC_QUESTIONS)) ? c.MC_QUESTIONS.length : 0;
+    const eligible = !!(c && (c.id === "lf03_netzwerk" || mcLen >= 40));
+    box.style.display = eligible ? "block" : "none";
+    const metaEl = document.getElementById("plickersCourseMeta");
+    if (metaEl && c) {
+      metaEl.textContent = `${c.shortTitle} · Pool: ${mcLen} MC-Fragen → 40 zufällige Fragen × 2,5 Pkt. = 100 Pkt.`;
+    }
+  }
+
+  function buildPlickersPaceText(st) {
+    const answeredCount = Object.keys(st.answers).length;
+    const remainingQ = Math.max(1, st.qs.length - answeredCount);
+    const remMinPerQ = (Math.max(0, st.secLeft) / 60) / remainingQ;
+    const remStr = (Math.round(remMinPerQ * 10) / 10).toFixed(1).replace(".", ",");
+    return {
+      text: `Ø 1,5 Min/Frage · Rest: ${remStr} Min/Frage`,
+      warn: remMinPerQ < 1.0 && answeredCount < st.qs.length
+    };
+  }
+
+  function startPlickersSprint(deOnly) {
+    const c = activeCourse();
+    if (!c || !Array.isArray(c.MC_QUESTIONS) || c.MC_QUESTIONS.length < 40) {
+      toast("برای حالت Plickers 40-Sprint حداقل ۴۰ سوال تستی در درس لازم است!");
+      return;
+    }
+    if (typeof root.stopSimSafely === "function") root.stopSimSafely();
+    stopMixedKASafely();
+    stopPlickersSafely();
+
+    const shuffle = root.shuffle || ((a) => [...a].sort(() => Math.random() - 0.5));
+    const drawn = shuffle(c.MC_QUESTIONS).slice(0, 40);
+
+    plickersState = {
+      courseId: c.id,
+      courseTitle: c.shortTitle,
+      qs: drawn,
+      idx: 0,
+      answers: {}, // qId -> origIdx
+      deOnly: !!deOnly,
+      totalSec: 60 * 60,
+      secLeft: 60 * 60
+    };
+
+    if (typeof root.pushAppHistory === "function") root.pushAppHistory("sim", "simRunning");
+    const intEl = document.getElementById("simIntro");
+    const resEl = document.getElementById("simResult");
+    const runEl = document.getElementById("simRunning");
+    if (intEl) intEl.style.display = "none";
+    if (resEl) resEl.style.display = "none";
+    if (runEl) runEl.style.display = "block";
+
+    plickersTimerId = setInterval(() => {
+      if (!plickersState) { clearInterval(plickersTimerId); plickersTimerId = null; return; }
+      plickersState.secLeft--;
+      const t = document.getElementById("plickersTimer");
+      if (t) {
+        const m = String(Math.floor(Math.max(0, plickersState.secLeft) / 60)).padStart(2, "0");
+        const s = String(Math.max(0, plickersState.secLeft) % 60).padStart(2, "0");
+        t.textContent = `⏱️ ${m}:${s}`;
+      }
+      const pEl = document.getElementById("plickersPaceBadge");
+      if (pEl) {
+        const pace = buildPlickersPaceText(plickersState);
+        pEl.textContent = `⚡ ${pace.text}`;
+        pEl.classList.toggle("pace-tight", pace.warn);
+      }
+      if (plickersState.secLeft <= 0) finishPlickersSprint();
+    }, 1000);
+
+    renderPlickersSprint();
+    if (typeof root.scrollToQuestionTop === "function") root.scrollToQuestionTop("#plickersAnchor");
+  }
+
+  function jumpPlickers(i) {
+    if (!plickersState) return;
+    plickersState.idx = Math.max(0, Math.min(plickersState.qs.length - 1, i));
+    renderPlickersSprint();
+    if (typeof root.scrollToQuestionTop === "function") root.scrollToQuestionTop("#plickersAnchor");
+  }
+
+  function pickPlickers(origIdx) {
+    if (!plickersState) return;
+    const q = plickersState.qs[plickersState.idx];
+    if (!q) return;
+    plickersState.answers[q.id] = origIdx;
+    renderPlickersSprint();
+  }
+
+  function getPlickersQText() {
+    if (!plickersState) return "";
+    const q = plickersState.qs[plickersState.idx];
+    return q ? (q.deQ || "") : "";
+  }
+
+  function renderPlickersSprint() {
+    if (!plickersState) return;
+    const runEl = document.getElementById("simRunning");
+    if (!runEl) return;
+
+    const q = plickersState.qs[plickersState.idx];
+    const sel = plickersState.answers[q.id];
+    const answeredCount = Object.keys(plickersState.answers).length;
+    const letters = ["A", "B", "C", "D"];
+    const order = typeof root.getOptionOrder === "function"
+      ? root.getOptionOrder(q.id, q.options.length)
+      : q.options.map((_, idx) => idx);
+
+    const m = String(Math.floor(Math.max(0, plickersState.secLeft) / 60)).padStart(2, "0");
+    const s = String(Math.max(0, plickersState.secLeft) % 60).padStart(2, "0");
+    const pace = buildPlickersPaceText(plickersState);
+
+    const palHtml = plickersState.qs.map((it, i) => {
+      const hasAns = plickersState.answers[it.id] !== undefined;
+      return `<button type="button" class="pal-dot ${(i === plickersState.idx ? "current " : "") + (hasAns ? "ok" : "")}" onclick="STUDY_TOOLS.jumpPlickers(${i})" title="Frage ${i + 1}">${i + 1}</button>`;
+    }).join("");
+
+    runEl.innerHTML = `
+      <div class="plickers-topbar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="tag tag-t1 ltr">⚡ Plickers 40-Sprint</span>
+          <strong class="ltr">Frage ${plickersState.idx + 1} / ${plickersState.qs.length}</strong>
+          <span class="tag ltr" style="background:var(--bg-elev);border:1px solid var(--border);color:var(--muted);">2,5 Pkt. · ${answeredCount}/40</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="plickers-pace-pill ltr ${pace.warn ? "pace-tight" : ""}" id="plickersPaceBadge">⚡ ${pace.text}</span>
+          <span class="timer-badge" id="plickersTimer">⏱️ ${m}:${s}</span>
+          <button type="button" class="btn btn-bad" onclick="if(confirm('آزمون Plickers 40-Sprint پایان یابد و کارنامه از ۱۰۰ امتیاز محاسبه شود؟')) STUDY_TOOLS.finishPlickersSprint()">تحویل و کارنامه 🏁</button>
+        </div>
+      </div>
+
+      <div class="palette">${palHtml}</div>
+
+      <div id="plickersAnchor" class="q-stage">
+        <div class="q-meta-row">
+          <span class="tag ltr" style="background:var(--bg-elev);border:1px solid var(--border);color:var(--muted);">📂 ${esc(q.topic || "")}</span>
+          <span class="tag ltr" style="background:var(--primary-soft);border:1px solid rgba(59,130,246,0.35);color:var(--primary);">Plickers-Karte: A / B / C / D</span>
+        </div>
+
+        <div class="de-box ltr" lang="de">
+          <div class="de-box-inner"><span class="box-eyebrow">🇩🇪 Plickers-Frage ${plickersState.idx + 1} (2,5 Punkte)</span>${esc(q.deQ)}</div>
+          <button type="button" class="speak-btn" onclick="speakDE(STUDY_TOOLS.getPlickersQText())">🔊</button>
+        </div>
+        ${typeof root.renderDeTable === "function" ? root.renderDeTable(q.deTable) : ""}
+        ${!plickersState.deOnly ? `<div class="fa-box rtl fa-hideable" lang="fa"><span class="fa-eyebrow">🇮🇷 ترجمه سوال</span>${esc(q.faQ)}</div>` : ""}
+
+        <div class="options-list plickers-options-list">
+          ${order.map((origIdx, dispIdx) => {
+            const isPicked = sel === origIdx;
+            return `
+              <button type="button" class="opt-btn plickers-opt ${isPicked ? "plickers-selected" : ""}" data-disp="${dispIdx}" onclick="STUDY_TOOLS.pickPlickers(${origIdx})">
+                <div class="opt-de ltr" lang="de">
+                  <span class="plickers-card-badge" aria-hidden="true">${letters[dispIdx]}</span>
+                  <span>${esc(q.options[origIdx].de)}</span>
+                </div>
+                ${!plickersState.deOnly ? `<div class="opt-fa rtl fa-hideable" lang="fa">${esc(q.options[origIdx].fa)}</div>` : ""}
+              </button>`;
+          }).join("")}
+        </div>
+
+        <div class="q-footer">
+          <button type="button" class="btn btn-outline" onclick="STUDY_TOOLS.jumpPlickers(${plickersState.idx - 1})" ${plickersState.idx === 0 ? "disabled" : ""}>➡️ قبلی</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${plickersState.idx < plickersState.qs.length - 1
+              ? `<button type="button" class="btn" onclick="STUDY_TOOLS.jumpPlickers(${plickersState.idx + 1})">بعدی ⬅️</button>`
+              : `<button type="button" class="btn btn-ok" onclick="STUDY_TOOLS.finishPlickersSprint()">تحویل برگه و کارنامه ۱۰۰ امتیازی 🏁</button>`}
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function finishPlickersSprint() {
+    if (!plickersState) return;
+    clearInterval(plickersTimerId);
+    plickersTimerId = null;
+
+    const st = getSt();
+    ensureV5StateFields(st);
+    const now = Date.now();
+    const ptsPerQ = 2.5;
+    let correctCount = 0;
+    const topicStats = {};
+    const wrongs = [];
+
+    plickersState.qs.forEach((q) => {
+      const sel = plickersState.answers[q.id];
+      const ok = sel === q.ans;
+      const tp = q.topic || "Allgemein";
+      if (!topicStats[tp]) topicStats[tp] = { correct: 0, total: 0, earned: 0, max: 0 };
+      topicStats[tp].total++;
+      topicStats[tp].max += ptsPerQ;
+
+      if (ok) {
+        correctCount++;
+        topicStats[tp].correct++;
+        topicStats[tp].earned += ptsPerQ;
+        st.mcAns[q.id] = { sel, ok: true, ts: now };
+        if (typeof root.clearMistake === "function") root.clearMistake(q.id);
+        st.xp = (st.xp || 0) + 10;
+      } else {
+        if (sel !== undefined) st.mcAns[q.id] = { sel, ok: false, ts: now };
+        if (typeof root.addMistake === "function") root.addMistake(q.id);
+        wrongs.push({ q, sel });
+      }
+      recordMastery(q.id, ok);
+    });
+
+    const earnedPts = correctCount * ptsPerQ;
+    const maxPts = plickersState.qs.length * ptsPerQ; // 100
+    const pct = maxPts ? Math.round((earnedPts / maxPts) * 100) : 0;
+    const g = typeof root.germanGrade === "function" ? root.germanGrade(pct) : { n: `${pct}%`, c: "var(--primary)" };
+
+    const usedSec = Math.max(1, plickersState.totalSec - Math.max(0, plickersState.secLeft));
+    const usedM = String(Math.floor(usedSec / 60)).padStart(2, "0");
+    const usedS = String(usedSec % 60).padStart(2, "0");
+    const avgMinPerQ = (usedSec / 60 / plickersState.qs.length).toFixed(2).replace(".", ",");
+
+    const topicArr = Object.entries(topicStats).map(([topic, d]) => ({
+      topic,
+      correct: d.correct,
+      total: d.total,
+      earned: d.earned,
+      max: d.max,
+      pct: d.max ? Math.round((d.earned / d.max) * 100) : 0
+    })).sort((a, b) => a.pct - b.pct);
+
+    st.examHistory.unshift({
+      id: "plickers_" + now,
+      courseId: plickersState.courseId,
+      mode: plickersState.deOnly ? "plickers_de" : "plickers_bi",
+      pct,
+      grade: g.n,
+      ts: now,
+      topics: topicArr.slice(0, 8)
+    });
+    if (st.examHistory.length > 30) st.examHistory = st.examHistory.slice(0, 30);
+    saveSt();
+
+    const runEl = document.getElementById("simRunning");
+    const resEl = document.getElementById("simResult");
+    if (runEl) runEl.style.display = "none";
+    if (resEl) {
+      resEl.style.display = "block";
+      resEl.innerHTML = `
+        <div style="text-align:center;padding:14px 0;">
+          <h2 class="ltr" lang="de">⚡ Auswertung: Plickers 40-Fragen-Sprint (${esc(plickersState.courseTitle)})</h2>
+          <div style="font-size:2.4rem;font-weight:800;color:${g.c};margin:10px 0;">Note: ${g.n}</div>
+          <div class="ltr" style="font-size:1.15rem;font-weight:800;">${fmtDeNum(earnedPts)} / ${fmtDeNum(maxPts)} Punkte (${pct} %) · ${correctCount}/${plickersState.qs.length} richtig</div>
+          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <span class="tag tag-t3 ltr">⏱️ Zeit: ${usedM}:${usedS} / 60:00</span>
+            <span class="tag tag-inf ltr">⚡ Ø ${avgMinPerQ} Min/Frage (Ziel: 1,5 Min)</span>
+            <span class="tag ${wrongs.length ? "tag-t1" : "tag-t3"} ltr">❌ Fehler/Offen: ${wrongs.length}</span>
+          </div>
+          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px;">
+            <button type="button" class="btn btn-accent" onclick="STUDY_TOOLS.startWeakSpotDrill()">🧠 شروع Schwächen-Turbo</button>
+            <button type="button" class="btn" onclick="resetSimToIntro()">🔄 آزمون Plickers جدید</button>
+            <button type="button" class="btn btn-bad" onclick="switchTab('mistakes')">🚨 بانک اشتباهات</button>
+          </div>
+        </div>
+
+        <hr style="border-color:var(--border);margin:18px 0;"/>
+        <h3 style="margin-bottom:12px;"><span class="ltr">📊 Themen-Auswertung (Stärken &amp; Schwächen)</span> <span class="fa-hideable">— تفکیک نمره به مبحث</span></h3>
+        <div style="margin-bottom:20px;">
+          ${topicArr.map((t) => {
+            const col = t.pct >= 80 ? "var(--ok)" : (t.pct >= 60 ? "var(--warn)" : "var(--bad)");
+            const badge = t.pct >= 80 ? "🟢 Stärke" : (t.pct >= 60 ? "🟡 Ausbaufähig" : "🔴 Schwäche");
+            return `<div class="topic-row">
+              <div class="topic-top">
+                <span class="ltr">${esc(t.topic)}</span>
+                <span class="ltr" style="color:${col};">${badge} · ${t.correct}/${t.total} (${fmtDeNum(t.earned)}/${fmtDeNum(t.max)} Pkt. · ${t.pct}%)</span>
+              </div>
+              <div class="progress-outer"><div class="progress-inner" style="width:${t.pct}%;background:${col};"></div></div>
+            </div>`;
+          }).join("")}
+        </div>
+
+        ${wrongs.length ? `
+          <hr style="border-color:var(--border);margin:18px 0;"/>
+          <h3 style="margin-bottom:12px;"><span class="ltr">🔍 Fehleranalyse (${wrongs.length})</span> <span class="fa-hideable">— تحلیل دقیق اشتباهاتت</span></h3>
+          ${wrongs.map(({ q, sel }) => `
+            <div class="card" style="background:var(--bg-elev);margin-bottom:14px;">
+              <div class="de-box ltr" lang="de" style="margin-top:0;"><div class="de-box-inner">${esc(q.deQ)}</div></div>
+              ${typeof root.renderDeTable === "function" ? root.renderDeTable(q.deTable) : ""}
+              <div class="explain-box show is-bad" style="margin-top:10px;">${typeof root.buildCoachHtml === "function" ? root.buildCoachHtml(q, sel, false) : ""}</div>
+            </div>`).join("")}
+        ` : `<div style="text-align:center;color:var(--ok);font-weight:800;">🎉 100 / 100 Punkte — Fehlerfrei! Note 1,0!</div>`}
+      `;
+    }
+
+    plickersState = null;
+    try {
+      if (history.state && history.state.sub === "simRunning") {
+        history.replaceState({ tab: "sim", courseId: st.activeCourseId, sub: "simResult", depth: root.getNavDepth ? root.getNavDepth() : 1 }, "", "#sim-result");
+      }
+    } catch (e) {}
+    if (typeof root.updateBackButton === "function") root.updateBackButton();
+    if (root.SYNC_ENGINE) root.SYNC_ENGINE.triggerAutoSyncIfEnabled();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   // ===================== 6. SMART WEAK-SPOT DRILL (🧠 Schwächen-Turbo) =====================
   let drillState = null;
 
@@ -1478,6 +1799,14 @@
     testMixedOpenKeywords,
     finishMixedKA,
     getMixedQText,
+    updateSimIntroForCourse,
+    startPlickersSprint,
+    stopPlickersSafely,
+    isPlickersRunning,
+    jumpPlickers,
+    pickPlickers,
+    finishPlickersSprint,
+    getPlickersQText,
     startWeakSpotDrill,
     renderDrillStep,
     nextDrillStep,

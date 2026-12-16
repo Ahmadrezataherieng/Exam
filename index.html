@@ -872,6 +872,52 @@
       font-size:0.76rem; color:var(--muted);
     }
 
+    /* Plickers 40-Fragen-Sprint Mode */
+    .plickers-banner{
+      border:2px solid rgba(239,68,68,0.52);
+      background:linear-gradient(150deg,var(--bg-elev),rgba(239,68,68,0.08));
+    }
+    .plickers-topbar{
+      display:flex; justify-content:space-between; align-items:center;
+      flex-wrap:wrap; gap:8px; margin-bottom:12px;
+    }
+    .plickers-pace-pill{
+      background:var(--cyan-soft); color:var(--cyan);
+      border:1px solid rgba(6,182,212,0.45);
+      padding:6px 12px; border-radius:999px;
+      font-family:'Inter',sans-serif; font-size:0.8rem; font-weight:800;
+    }
+    body.light .plickers-pace-pill{color:#0e7490;}
+    .plickers-pace-pill.pace-tight{
+      background:var(--bad-bg); color:#f87171; border-color:rgba(239,68,68,0.5);
+    }
+    body.light .plickers-pace-pill.pace-tight{color:#b91c1c;}
+    .plickers-opt{
+      padding:14px 16px; border-width:2px;
+    }
+    .plickers-opt.plickers-selected{
+      border-color:var(--primary)!important;
+      background:rgba(59,130,246,0.16)!important;
+      box-shadow:0 0 0 2px rgba(59,130,246,0.22);
+    }
+    .plickers-card-badge{
+      min-width:46px; height:46px; border-radius:11px;
+      background:var(--card); border:2.5px solid var(--primary);
+      color:var(--text); font-family:'Inter',sans-serif;
+      font-size:1.35rem; font-weight:900; letter-spacing:0.02em;
+      display:inline-grid; place-items:center; flex-shrink:0;
+      box-shadow:inset 0 0 0 2px rgba(59,130,246,0.16);
+      transition:0.14s;
+    }
+    .plickers-opt.plickers-selected .plickers-card-badge{
+      background:var(--primary); border-color:var(--primary); color:#fff;
+      box-shadow:0 6px 16px rgba(59,130,246,0.35);
+      transform:scale(1.04);
+    }
+    @media(max-width:600px){
+      .plickers-card-badge{min-width:40px; height:40px; font-size:1.15rem;}
+    }
+
     /* Clean Exam-Night Print-to-PDF */
     @media print {
       @page { size: A4; margin: 12mm 14mm; }
@@ -1017,6 +1063,7 @@
             <p class="fa-hideable" style="font-size:0.89rem;color:var(--muted);margin-bottom:15px;" id="dashCourseDesc"></p>
             <div style="display:flex;flex-direction:column;gap:10px;">
               <button class="btn btn-accent" id="dashWeakTurboBtn" onclick="STUDY_TOOLS.startWeakSpotDrill()">🧠 Schwächen-Turbo (تمرین هوشمند نقاط ضعف و Leitner)</button>
+              <button class="btn btn-bad" id="dashPlickersBtn" style="display:none;" onclick="switchTab('sim')">⚡ Plickers 40-Fragen-Sprint (60 Min · 100 Pkt)</button>
               <button class="btn btn-ok" id="dashNpLabBtn" style="display:none;" onclick="switchTab('nplab')">🕸️ آزمایشگاه تعاملی Netzplan (خالی / نصفه / ایراددار / تأخیر)</button>
               <button class="btn" onclick="switchTab('learn')">۱. آموزش خودمونی (۳ سطح توضیح) 📚</button>
               <button class="btn btn-ok" onclick="switchTab('mc')">۲. تست‌های استاندارد امتحان 🎯</button>
@@ -1109,6 +1156,18 @@
       <section id="view-sim" class="view">
         <div class="card" id="simIntro">
           <h2>⏱️ شبیه‌ساز امتحان واقعی (Gemischte KA &amp; IHK-Modus)</h2>
+
+          <div class="block-box plickers-banner" id="plickersSimBox" style="display:none;margin-top:14px;">
+            <h4 style="color:#f87171;">⚡ Plickers 40-Fragen-Sprint (60 Min · 100 Pkt)</h4>
+            <div class="ltr" id="plickersCourseMeta" style="font-size:0.84rem;font-weight:700;color:var(--muted);margin-bottom:6px;">40 zufällige MC-Fragen × 2,5 Pkt. = 100 Pkt. · Ø 1,5 Min/Frage</div>
+            <p class="fa-hideable" style="color:var(--text-soft);font-size:0.9rem;margin:6px 0 14px;">
+              شبیه‌سازی دقیق امتحان <strong>Plickers</strong>: <strong>۴۰ سوال تستی تصادفی</strong> (هر سوال ۲.۵ امتیاز = <strong>۱۰۰ امتیاز</strong>) در <strong>۶۰ دقیقه</strong> با نمایشگر زنده سرعت پاسخ‌گویی (<code>Ø 1,5 Min/Frage</code>)، کارت‌های بزرگ <code>A / B / C / D</code> و کارنامه تفکیکی مبحث به مبحث + نمره ۱ تا ۶ آلمان!
+            </p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-bad" onclick="STUDY_TOOLS.startPlickersSprint(false)">⚡ شروع Plickers 40-Sprint (دوزبانه) ▶️</button>
+              <button class="btn btn-warn" onclick="STUDY_TOOLS.startPlickersSprint(true)">⚡ شروع Plickers 40-Sprint (فقط آلمانی 🇩🇪) ▶️</button>
+            </div>
+          </div>
 
           <div class="block-box" style="border-color:rgba(139,92,246,0.5);margin-top:14px;">
             <h4 style="color:var(--accent);">📝 حالت پیشنهادی V5.0: Gemischte Klassenarbeit (10 MC + 4 Cloze + 2 Open)</h4>
@@ -1247,6 +1306,7 @@
 
 <!-- Course Registry, Netzplan Lab & V5.0 Pro Engines -->
 <script>window.COURSES = [];</script>
+<script src="course_lf03_netzwerk.js"></script>
 <script src="course_skwil_ausbildung.js"></script>
 <script src="course_lf02_netzplan.js"></script>
 <script src="course_skwil_extended.js"></script>
@@ -1485,12 +1545,18 @@ function stopSimSafely() {
   if (window.STUDY_TOOLS && typeof window.STUDY_TOOLS.stopMixedKASafely === "function") {
     window.STUDY_TOOLS.stopMixedKASafely();
   }
+  if (window.STUDY_TOOLS && typeof window.STUDY_TOOLS.stopPlickersSafely === "function") {
+    window.STUDY_TOOLS.stopPlickersSafely();
+  }
   const runEl = document.getElementById("simRunning");
   const resEl = document.getElementById("simResult");
   const intEl = document.getElementById("simIntro");
   if (runEl) runEl.style.display = "none";
   if (resEl) resEl.style.display = "none";
   if (intEl) intEl.style.display = "block";
+  if (window.STUDY_TOOLS && typeof window.STUDY_TOOLS.updateSimIntroForCourse === "function") {
+    window.STUDY_TOOLS.updateSimIntroForCourse();
+  }
 }
 
 function loadState() {
@@ -1586,10 +1652,14 @@ function pushAppHistory(tab, sub = null) {
   updateBackButton();
 }
 
+function isAnySimActive() {
+  return !!simState || !!(window.STUDY_TOOLS && (window.STUDY_TOOLS.isMixedKARunning() || (typeof window.STUDY_TOOLS.isPlickersRunning === "function" && window.STUDY_TOOLS.isPlickersRunning())));
+}
+
 function updateBackButton() {
   const btn = document.getElementById("btnBackTop");
   if (!btn) return;
-  const simActive = !!simState || !!(window.STUDY_TOOLS && window.STUDY_TOOLS.isMixedKARunning());
+  const simActive = isAnySimActive();
   const show = currentTab !== "courses" || !!mistSession || simActive;
   btn.style.display = show ? "inline-flex" : "none";
 }
@@ -1623,7 +1693,7 @@ window.addEventListener("popstate", (ev) => {
   // Handle stepping back out of active exam simulator or exam result
   const simResEl = document.getElementById("simResult");
   const showingSimResult = simResEl && simResEl.style.display !== "none";
-  const simActive = !!simState || !!(window.STUDY_TOOLS && window.STUDY_TOOLS.isMixedKARunning());
+  const simActive = isAnySimActive();
   if (currentTab === "sim" && (simActive || showingSimResult) && st.sub !== "simRunning" && st.sub !== "simResult") {
     stopSimSafely();
     if (st.tab === "sim") { updateBackButton(); return; }
@@ -1643,7 +1713,7 @@ window.addEventListener("popstate", (ev) => {
 
 function switchTab(id, opts = {}) {
   const fromPop = !!opts.fromPop;
-  const simActive = !!simState || !!(window.STUDY_TOOLS && window.STUDY_TOOLS.isMixedKARunning());
+  const simActive = isAnySimActive();
   if (currentTab === "sim" && id !== "sim" && simActive) {
     if (!fromPop && !confirm("وسط شبیه‌ساز امتحان هستی! اگر خارج بشی تایمر و این آزمون متوقف میشه. مطمئنی؟")) return;
     stopSimSafely();
@@ -1689,6 +1759,9 @@ function switchTab(id, opts = {}) {
   if (id === "infinite") {
     document.getElementById("infSubtitle").textContent = `سوال‌های تازه و پرونده‌ای دقیقاً از: ${c?.shortTitle || ""}`;
     if (!infBatch.length) generateInfiniteBatch(20, "course"); else renderInfinite();
+  }
+  if (id === "sim" && window.STUDY_TOOLS && typeof window.STUDY_TOOLS.updateSimIntroForCourse === "function") {
+    window.STUDY_TOOLS.updateSimIntroForCourse();
   }
   if (id === "match") renderMatch();
   if (id === "cloze") renderCloze();
@@ -1850,6 +1923,8 @@ function renderDashboard() {
   document.getElementById("dashCourseTitle").textContent = `${c.icon} ${c.title}`;
   document.getElementById("dashCourseDesc").textContent = c.desc;
   document.getElementById("dashNpLabBtn").style.display = (c.id === "lf02_netzplan" || c.id === "lf02_full") ? "inline-flex" : "none";
+  const plBtn = document.getElementById("dashPlickersBtn");
+  if (plBtn) plBtn.style.display = (c.id === "lf03_netzwerk" || (c.MC_QUESTIONS && c.MC_QUESTIONS.length >= 40)) ? "inline-flex" : "none";
 
   const topics = [...new Set([...c.MC_QUESTIONS.map(x=>x.topic), ...c.CLOZE_QUESTIONS.map(x=>x.topic)])];
   document.getElementById("topicBreakdown").innerHTML = topics.map(tp => {
@@ -2663,6 +2738,15 @@ document.addEventListener("keydown", e => {
       if (btn) btn.click();
     } else if (e.key === "Enter" && infIdx < infBatch.length - 1) { jumpInf(infIdx + 1); }
     else if (e.key.toLowerCase() === "s") { if(infBatch[infIdx]) speakDE(infBatch[infIdx].deQ); }
+  } else if (currentTab === "sim" && window.STUDY_TOOLS && typeof window.STUDY_TOOLS.isPlickersRunning === "function" && window.STUDY_TOOLS.isPlickersRunning()) {
+    const keyMap = { "1":0, "2":1, "3":2, "4":3, "a":0, "b":1, "c":2, "d":3 };
+    const k = e.key.toLowerCase();
+    if (keyMap[k] !== undefined) {
+      const btn = document.querySelector(`#simRunning .plickers-opt[data-disp="${keyMap[k]}"]`);
+      if (btn) btn.click();
+    } else if (e.key.toLowerCase() === "s") {
+      speakDE(window.STUDY_TOOLS.getPlickersQText());
+    }
   } else if (currentTab === "flash" && e.code === "Space") {
     e.preventDefault(); flipFlash();
   }
