@@ -42,15 +42,19 @@
     }
 
     *{box-sizing:border-box;margin:0;padding:0;}
-    html{scroll-behavior:smooth;overflow-x:clip;max-width:100%;}
+    html{
+      scroll-behavior:smooth; overflow-x:clip; max-width:100%;
+      font-size:calc(16px * var(--font-scale, 1));
+    }
+    @media(max-width:600px){ html{font-size:calc(15px * var(--font-scale, 1));} }
     body{
       font-family:'Vazirmatn',system-ui,-apple-system,Tahoma,sans-serif;
       background:var(--bg); color:var(--text);
-      font-size:calc(15.5px * var(--font-scale)); line-height:1.88; min-height:100vh;
+      font-size:0.97rem; line-height:1.88; min-height:100vh;
       overflow-x:clip; max-width:100%;
       -webkit-font-smoothing:antialiased;
     }
-    @media(max-width:600px){ body{font-size:calc(14.8px * var(--font-scale)); line-height:1.85;} }
+    @media(max-width:600px){ body{font-size:0.985rem; line-height:1.85;} }
 
     .ltr{
       direction:ltr; text-align:left!important;
@@ -165,7 +169,16 @@
     body.focus-mode .app-shell{grid-template-columns:1fr!important;}
     body.focus-mode .sidebar{display:none!important;}
     body.focus-mode .mobile-nav{display:none!important;}
-    body.focus-mode .container{max-width:860px;}
+    body.focus-mode .topbar{display:none!important;}
+    body.focus-mode .container{max-width:860px; margin-top:14px;}
+    .focus-exit-bar{
+      display:none; position:sticky; top:0; z-index:45;
+      background:rgba(11,17,32,0.95); backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--border);
+      padding:8px 16px; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+    }
+    body.light .focus-exit-bar{background:rgba(255,255,255,0.96);}
+    body.focus-mode .focus-exit-bar{display:flex!important;}
 
     .sidebar{
       background:var(--card); border-left:1px solid var(--border);
@@ -194,7 +207,7 @@
     .nav-list{display:flex; flex-direction:column; gap:5px;}
     .nav-item{
       width:100%; min-height:44px; background:transparent; border:1px solid transparent; color:var(--muted);
-      padding:9px 12px; border-radius:11px; font-family:inherit; font-size:0.85rem; font-weight:700;
+      padding:9px 12px; border-radius:11px; font-family:inherit; font-size:clamp(13px, 0.85rem, 15.5px); font-weight:700;
       cursor:pointer; display:flex; align-items:center; justify-content:space-between;
       text-align:right; transition:0.15s;
     }
@@ -230,6 +243,8 @@
     .topbar-title{font-weight:800; font-size:0.94rem; line-height:1.4; overflow-wrap:break-word;}
     .topbar-controls{display:flex; gap:6px; flex-wrap:wrap; align-items:center;}
     .font-ctrl{display:inline-flex; gap:4px; align-items:center;}
+    .pill.font-pct-btn{min-width:52px; padding:6px 8px; font-variant-numeric:tabular-nums; font-size:clamp(11.5px, 0.74rem, 14px);}
+    .topbar .pill, .focus-exit-bar .pill{font-size:clamp(12px, 0.78rem, 14.5px);}
 
     .mobile-nav{
       display:none; gap:7px; overflow-x:auto; -webkit-overflow-scrolling:touch;
@@ -299,8 +314,9 @@
     .pill.back-btn{border-color:var(--primary); color:var(--text); background:rgba(59,130,246,0.14);}
     .pill.back-btn:hover{background:var(--primary); color:#fff;}
     @media(max-width:600px){
-      .topbar .pill{padding:6px 10px; font-size:0.76rem; min-height:44px;}
-      .topbar .pill.pill-icon{padding:6px 9px; min-width:44px;}
+      .topbar .pill, .focus-exit-bar .pill{padding:6px 9px; font-size:clamp(11px, 0.74rem, 13.5px); min-height:40px;}
+      .topbar .pill.pill-icon, .focus-exit-bar .pill.pill-icon{padding:6px 8px; min-width:38px;}
+      .topbar .pill.font-pct-btn, .focus-exit-bar .pill.font-pct-btn{min-width:46px; padding:6px 6px;}
     }
 
     .topic-select{
@@ -612,7 +628,7 @@
     .np-ext-row.np-bot-row{align-items:flex-start;}
     .np-corner-field{display:flex; align-items:center; gap:4px;}
     .np-micro{
-      font-size:0.61rem; font-weight:800; letter-spacing:0.04em;
+      font-size:9.8px; font-weight:800; letter-spacing:0.04em;
       text-transform:uppercase; opacity:0.88; user-select:none;
     }
     .np-micro-f{color:#60a5fa;} body.light .np-micro-f{color:#1d4ed8;}
@@ -643,21 +659,21 @@
     .np-id{
       min-width:24px; height:24px; border-radius:7px;
       background:var(--primary); color:#fff;
-      font-weight:800; font-size:0.82rem; display:inline-grid; place-items:center; flex-shrink:0;
+      font-weight:800; font-size:13px; display:inline-grid; place-items:center; flex-shrink:0;
     }
     .np-crit-box .np-id{background:#ef4444;}
     .np-lbl{
-      color:var(--text); font-size:0.74rem; font-weight:700;
+      color:var(--text); font-size:11.8px; font-weight:700;
       overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
     }
     .np-crit-badge{
-      font-size:0.56rem; font-weight:800; letter-spacing:0.04em;
+      font-size:9px; font-weight:800; letter-spacing:0.04em;
       background:rgba(239,68,68,0.18); color:#f87171; border:1px solid rgba(239,68,68,0.5);
       padding:1px 5px; border-radius:5px; flex-shrink:0;
     }
     body.light .np-crit-badge{color:#b91c1c;}
     .np-trace-ico{
-      font-size:0.72rem; opacity:0.65; flex-shrink:0; transition:opacity 0.15s;
+      font-size:11.5px; opacity:0.65; flex-shrink:0; transition:opacity 0.15s;
     }
     .np-box-top:hover .np-trace-ico, .np-node-wrap.np-active .np-trace-ico{opacity:1;}
 
@@ -667,18 +683,18 @@
       border-right:1px solid var(--border); padding:2px 3px; min-width:0;
     }
     .np-d-cell{background:var(--primary-soft);}
-    .np-d-val{font-weight:800; font-size:0.88rem; color:var(--text); line-height:1.1;}
+    .np-d-val{font-weight:800; font-size:14px; color:var(--text); line-height:1.1;}
     .np-buf-cell:last-child{border-right:none;}
 
     .np-inp{
       width:48px; height:26px; border-radius:7px;
       border:1.5px solid var(--border); background:var(--card); color:var(--text);
-      text-align:center; font-family:'Inter',sans-serif; font-size:0.8rem; font-weight:800;
+      text-align:center; font-family:'Inter',sans-serif; font-size:12.8px; font-weight:800;
       outline:none; transition:0.15s;
     }
     .np-buf-cell .np-inp{
       width:44px; height:22px; border:1px solid var(--border-soft); border-radius:6px;
-      background:var(--bg-elev); font-size:0.78rem;
+      background:var(--bg-elev); font-size:12.4px;
     }
     .np-inp:focus{border-color:var(--primary); background:var(--card-2); box-shadow:0 0 0 2.5px rgba(59,130,246,0.28);}
     .np-inp.np-f{color:#60a5fa;} body.light .np-inp.np-f{color:#1d4ed8;}
@@ -743,8 +759,8 @@
       font-family:inherit; font-size:0.94rem; margin-top:12px; resize:vertical; line-height:1.85;
     }
 
-    .flash-scene{perspective:1100px; max-width:680px; margin:18px auto; height:340px; cursor:pointer;}
-    @media(max-width:600px){ .flash-scene{height:370px;} }
+    .flash-scene{perspective:1100px; max-width:680px; margin:18px auto; min-height:340px; height:calc(340px * max(1, var(--font-scale, 1))); cursor:pointer;}
+    @media(max-width:600px){ .flash-scene{min-height:370px; height:calc(370px * max(1, var(--font-scale, 1)));} }
     .flash-card{width:100%; height:100%; position:relative; transform-style:preserve-3d; transition:transform 0.5s cubic-bezier(.2,.8,.2,1);}
     .flash-card.flipped{transform:rotateY(180deg);}
     .flash-face{
@@ -992,6 +1008,7 @@
         <button class="pill" id="btnGlobalSearch" onclick="STUDY_TOOLS.openGlobalSearch()" title="جستجوی سراسری (Ctrl+K)">🔍 <span class="search-kbd">Ctrl+K</span></button>
         <div class="font-ctrl" role="group" aria-label="اندازه متن">
           <button class="pill pill-icon" id="btnFontDec" onclick="changeFontScale(-1)" title="کوچک‌تر کردن متن">A−</button>
+          <button class="pill pill-icon font-pct-btn" id="btnFontReset" onclick="resetFontScale()" title="بازگشت اندازه متن به ۱۰۰٪">100%</button>
           <button class="pill pill-icon" id="btnFontInc" onclick="changeFontScale(1)" title="بزرگ‌تر کردن متن">A+</button>
         </div>
         <button class="pill" id="btnFocus" onclick="toggleFocusMode()" title="حالت تمرکز (مخفی کردن منوی کناری)">🎯 Fokus</button>
@@ -1003,6 +1020,17 @@
       </div>
     </div>
     <div class="mobile-nav" id="mobileNav"></div>
+    <div class="focus-exit-bar" id="focusExitBar">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button class="pill back-btn" id="btnBackFocus" style="display:none;" onclick="goBackStep()" title="برگشت به مرحله قبل">↩️ بازگشت</button>
+        <div class="font-ctrl" role="group" aria-label="اندازه متن">
+          <button class="pill pill-icon" id="btnFocusFontDec" onclick="changeFontScale(-1)" title="کوچک‌تر کردن متن">A−</button>
+          <button class="pill pill-icon font-pct-btn" id="btnFocusFontReset" onclick="resetFontScale()" title="بازگشت به ۱۰۰٪">100%</button>
+          <button class="pill pill-icon" id="btnFocusFontInc" onclick="changeFontScale(1)" title="بزرگ‌تر کردن متن">A+</button>
+        </div>
+      </div>
+      <button class="pill active" id="btnFocusExit" onclick="toggleFocusMode()" title="خروج از حالت تمرکز">🎯 خروج از Fokus ✕</button>
+    </div>
 
     <div class="container">
       <div id="missingDataBanner" class="card" style="display:none;border-color:var(--bad);background:var(--bad-bg);">
@@ -1070,8 +1098,9 @@
               <button class="btn btn-accent" onclick="switchTab('infinite')">۳. مولد نامحدود سوالات همین درس ♾️</button>
               <button class="btn btn-warn" onclick="switchTab('sim')">۴. شبیه‌ساز Gemischte KA و امتحان با تایمر ⏱️</button>
               <button class="btn btn-outline" onclick="switchTab('open')">۵. سوالات تشریحی + Stichwort-Check 📝</button>
-              <button class="btn btn-outline" onclick="switchTab('cheat')">۶. خلاصه تک‌صفحه‌ای شب امتحان + پرینت PDF 📋</button>
-              <button class="btn btn-bad" onclick="switchTab('mistakes')">۷. فقط اشتباهات من 🚨</button>
+              <button class="btn btn-outline" onclick="switchTab('flash')">۶. فلش‌کارت هوشمند (جعبه لایتنر) 🃏</button>
+              <button class="btn btn-outline" onclick="switchTab('cheat')">۷. خلاصه تک‌صفحه‌ای شب امتحان + پرینت PDF 📋</button>
+              <button class="btn btn-bad" onclick="switchTab('mistakes')">۸. فقط اشتباهات من 🚨</button>
             </div>
           </div>
           <div class="card">
@@ -1357,8 +1386,10 @@ function scrollToQuestionTop(selector) {
   requestAnimationFrame(() => {
     const el = selector ? document.querySelector(selector) : null;
     if (!el) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-    const topbar = document.querySelector(".topbar");
-    const offset = (topbar ? topbar.offsetHeight : 58) + 14;
+    const headerBar = document.body.classList.contains("focus-mode")
+      ? document.getElementById("focusExitBar")
+      : document.querySelector(".topbar");
+    const offset = (headerBar ? headerBar.offsetHeight : 58) + 14;
     const y = el.getBoundingClientRect().top + window.scrollY - offset;
     window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
   });
@@ -1657,11 +1688,12 @@ function isAnySimActive() {
 }
 
 function updateBackButton() {
-  const btn = document.getElementById("btnBackTop");
-  if (!btn) return;
   const simActive = isAnySimActive();
   const show = currentTab !== "courses" || !!mistSession || simActive;
-  btn.style.display = show ? "inline-flex" : "none";
+  const btn = document.getElementById("btnBackTop");
+  if (btn) btn.style.display = show ? "inline-flex" : "none";
+  const fBtn = document.getElementById("btnBackFocus");
+  if (fBtn) fBtn.style.display = show ? "inline-flex" : "none";
 }
 
 function goBackStep() {
@@ -1788,27 +1820,44 @@ function selectCourse(courseId) {
 
 function toggleTheme() { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); saveState(); }
 function applyTheme() { document.body.classList.toggle("light", state.theme === "light"); }
-const FONT_STEPS = [0.88, 0.94, 1, 1.08, 1.16];
+const FONT_STEPS = [0.85, 0.9, 1, 1.1, 1.2, 1.3, 1.35];
 function changeFontScale(dir) {
-  const cur = typeof state.fontScale === "number" ? state.fontScale : 1;
-  let idx = FONT_STEPS.findIndex(v => Math.abs(v - cur) < 0.02);
-  if (idx === -1) idx = 2;
+  const cur = (typeof state.fontScale === "number" && Number.isFinite(state.fontScale)) ? state.fontScale : 1;
+  let idx = FONT_STEPS.reduce((best, v, i) => Math.abs(v - cur) < Math.abs(FONT_STEPS[best] - cur) ? i : best, 2);
   idx = Math.max(0, Math.min(FONT_STEPS.length - 1, idx + dir));
   state.fontScale = FONT_STEPS[idx];
   applyFontScale(); saveState();
   showToast(`اندازه متن: ${Math.round(state.fontScale * 100)}٪`);
 }
+function resetFontScale() {
+  state.fontScale = 1;
+  applyFontScale(); saveState();
+  showToast("اندازه متن: ۱۰۰٪ (پیش‌فرض)");
+}
 function applyFontScale() {
-  const sc = (typeof state.fontScale === "number" && state.fontScale >= 0.85 && state.fontScale <= 1.2) ? state.fontScale : 1;
+  const raw = Number(state.fontScale);
+  const sc = (Number.isFinite(raw) && raw >= 0.85 && raw <= 1.35) ? Math.round(raw * 100) / 100 : 1;
+  state.fontScale = sc;
   document.documentElement.style.setProperty("--font-scale", String(sc));
-  const dec = document.getElementById("btnFontDec"), inc = document.getElementById("btnFontInc");
-  if (dec) dec.disabled = sc <= FONT_STEPS[0] + 0.01;
-  if (inc) inc.disabled = sc >= FONT_STEPS[FONT_STEPS.length - 1] - 0.01;
+  const pctTxt = `${Math.round(sc * 100)}%`;
+  const isZoomed = Math.abs(sc - 1) > 0.01;
+  ["btnFontDec", "btnFocusFontDec"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.disabled = sc <= FONT_STEPS[0] + 0.005;
+  });
+  ["btnFontInc", "btnFocusFontInc"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.disabled = sc >= FONT_STEPS[FONT_STEPS.length - 1] - 0.005;
+  });
+  ["btnFontReset", "btnFocusFontReset"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.textContent = pctTxt; el.classList.toggle("active", isZoomed); }
+  });
 }
 function toggleFocusMode() {
   state.focusMode = !state.focusMode;
   applyFocusMode(); saveState();
-  showToast(state.focusMode ? "🎯 حالت تمرکز فعال شد (منوی کناری مخفی)" : "نمای کامل بازگشت ✅");
+  showToast(state.focusMode ? "🎯 حالت تمرکز فعال شد (هدر و منو مخفی)" : "نمای کامل بازگشت ✅");
 }
 function applyFocusMode() {
   document.body.classList.toggle("focus-mode", !!state.focusMode);
@@ -1818,6 +1867,13 @@ function applyFocusMode() {
 function toggleLang() {
   state.lang = state.lang === "bilingual" ? "de-only" : "bilingual";
   applyLang(); saveState();
+  if (currentTab === "mc") renderMc();
+  else if (currentTab === "open") renderOpen();
+  else if (currentTab === "infinite" && infBatch.length) renderInfinite();
+  else if (currentTab === "cloze") renderCloze();
+  else if (currentTab === "flash") renderFlash();
+  else if (currentTab === "drill" && window.STUDY_TOOLS) window.STUDY_TOOLS.renderDrillStep();
+  else if (currentTab === "nplab" && window.NETZPLAN_LAB) window.NETZPLAN_LAB.render();
   showToast(state.lang === "bilingual" ? "حالت دوزبانه 🇮🇷🇩🇪" : "حالت شبیه‌ساز امتحان (فقط آلمانی) 🇩🇪");
 }
 function applyLang() {
@@ -2772,7 +2828,9 @@ if (window.SYNC_ENGINE) {
 }
 if ("serviceWorker" in navigator && location.protocol !== "file:") {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+      .then(reg => { try { reg.update(); } catch (e) {} })
+      .catch(() => {});
   });
 }
 </script>

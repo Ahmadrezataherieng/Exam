@@ -211,7 +211,12 @@
     "jedoch", "daher", "deshalb", "durch", "unter", "gegen", "zwischen", "ohne",
     "nicht", "keine", "keinen", "keiner", "immer", "sofort", "bereits", "direkt",
     "deutlich", "genuegend", "genügend", "kompletter", "komplett", "parallele",
-    "ersten", "erste", "zweite", "dritte", "vierte", "fuenfte", "fünfte"
+    "ersten", "erste", "zweite", "dritte", "vierte", "fuenfte", "fünfte",
+    "wichtig", "achtung", "merke", "fazit", "zweck", "gesetz", "gesetze",
+    "monat", "monate", "monaten", "jahr", "jahre", "jahren", "woche", "wochen",
+    "tag", "tage", "tagen", "stunde", "stunden", "euro", "brutto", "netto",
+    "papier", "wunsch", "neuerung", "inzwischen", "weiterhin", "zwingend",
+    "elektronisch", "deutlich", "hoehere", "höhere", "wesentliche", "beidseitig"
   ]);
 
   function normalizeDe(str) {
@@ -234,61 +239,89 @@
     const text = String(q.deModel || "");
     if (!text) return [];
 
-    const candidates = [];
+    const laws = [];
+    const acronyms = [];
+    const nums = [];
+    const nouns = [];
     const seenNorm = new Set();
-    const addCand = (raw, weight) => {
+    const addCand = (bucket, raw, weight) => {
       const clean = String(raw || "").replace(/^[,.;:()•\-–—„“"']+|[,.;:()•\-–—„“"']+$/g, "").trim();
-      if (!clean || clean.length < 2) return;
+      if (!clean || clean.length < 2) return false;
       const n = normalizeDe(clean);
-      if (!n || seenNorm.has(n)) return;
-      if (DE_STOPWORDS.has(n)) return;
-      if (/^\+?\d+([.,]\d+)?\s*(pkt|punkte?)?$/i.test(clean)) return;
+      if (!n || seenNorm.has(n)) return false;
+      if (DE_STOPWORDS.has(n)) return false;
+      if (/^\+?\d+([.,]\d+)?\s*(pkt|punkte?)?$/i.test(clean)) return false;
       seenNorm.add(n);
-      candidates.push({ term: clean, norm: n, weight });
+      bucket.push({ term: clean, norm: n, weight });
+      return true;
     };
 
     // 1. Legal citations: § 11 BBiG, § 623 BGB, § 2 Abs. 1 NachwG, etc.
     const lawRefRe = /§{1,2}\s*\d+[a-z]?(?:\s+Abs\.\s*\d+)?(?:\s+(?:BBiG|BGB|HGB|BetrVG|LPersVG|KSchG|JArbSchG|NachwG|ArbZG|GmbHG|AktG|SchwarzArbG|SGB|GG|TVöD|TVAöD))?/g;
     let m;
     while ((m = lawRefRe.exec(text)) !== null) {
-      addCand(m[0].replace(/\s+/g, " "), 100);
+      addCand(laws, m[0].replace(/\s+/g, " "), 100);
     }
 
-    // 2. Standalone laws & critical technical acronyms
-    const acronymRe = /\b(?:BBiG|BGB|HGB|BetrVG|LPersVG|KSchG|JArbSchG|NachwG|ArbZG|GmbHG|TVöD|TVAöD|MoPeG|BVaDiG|DSGVO|IHK|JAV|FAZ|FEZ|SAZ|SEZ|GP|FP|DIN-A4|eGbR|GbR|OHG|KG|GmbH|UG|AG|IAB|KPI|SLA|SMART|SWOT|IPv4|IPv6|TCP|UDP|DHCP|DNS|VLAN|OSI|RAID)\b/g;
+    // 2. Standalone laws & critical technical acronyms (skip if already inside a § citation)
+    const acronymRe = /\b(?:BBiG|BGB|HGB|BetrVG|LPersVG|KSchG|JArbSchG|NachwG|ArbZG|GmbHG|TVöD|TVAöD|MoPeG|BVaDiG|DSGVO|IHK|JAV|FAZ|FEZ|SAZ|SEZ|GP|FP|DIN-A4|eGbR|GbR|OHG|KG|GmbH|UG|AG|IAB|KPI|SLA|SMART|SWOT|IPv4|IPv6|TCP|UDP|DHCP|DNS|VLAN|OSI|RAID|APIPA)\b/g;
     while ((m = acronymRe.exec(text)) !== null) {
-      addCand(m[0], 90);
+      const n = normalizeDe(m[0]);
+      if (laws.some((c) => c.norm.includes(n))) continue;
+      addCand(acronyms, m[0], 90);
     }
 
-    // 3. Key numbers with meaningful units (excluding point weights like +2 Pkt.; cap at 4 for balance)
+    // 3. Key numbers with meaningful units (excluding point weights like +2 Pkt.)
     const cleanedNoPts = text.replace(/\(\s*\+?\d+(?:[.,]\d+)?\s*(?:Pkt\.?|Punkte?)?\s*\)/gi, " ");
     const numUnitRe = /\b\d+(?:[.,]\d+)?\s*(?:%|€|Euro|Monate?n?|Wochen?|Tage?n?|Jahre?n?|Std\.?|Stunden?|Min\.?|Minuten?|Vollzeitbeschäftigte|Mitarbeiter|Arbeitnehmer|Auszubildende)\b/gi;
-    let numCount = 0;
-    while ((m = numUnitRe.exec(cleanedNoPts)) !== null && numCount < 4) {
-      const before = candidates.length;
-      addCand(m[0].replace(/\s+/g, " "), 82);
-      if (candidates.length > before) numCount++;
+    while ((m = numUnitRe.exec(cleanedNoPts)) !== null) {
+      addCand(nums, m[0].replace(/\s+/g, " "), 82);
     }
 
-    // 4. Capitalized German domain nouns / compound terms (>= 5 chars, skip truncated hyphen stubs like "Arbeitslosigkeits-")
-    const nounRe = /\b[A-ZÄÖÜ][a-zäöüßA-ZÄÖÜ\-]{4,}\b(?!-)/g;
+    // 4. Capitalized German domain nouns / compound Fachbegriffe (>= 6 chars, skip ALL-CAPS emphasis & hyphen stubs)
+    const CORE_BOOST = /^(?:textform|schriftform|empfangsnachweis|kuendigung|probezeit|ausbildungsverguetung|mindestausbildungsverguetung)/;
+    const DOMAIN_BOOST = /^(?:vertragsfreiheit|tarifvertrag|betriebsrat|personalrat|gesamtpuffer|freier|subnetz|router|switch|firewall|protokoll|speicher|aufbewahrung|unterschrift)/;
+    const nounRe = /\b[A-ZÄÖÜ][a-zäöüß][a-zäöüßA-ZÄÖÜ\-]{4,}\b(?!-)/g;
     while ((m = nounRe.exec(cleanedNoPts)) !== null) {
       const w = m[0];
       if (w.endsWith("-")) continue;
       const n = normalizeDe(w);
       if (DE_STOPWORDS.has(n)) continue;
-      // Skip if already part of a longer law reference
-      if (candidates.some((c) => c.norm.includes(n) || (n.length > 6 && c.norm.length > 6 && n.includes(c.norm)))) {
+      const allExisting = [...laws, ...acronyms, ...nouns];
+      if (allExisting.some((c) => c.norm === n || (n.length > 6 && c.norm.length > 6 && (c.norm.includes(n) || n.includes(c.norm))))) {
         continue;
       }
-      // Prioritize longer German compound nouns (typical IHK Fachbegriffe)
-      const bonus = w.length >= 10 ? 75 : (w.length >= 7 ? 65 : 55);
-      addCand(w, bonus);
+      let bonus = w.length >= 11 ? 74 : (w.length >= 8 ? 68 : 60);
+      if (CORE_BOOST.test(n)) bonus += 26;
+      else if (DOMAIN_BOOST.test(n)) bonus += 14;
+      addCand(nouns, w, bonus);
     }
 
-    // Pick top 8 crisp keywords
-    candidates.sort((a, b) => b.weight - a.weight);
-    const chosen = candidates.slice(0, 8).map((c) => c.term);
+    // Balanced selection: reserve slots for domain nouns so §/acronyms never crowd out Fachbegriffe!
+    nouns.sort((a, b) => b.weight - a.weight);
+    const chosen = [];
+    const usedNorm = new Set();
+    const takeFrom = (arr, limit) => {
+      let n = 0;
+      for (const item of arr) {
+        if (n >= limit || chosen.length >= 8) break;
+        if (usedNorm.has(item.norm)) continue;
+        usedNorm.add(item.norm);
+        chosen.push(item.term);
+        n++;
+      }
+    };
+
+    takeFrom(laws, 2);
+    takeFrom(acronyms, 1);
+    takeFrom(nouns, 4);
+    takeFrom(nums, 1);
+    // Fill remaining slots up to 8 from leftovers (preferring domain nouns, then laws/acronyms/nums)
+    takeFrom(nouns, 8);
+    takeFrom(acronyms, 8);
+    takeFrom(laws, 8);
+    takeFrom(nums, 8);
+
     return chosen;
   }
 
@@ -470,8 +503,10 @@
       // Cheat sheet sections
       if (c.CHEAT_SHEET_HTML) {
         const parts = c.CHEAT_SHEET_HTML.split(/(?=<h[234][^>]*>)/i);
-        parts.forEach((chunk, sIdx) => {
+        let hCounter = 0;
+        parts.forEach((chunk) => {
           const hMatch = chunk.match(/<h[234][^>]*>([\s\S]*?)<\/h[234]>/i);
+          const headingIdx = hMatch ? hCounter++ : -1;
           const heading = hMatch ? stripHtml(hMatch[1]) : `${c.shortTitle} — Spickzettel`;
           const body = stripHtml(chunk);
           if (body.length > 10) {
@@ -479,7 +514,7 @@
               type: "cheat", typeLabel: "📋 خلاصه", courseId: c.id, courseName: c.shortTitle,
               title: heading.slice(0, 120), snippet: body.slice(0, 220),
               searchText: (heading + " " + body).toLowerCase(),
-              sectionIdx: sIdx
+              headingIdx
             });
           }
         });
@@ -741,7 +776,7 @@
       root.switchTab("cheat");
       setTimeout(() => {
         const headings = document.querySelectorAll("#cheatContainer h2, #cheatContainer h3, #cheatContainer h4");
-        const target = headings[Math.max(0, (it.sectionIdx || 1) - 1)];
+        const target = (typeof it.headingIdx === "number" && it.headingIdx >= 0) ? headings[it.headingIdx] : headings[0];
         if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 60);
     }
@@ -1484,7 +1519,11 @@
         if (s.level === 0) prio += 15;
         else if (s.level === 1) prio += 8;
         if (!reason) reason = `Leitner L${s.level}`;
-        pool.push({ kind, q, prio, reason, prevLevel: s.level });
+        const stObj = getSt();
+        const mInfo = stObj.mastery && stObj.mastery[q.id];
+        const mhInfo = stObj.mistakeHistory && stObj.mistakeHistory[q.id];
+        const recentAt = Math.max(Number(mInfo && mInfo.lastAt) || 0, Number(mhInfo && mhInfo.lastAt) || 0);
+        pool.push({ kind, q, prio, reason, prevLevel: s.level, recentAt });
       });
     };
 
@@ -1493,8 +1532,8 @@
     pushPool(course.OPEN_QUESTIONS, "open");
     pushPool(course.FLASHCARDS, "flash");
 
-    // Sort by descending priority with tiny jitter among equal priorities
-    pool.sort((a, b) => (b.prio - a.prio) || (Math.random() - 0.5));
+    // Sort by descending priority, then most-recently-missed first, then tiny jitter
+    pool.sort((a, b) => (b.prio - a.prio) || (b.recentAt - a.recentAt) || (Math.random() - 0.5));
     return pool.slice(0, Math.min(limit, pool.length));
   }
 
@@ -1521,6 +1560,9 @@
   function renderDrillStep() {
     const box = document.getElementById("drillContainer");
     if (!box) return;
+    if (drillState && activeCourse() && drillState.courseId !== activeCourse().id) {
+      drillState = null;
+    }
     if (!drillState) {
       const c = activeCourse();
       const rd = calcCourseReadiness(c);
