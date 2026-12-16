@@ -934,6 +934,285 @@
       .plickers-card-badge{min-width:40px; height:40px; font-size:1.15rem;}
     }
 
+    /* ===================== INTERACTIVE NETWORK LAB (LF03) STYLES ===================== */
+    .nl-hero-card{
+      border-color:rgba(6,182,212,0.45);
+      background:linear-gradient(155deg, var(--card), rgba(6,182,212,0.06));
+    }
+    .nl-sec-head{
+      display:flex; justify-content:space-between; align-items:flex-start;
+      flex-wrap:wrap; gap:10px; margin-bottom:10px;
+    }
+    .nl-station-tabs{
+      display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;
+    }
+    .nl-dash-card{
+      display:none;
+      border:2px solid var(--cyan);
+      background:linear-gradient(145deg, var(--card), rgba(6,182,212,0.1));
+      margin-bottom:18px;
+    }
+    .nl-dash-card-inner{
+      display:flex; justify-content:space-between; align-items:center;
+      flex-wrap:wrap; gap:14px;
+    }
+    .nl-dash-chips{
+      display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;
+    }
+
+    /* Station 1: OSI <-> TCP/IP Architecture Grid */
+    .nl-osi-grid{
+      display:grid; grid-template-columns:minmax(0, 1.35fr) 26px minmax(0, 1fr);
+      gap:6px; margin-top:12px; max-width:100%;
+    }
+    .nl-col-head{
+      font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.04em;
+      color:var(--muted); text-align:center; padding:4px 2px;
+    }
+    .nl-osi-rows-wrap{
+      display:grid; grid-template-columns:minmax(0, 1.35fr) 26px minmax(0, 1fr);
+      grid-template-rows:repeat(7, minmax(46px, auto));
+      gap:7px 6px; align-items:stretch;
+    }
+    .nl-osi-row{
+      grid-column:1; display:flex; align-items:center; gap:9px;
+      padding:8px 10px; border-radius:11px; min-height:46px;
+      background:var(--bg-elev); border:1.5px solid var(--border);
+      border-left:4px solid var(--lcol, var(--primary));
+      color:var(--text); cursor:pointer; text-align:left; font-family:inherit;
+      transition:border-color 0.15s, background 0.15s, transform 0.12s;
+      min-width:0;
+    }
+    .nl-osi-row:hover{border-color:var(--lcol, var(--primary)); background:var(--card-2);}
+    .nl-osi-row.is-hi{
+      border-color:var(--lcol, var(--primary));
+      background:rgba(59,130,246,0.12);
+    }
+    .nl-osi-row.is-selected{
+      box-shadow:0 0 0 2.5px var(--lcol, var(--primary));
+      transform:translateY(-1px);
+    }
+    .nl-layer-num{
+      min-width:30px; height:26px; border-radius:7px; color:#fff;
+      font-family:'Inter',sans-serif; font-size:0.75rem; font-weight:800;
+      display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;
+    }
+    .nl-layer-main{
+      display:flex; flex-direction:column; min-width:0; flex:1; line-height:1.28;
+    }
+    .nl-layer-main strong{font-size:0.84rem; overflow-wrap:anywhere;}
+    .nl-layer-main small{font-size:0.71rem; color:var(--muted);}
+    .nl-pdu-pill{
+      font-size:0.69rem; font-weight:800; padding:2px 7px; border-radius:999px;
+      background:var(--card); border:1px solid var(--border); color:var(--text-soft);
+      white-space:nowrap; flex-shrink:0;
+    }
+    .nl-map-band{
+      grid-column:2; display:flex; align-items:center; justify-content:center;
+      border-radius:8px; background:var(--bg-elev); border:1px dashed var(--border);
+      color:var(--muted); font-size:0.8rem; font-weight:800; transition:0.15s;
+    }
+    .nl-map-band.is-hi{
+      background:var(--lcol, var(--primary)); border-color:transparent; color:#fff;
+    }
+    .nl-tcp-box{
+      grid-column:3; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      gap:4px; padding:10px 8px; border-radius:12px; text-align:center;
+      background:var(--bg-elev); border:1.5px solid var(--border);
+      border-right:4px solid var(--lcol, var(--primary));
+      color:var(--text); cursor:pointer; font-family:inherit; min-width:0;
+      transition:border-color 0.15s, background 0.15s, transform 0.12s;
+    }
+    .nl-tcp-box:hover{border-color:var(--lcol, var(--primary)); background:var(--card-2);}
+    .nl-tcp-box.is-hi{border-color:var(--lcol, var(--primary)); background:rgba(139,92,246,0.12);}
+    .nl-tcp-box.is-selected{box-shadow:0 0 0 2.5px var(--lcol, var(--primary));}
+    .nl-tcp-box strong{font-size:0.86rem; line-height:1.3; overflow-wrap:anywhere;}
+    .nl-tcp-box small{font-size:0.72rem; color:var(--muted);}
+    .nl-tcp-num{
+      font-size:0.68rem; font-weight:800; color:#fff; padding:2px 7px; border-radius:999px;
+    }
+    @media(max-width:600px){
+      .nl-osi-grid, .nl-osi-rows-wrap{grid-template-columns:minmax(0, 1.35fr) 18px minmax(0, 1fr); gap:5px 4px;}
+      .nl-osi-row{padding:6px 6px; gap:5px;}
+      .nl-osi-row .nl-pdu-pill{display:none;}
+      .nl-tcp-box{padding:7px 5px;}
+      .nl-tcp-box .nl-pdu-pill{font-size:0.64rem; padding:1px 5px; white-space:normal; line-height:1.25;}
+      .nl-layer-num{min-width:24px; height:22px; font-size:0.68rem;}
+      .nl-layer-main strong{font-size:0.76rem;}
+      .nl-layer-main small{font-size:0.64rem;}
+      .nl-map-band{font-size:0.68rem;}
+    }
+
+    .nl-inspector{
+      margin-top:16px; padding:16px; border-radius:14px;
+      background:var(--bg-elev); border:1px solid var(--border);
+    }
+    .nl-insp-top{
+      display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;
+    }
+    .nl-insp-meta{
+      display:flex; flex-direction:column; gap:7px; font-size:0.86rem;
+      padding:10px 12px; border-radius:10px; background:var(--card); border:1px solid var(--border);
+    }
+    .nl-meta-k{color:var(--muted); font-weight:700; margin-right:5px;}
+
+    /* Encapsulation Stepper */
+    .nl-encap-controls{
+      display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin:10px 0 12px;
+    }
+    .nl-encap-stage{
+      padding:14px; border-radius:13px; background:var(--bg-elev); border:1px solid var(--border);
+    }
+    .nl-encap-head{
+      display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;
+    }
+    .nl-encap-visual{
+      display:flex; flex-wrap:wrap; align-items:stretch; justify-content:center; gap:6px;
+      padding:14px 10px; border-radius:12px; background:var(--np-canvas-bg);
+      border:1.5px dashed var(--border); min-height:76px;
+    }
+    .nl-encap-visual.is-wire{
+      border-style:solid; border-color:var(--warn); background:var(--warn-bg);
+    }
+    .nl-pkt-seg{
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      padding:8px 12px; border-radius:10px; border:2px solid transparent;
+      font-family:'Inter',monospace; text-align:center; min-width:80px; max-width:100%;
+    }
+    .nl-pkt-seg strong{font-size:0.82rem; font-weight:800;}
+    .nl-pkt-seg small{font-size:0.7rem; opacity:0.9; overflow-wrap:anywhere;}
+    .nl-pkt-eth{background:rgba(245,158,11,0.18); border-color:#f59e0b; color:var(--text);}
+    .nl-pkt-ip{background:rgba(16,185,129,0.18); border-color:#10b981; color:var(--text);}
+    .nl-pkt-tcp{background:rgba(6,182,212,0.18); border-color:#06b6d4; color:var(--text);}
+    .nl-pkt-data{background:rgba(59,130,246,0.2); border-color:#3b82f6; color:var(--text);}
+    .nl-pkt-fcs{background:rgba(245,158,11,0.14); border-color:#d97706; color:var(--text); min-width:60px;}
+    .nl-pkt-bits{background:rgba(239,68,68,0.16); border-color:#ef4444; color:var(--text); width:100%;}
+    .nl-encap-meta-grid{
+      display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+      gap:8px; margin-top:12px;
+    }
+    .nl-encap-meta-grid > div{
+      background:var(--card); border:1px solid var(--border); border-radius:10px;
+      padding:8px 10px; display:flex; flex-direction:column; gap:3px; min-width:0;
+    }
+    .nl-encap-meta-grid small{font-size:0.72rem; color:var(--muted); font-weight:700;}
+    .nl-encap-meta-grid code{font-size:0.78rem; overflow-wrap:anywhere; white-space:normal;}
+    .nl-drill-opts{
+      display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap:9px; margin-top:12px;
+    }
+
+    /* Station 2: 8-Bit Ruler & IPv4 UND Comparator */
+    .nl-bits-grid{
+      display:grid; grid-template-columns:repeat(8, minmax(0, 1fr)); gap:8px; margin-top:10px;
+    }
+    @media(max-width:600px){
+      .nl-bits-grid{grid-template-columns:repeat(4, minmax(0, 1fr)); gap:7px;}
+    }
+    .nl-bit-tile{
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+      padding:10px 4px; min-height:84px; border-radius:12px;
+      background:var(--bg-elev); border:2px solid var(--border); color:var(--text);
+      cursor:pointer; font-family:'Inter',sans-serif; transition:0.15s;
+    }
+    .nl-bit-tile:hover{border-color:var(--primary);}
+    .nl-bit-tile.is-one{
+      background:linear-gradient(155deg, rgba(59,130,246,0.26), rgba(16,185,129,0.2));
+      border-color:var(--ok); box-shadow:0 6px 16px rgba(16,185,129,0.18);
+    }
+    .nl-bit-pow{font-size:0.7rem; color:var(--muted); font-weight:700;}
+    .nl-bit-w{font-size:0.86rem; font-weight:800; color:var(--primary);}
+    .nl-bit-tile.is-one .nl-bit-w{color:var(--ok);}
+    .nl-bit-val{
+      width:30px; height:30px; border-radius:8px; margin-top:2px;
+      display:grid; place-items:center; font-size:1.08rem; font-weight:900;
+      background:var(--card); border:1.5px solid var(--border); color:var(--muted);
+    }
+    .nl-bit-tile.is-one .nl-bit-val{background:var(--ok); border-color:var(--ok); color:#fff;}
+    .nl-ruler-readout{
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
+      margin-top:12px; padding:12px 14px; border-radius:12px;
+      background:var(--bg-elev); border:1px solid var(--border);
+    }
+    .nl-readout-eq{display:flex; flex-direction:column; gap:2px; min-width:0;}
+    .nl-readout-eq small, .nl-readout-dec small{font-size:0.72rem; color:var(--muted); font-weight:700;}
+    .nl-readout-dec{display:flex; flex-direction:column; align-items:center; padding:4px 14px; border-radius:10px; background:var(--primary-soft); border:1px solid var(--primary);}
+    .nl-readout-dec strong{font-size:1.55rem; font-weight:900; color:var(--primary); line-height:1.2;}
+    .nl-presets-row{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:10px;}
+
+    .nl-ip-inputs{
+      display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+      gap:10px; margin-top:10px;
+    }
+    .nl-ip-field{display:flex; flex-direction:column; gap:5px; min-width:0;}
+    .nl-ip-field span{font-size:0.78rem; font-weight:800; color:var(--muted);}
+    .nl-ip-field .text-input{max-width:100%; width:100%;}
+
+    .nl-bit-legend{
+      display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center;
+      font-size:0.8rem; color:var(--text-soft); margin:10px 0 6px;
+      padding:8px 12px; border-radius:10px; background:var(--bg-elev); border:1px solid var(--border);
+    }
+    .nl-leg-swatch{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:middle;}
+    .nl-leg-net{background:#3b82f6;}
+    .nl-leg-host{background:#f59e0b;}
+    .nl-and-table td{font-family:'Inter',ui-monospace,monospace; padding:9px 10px!important;}
+    .nl-bin-cell{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.84rem; font-weight:800; white-space:nowrap; letter-spacing:0.03em;}
+    .nl-bit-net{color:#60a5fa;} body.light .nl-bit-net{color:#1d4ed8;}
+    .nl-bit-host{color:#fbbf24;} body.light .nl-bit-host{color:#b45309;}
+    .nl-oct-dec{display:block; font-size:0.74rem; color:var(--muted); margin-top:2px;}
+    .nl-oct-res{display:block; font-size:0.86rem; color:var(--ok); margin-top:2px;}
+    .nl-and-res-row td{background:var(--ok-bg)!important; border-top:2px solid var(--ok);}
+
+    /* Station 3 & 4: SVG Canvas + Windows CMD Terminal */
+    .nl-svg-wrap{
+      background-color:var(--np-canvas-bg);
+      background-image:radial-gradient(var(--np-grid) 1.2px, transparent 1.2px);
+      background-size:18px 18px;
+      border:1.5px solid var(--border); border-radius:14px;
+      padding:10px 8px; margin:10px 0; max-width:100%; overflow:hidden;
+    }
+    .nl-svg{width:100%; height:auto; display:block; font-family:'Inter',system-ui,sans-serif;}
+    .nl-scenario-pills{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+    .nl-cmd-bar{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0;}
+    .nl-terminal{
+      background:#090d16; color:#e2e8f0; border:1.5px solid #334155;
+      border-radius:13px; overflow:hidden; max-width:100%;
+    }
+    .nl-term-head{
+      display:flex; align-items:center; gap:10px; padding:8px 12px;
+      background:#111827; border-bottom:1px solid #1f2937;
+      font-family:'Inter',monospace; font-size:0.74rem; font-weight:700; color:#94a3b8;
+    }
+    .nl-term-dots{display:inline-flex; gap:5px;}
+    .nl-term-dots i{width:9px; height:9px; border-radius:50%; background:#475569; display:inline-block;}
+    .nl-term-dots i:first-child{background:#ef4444;}
+    .nl-term-dots i:nth-child(2){background:#f59e0b;}
+    .nl-term-dots i:nth-child(3){background:#10b981;}
+    .nl-term-body{
+      margin:0; padding:12px 14px; min-height:130px; max-height:260px;
+      overflow-y:auto; overflow-x:auto;
+      font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      font-size:0.81rem; line-height:1.55; white-space:pre-wrap; word-break:break-word;
+    }
+    .nl-log-sys{color:#94a3b8;}
+    .nl-log-cmd{color:#38bdf8; font-weight:700;}
+    .nl-log-ok{color:#34d399;}
+    .nl-log-warn{color:#fbbf24;}
+    .nl-log-err{color:#f87171;}
+    .nl-log-out{color:#e2e8f0;}
+    .nl-term-input-row{
+      display:flex; align-items:center; gap:8px; padding:8px 12px;
+      background:#0f172a; border-top:1px solid #1f2937; flex-wrap:wrap;
+    }
+    .nl-prompt{
+      font-family:ui-monospace,monospace; font-size:0.82rem; font-weight:800; color:#38bdf8;
+    }
+    .nl-cmd-inp{
+      flex:1; min-width:140px; background:transparent; border:none; outline:none;
+      color:#f8fafc; font-family:ui-monospace,monospace; font-size:0.85rem; padding:6px 4px;
+    }
+
     /* Clean Exam-Night Print-to-PDF */
     @media print {
       @page { size: A4; margin: 12mm 14mm; }
@@ -1085,6 +1364,21 @@
             <span class="stat-sub">مولد نامحدود: <span id="stInf">0</span> حل‌شده</span>
           </div>
         </div>
+        <div class="card nl-dash-card" id="dashNetLabCard">
+          <div class="nl-dash-card-inner">
+            <div style="flex:1;min-width:220px;">
+              <h3 style="color:var(--cyan);margin-bottom:4px;">🔬 آزمایشگاه گرافیکی شبکه (Network Lab — LF03)</h3>
+              <p class="fa-hideable" style="font-size:0.88rem;color:var(--text-soft);">۴ ایستگاه تعاملی و گرافیکی ویژه امتحان LF03: مدل OSI ⇄ TCP/IP + کپسوله‌سازی زنده، باینری و عملگر <code>UND</code>، شبیه‌ساز عیب‌یابی <code>ping / APIPA</code> و پین‌بندی <code>RJ45</code> + <strong>Hub vs. Switch</strong>!</p>
+              <div class="nl-dash-chips ltr">
+                <span class="chip">OSI ⇄ TCP/IP &amp; PDU</span>
+                <span class="chip">8-Bit &amp; IPv4 UND (∧)</span>
+                <span class="chip">5 Testverfahren + CMD</span>
+                <span class="chip">RJ45 + Hub vs. Switch</span>
+              </div>
+            </div>
+            <button class="btn btn-ok" id="dashNetLabBtn" onclick="switchTab('netlab')">🔬 ورود به آزمایشگاه شبکه ⬅️</button>
+          </div>
+        </div>
         <div class="grid-2">
           <div class="card">
             <h3 style="margin-bottom:8px;" id="dashCourseTitle">🚀 مسیر مطالعه</h3>
@@ -1138,6 +1432,11 @@
       <!-- 3.5 INTERACTIVE NETZPLAN LAB -->
       <section id="view-nplab" class="view">
         <div id="netzplanLabRoot"></div>
+      </section>
+
+      <!-- 3.6 INTERACTIVE NETWORK LAB (LF03) -->
+      <section id="view-netlab" class="view">
+        <div id="networkLabRoot"></div>
       </section>
 
       <!-- 4. MULTIPLE CHOICE -->
@@ -1343,6 +1642,7 @@
 <script src="course_lf1_exam.js"></script>
 <script src="course_lf1_full.js"></script>
 <script src="netzplan_lab.js"></script>
+<script src="network_lab.js"></script>
 <script src="sync_engine.js"></script>
 <script src="study_tools.js"></script>
 
@@ -1648,7 +1948,9 @@ function renderNavs() {
     {id:"courses", label:"🗂️ همه درس‌ها"},
     {id:"dashboard", label:"📊 داشبورد درس"},
     {id:"drill", label:"🧠 Schwächen-Turbo", isInf:true, badge: turboN ? String(turboN) : "Pro"},
+    ...(c && c.id === "lf03_netzwerk" ? [{id:"netlab", label:"🔬 آزمایشگاه شبکه (Network Lab)", isLab:true, badge:"۴ ایستگاه"}] : []),
     {id:"nplab", label:"🕸️ آزمایشگاه Netzplan", isLab:true, badge:"۴ حالت"},
+    ...(c && c.id !== "lf03_netzwerk" ? [{id:"netlab", label:"🔬 آزمایشگاه شبکه (Network Lab)", isLab:true, badge:"۴ ایستگاه"}] : []),
     {id:"learn", label:"📚 آموزش خودمونی"},
     {id:"cheat", label:"📋 خلاصه شب امتحان"},
     {id:"mc", label:"🎯 تست هوشمند", badge:String(mcN)},
@@ -1752,6 +2054,9 @@ function switchTab(id, opts = {}) {
   }
 
   const changed = (id !== currentTab) || !!opts.forcePush;
+  if (currentTab === "netlab" && id !== "netlab" && window.NETWORK_LAB && typeof window.NETWORK_LAB.stopAnimations === "function") {
+    window.NETWORK_LAB.stopAnimations();
+  }
   currentTab = id;
   if (!fromPop && changed) {
     pushAppHistory(id, null);
@@ -1766,6 +2071,7 @@ function switchTab(id, opts = {}) {
     dashboard:"📊 داشبورد: "+(c?.shortTitle||""),
     drill:"🧠 Schwächen-Turbo (تمرین هوشمند Leitner)",
     nplab:"🕸️ آزمایشگاه ۴-حالته Netzplan",
+    netlab:"🔬 آزمایشگاه شبکه (Network Lab — LF03)",
     learn:"📚 آموزش خودمونی (۳ سطحی)",
     cheat:"📋 خلاصه تک‌صفحه‌ای شب امتحان",
     mc:"🎯 تست هوشمند استاندارد",
@@ -1785,6 +2091,7 @@ function switchTab(id, opts = {}) {
   if (id === "dashboard") renderDashboard();
   if (id === "drill" && window.STUDY_TOOLS) window.STUDY_TOOLS.renderDrillStep();
   if (id === "nplab" && window.NETZPLAN_LAB) window.NETZPLAN_LAB.render();
+  if (id === "netlab" && window.NETWORK_LAB) window.NETWORK_LAB.render();
   if (id === "learn") renderLearn();
   if (id === "cheat") renderCheatSheet();
   if (id === "mc") renderMc();
@@ -1874,6 +2181,7 @@ function toggleLang() {
   else if (currentTab === "flash") renderFlash();
   else if (currentTab === "drill" && window.STUDY_TOOLS) window.STUDY_TOOLS.renderDrillStep();
   else if (currentTab === "nplab" && window.NETZPLAN_LAB) window.NETZPLAN_LAB.render();
+  else if (currentTab === "netlab" && window.NETWORK_LAB) window.NETWORK_LAB.render();
   showToast(state.lang === "bilingual" ? "حالت دوزبانه 🇮🇷🇩🇪" : "حالت شبیه‌ساز امتحان (فقط آلمانی) 🇩🇪");
 }
 function applyLang() {
@@ -1979,6 +2287,8 @@ function renderDashboard() {
   document.getElementById("dashCourseTitle").textContent = `${c.icon} ${c.title}`;
   document.getElementById("dashCourseDesc").textContent = c.desc;
   document.getElementById("dashNpLabBtn").style.display = (c.id === "lf02_netzplan" || c.id === "lf02_full") ? "inline-flex" : "none";
+  const netLabCard = document.getElementById("dashNetLabCard");
+  if (netLabCard) netLabCard.style.display = (c.id === "lf03_netzwerk") ? "block" : "none";
   const plBtn = document.getElementById("dashPlickersBtn");
   if (plBtn) plBtn.style.display = (c.id === "lf03_netzwerk" || (c.MC_QUESTIONS && c.MC_QUESTIONS.length >= 40)) ? "inline-flex" : "none";
 

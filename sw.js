@@ -1,5 +1,5 @@
-/* Azubi Pro Studio V5.1 — Fresh Network-First Service Worker (Zero Stale Cache) */
-const CACHE_NAME = "azubi-pro-studio-v5.1.0";
+/* Azubi Pro Studio V5.2 — Fresh Network-First Service Worker (Zero Stale Cache) */
+const CACHE_NAME = "azubi-pro-studio-v5.2.0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -8,6 +8,7 @@ const CORE_ASSETS = [
   "./sync_engine.js",
   "./study_tools.js",
   "./netzplan_lab.js",
+  "./network_lab.js",
   "./course_lf03_netzwerk.js",
   "./course_skwil_ausbildung.js",
   "./course_lf02_netzplan.js",
